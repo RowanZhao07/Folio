@@ -9,10 +9,6 @@ venv/
 index/
 *.pkl
 
-# 知识库 PDF（体量大且多为厂商版权手册，默认不提交；本地放置后即可建库）
-data/manuals/
-软件课设-产品文档PDF/
-
 # 系统 / 编辑器
 .DS_Store
 Thumbs.db

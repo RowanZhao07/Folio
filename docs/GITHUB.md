@@ -51,8 +51,9 @@ git push -u origin main
 
 推送成功后刷新 GitHub 页面，应能看到全部代码（`src/`、`scripts/`、`tests/`、`docs/` 等）。
 
-> 注意：`data/manuals/`（产品手册 PDF）与 `index/` 已在 `.gitignore` 中，**不会上传**；
-> 队友拉取后需自备 PDF 重新建库（见 README「快速开始」）。
+> 注意：`data/manuals/`（16 份产品手册 PDF）现已**纳入版本控制**，会随仓库一起上传；
+> 请确认这些厂商手册允许你上传（课设内部使用一般没问题，公开/私密仓库自行权衡版权）。
+> `index/`（建库产物）仍在 `.gitignore` 中，队友拉取后自行重建即可。
 
 ---
 
@@ -82,7 +83,7 @@ cd Agent4Data
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 pip install -r requirements.txt
-# 放入产品手册 PDF 到 data/manuals/，再建库：
+# 放入产品手册 PDF 到 data/manuals/（若仓库已含则无需），再建库：
 python scripts/build_index.py
 python scripts/run_ui.py
 ```
@@ -107,5 +108,5 @@ git push origin main            # 推送
 | `git push` 提示认证失败 | 用 Personal Access Token 替代密码（见第 2 步） |
 | `fatal: remote origin already exists` | `git remote set-url origin <新地址>` |
 | 队友看不到仓库 | 确认是 Private 且已 Add people，并让对方接受邀请 |
-| 想把 PDF 也传上去 | 删除 `.gitignore` 里的 `data/manuals/` 再 `git add data/manuals`（注意版权与体积） |
+| 想把 PDF 从仓库移除 | 在 `.gitignore` 加回 `data/manuals/`，再 `git rm -r --cached data/manuals` |
 | 默认分支是 master | `git branch -M main` 后再推送 |

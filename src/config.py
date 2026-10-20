@@ -46,6 +46,10 @@ class Config:
     chunk_overlap: int = 80          # 相邻块重叠（字符）
     max_chunk_size: int = 700        # 硬上限，避免超长块
 
+    # ---------- OCR（无可提取文字层的扫描件/转曲 PDF）----------
+    ocr_enabled: bool = True         # 是否对无文字层 PDF 自动 OCR
+    ocr_dpi: int = 200               # OCR 渲染分辨率（越高越准，越慢）
+
     # ---------- 分词 / tokenization ----------
     # 停用词：检索时剔除的低信息量词（《深入理解 AI Agent》3.2.3 实验 3-5）
     use_stopwords: bool = True

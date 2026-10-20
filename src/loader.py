@@ -103,3 +103,19 @@ def render_page_to_png(path: Path, page_no: int, out_path: Path, dpi: int = 120)
         return out_path
     finally:
         doc.close()
+
+
+def render_page_cached(source_name: str, page_no: int, data_dir: Path, cache_dir: Path, dpi: int = 110) -> Optional[Path]:
+    """渲染源文档某页为 PNG，带磁盘缓存（避免重复渲染）。
+
+    缓存命名：<cache_dir>/page_images/<source>#p<page_no>.png
+    用于 Task 4 图文问答：把检索命中的章节页码渲染成手册原图展示。
+    """
+    out = cache_dir / "page_images" / f"{source_name}#p{page_no}.png"
+    if out.exists():
+        return out
+    src = data_dir / source_name
+    if not src.exists():
+        logger.warning("渲染页面失败：找不到源文档 %s", src)
+        return None
+    return render_page_to_png(src, page_no, out, dpi=dpi)

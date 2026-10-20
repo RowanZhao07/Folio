@@ -100,9 +100,10 @@ class DenseRetriever:
             }
             for c in self._chunks
         ]
-        # 幂等：先删旧数据再写入
-        if self._collection.count() > 0:
-            self._collection.delete(where={})
+        # 幂等：先按 id 清空旧数据再写入（chromadb 不允许 where={} 全删）
+        existing = self._collection.get()["ids"]
+        if existing:
+            self._collection.delete(ids=existing)
         self._collection.add(
             ids=ids,
             embeddings=embeddings.tolist(),

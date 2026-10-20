@@ -30,6 +30,7 @@ Agent4Data/
 │   ├── chunker.py            # 结构感知切分（章节/段落/句子 + 重叠）
 │   ├── indexer.py            # 从零实现 BM25（倒排索引 / TF / IDF / 长度归一）
 │   ├── dense.py              # bge-small-zh-v1.5 稠密嵌入 + Chroma/numpy 向量库
+│   ├── ocr.py                # 无文字层 PDF 的 OCR（RapidOCR 文字识别）
 │   ├── retriever.py          # 检索工具（稀疏 / 稠密 / RRF 混合检索）
 │   ├── llm.py                # 生成器（规则式 / Transformers 本地模型 GPU 推理）
 │   ├── agent.py              # LangGraph StateGraph 编排（检索→路由→生成）
@@ -78,7 +79,7 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 | 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `dense.py` `pipeline.py` | 加载→切分→索引→存储；稀疏(BM25) + 稠密(bge+Chroma) 双索引；保留源文档/页码/章节元数据 |
 | 任务二：Agent 链路 | `agent.py` `retriever.py` | LangGraph StateGraph 编排；检索封装为工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
 | 任务三：本地模型推理 | `llm.py` | GPU 优先的本地模型生成（默认 Qwen2.5-1.5B-Instruct）；模型不可用时回退规则式 |
-| 任务四：图文界面 | `ui.py` | Gradio“深海/虎鲸”暗色主题；展示答案 + 相关文字 + 来源 |
+| 任务四：图文界面 | `ui.py` `loader.py` | Gradio“深海/虎鲸”暗色主题；答案 + 相关文字 + 命中章节页码渲染成手册原图（Gallery） |
 
 ## 关键设计（与《深入理解 AI Agent》的对应）
 
@@ -94,16 +95,20 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 - **LangGraph 编排**（课设任务二）：`agent.py` 用 `StateGraph` 声明「检索→条件路由→生成/兜底」图；
   未安装 langgraph 时自动回退到语义一致的纯 Python 状态机。
 
-## 待办（课程完整版）
+## 已完成 / 待办
 
-1. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
-   `美的_MB-FB40E551_智能电饭煲.pdf`（转曲）做文字识别后补入库。
-2. **图片关联与展示**：`loader.render_page_to_png` 已预留页面渲染，接 Gradio Gallery 即可图文并茂。
+- ✅ 文档加载、切分、分词与 tokenization
+- ✅ BM25 稀疏 + bge 稠密 + Chroma 向量库 + RRF 混合检索
+- ✅ LangGraph Agent 链路（含兜底）
+- ✅ 本地模型 GPU 生成（Qwen2.5-1.5B-Instruct）
+- ✅ 无文字层 PDF 的 OCR（RapidOCR）
+- ✅ 图文问答：命中章节页码渲染成手册原图（Gallery）
+- ⏳ 图片关联精化（按图注/章节建立更细的文字↔图片对应，可选）
 
 ## 说明
 
-- 知识库 16 份 PDF 为厂商版权手册，默认**不提交**到 GitHub（见 `.gitignore`）；
-  评审/验收时本地保留即可，或将脱敏/授权的副本放入 `data/manuals/` 并按需调整 `.gitignore`。
+- 知识库 16 份 PDF（含 OCR 后的 2 份）现**纳入 git 版本控制**（已从 `.gitignore` 移除 `data/manuals/`）；
+  上传 GitHub 时请注意仓库体积与版权（见 `docs/GITHUB.md`）。
 - 本地模型默认 **Qwen2.5-1.5B-Instruct**（约 3GB，首次运行自动下载到 HuggingFace 缓存）；
   可在 `src/config.py` 换 `llm_model_path` 为 MiniMind / Qwen3-0.6B / MiniCPM-1B 等。
 - 模型不可用（未装 torch/transformers 或权重缺失）时，自动回退规则式答案组装，仍可交互。

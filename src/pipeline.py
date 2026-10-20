@@ -40,11 +40,21 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
 
     for p in pdfs:
         doc = load_pdf(p)
-        all_docs.append(doc)
         if not doc.has_text_layer:
-            skipped.append(doc.source)
-            logger.warning("跳过（无文字层，需 OCR）：%s", doc.source)
-            continue
+            # 无文字层（扫描件/转曲）→ OCR
+            if cfg.ocr_enabled:
+                try:
+                    from .ocr import ocr_document
+                    logger.info("  OCR 处理：%s", doc.source)
+                    doc = ocr_document(doc, dpi=cfg.ocr_dpi)
+                except Exception as e:
+                    logger.warning("  OCR 失败，跳过：%s（%s）", doc.source, e)
+                    skipped.append(doc.source)
+                    continue
+            else:
+                skipped.append(doc.source)
+                continue
+        all_docs.append(doc)
         chunks = split_document(doc, cfg)
         for ch in chunks:
             ch.token_len = count_tokens(ch.text)

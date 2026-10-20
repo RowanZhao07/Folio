@@ -28,15 +28,16 @@
 
 流程：**加载 → 切分 → 索引 → 存储**，对应《深入理解 AI Agent》3.2 节 RAG 管道。
 
-1. **加载**（`loader.py`）：PyMuPDF 提取逐页文本，记录页码与图片数；
-   无文字层的 PDF（扫描件/转曲）记录警告，交由 OCR 步骤处理。
-2. **分词 / tokenization**（`tokenizer.py`）：jieba 中文分词 + 停用词过滤 +
+1. **加载**（`loader.py`）：PyMuPDF 提取逐页文本，记录页码与图片数。
+2. **OCR**（`ocr.py`）：对无可提取文字层的 PDF（扫描件/转曲），渲染页面为位图后
+   用 RapidOCR(ONNX) 逐页识别，回填文本（指导书任务要求 1.1）。
+3. **分词 / tokenization**（`tokenizer.py`）：jieba 中文分词 + 停用词过滤 +
    token 数估算。这是稀疏检索（BM25）的前提。
-3. **切分**（`chunker.py`）：结构感知切分——先按章节标题（第 N 章 / N.N 编号）分节，
+4. **切分**（`chunker.py`）：结构感知切分——先按章节标题（第 N 章 / N.N 编号）分节，
    再按句子打包成目标长度（默认 500 字符、重叠 80 字符），保留源文档/页码/章节元数据。
-4. **稀疏索引**（`indexer.py`）：从零实现 BM25，构建倒排索引 `term -> [(doc_id, tf)]`，
+5. **稀疏索引**（`indexer.py`）：从零实现 BM25，构建倒排索引 `term -> [(doc_id, tf)]`，
    计算 IDF 与平均文档长度；`pickle` 持久化到 `index/bm25_index.pkl`。
-5. **稠密向量库**（`dense.py`，`--dense` 时启用）：bge-small-zh-v1.5 生成 512 维向量，
+6. **稠密向量库**（`dense.py`，`--dense` 时启用）：bge-small-zh-v1.5 生成 512 维向量，
    Chroma 持久化（`index/chroma/`）；无 chromadb 时回退 numpy（`index/dense/`）。
 
 ## 3. 检索（课程任务一/二）
@@ -81,8 +82,12 @@
 
 ## 6. 图文界面（课程任务四）
 
-`ui.py` 用 Gradio：Chatbot 显示会话、Textbox 输入、展示答案与来源（页码）。
-图片关联为 v2 升级（`loader.render_page_to_png` 已预留页面渲染能力）。
+`ui.py` 用 Gradio（“深海/虎鲸”暗色主题）：Chatbot 显示会话、Textbox 输入、
+展示答案 + 来源（页码）+ **相关手册原图**。
+
+图文关联：检索命中 chunk 携带「源文档文件名 + 页码」，`loader.render_page_cached`
+把该页渲染为 PNG（带缓存）后交给 `gr.Gallery` 展示——图文关联在程序中完成，
+不让模型生造本地图片路径（指导书任务要求）。
 
 ## 7. 检索进一步升级（可选）
 

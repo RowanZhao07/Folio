@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from .agent import ProductDocAgent
+from .config import Config
+from .loader import render_page_cached
 
 logger = logging.getLogger(__name__)
 
@@ -95,8 +97,29 @@ def format_answer(result: dict) -> str:
     return f"{answer}\n\n---\n{meta}"
 
 
+def render_source_images(sources: List[dict], cfg: Config, max_images: int = 4) -> List[Tuple[str, str]]:
+    """把检索命中的章节页码渲染成手册原图（带缓存），供 Gallery 展示。
+
+    对应课程 Task 4：“根据问题展示对应文字与手册图片”；
+    图文关联在程序中完成（来源文件名 + 页码 → 渲染该页原图），不让模型生造路径。
+    """
+    imgs: List[Tuple[str, str]] = []
+    seen = set()
+    for s in sources:
+        if len(imgs) >= max_images:
+            break
+        key = (s["source"], s["page_no"])
+        if key in seen:
+            continue
+        seen.add(key)
+        png = render_page_cached(s["source"], s["page_no"], cfg.data_dir, cfg.index_dir)
+        if png is not None:
+            imgs.append((str(png), f"{s['source']} · 第 {s['page_no']} 页"))
+    return imgs
+
+
 def build_gradio(agent: ProductDocAgent, title: str = "产品文档问答 Agent"):
-    """构建“深海 / 虎鲸”主题的 Gradio 对话界面。"""
+    """构建“深海 / 虎鲸”主题的 Gradio 对话界面（含相关手册页面图 Gallery）。"""
     _sanitize_proxy_env()
     try:
         import gradio as gr
@@ -106,31 +129,36 @@ def build_gradio(agent: ProductDocAgent, title: str = "产品文档问答 Agent"
     def respond(message: str, history: List[List[str]]):
         message = (message or "").strip()
         if not message:
-            return history, ""
+            return history, "", []
         result = agent.answer(message)
         reply = format_answer(result)
+        images = render_source_images(result.get("sources", []), agent.cfg)
         history = history + [[message, reply]]
-        return history, ""
+        return history, "", images
 
     with gr.Blocks(title=title, theme=gr.themes.Ocean(), css=DEEP_SEA_CSS) as demo:
         gr.HTML(
             '<div id="title-block">'
             f"<h1>🐋 {title}</h1>"
             '<div class="sub">基于产品手册知识库 · LangGraph Agent · BM25 + 稠密混合检索</div>'
-            '<div id="mode-badge">v2 混合检索已启用（若已建稠密库）</div>'
+            '<div id="mode-badge">答案 + 相关文字 + 手册原图（图文问答）</div>'
             "</div>"
         )
-        chatbot = gr.Chatbot(height=460, show_label=False)
         with gr.Row():
-            msg = gr.Textbox(
-                label="", placeholder="输入安装 / 连接 / 设置 / 使用 / 故障处理相关问题…",
-                scale=8, show_label=False,
-            )
-            send = gr.Button("发送", variant="primary", scale=1)
-            clear = gr.Button("清空", scale=1)
-        send.click(respond, [msg, chatbot], [chatbot, msg])
-        msg.submit(respond, [msg, chatbot], [chatbot, msg])
-        clear.click(lambda: ([], ""), None, [chatbot, msg])
+            with gr.Column(scale=3):
+                chatbot = gr.Chatbot(height=520, show_label=False)
+                with gr.Row():
+                    msg = gr.Textbox(
+                        label="", placeholder="输入安装 / 连接 / 设置 / 使用 / 故障处理相关问题…",
+                        scale=8, show_label=False,
+                    )
+                    send = gr.Button("发送", variant="primary", scale=1)
+                    clear = gr.Button("清空", scale=1)
+            with gr.Column(scale=2):
+                gallery = gr.Gallery(label="📄 相关手册页面", columns=1, height=520, object_fit="contain")
+        send.click(respond, [msg, chatbot], [chatbot, msg, gallery])
+        msg.submit(respond, [msg, chatbot], [chatbot, msg, gallery])
+        clear.click(lambda: ([], "", []), None, [chatbot, msg, gallery])
     return demo
 
 
