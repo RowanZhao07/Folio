@@ -1,0 +1,96 @@
+# 基于产品文档的大模型智能体（产品文档问答 Agent）
+
+软件课程设计项目 —— 以产品说明书为知识库，设计并实现一个产品文档问答系统：
+用户输入有关安装、连接、设置、使用或故障处理的问题，系统检索相关文字（及图片），
+并由大模型根据检索内容组织回答，最终通过对话界面显示。
+
+> 第一版（v0.1）：可交互 demo，完成「离线建库 → 检索 → Agent 链路 → 界面」全流程。
+> 检索采用从零实现的 **BM25 稀疏检索**；生成默认采用**规则式答案组装**（无需本地模型即可运行），
+> 并预留 **bge-small-zh 稠密检索 + RRF 混合检索 + MiniMind 本地模型**的升级接口。
+
+---
+
+## 目录结构
+
+```
+Agent4Data/
+├── README.md                 # 本文件
+├── requirements.txt          # 依赖
+├── .gitignore                # 忽略索引/PDF/venv
+├── docs/
+│   └── ARCHITECTURE.md       # 架构说明（对应课设四任务 + 理论映射）
+├── src/                      # 核心源码
+│   ├── config.py             # 集中配置（路径/切分/检索/模型/界面参数）
+│   ├── loader.py             # PyMuPDF 加载 PDF（文本 + 图片关联）
+│   ├── tokenizer.py          # jieba 分词 + 停用词 + token 估算
+│   ├── chunker.py            # 结构感知切分（章节/段落/句子 + 重叠）
+│   ├── indexer.py            # 从零实现 BM25（倒排索引 / TF / IDF / 长度归一）
+│   ├── retriever.py          # 检索工具（稀疏检索；预留稠密/混合接口）
+│   ├── llm.py                # 生成器（规则式 v1 / Transformers 本地模型 v2）
+│   ├── agent.py              # Agent 状态机（检索→路由→生成，LangGraph 语义一致）
+│   ├── pipeline.py           # 离线建库流水线
+│   └── ui.py                 # Gradio 界面 + 命令行交互
+├── scripts/
+│   ├── build_index.py        # 离线建库入口
+│   ├── run_cli.py            # 命令行交互 demo
+│   └── run_ui.py             # Gradio 界面入口
+└── tests/
+    └── test_pipeline.py      # 端到端测试（分词/切分/BM25/Agent）
+```
+
+## 快速开始
+
+```bash
+# 1. 创建虚拟环境并安装依赖（Python 3.10+）
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Linux/macOS:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+
+# 2. 放置知识库 PDF（16 份产品手册）到 软件课设-产品文档PDF/ 目录
+#    （已在工作区就绪；目录默认加入 .gitignore）
+
+# 3. 离线建库（加载 → 切分 → BM25 索引）
+python scripts/build_index.py
+
+# 4. 交互方式二选一
+python scripts/run_cli.py      # 命令行交互
+python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7860）
+```
+
+## 与课程四任务的对应
+
+| 课程任务 | 实现位置 | 说明 |
+|---|---|---|
+| 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `pipeline.py` | 加载→切分→（稀疏）索引→存储；保留源文档/页码/章节元数据 |
+| 任务二：Agent 链路 | `agent.py` `retriever.py` | 检索封装为可调用工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
+| 任务三：本地模型推理 | `llm.py` | v1 规则式组装；`TransformersLLM` 预留 MiniMind/Qwen 本地推理接口 |
+| 任务四：图文界面 | `ui.py` | Gradio Chatbot；展示答案 + 相关文字 + 来源 |
+
+## 关键设计（与《深入理解 AI Agent》的对应）
+
+- **Agent = LLM + 上下文 + 工具**（第 1 章）：`ProductDocAgent` 把检索封装为工具，
+  上下文 = 问题 + 检索片段，生成器组织答案。
+- **RAG 稀疏检索 BM25**（第 3.2.3 节）：`indexer.py` 从零实现倒排索引 / TF / IDF / 长度归一。
+- **分词与 tokenization**（第 3.2.3 实验 3-5）：`tokenizer.py` 用 jieba 中文分词 + 去停用词，
+  并提供 token 数估算，用于切分长度控制。
+- **结构感知切分**（第 3.2.1 节）：`chunker.py` 按章节标题 → 句子递归切分 + 重叠。
+- **兜底与护栏**（第 1.2 节 Harness）：无相关资料的明确提示、工具失败的明确提示。
+
+## 升级路线（v2，课程完整版）
+
+1. **稠密检索**：启用 `config.enable_dense=True`，用 `BAAI/bge-small-zh-v1.5` 生成嵌入，
+   Chroma/FAISS 存储；与 BM25 用 RRF 融合（`retriever.hybrid_search`）。
+2. **本地模型**：`config.llm_backend="transformers"` + `llm_model_path` 指向 MiniMind / Qwen3-0.6B 权重。
+3. **LangGraph 编排**：`agent.py` 的节点/条件边语义与 `StateGraph` 一致，可直接注册迁移。
+4. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
+   `美的_MB-FB40E551_智能电饭煲.pdf`（转曲）做文字识别后补入库。
+
+## 说明
+
+- 知识库 16 份 PDF 为厂商版权手册，默认**不提交**到 GitHub（见 `.gitignore`）；
+  评审/验收时本地保留即可，或将脱敏/授权的副本放入 `data/` 并按需调整 `.gitignore`。
+- v1 的“答案”是**检索片段的规则式整理**，用于验证检索链路；接本地模型后即为真正的生成式回答。

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 索引与中间产物（离线建库生成，可重建）
+index/
+*.pkl
+
+# 知识库 PDF（体量大且多为厂商版权手册，默认不提交；本地放置后即可建库）
+软件课设-产品文档PDF/
+data/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 临时脚本
+_book.txt
