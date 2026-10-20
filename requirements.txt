@@ -3,10 +3,10 @@ pymupdf>=1.24
 jieba>=0.42
 gradio>=4.0
 scikit-learn>=1.3
+langgraph>=0.2
 
 # ---- v2 升级（课程完整版：稠密检索 + 本地模型）----
 # sentence-transformers>=2.7      # bge-small-zh-v1.5 稠密嵌入
 # chromadb>=0.4                   # 向量库（或 faiss-cpu）
 # torch>=2.0                      # 本地模型推理
 # transformers>=4.40              # MiniMind / Qwen3-0.6B 加载
-# langgraph>=0.2                  # 生产版 Agent 编排（当前用语义一致的纯 Python 状态机）

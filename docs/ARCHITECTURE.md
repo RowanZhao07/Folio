@@ -39,13 +39,14 @@
 
 ## 3. Agent 链路（课程任务二）
 
-`agent.py` 用「状态 + 节点 + 条件边」实现，语义与 LangGraph `StateGraph` 一致：
+`agent.py` 用 LangGraph `StateGraph` 声明「状态 + 节点 + 条件边」图
+（未安装 langgraph 时自动回退到语义一致的纯 Python 状态机）：
 
 | 组件 | 实现 | 说明 |
 |---|---|---|
-| 状态 State | `AgentState` | 问题、检索结果、候选块、得分、答案、状态 |
+| 状态 State | `new_state()` | 问题、检索结果、候选块、得分、答案、状态 |
 | 节点 retrieve | `retrieve_node` | 把手册检索封装为可调用工具，返回相关文字 |
-| 条件边 route | `route_edge` | 命中则走 generate；未命中走 no_answer；工具异常走 end |
+| 条件边 route | `route_condition` | 命中则走 generate；未命中走 no_answer；工具异常走 END |
 | 节点 generate | `generate_node` | 问题 + 检索片段 → 生成器组织答案 |
 | 节点 no_answer | `no_answer_node` | “未找到相关资料”的明确兜底提示 |
 

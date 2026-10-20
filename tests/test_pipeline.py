@@ -73,6 +73,8 @@ def test_agent(cfg=None) -> None:
     from src.retriever import Retriever
 
     agent = ProductDocAgent(Retriever(idx, cfg), build_llm(cfg), cfg)
+    print(f"[agent] using_langgraph = {agent.using_langgraph}")
+    assert agent.using_langgraph, "应使用 LangGraph 编排（langgraph 已安装）"
 
     questions = [
         "怎样连接石头 APP？",

@@ -1,40 +1,23 @@
 # -*- coding: utf-8 -*-
 """Agent 链路（Task 2：完整问答 Agent 链路）。
 
-编排方式与 LangGraph 的 StateGraph 语义一一对应（状态 + 节点 + 条件边）：
+编排方式与 LangGraph `StateGraph` 一一对应（状态 + 节点 + 条件边）：
 
-    graph:
-        START
-          │
-          ▼
-      ┌─────────┐
-      │ retrieve │   ← 节点：调用检索工具，把手册检索封装为可调用工具
-      └────┬────┘
-           │ (条件边 route：top_score 是否超过阈值)
-      ┌────▼─────────┐     否
-      │ is_relevant? ├──────────────► no_answer（兜底：明确提示“未找到资料”）
-      └────┬─────────┘
-           │ 是
-           ▼
-      ┌─────────┐
-      │ generate │   ← 节点：把问题 + 检索片段组织成答案（LLM 生成）
-      └────┬────┘
-           ▼
-         END
+    START → retrieve ──(条件边 route)──▶ generate ──▶ END
+                        │
+                        └──▶ no_answer ──▶ END
 
 课程要求：
     - “将手册检索封装为可调用的工具或节点，返回相关文字及图片信息”
     - “对于没有相关资料、工具执行失败等情况，程序应返回明确提示”
     - “报告中说明状态和流程设计，以及模型与程序各自承担的工作”
 
-v2 升级：把同样的节点函数注册进 `langgraph.graph.StateGraph` 即可无缝迁移
-（node=retrieve/generate，conditional edge=route），本实现的语义完全一致。
+实现策略：优先用 LangGraph（安装 `langgraph` 后自动启用）；未安装时
+回退到语义完全一致的纯 Python 状态机，保证任意环境下都能运行。
 """
 from __future__ import annotations
 
-import dataclasses
 import logging
-from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
 from .config import Config
@@ -43,30 +26,35 @@ from .retriever import Retriever
 
 logger = logging.getLogger(__name__)
 
-
-@dataclass
-class AgentState:
-    """Agent 状态：保存问题、中间结果、检索片段与最终回答（LangGraph 的 state）。"""
-    question: str = ""
-    history: List[dict] = field(default_factory=list)
-    retrieved: Optional[dict] = None          # 检索节点输出
-    chunks: List[Any] = field(default_factory=list)
-    scores: List[float] = field(default_factory=list)
-    answer: str = ""
-    status: str = "idle"                       # idle | retrieved | generated | no_answer | error
+# 状态字段（LangGraph 与纯 Python 运行器共用同一组 dict 状态）
+_STATE_KEYS = ("question", "history", "retrieved", "chunks", "scores", "answer", "status")
 
 
-# 节点函数：与 LangGraph 节点签名保持一致（state -> dict 更新）
-def retrieve_node(state: AgentState, retriever: Retriever) -> dict:
+def new_state(question: str, history: Optional[List[dict]] = None) -> Dict[str, Any]:
+    return {
+        "question": question.strip(),
+        "history": history or [],
+        "retrieved": None,
+        "chunks": [],
+        "scores": [],
+        "answer": "",
+        "status": "idle",
+    }
+
+
+# ---------------- 节点函数（dict 状态；LangGraph 与纯 Python 共用） ----------------
+def retrieve_node(state: Dict[str, Any], retriever: Retriever) -> Dict[str, Any]:
     """检索节点：调用检索工具，更新状态中的检索结果。"""
     try:
-        result = retriever.retrieve(state.question)
+        result = retriever.retrieve(state["question"])
     except Exception as e:  # 工具执行失败 → 明确提示
         logger.exception("检索工具执行失败")
         return {
             "status": "error",
             "answer": f"检索工具执行失败：{e}",
-            "retrieved": {"question": state.question, "chunks": [], "scores": [], "top_score": 0.0, "is_relevant": False},
+            "retrieved": None,
+            "chunks": [],
+            "scores": [],
         }
     return {
         "status": "retrieved",
@@ -76,23 +64,23 @@ def retrieve_node(state: AgentState, retriever: Retriever) -> dict:
     }
 
 
-def route_edge(state: AgentState) -> str:
-    """条件边：根据检索结果决定下一节点。"""
-    if state.status == "error":
+def route_condition(state: Dict[str, Any]) -> str:
+    """条件边：根据检索结果决定下一节点。返回 "generate" | "no_answer" | "end"。"""
+    if state.get("status") == "error":
         return "end"
-    r = state.retrieved or {}
-    if r.get("is_relevant"):
+    r = state.get("retrieved")
+    if r and r.get("is_relevant"):
         return "generate"
     return "no_answer"
 
 
-def generate_node(state: AgentState, llm: BaseLLM, system_prompt: str) -> dict:
+def generate_node(state: Dict[str, Any], llm: BaseLLM, system_prompt: str) -> Dict[str, Any]:
     """生成节点：把问题与检索片段交给模型组织答案。"""
-    answer = llm.generate(system_prompt, state.question, state.chunks)
+    answer = llm.generate(system_prompt, state["question"], state["chunks"])
     return {"status": "generated", "answer": answer}
 
 
-def no_answer_node(state: AgentState) -> dict:
+def no_answer_node(state: Dict[str, Any]) -> Dict[str, Any]:
     """兜底节点：未检索到相关资料时返回明确提示。"""
     return {
         "status": "no_answer",
@@ -114,33 +102,79 @@ class ProductDocAgent:
             "你是产品文档问答助手。请严格依据【检索到的资料】回答用户问题，"
             "保留操作步骤与必要条件；资料中没有提供的内容请明确说明，不要臆造。"
         )
-        # 注册节点与条件边（与 LangGraph StateGraph 一一对应）
-        self.nodes: Dict[str, Callable] = {
-            "retrieve": lambda s: retrieve_node(s, self.retriever),
-            "generate": lambda s: generate_node(s, self.llm, self.system_prompt),
-            "no_answer": no_answer_node,
-        }
+        self._langgraph_app = None
 
+    # ---------------- LangGraph 运行器（优先） ----------------
+    def _get_langgraph_app(self):
+        """惰性构建 LangGraph 图；未安装 langgraph 时返回 None。
+
+        self._langgraph_app 取值：None=未尝试，False=不可用，否则为编译好的图。
+        """
+        if self._langgraph_app is False:
+            return None
+        if self._langgraph_app is not None:
+            return self._langgraph_app
+        try:
+            from langgraph.graph import END, START, StateGraph
+            from typing_extensions import TypedDict
+        except ImportError:
+            self._langgraph_app = False  # 标记不可用
+            return None
+
+        class State(TypedDict):
+            question: str
+            history: list
+            retrieved: Optional[dict]
+            chunks: list
+            scores: list
+            answer: str
+            status: str
+
+        g = StateGraph(State)
+        g.add_node("retrieve", lambda s: retrieve_node(s, self.retriever))
+        g.add_node("generate", lambda s: generate_node(s, self.llm, self.system_prompt))
+        g.add_node("no_answer", no_answer_node)
+        g.add_edge(START, "retrieve")
+        g.add_conditional_edges(
+            "retrieve",
+            route_condition,
+            {"generate": "generate", "no_answer": "no_answer", "end": END},
+        )
+        g.add_edge("generate", END)
+        g.add_edge("no_answer", END)
+        self._langgraph_app = g.compile()
+        return self._langgraph_app
+
+    @property
+    def using_langgraph(self) -> bool:
+        return self._get_langgraph_app() is not None
+
+    # ---------------- 纯 Python 运行器（回退） ----------------
+    def _run_pure_python(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        state.update(retrieve_node(state, self.retriever))
+        nxt = route_condition(state)
+        if nxt == "end":
+            pass
+        elif nxt == "no_answer":
+            state.update(no_answer_node(state))
+        else:
+            state.update(generate_node(state, self.llm, self.system_prompt))
+        return state
+
+    # ---------------- 对外接口 ----------------
     def answer(self, question: str, history: Optional[List[dict]] = None) -> dict:
         """执行一次完整问答：检索 → 路由 → 生成。返回完整状态（含证据与来源）。"""
-        state = AgentState(question=question.strip(), history=history or [])
-        if not state.question:
-            state.status = "no_answer"
-            state.answer = "请输入问题。"
+        state = new_state(question, history)
+        if not state["question"]:
+            state["status"] = "no_answer"
+            state["answer"] = "请输入问题。"
             return self._to_result(state)
 
-        # 检索
-        state.__dict__.update(self.nodes["retrieve"](state))
-
-        # 条件路由
-        next_node = route_edge(state)
-        if next_node == "end":
-            pass
-        elif next_node == "no_answer":
-            state.__dict__.update(self.nodes["no_answer"](state))
+        app = self._get_langgraph_app()
+        if app is not None:
+            state = dict(app.invoke(state))
         else:
-            state.__dict__.update(self.nodes["generate"](state))
-
+            state = self._run_pure_python(state)
         return self._to_result(state)
 
     def explain(self, question: str) -> str:
@@ -151,14 +185,14 @@ class ProductDocAgent:
         return r["answer"]
 
     @staticmethod
-    def _to_result(state: AgentState) -> dict:
-        chunks = state.chunks or []
+    def _to_result(state: Dict[str, Any]) -> dict:
+        chunks = state.get("chunks") or []
         return {
-            "question": state.question,
-            "status": state.status,
-            "answer": state.answer,
+            "question": state.get("question", ""),
+            "status": state.get("status", "idle"),
+            "answer": state.get("answer", ""),
             "chunks": chunks,
-            "scores": state.scores,
+            "scores": state.get("scores", []),
             "sources": [
                 {"source": ch.source, "page_no": ch.page_no, "section": ch.section}
                 for ch in chunks

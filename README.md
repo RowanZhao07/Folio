@@ -66,7 +66,7 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 | 课程任务 | 实现位置 | 说明 |
 |---|---|---|
 | 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `pipeline.py` | 加载→切分→（稀疏）索引→存储；保留源文档/页码/章节元数据 |
-| 任务二：Agent 链路 | `agent.py` `retriever.py` | 检索封装为可调用工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
+| 任务二：Agent 链路 | `agent.py` `retriever.py` | LangGraph StateGraph 编排；检索封装为工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
 | 任务三：本地模型推理 | `llm.py` | v1 规则式组装；`TransformersLLM` 预留 MiniMind/Qwen 本地推理接口 |
 | 任务四：图文界面 | `ui.py` | Gradio Chatbot；展示答案 + 相关文字 + 来源 |
 
@@ -79,14 +79,15 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
   并提供 token 数估算，用于切分长度控制。
 - **结构感知切分**（第 3.2.1 节）：`chunker.py` 按章节标题 → 句子递归切分 + 重叠。
 - **兜底与护栏**（第 1.2 节 Harness）：无相关资料的明确提示、工具失败的明确提示。
+- **LangGraph 编排**（课设任务二）：`agent.py` 用 `StateGraph` 声明「检索→条件路由→生成/兜底」图；
+  未安装 langgraph 时自动回退到语义一致的纯 Python 状态机。
 
 ## 升级路线（v2，课程完整版）
 
-1. **稠密检索**：启用 `config.enable_dense=True`，用 `BAAI/bge-small-zh-v1.5` 生成嵌入，
+1. **稠密检索 + 向量库**：启用 `config.enable_dense=True`，用 `BAAI/bge-small-zh-v1.5` 生成嵌入，
    Chroma/FAISS 存储；与 BM25 用 RRF 融合（`retriever.hybrid_search`）。
 2. **本地模型**：`config.llm_backend="transformers"` + `llm_model_path` 指向 MiniMind / Qwen3-0.6B 权重。
-3. **LangGraph 编排**：`agent.py` 的节点/条件边语义与 `StateGraph` 一致，可直接注册迁移。
-4. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
+3. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
    `美的_MB-FB40E551_智能电饭煲.pdf`（转曲）做文字识别后补入库。
 
 ## 说明
