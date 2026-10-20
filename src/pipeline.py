@@ -90,3 +90,13 @@ def build_retriever(cfg: Config, index: BM25Index) -> Retriever:
         dense.set_chunks(index.chunks)
         dense.load()
     return Retriever(index, cfg, dense)
+
+
+def auto_enable_dense(cfg: Config) -> Config:
+    """若已建好稠密向量库（index/chroma 或 index/dense），自动启用混合检索。
+
+    让 `run_ui.py` / `run_cli.py` 开箱即用：建过稠密库就自动走 BM25 + bge 混合检索。
+    """
+    if (cfg.index_dir / "chroma").exists() or (cfg.index_dir / "dense").exists():
+        cfg.enable_dense = True
+    return cfg
