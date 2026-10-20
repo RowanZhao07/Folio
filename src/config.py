@@ -20,6 +20,14 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# 修复代理环境兼容问题：NO_PROXY 若含方括号 IPv6（如 "[::1]"），
+# httpx（huggingface_hub / gradio / chromadb 均依赖）会抛
+# `InvalidURL: Invalid port: ':1]'`。这里在进程早期统一还原为 "::1"。
+for _k in ("NO_PROXY", "no_proxy"):
+    _v = os.environ.get(_k)
+    if _v and "[::1]" in _v:
+        os.environ[_k] = _v.replace("[::1]", "::1")
+
 # 仓库根目录：本文件位于 <repo>/src/config.py，因此上级目录即仓库根
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,8 +65,10 @@ class Config:
 
     # ---------- 稠密嵌入 / 向量库（v2 升级路径）----------
     embedding_model: str = "BAAI/bge-small-zh-v1.5"
-    vector_store: str = "chroma"     # "chroma" | "faiss" | "none"
-    enable_dense: bool = False       # v1 默认关闭稠密检索
+    vector_store: str = "chroma"     # "chroma" | "numpy"
+    enable_dense: bool = False       # v1 默认关闭稠密检索；v2 置 True 启用混合检索
+    dense_threshold: float = 0.55    # 稠密检索余弦相似度下限，低于视为不相关（仅用于语义“救援”）
+    rrf_k: int = 60                  # RRF 融合平滑常数（《深入理解 AI Agent》3.2.4）
 
     # ---------- 本地模型（Task 3，v2 升级路径）----------
     llm_backend: str = "rule"        # "rule" | "transformers" | "openai-compatible"

@@ -94,11 +94,44 @@ def test_agent(cfg=None) -> None:
             print("(未检索到相关资料，正确走兜底分支)")
 
 
+def test_hybrid() -> None:
+    """v2 混合检索：BM25 + bge 稠密 + RRF。未安装 sentence-transformers/chromadb 时跳过。"""
+    try:
+        import sentence_transformers  # noqa: F401
+    except ImportError:
+        print("[hybrid] 跳过：未安装 sentence-transformers")
+        return
+
+    from src.agent import ProductDocAgent
+    from src.llm import build_llm
+    from src.pipeline import build_retriever
+
+    cfg = load_config()
+    cfg.enable_dense = True
+    idx = BM25Index.load(cfg.index_dir / "bm25_index.pkl")
+    retriever = build_retriever(cfg, idx)
+    assert retriever.dense is not None, "应已加载稠密向量库"
+
+    agent = ProductDocAgent(retriever, build_llm(cfg), cfg)
+    # 语义查询：BM25 单路会把“问界”排到第 2/3，稠密应把“大疆”顶到最前
+    r = agent.answer("无人机怎么导出照片")
+    print(f"[hybrid] mode={r['mode']}  命中={len(r['chunks'])}  top来源={r['sources'][0]['source'] if r['sources'] else None}")
+    assert r["mode"] == "hybrid"
+    assert r["status"] == "generated"
+    assert r["sources"] and r["sources"][0]["source"].startswith("大疆"), "语义查询应命中大疆手册"
+
+    # 无关问题在混合模式下仍应走兜底（稀疏无关键词命中 + 稠密相似度低于阈值）
+    r2 = agent.answer("如何做红烧肉？")
+    print(f"[hybrid] 无关问题 status={r2['status']}")
+    assert r2["status"] == "no_answer", "无关问题应走兜底"
+
+
 def main() -> int:
     test_tokenize()
     test_chunker()
     test_bm25()
     test_agent()
+    test_hybrid()
     print("\n全部测试通过 ✅")
     return 0
 

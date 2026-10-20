@@ -15,7 +15,7 @@ from src.agent import ProductDocAgent  # noqa: E402
 from src.config import load_config  # noqa: E402
 from src.indexer import BM25Index  # noqa: E402
 from src.llm import build_llm  # noqa: E402
-from src.retriever import Retriever  # noqa: E402
+from src.pipeline import build_retriever  # noqa: E402
 from src.ui import build_gradio  # noqa: E402
 
 
@@ -27,7 +27,7 @@ def main() -> int:
         print(f"未找到索引 {index_path}，请先运行：python scripts/build_index.py")
         return 1
     index = BM25Index.load(index_path)
-    retriever = Retriever(index, cfg)
+    retriever = build_retriever(cfg, index)
     llm = build_llm(cfg)
     agent = ProductDocAgent(retriever, llm, cfg)
 

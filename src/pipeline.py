@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from .chunker import Chunk, split_document
 from .config import Config
+from .dense import DenseRetriever
 from .indexer import BM25Index
 from .loader import Document, load_pdf
+from .retriever import Retriever
 from .tokenizer import count_tokens
 
 logger = logging.getLogger(__name__)
@@ -26,7 +28,7 @@ def discover_pdfs(data_dir: Path) -> List[Path]:
 
 
 def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
-    """加载全部 PDF → 切分 → 构建 BM25 索引。返回 (index, documents, chunks)。"""
+    """加载全部 PDF → 切分 → 构建 BM25 索引（含可选稠密向量库）。返回 (index, documents, chunks)。"""
     cfg.ensure_dirs()
     pdfs = discover_pdfs(cfg.data_dir)
     logger.info("发现 %d 份 PDF，开始建库…", len(pdfs))
@@ -51,10 +53,30 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
         logger.info("  %-45s 页数=%3d 块数=%d", doc.source, len(doc.pages), len(chunks))
 
     index.build()
-
-    # 持久化索引（含 chunks 与元数据）
     index.save(cfg.index_dir / "bm25_index.pkl")
-    logger.info("建库完成：%s", index.stats())
+    logger.info("稀疏索引完成：%s", index.stats())
+
+    # 稠密向量库（v2）
+    if cfg.enable_dense:
+        dense = DenseRetriever(
+            cfg.embedding_model,
+            store=cfg.vector_store,
+            persist_dir=cfg.index_dir / ("chroma" if cfg.vector_store == "chroma" else "dense"),
+        )
+        dense.build(all_chunks)
+        logger.info("稠密向量库完成：%d 条向量（%s）", len(all_chunks), cfg.embedding_model)
+
     if skipped:
         logger.warning("以下 %d 份 PDF 无文字层，需 OCR 后补充：%s", len(skipped), ", ".join(skipped))
     return index, all_docs, all_chunks
+
+
+def build_retriever(cfg: Config, index: BM25Index) -> Retriever:
+    """构造检索器；enable_dense 时加载稠密向量库并启用混合检索。"""
+    dense: Optional[DenseRetriever] = None
+    if cfg.enable_dense:
+        persist_dir = cfg.index_dir / ("chroma" if cfg.vector_store == "chroma" else "dense")
+        dense = DenseRetriever(cfg.embedding_model, store=cfg.vector_store, persist_dir=persist_dir)
+        dense.set_chunks(index.chunks)
+        dense.load()
+    return Retriever(index, cfg, dense)

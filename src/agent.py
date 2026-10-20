@@ -187,6 +187,7 @@ class ProductDocAgent:
     @staticmethod
     def _to_result(state: Dict[str, Any]) -> dict:
         chunks = state.get("chunks") or []
+        retrieved = state.get("retrieved") or {}
         return {
             "question": state.get("question", ""),
             "status": state.get("status", "idle"),
@@ -197,4 +198,7 @@ class ProductDocAgent:
                 {"source": ch.source, "page_no": ch.page_no, "section": ch.section}
                 for ch in chunks
             ],
+            "mode": retrieved.get("mode", "sparse"),
+            "sparse_coverage": retrieved.get("sparse_coverage"),
+            "dense_similarity": retrieved.get("dense_similarity"),
         }

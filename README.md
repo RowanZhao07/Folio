@@ -4,9 +4,9 @@
 用户输入有关安装、连接、设置、使用或故障处理的问题，系统检索相关文字（及图片），
 并由大模型根据检索内容组织回答，最终通过对话界面显示。
 
-> 第一版（v0.1）：可交互 demo，完成「离线建库 → 检索 → Agent 链路 → 界面」全流程。
-> 检索采用从零实现的 **BM25 稀疏检索**；生成默认采用**规则式答案组装**（无需本地模型即可运行），
-> 并预留 **bge-small-zh 稠密检索 + RRF 混合检索 + MiniMind 本地模型**的升级接口。
+> **v0.1（可交互 demo）**：完成「离线建库 → 检索 → Agent 链路 → 界面」全流程。
+> - 检索：从零实现 **BM25 稀疏检索**；已实现 **bge-small-zh-v1.5 稠密嵌入 + Chroma 向量库 + RRF 混合检索**（`--dense` 开关）。
+> - 生成：默认**规则式答案组装**（无需本地模型即可运行）；预留 MiniMind / Qwen3-0.6B 本地模型接口。
 
 ---
 
@@ -25,17 +25,18 @@ Agent4Data/
 │   ├── tokenizer.py          # jieba 分词 + 停用词 + token 估算
 │   ├── chunker.py            # 结构感知切分（章节/段落/句子 + 重叠）
 │   ├── indexer.py            # 从零实现 BM25（倒排索引 / TF / IDF / 长度归一）
-│   ├── retriever.py          # 检索工具（稀疏检索；预留稠密/混合接口）
+│   ├── dense.py              # bge-small-zh-v1.5 稠密嵌入 + Chroma/numpy 向量库
+│   ├── retriever.py          # 检索工具（稀疏 / 稠密 / RRF 混合检索）
 │   ├── llm.py                # 生成器（规则式 v1 / Transformers 本地模型 v2）
-│   ├── agent.py              # Agent 状态机（检索→路由→生成，LangGraph 语义一致）
+│   ├── agent.py              # LangGraph StateGraph 编排（检索→路由→生成）
 │   ├── pipeline.py           # 离线建库流水线
 │   └── ui.py                 # Gradio 界面 + 命令行交互
 ├── scripts/
-│   ├── build_index.py        # 离线建库入口
+│   ├── build_index.py        # 离线建库入口（--dense 启用稠密向量库）
 │   ├── run_cli.py            # 命令行交互 demo
 │   └── run_ui.py             # Gradio 界面入口
 └── tests/
-    └── test_pipeline.py      # 端到端测试（分词/切分/BM25/Agent）
+    └── test_pipeline.py      # 端到端测试（分词/切分/BM25/混合检索/Agent）
 ```
 
 ## 快速开始
@@ -56,6 +57,11 @@ pip install -r requirements.txt
 # 3. 离线建库（加载 → 切分 → BM25 索引）
 python scripts/build_index.py
 
+# 3.1 （可选，v2）同时构建稠密向量库 + 混合检索：
+#     先安装：pip install torch --index-url https://download.pytorch.org/whl/cpu
+#            pip install sentence-transformers chromadb
+python scripts/build_index.py --dense
+
 # 4. 交互方式二选一
 python scripts/run_cli.py      # 命令行交互
 python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7860）
@@ -65,7 +71,7 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 
 | 课程任务 | 实现位置 | 说明 |
 |---|---|---|
-| 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `pipeline.py` | 加载→切分→（稀疏）索引→存储；保留源文档/页码/章节元数据 |
+| 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `dense.py` `pipeline.py` | 加载→切分→索引→存储；稀疏(BM25) + 稠密(bge+Chroma) 双索引；保留源文档/页码/章节元数据 |
 | 任务二：Agent 链路 | `agent.py` `retriever.py` | LangGraph StateGraph 编排；检索封装为工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
 | 任务三：本地模型推理 | `llm.py` | v1 规则式组装；`TransformersLLM` 预留 MiniMind/Qwen 本地推理接口 |
 | 任务四：图文界面 | `ui.py` | Gradio Chatbot；展示答案 + 相关文字 + 来源 |
@@ -75,6 +81,8 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 - **Agent = LLM + 上下文 + 工具**（第 1 章）：`ProductDocAgent` 把检索封装为工具，
   上下文 = 问题 + 检索片段，生成器组织答案。
 - **RAG 稀疏检索 BM25**（第 3.2.3 节）：`indexer.py` 从零实现倒排索引 / TF / IDF / 长度归一。
+- **稠密检索 + 向量库**（第 3.2.2 节）：`dense.py` 用 bge-small-zh-v1.5 生成嵌入，Chroma 持久化（无 chromadb 时回退 numpy）。
+- **混合检索 RRF**（第 3.2.4 节）：`retriever.hybrid_search` 用 RRF（k=60）融合 BM25 与稠密两路排名。
 - **分词与 tokenization**（第 3.2.3 实验 3-5）：`tokenizer.py` 用 jieba 中文分词 + 去停用词，
   并提供 token 数估算，用于切分长度控制。
 - **结构感知切分**（第 3.2.1 节）：`chunker.py` 按章节标题 → 句子递归切分 + 重叠。
@@ -82,13 +90,12 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 - **LangGraph 编排**（课设任务二）：`agent.py` 用 `StateGraph` 声明「检索→条件路由→生成/兜底」图；
   未安装 langgraph 时自动回退到语义一致的纯 Python 状态机。
 
-## 升级路线（v2，课程完整版）
+## 待办（课程完整版）
 
-1. **稠密检索 + 向量库**：启用 `config.enable_dense=True`，用 `BAAI/bge-small-zh-v1.5` 生成嵌入，
-   Chroma/FAISS 存储；与 BM25 用 RRF 融合（`retriever.hybrid_search`）。
-2. **本地模型**：`config.llm_backend="transformers"` + `llm_model_path` 指向 MiniMind / Qwen3-0.6B 权重。
-3. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
+1. **本地模型**：`config.llm_backend="transformers"` + `llm_model_path` 指向 MiniMind / Qwen3-0.6B 权重。
+2. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
    `美的_MB-FB40E551_智能电饭煲.pdf`（转曲）做文字识别后补入库。
+3. **图片关联与展示**：`loader.render_page_to_png` 已预留页面渲染，接 Gradio Gallery 即可图文并茂。
 
 ## 说明
 

@@ -1,76 +1,99 @@
 # -*- coding: utf-8 -*-
-"""检索器：统一封装稀疏检索（BM25）与（v2）稠密/混合检索接口。
+"""检索器：统一封装稀疏检索（BM25）、稠密检索（bge）与混合检索（RRF）。
 
 对应《深入理解 AI Agent》3.2 节：
-    - 稀疏检索（BM25）：精确关键词匹配（本版本实现，可直接运行）
-    - 稠密检索（bge-small-zh-v1.5）：语义匹配（v2 升级）
-    - 混合检索：RRF（Reciprocal Rank Fusion，k=60）合并两路结果（v2 升级）
+    - 稀疏检索（BM25）：精确关键词匹配（3.2.3）
+    - 稠密检索（bge-small-zh-v1.5）：语义匹配（3.2.2）
+    - 混合检索：RRF（Reciprocal Rank Fusion，k=60）合并两路结果（3.2.4）
 
-课程 Task 2 要求“将手册检索封装为可调用的工具/节点”，本类即检索工具。
+课程 Task 2 要求“将手册检索封装为可调用的工具/节点”，本类即检索工具；
+`retrieve()` 是 Agent 检索节点调用的唯一入口，按配置自动选择稀疏/混合。
 """
 from __future__ import annotations
 
 import logging
-from typing import List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from .chunker import Chunk
 from .config import Config
+from .dense import DenseRetriever
 from .indexer import BM25Index
 from .tokenizer import tokenize
 
 logger = logging.getLogger(__name__)
 
 
+def rrf_fuse(
+    sparse: List[Tuple[Chunk, float]],
+    dense: List[Tuple[Chunk, float]],
+    k: int = 60,
+) -> List[Tuple[Chunk, float]]:
+    """RRF 融合：得分 = Σ 1/(k + rank)，rank 从 1 起。返回按融合分降序。"""
+    fused: Dict[str, Tuple[Chunk, float]] = {}
+    for rank, (chunk, _s) in enumerate(sparse, start=1):
+        fused[chunk.chunk_id] = (chunk, fused.get(chunk.chunk_id, (chunk, 0.0))[1] + 1.0 / (k + rank))
+    for rank, (chunk, _s) in enumerate(dense, start=1):
+        fused[chunk.chunk_id] = (chunk, fused.get(chunk.chunk_id, (chunk, 0.0))[1] + 1.0 / (k + rank))
+    return sorted(fused.values(), key=lambda x: x[1], reverse=True)
+
+
 class Retriever:
     """检索工具：给定问题，返回相关片段（文字 + 元数据）。"""
 
-    def __init__(self, index: BM25Index, cfg: Config):
+    def __init__(self, index: BM25Index, cfg: Config, dense: Optional[DenseRetriever] = None):
         self.index = index
         self.cfg = cfg
+        self.dense = dense
 
-    def search(self, query: str, top_k: int | None = None, verbose: bool = False) -> List[Tuple[Chunk, float]]:
-        """稀疏检索（BM25）。返回 [(chunk, score), ...]。"""
+    def sparse_search(self, query: str, top_k: Optional[int] = None) -> List[Tuple[Chunk, float]]:
         k = top_k or self.cfg.top_k
-        return self.index.search(query, top_k=k, verbose=verbose)
+        return self.index.search(query, top_k=k)
+
+    def dense_search(self, query: str, top_k: Optional[int] = None) -> List[Tuple[Chunk, float]]:
+        if self.dense is None:
+            raise RuntimeError("稠密检索未初始化（enable_dense=False 或未建稠密索引）")
+        k = top_k or self.cfg.top_k
+        return self.dense.search(query, top_k=k)
+
+    def hybrid_search(self, query: str, top_k: Optional[int] = None) -> List[Tuple[Chunk, float]]:
+        k = top_k or self.cfg.top_k
+        # 两路各取 top_k*2 候选，RRF 融合后截断 top_k
+        sparse = self.sparse_search(query, top_k=k * 2)
+        dense = self.dense_search(query, top_k=k * 2)
+        return rrf_fuse(sparse, dense, k=self.cfg.rrf_k)[:k]
 
     def retrieve(self, question: str) -> dict:
-        """Agent 可调用的检索节点输出。
-
-        返回结构化结果，含问题、候选块、最高分与相关性判定，便于状态机与界面使用。
-        """
-        results = self.search(question)
-        top_score = results[0][1] if results else 0.0
-
-        # 相关性判定：顶块得分占查询词总信息量(IDF 和)的比例。
-        # 只命中一两个常见词（如"问题""使用"）的噪声结果会被判为不相关。
+        """Agent 可调用的检索节点输出（稀疏或混合，按配置自动选择）。"""
+        # 稀疏路：coverage 相关性
+        sparse = self.sparse_search(question, top_k=self.cfg.top_k)
+        sparse_top = sparse[0][1] if sparse else 0.0
         q_terms = tokenize(question)
         total_idf = sum(self.index.idf.get(t, 0.0) for t in q_terms)
-        coverage = (top_score / total_idf) if total_idf > 0 else 0.0
-        is_relevant = (
-            bool(results)
-            and top_score >= self.cfg.min_score
-            and coverage >= self.cfg.min_coverage
-        )
+        sparse_coverage = (sparse_top / total_idf) if total_idf > 0 else 0.0
+        sparse_relevant = bool(sparse) and sparse_top >= self.cfg.min_score and sparse_coverage >= self.cfg.min_coverage
+
+        if self.dense is not None and self.cfg.enable_dense:
+            fused = self.hybrid_search(question, top_k=self.cfg.top_k)
+            dense_top = self.dense_search(question, top_k=1)
+            dense_sim = dense_top[0][1] if dense_top else 0.0
+            dense_relevant = dense_sim >= self.cfg.dense_threshold
+            chunks = [ch for ch, _ in fused]
+            scores = [round(s, 6) for _, s in fused]
+            is_relevant = sparse_relevant or dense_relevant
+            mode = "hybrid"
+        else:
+            chunks = [ch for ch, _ in sparse]
+            scores = [round(s, 4) for _, s in sparse]
+            is_relevant = sparse_relevant
+            mode = "sparse"
 
         return {
             "question": question,
-            "chunks": [ch for ch, _ in results],
-            "scores": [round(s, 4) for _, s in results],
-            "top_score": round(top_score, 4),
-            "coverage": round(coverage, 4),
+            "mode": mode,
+            "chunks": chunks,
+            "scores": scores,
+            "top_score": round(scores[0], 6) if scores else 0.0,
+            "sparse_coverage": round(sparse_coverage, 4),
+            "dense_similarity": round(dense_sim, 4) if self.dense is not None and self.cfg.enable_dense else None,
             "is_relevant": is_relevant,
         }
-
-    # ---------------- v2 升级接口（占位，说明升级路径） ----------------
-    def dense_search(self, query: str, top_k: int | None = None) -> List[Tuple[Chunk, float]]:
-        """[v2] 稠密检索：用 bge-small-zh-v1.5 编码后按余弦相似度检索（需 Chroma/FAISS）。"""
-        raise NotImplementedError(
-            "v2 升级：安装 sentence-transformers 与 chromadb 后启用 "
-            f"（嵌入模型 {self.cfg.embedding_model}）。当前版本请使用 BM25 稀疏检索。"
-        )
-
-    def hybrid_search(self, query: str, top_k: int | None = None) -> List[Tuple[Chunk, float]]:
-        """[v2] 混合检索：BM25 + 稠密，RRF（k=60）融合。"""
-        raise NotImplementedError(
-            "v2 升级：合并 BM25 与稠密两路结果，用 RRF 融合（见《深入理解 AI Agent》3.2.4 节）。"
-        )
