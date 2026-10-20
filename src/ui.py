@@ -118,25 +118,37 @@ def render_source_images(sources: List[dict], cfg: Config, max_images: int = 4) 
     return imgs
 
 
+def chat_turn(agent: ProductDocAgent, message: str, history: List[dict]):
+    """执行一轮对话：返回 (新历史 messages, 清空的输入, 相关图片列表)。"""
+    message = (message or "").strip()
+    if not message:
+        return history, "", []
+    result = agent.answer(message)
+    reply = format_answer(result)
+    images = render_source_images(result.get("sources", []), agent.cfg)
+    history = history + [
+        {"role": "user", "content": message},
+        {"role": "assistant", "content": reply},
+    ]
+    return history, "", images
+
+
 def build_gradio(agent: ProductDocAgent, title: str = "产品文档问答 Agent"):
-    """构建“深海 / 虎鲸”主题的 Gradio 对话界面（含相关手册页面图 Gallery）。"""
+    """构建“深海 / 虎鲸”主题的 Gradio 对话界面（含相关手册页面图 Gallery）。
+
+    注意：Gradio 6.x 的 Chatbot 使用 messages 格式（[{role, content}]）；
+    theme/css 需在 launch() 时传入（由 run_ui.py 负责）。
+    """
     _sanitize_proxy_env()
     try:
         import gradio as gr
     except ImportError as e:  # pragma: no cover
         raise ImportError("缺少依赖 gradio，请执行：pip install gradio") from e
 
-    def respond(message: str, history: List[List[str]]):
-        message = (message or "").strip()
-        if not message:
-            return history, "", []
-        result = agent.answer(message)
-        reply = format_answer(result)
-        images = render_source_images(result.get("sources", []), agent.cfg)
-        history = history + [[message, reply]]
-        return history, "", images
+    def respond(message: str, history: List[dict]):
+        return chat_turn(agent, message, history)
 
-    with gr.Blocks(title=title, theme=gr.themes.Ocean(), css=DEEP_SEA_CSS) as demo:
+    with gr.Blocks(title=title) as demo:
         gr.HTML(
             '<div id="title-block">'
             f"<h1>🐋 {title}</h1>"
@@ -159,6 +171,9 @@ def build_gradio(agent: ProductDocAgent, title: str = "产品文档问答 Agent"
         send.click(respond, [msg, chatbot], [chatbot, msg, gallery])
         msg.submit(respond, [msg, chatbot], [chatbot, msg, gallery])
         clear.click(lambda: ([], "", []), None, [chatbot, msg, gallery])
+    # 主题与 CSS 延后到 launch() 传入（Gradio 6.x 已从 Blocks 构造器移出）
+    demo._ui_theme = gr.themes.Ocean()
+    demo._ui_css = DEEP_SEA_CSS
     return demo
 
 

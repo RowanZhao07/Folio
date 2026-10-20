@@ -41,7 +41,17 @@ def main() -> int:
     print(f"检索模式：{'混合(BM25+bge+RRF)' if cfg.enable_dense else 'BM25 稀疏'}")
 
     demo = build_gradio(agent)
-    demo.launch(server_name=cfg.ui_host, server_port=cfg.ui_port, share=cfg.ui_share)
+    launch_kwargs = dict(server_name=cfg.ui_host, server_port=cfg.ui_port, share=cfg.ui_share)
+    # Gradio 6.x：theme/css 在 launch() 传入（旧版本回退）
+    theme = getattr(demo, "_ui_theme", None)
+    css = getattr(demo, "_ui_css", None)
+    if theme is not None:
+        try:
+            demo.launch(theme=theme, css=css, **launch_kwargs)
+            return 0
+        except TypeError:
+            pass
+    demo.launch(**launch_kwargs)
     return 0
 
 
