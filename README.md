@@ -4,9 +4,9 @@
 用户输入有关安装、连接、设置、使用或故障处理的问题，系统检索相关文字（及图片），
 并由大模型根据检索内容组织回答，最终通过对话界面显示。
 
-> **v0.1（可交互 demo）**：完成「离线建库 → 检索 → Agent 链路 → 界面」全流程。
-> - 检索：从零实现 **BM25 稀疏检索**；已实现 **bge-small-zh-v1.5 稠密嵌入 + Chroma 向量库 + RRF 混合检索**（`--dense` 开关）。
-> - 生成：默认**规则式答案组装**（无需本地模型即可运行）；预留 MiniMind / Qwen3-0.6B 本地模型接口。
+> **v0.2**：完成「离线建库 → 混合检索 → LangGraph Agent → 本地模型生成 → 界面」全流程。
+> - 检索：从零实现 **BM25 稀疏检索** + **bge-small-zh-v1.5 稠密嵌入 + Chroma 向量库 + RRF 混合检索**。
+> - 生成：**本地模型**（GPU 优先，默认 Qwen2.5-1.5B-Instruct，可换 MiniMind / Qwen3）；无模型时回退规则式组装。
 
 ---
 
@@ -15,8 +15,12 @@
 ```
 Agent4Data/
 ├── README.md                 # 本文件
-├── requirements.txt          # 依赖
+├── pyproject.toml            # 包元数据与依赖声明
+├── requirements.txt          # 依赖（v1 核心 + v2 可选）
 ├── .gitignore                # 忽略索引/PDF/venv
+├── data/
+│   └── manuals/              # 知识库 PDF（16 份产品手册，gitignore）
+├── course_docs/              # 课程任务书/指导书/PPT/报告模板
 ├── docs/
 │   └── ARCHITECTURE.md       # 架构说明（对应课设四任务 + 理论映射）
 ├── src/                      # 核心源码
@@ -27,10 +31,10 @@ Agent4Data/
 │   ├── indexer.py            # 从零实现 BM25（倒排索引 / TF / IDF / 长度归一）
 │   ├── dense.py              # bge-small-zh-v1.5 稠密嵌入 + Chroma/numpy 向量库
 │   ├── retriever.py          # 检索工具（稀疏 / 稠密 / RRF 混合检索）
-│   ├── llm.py                # 生成器（规则式 v1 / Transformers 本地模型 v2）
+│   ├── llm.py                # 生成器（规则式 / Transformers 本地模型 GPU 推理）
 │   ├── agent.py              # LangGraph StateGraph 编排（检索→路由→生成）
 │   ├── pipeline.py           # 离线建库流水线
-│   └── ui.py                 # Gradio 界面 + 命令行交互
+│   └── ui.py                 # Gradio“深海/虎鲸”主题界面 + 命令行交互
 ├── scripts/
 │   ├── build_index.py        # 离线建库入口（--dense 启用稠密向量库）
 │   ├── run_cli.py            # 命令行交互 demo
@@ -51,7 +55,7 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 
-# 2. 放置知识库 PDF（16 份产品手册）到 软件课设-产品文档PDF/ 目录
+# 2. 放置知识库 PDF（16 份产品手册）到 data/manuals/ 目录
 #    （已在工作区就绪；目录默认加入 .gitignore）
 
 # 3. 离线建库（加载 → 切分 → BM25 索引）
@@ -73,8 +77,8 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 |---|---|---|
 | 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `dense.py` `pipeline.py` | 加载→切分→索引→存储；稀疏(BM25) + 稠密(bge+Chroma) 双索引；保留源文档/页码/章节元数据 |
 | 任务二：Agent 链路 | `agent.py` `retriever.py` | LangGraph StateGraph 编排；检索封装为工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
-| 任务三：本地模型推理 | `llm.py` | v1 规则式组装；`TransformersLLM` 预留 MiniMind/Qwen 本地推理接口 |
-| 任务四：图文界面 | `ui.py` | Gradio Chatbot；展示答案 + 相关文字 + 来源 |
+| 任务三：本地模型推理 | `llm.py` | GPU 优先的本地模型生成（默认 Qwen2.5-1.5B-Instruct）；模型不可用时回退规则式 |
+| 任务四：图文界面 | `ui.py` | Gradio“深海/虎鲸”暗色主题；展示答案 + 相关文字 + 来源 |
 
 ## 关键设计（与《深入理解 AI Agent》的对应）
 
@@ -92,13 +96,14 @@ python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7
 
 ## 待办（课程完整版）
 
-1. **本地模型**：`config.llm_backend="transformers"` + `llm_model_path` 指向 MiniMind / Qwen3-0.6B 权重。
-2. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
+1. **OCR**：对无文字层的 `宇树_G1_官方手册页面图像_离线汇编.pdf` 与
    `美的_MB-FB40E551_智能电饭煲.pdf`（转曲）做文字识别后补入库。
-3. **图片关联与展示**：`loader.render_page_to_png` 已预留页面渲染，接 Gradio Gallery 即可图文并茂。
+2. **图片关联与展示**：`loader.render_page_to_png` 已预留页面渲染，接 Gradio Gallery 即可图文并茂。
 
 ## 说明
 
 - 知识库 16 份 PDF 为厂商版权手册，默认**不提交**到 GitHub（见 `.gitignore`）；
-  评审/验收时本地保留即可，或将脱敏/授权的副本放入 `data/` 并按需调整 `.gitignore`。
-- v1 的“答案”是**检索片段的规则式整理**，用于验证检索链路；接本地模型后即为真正的生成式回答。
+  评审/验收时本地保留即可，或将脱敏/授权的副本放入 `data/manuals/` 并按需调整 `.gitignore`。
+- 本地模型默认 **Qwen2.5-1.5B-Instruct**（约 3GB，首次运行自动下载到 HuggingFace 缓存）；
+  可在 `src/config.py` 换 `llm_model_path` 为 MiniMind / Qwen3-0.6B / MiniCPM-1B 等。
+- 模型不可用（未装 torch/transformers 或权重缺失）时，自动回退规则式答案组装，仍可交互。

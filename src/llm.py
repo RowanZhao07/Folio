@@ -4,10 +4,10 @@
 对应《深入理解 AI Agent》1.1.3（LLM：Agent 的大脑）与 RAG 的“生成”环节：
     生成器拿到检索片段作为上下文，综合生成答案。
 
-本版本提供两种后端：
-    - RuleBasedLLM（默认，v1）：把检索片段按步骤整理成结构化答案，
-      无外部模型即可交互，用于验证“检索 → 增强 → 生成”全链路。
-    - TransformersLLM（v2）：加载本地 MiniMind / Qwen3-0.6B 权重做真实生成。
+两种后端：
+    - RuleBasedLLM（回退）：把检索片段按步骤整理成结构化答案，无外部模型即可交互。
+    - TransformersLLM（默认）：加载本地/远端轻量模型（GPU 优先，CPU 回退），
+      用「任务说明 + 问题 + 检索资料」的提示词生成，遵循“依据资料回答、不臆造”约束。
 
 指导书要求：回答应“依据资料回答，保留操作顺序和必要条件；
 资料没有提供的内容请明确说明”，本实现遵循该约束。
@@ -42,14 +42,7 @@ def build_prompt(system: str, question: str, context: List[Chunk]) -> str:
 
 
 class RuleBasedLLM(BaseLLM):
-    """规则式答案组装（v1 默认后端）。
-
-    不做自由生成，而是：
-        1. 回显问题；
-        2. 按得分顺序列出检索片段作为“依据”；
-        3. 无资料时给出明确兜底提示。
-    目的：在未部署本地模型时，也能端到端演示与调试检索链路。
-    """
+    """规则式答案组装（无本地模型时的回退后端）。"""
 
     def generate(self, system: str, question: str, context: List[Chunk]) -> str:
         if not context:
@@ -65,23 +58,34 @@ class RuleBasedLLM(BaseLLM):
             lines.append(title)
             lines.append(ch.text.strip())
             lines.append("")
-        lines.append("—— 以上为检索到的原始资料（v1 规则式答案组装，未接本地生成模型）。")
+        lines.append("—— 以上为检索到的原始资料（规则式答案组装，未接本地生成模型）。")
         return "\n".join(lines)
 
 
 class TransformersLLM(BaseLLM):
-    """[v2] 本地模型推理（MiniMind / Qwen3-0.6B）。
+    """本地模型推理（默认 Qwen2.5-1.5B-Instruct，可换 MiniMind / Qwen3）。
 
-    通过 transformers 加载权重，封装为可调用的推理函数；
-    模型只在进程内加载一次，避免每次提问重复加载（指导书要求）。
+    - 设备自动选择：GPU（CUDA）优先，否则 CPU。
+    - 模型只在进程内加载一次，避免每次提问重复加载（指导书要求）。
+    - 使用模型的 chat template 组织消息，生成遵循资料约束的回答。
     """
 
-    def __init__(self, model_path: str, device: str = "cpu", max_new_tokens: int = 512):
+    def __init__(self, model_path: str, device: Optional[str] = None, max_new_tokens: int = 512):
         self.model_path = model_path
-        self.device = device
+        self.device = device or self._auto_device()
         self.max_new_tokens = max_new_tokens
         self._model = None
         self._tokenizer = None
+
+    @staticmethod
+    def _auto_device() -> str:
+        try:
+            import torch
+            if torch.cuda.is_available():
+                return "cuda"
+        except Exception:
+            pass
+        return "cpu"
 
     def _load(self) -> None:
         if self._model is not None:
@@ -90,31 +94,51 @@ class TransformersLLM(BaseLLM):
             import torch
             from transformers import AutoModelForCausalLM, AutoTokenizer
         except ImportError as e:  # pragma: no cover
-            raise ImportError(
-                "缺少依赖 torch / transformers，请执行：pip install torch transformers"
-            ) from e
+            raise ImportError("缺少依赖 torch / transformers，请安装后重试") from e
+
         logger.info("加载本地模型：%s（device=%s）", self.model_path, self.device)
-        self._tokenizer = AutoTokenizer.from_pretrained(self.model_path, trust_remote_code=True)
-        self._model = AutoModelForCausalLM.from_pretrained(
-            self.model_path, trust_remote_code=True, torch_dtype=torch.float16
-        ).to(self.device)
+        self._tokenizer = AutoTokenizer.from_pretrained(self.model_path)
+        kwargs = {}
+        if self.device == "cuda":
+            kwargs["torch_dtype"] = torch.float16
+        self._model = AutoModelForCausalLM.from_pretrained(self.model_path, **kwargs)
+        self._model = self._model.to(self.device)
         self._model.eval()
 
     def generate(self, system: str, question: str, context: List[Chunk]) -> str:
+        import torch
+
         self._load()
         prompt = build_prompt(system, question, context)
-        inputs = self._tokenizer(prompt, return_tensors="pt").to(self.device)
-        with __import__("torch").no_grad():
-            out = self._model.generate(
-                **inputs, max_new_tokens=self.max_new_tokens, do_sample=True, temperature=0.7
+        # 用 chat template 组织消息（Qwen 系列自带模板）
+        messages = [{"role": "user", "content": prompt}]
+        if hasattr(self._tokenizer, "apply_chat_template"):
+            enc = self._tokenizer.apply_chat_template(
+                messages, add_generation_prompt=True, return_tensors="pt"
             )
-        return self._tokenizer.decode(out[0], skip_special_tokens=True)
+        else:
+            enc = self._tokenizer(prompt, return_tensors="pt")
+        # apply_chat_template / tokenizer 返回 BatchEncoding，取 input_ids
+        input_ids = enc if isinstance(enc, torch.Tensor) else enc["input_ids"]
+        input_ids = input_ids.to(self.device)
+
+        with torch.no_grad():
+            out = self._model.generate(
+                input_ids=input_ids,
+                max_new_tokens=self.max_new_tokens,
+                do_sample=True, temperature=0.7, top_p=0.9,
+            )
+        # 去掉输入部分，只保留新生成
+        new_tokens = out[0][input_ids.shape[1]:]
+        return self._tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
 
 
 def build_llm(cfg) -> BaseLLM:
-    """按配置构造生成器。"""
-    if cfg.llm_backend == "rule":
-        return RuleBasedLLM()
+    """按配置构造生成器；模型加载失败时回退到规则式。"""
     if cfg.llm_backend == "transformers":
-        return TransformersLLM(cfg.llm_model_path, cfg.llm_device, cfg.llm_max_new_tokens)
-    raise ValueError(f"未知 llm_backend：{cfg.llm_backend}")
+        try:
+            return TransformersLLM(cfg.llm_model_path, cfg.llm_device, cfg.llm_max_new_tokens)
+        except Exception as e:
+            logger.warning("本地模型不可用，回退规则式答案组装：%s", e)
+            return RuleBasedLLM()
+    return RuleBasedLLM()

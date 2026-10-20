@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 """交互界面（Task 4：图文对话界面）。
 
-默认使用 Gradio（课程推荐）：
-    - Chatbot 显示会话
-    - Textbox 输入问题
-    - 显示答案、相关文字片段与来源（图片关联为 v2 升级）
+默认使用 Gradio，采用“深海 / 虎鲸”暗色主题（Ocean 主题 + 自定义渐变玻璃质感 CSS）。
+界面要素：标题区、会话 Chatbot、问题输入、来源展示、状态栏（检索模式/命中数）。
 同时提供命令行交互（run_cli.py），无浏览器也可快速体验。
 """
 from __future__ import annotations
@@ -19,31 +17,86 @@ logger = logging.getLogger(__name__)
 
 
 def _sanitize_proxy_env() -> None:
-    """修复代理环境下 gradio/httpx 的兼容问题。
-
-    某些代理工具会把 NO_PROXY 写成含方括号 IPv6 的形式（如 "[::1]"），
-    而 httpx 解析 NO_PROXY 时会抛 `InvalidURL: Invalid port: ':1]'`。
-    这里把 "[::1]" 还原为 "::1"，避免 gradio 导入失败。
-    """
+    """修复代理环境下 gradio/httpx 的兼容问题（NO_PROXY 含 "[::1]"）。"""
     for key in ("NO_PROXY", "no_proxy"):
         val = os.environ.get(key)
         if val and "[::1]" in val:
             os.environ[key] = val.replace("[::1]", "::1")
 
 
+# “深海 / 虎鲸”主题：深蓝 → 青色渐变 + 玻璃拟态
+DEEP_SEA_CSS = """
+:root {
+    --sea-1: #061224;
+    --sea-2: #0b2a4a;
+    --sea-3: #11436b;
+    --orca: #2ec7ff;
+    --orca-2: #7dd8ff;
+}
+.gradio-container {
+    background:
+        radial-gradient(1200px 600px at 20% -10%, #143a5c 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #0e3d5c 0%, transparent 50%),
+        linear-gradient(160deg, #061224 0%, #0a2440 45%, #0b1e33 100%) !important;
+    min-height: 100vh;
+}
+#title-block {
+    text-align: center;
+    padding: 26px 16px 6px;
+}
+#title-block h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #7dd8ff 0%, #2ec7ff 45%, #8ff0ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    margin: 0 0 6px;
+}
+#title-block .sub {
+    color: #9fd8f0;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+#mode-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: #bdf0ff;
+    background: rgba(46, 199, 255, 0.14);
+    border: 1px solid rgba(46, 199, 255, 0.35);
+}
+.gradio-container .message.user {
+    background: rgba(46, 199, 255, 0.16) !important;
+    border: 1px solid rgba(46, 199, 255, 0.28) !important;
+}
+.gradio-container .message.bot {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(125, 216, 255, 0.18) !important;
+}
+footer { display: none !important; }
+"""
+
+
 def format_answer(result: dict) -> str:
-    """把 Agent 结果格式化为界面文本。"""
+    """把 Agent 结果格式化为界面文本（答案 + 来源 + 状态）。"""
     answer = result["answer"]
+    mode = result.get("mode", "sparse")
+    n = len(result.get("sources", []))
+    meta = f"🔍 检索：{'混合(RRF)' if mode == 'hybrid' else 'BM25'} · 命中 {n} 条"
     if result["status"] == "generated" and result["sources"]:
-        cites = "；".join(
-            f"{s['source']} p{s['page_no']}" for s in result["sources"][:3]
+        cites = "\n".join(
+            f"- {s['source']}（第 {s['page_no']} 页）" for s in result["sources"][:3]
         )
-        answer += f"\n\n📖 参考来源：{cites}"
-    return answer
+        answer += f"\n\n📖 **参考来源**\n{cites}"
+    return f"{answer}\n\n---\n{meta}"
 
 
 def build_gradio(agent: ProductDocAgent, title: str = "产品文档问答 Agent"):
-    """构建 Gradio 对话界面。"""
+    """构建“深海 / 虎鲸”主题的 Gradio 对话界面。"""
     _sanitize_proxy_env()
     try:
         import gradio as gr
@@ -59,13 +112,22 @@ def build_gradio(agent: ProductDocAgent, title: str = "产品文档问答 Agent"
         history = history + [[message, reply]]
         return history, ""
 
-    with gr.Blocks(title=title) as demo:
-        gr.Markdown(f"# {title}")
-        gr.Markdown("基于产品手册知识库（BM25 检索 + Agent 链路）。输入安装/连接/设置/使用/故障处理相关问题。")
-        chatbot = gr.Chatbot(height=480)
-        msg = gr.Textbox(label="请输入问题", placeholder="例如：怎样连接石头 APP？")
-        send = gr.Button("发送")
-        clear = gr.Button("清空")
+    with gr.Blocks(title=title, theme=gr.themes.Ocean(), css=DEEP_SEA_CSS) as demo:
+        gr.HTML(
+            '<div id="title-block">'
+            f"<h1>🐋 {title}</h1>"
+            '<div class="sub">基于产品手册知识库 · LangGraph Agent · BM25 + 稠密混合检索</div>'
+            '<div id="mode-badge">v2 混合检索已启用（若已建稠密库）</div>'
+            "</div>"
+        )
+        chatbot = gr.Chatbot(height=460, show_label=False)
+        with gr.Row():
+            msg = gr.Textbox(
+                label="", placeholder="输入安装 / 连接 / 设置 / 使用 / 故障处理相关问题…",
+                scale=8, show_label=False,
+            )
+            send = gr.Button("发送", variant="primary", scale=1)
+            clear = gr.Button("清空", scale=1)
         send.click(respond, [msg, chatbot], [chatbot, msg])
         msg.submit(respond, [msg, chatbot], [chatbot, msg])
         clear.click(lambda: ([], ""), None, [chatbot, msg])

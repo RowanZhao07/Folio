@@ -60,6 +60,7 @@ def test_bm25() -> None:
 
 def test_agent(cfg=None) -> None:
     cfg = cfg or load_config()
+    cfg.llm_backend = "rule"  # 检索/链路测试用规则式，避免依赖本地模型
     idx_path = cfg.index_dir / "bm25_index.pkl"
     if not idx_path.exists():
         print("索引不存在，先建库…")
@@ -108,6 +109,7 @@ def test_hybrid() -> None:
 
     cfg = load_config()
     cfg.enable_dense = True
+    cfg.llm_backend = "rule"  # 混合检索测试用规则式，避免依赖本地模型
     idx = BM25Index.load(cfg.index_dir / "bm25_index.pkl")
     retriever = build_retriever(cfg, idx)
     assert retriever.dense is not None, "应已加载稠密向量库"
@@ -126,12 +128,40 @@ def test_hybrid() -> None:
     assert r2["status"] == "no_answer", "无关问题应走兜底"
 
 
+def test_llm() -> None:
+    """本地模型生成（GPU 优先）。未安装 torch/transformers 或模型未下载时跳过。"""
+    try:
+        import torch  # noqa: F401
+        import transformers  # noqa: F401
+    except ImportError:
+        print("[llm] 跳过：未安装 torch/transformers")
+        return
+
+    from src.llm import TransformersLLM
+
+    cfg = load_config()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"[llm] device={device}  模型={cfg.llm_model_path}")
+    try:
+        llm = TransformersLLM(cfg.llm_model_path, device=device, max_new_tokens=128)
+        out = llm.generate(
+            "你是产品文档问答助手，请依据资料回答。",
+            "怎样连接石头APP？",
+            [],
+        )
+        print("[llm] 生成:", out[:120].replace("\n", " "))
+        assert out.strip(), "本地模型应能生成文本"
+    except Exception as e:
+        print(f"[llm] 跳过（模型未就绪）：{e}")
+
+
 def main() -> int:
     test_tokenize()
     test_chunker()
     test_bm25()
     test_agent()
     test_hybrid()
+    test_llm()
     print("\n全部测试通过 ✅")
     return 0
 

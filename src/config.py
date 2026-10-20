@@ -36,7 +36,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 class Config:
     # ---------- 知识库 ----------
     # 知识库 PDF 所在目录（相对仓库根；也可用绝对路径）
-    data_dir: Path = REPO_ROOT / "软件课设-产品文档PDF"
+    data_dir: Path = REPO_ROOT / "data" / "manuals"
 
     # 索引产物保存目录（离线建库结果，默认加入 .gitignore）
     index_dir: Path = REPO_ROOT / "index"
@@ -70,10 +70,11 @@ class Config:
     dense_threshold: float = 0.55    # 稠密检索余弦相似度下限，低于视为不相关（仅用于语义“救援”）
     rrf_k: int = 60                  # RRF 融合平滑常数（《深入理解 AI Agent》3.2.4）
 
-    # ---------- 本地模型（Task 3，v2 升级路径）----------
-    llm_backend: str = "rule"        # "rule" | "transformers" | "openai-compatible"
-    llm_model_path: str = ""         # 例如 MiniMind 或 Qwen3-0.6B 权重目录
-    llm_device: str = "cpu"          # "cpu" | "cuda"
+    # ---------- 本地模型（Task 3）----------
+    llm_backend: str = "transformers"   # "transformers"（本地模型）| "rule"（规则式回退）
+    # 本地模型：默认 Qwen2.5-1.5B-Instruct（GPU 优先）；可换 MiniMind / Qwen3-0.6B 等
+    llm_model_path: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    llm_device: str = ""                # 留空=自动（CUDA 优先，CPU 回退）；可写 "cuda" / "cpu"
     llm_max_new_tokens: int = 512
 
     # ---------- 界面（Task 4）----------

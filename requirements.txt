@@ -12,6 +12,10 @@ langgraph>=0.2
 # sentence-transformers>=2.7      # bge-small-zh-v1.5 稠密嵌入
 # chromadb>=0.4                   # 向量库（持久化 + 元数据；无 chromadb 时自动回退 numpy）
 
-# ---- v2 本地模型推理（课程任务三，MiniMind / Qwen3-0.6B，可选）----
-# transformers>=4.40              # 加载本地模型权重
-# （torch 已在上面安装）
+# ---- 本地模型推理（课程任务三，GPU 优先，可选）----
+# GPU（NVIDIA CUDA）：
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# CPU：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install transformers
+# transformers>=4.40              # 加载本地模型权重（默认 Qwen2.5-1.5B-Instruct）
