@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gradio 界面入口：python scripts/run_ui.py [--sparse]
+"""Folio 工作台入口：python scripts/run_ui.py [--sparse]
 
 需先执行 `python scripts/build_index.py --dense` 完成离线建库。
 已建稠密库时自动启用混合检索；--sparse 强制只用 BM25（做对比）。
@@ -18,18 +18,30 @@ from src.config import load_config  # noqa: E402
 from src.indexer import BM25Index  # noqa: E402
 from src.llm import build_llm  # noqa: E402
 from src.pipeline import auto_enable_dense, build_retriever  # noqa: E402
-from src.ui import build_gradio  # noqa: E402
 
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    parser = argparse.ArgumentParser(description="启动产品文档问答 Agent（Gradio 界面）")
+    parser = argparse.ArgumentParser(description="启动 Folio 产品手册工作台")
     parser.add_argument("--sparse", action="store_true", help="强制只用 BM25 稀疏检索（不启用稠密）")
+    parser.add_argument("--legacy", action="store_true", help="启动原 Gradio 界面，供课程对照")
+    parser.add_argument("--evidence-only", action="store_true", help="只查手册原文，不加载生成模型")
+    parser.add_argument("--port", type=int, help="覆盖默认端口 7860")
     args = parser.parse_args()
 
     cfg = load_config()
+    if args.port:
+        cfg.ui_port = args.port
+    if args.evidence_only:
+        cfg.llm_backend = "rule"
     if not args.sparse:
         cfg = auto_enable_dense(cfg)
+    if not args.legacy:
+        import uvicorn
+        from src.server import create_app
+        print(f"Folio: http://{cfg.ui_host}:{cfg.ui_port}")
+        uvicorn.run(create_app(cfg), host=cfg.ui_host, port=cfg.ui_port, log_level="info")
+        return 0
     index_path = cfg.index_dir / "bm25_index.pkl"
     if not index_path.exists():
         print(f"未找到索引 {index_path}，请先运行：python scripts/build_index.py --dense")
@@ -40,6 +52,7 @@ def main() -> int:
     agent = ProductDocAgent(retriever, llm, cfg)
     print(f"检索模式：{'混合(BM25+bge+RRF)' if cfg.enable_dense else 'BM25 稀疏'}")
 
+    from src.ui import build_gradio
     demo = build_gradio(agent)
     launch_kwargs = dict(server_name=cfg.ui_host, server_port=cfg.ui_port, share=cfg.ui_share)
     # Gradio 6.x：theme/css 在 launch() 传入（旧版本回退）

@@ -17,3 +17,14 @@ Thumbs.db
 
 # 临时脚本
 _book.txt
+tmp/
+.superdesign/
+runtime/
+
+# Local reference book and machine secrets; source manuals/course inputs stay tracked.
+AI-Agents-in-Depth-zh-CN(1).pdf
+.env
+.env.*
+!.env.example
+*.log
+.pytest_cache/

@@ -4,21 +4,22 @@
 对应课设要求：
     - 文档建库（Task 1）：加载 → 切分 → 嵌入 → 存储
     - Agent 链路（Task 2）：LangGraph 风格编排
-    - 本地模型推理（Task 3）：MiniMind / Qwen3-0.6B
-    - 图文界面（Task 4）：Gradio
+    - 本地模型推理（Task 3）：Qwen2.5-1.5B-Instruct
+    - 图文界面（Task 4）：Folio / FastAPI，保留 Gradio 对照入口
 
-v1（本版本）默认使用：
-    - 检索：从零实现的 BM25 稀疏检索（对应《深入理解 AI Agent》3.2.3 节）
-    - 生成：规则式答案组装（无外部模型也可交互）；升级路径见 llm.py
-v2 升级路径（课程完整版）：
-    - 稠密嵌入 bge-small-zh-v1.5 + Chroma/FAISS，与 BM25 做 RRF 混合检索
-    - 本地模型 MiniMind / Qwen3-0.6B 生成答案
+已建稠密索引时，启动器自动启用 BM25 + BGE / RRF 混合检索。
+本地模型选择相关原文，未通过原文一致性检查时显式回退为来源摘录。
 """
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+
+# Application inference is offline. Explicit model downloads are a separate setup command.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
 
 # 修复代理环境兼容问题：NO_PROXY 若含方括号 IPv6（如 "[::1]"），
 # httpx（huggingface_hub / gradio / chromadb 均依赖）会抛
@@ -67,10 +68,10 @@ class Config:
     min_coverage: float = 0.12
     min_score: float = 0.5           # 绝对得分下限，过滤仅命中极常见词的噪声
 
-    # ---------- 稠密嵌入 / 向量库（v2 升级路径）----------
+    # ---------- 稠密嵌入 / 向量库 ----------
     embedding_model: str = "BAAI/bge-small-zh-v1.5"
     vector_store: str = "chroma"     # "chroma" | "numpy"
-    enable_dense: bool = False       # v1 默认关闭稠密检索；v2 置 True 启用混合检索
+    enable_dense: bool = False       # 启动器检测到向量索引后自动启用
     dense_threshold: float = 0.55    # 稠密检索余弦相似度下限，低于视为不相关（仅用于语义“救援”）
     rrf_k: int = 60                  # RRF 融合平滑常数（《深入理解 AI Agent》3.2.4）
 
@@ -80,6 +81,10 @@ class Config:
     llm_model_path: str = "Qwen/Qwen2.5-1.5B-Instruct"
     llm_device: str = ""                # 留空=自动（CUDA 优先，CPU 回退）；可写 "cuda" / "cpu"
     llm_max_new_tokens: int = 512
+    llm_local_files_only: bool = True  # Startup never silently downloads weights.
+    context_max_chars: int = 4200
+    history_max_turns: int = 3
+    generation_timeout: int = 90
 
     # ---------- 界面（Task 4）----------
     ui_host: str = "127.0.0.1"
@@ -92,7 +97,17 @@ class Config:
 
 def load_config() -> Config:
     """返回集中配置对象。所有可调参数都集中在本文件，便于报告说明与统一管理。"""
-    return Config()
+    cfg = Config()
+    current = REPO_ROOT / "index" / "folio-v3"
+    if (current / "manifest.json").exists():
+        cfg.index_dir = current
+    if os.getenv("FOLIO_INDEX_DIR"):
+        cfg.index_dir = Path(os.environ["FOLIO_INDEX_DIR"]).resolve()
+    cfg.llm_backend = os.getenv("FOLIO_LLM_BACKEND", cfg.llm_backend)
+    cfg.llm_model_path = os.getenv("FOLIO_MODEL_PATH", cfg.llm_model_path)
+    cfg.llm_device = os.getenv("FOLIO_DEVICE", cfg.llm_device)
+    cfg.ui_port = int(os.getenv("FOLIO_PORT", cfg.ui_port))
+    return cfg
 
 
 # 常用中文停用词（极简子集，可按需扩充）

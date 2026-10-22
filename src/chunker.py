@@ -42,7 +42,7 @@ class Chunk:
 
 # 常见章节标题模式：第N章 / N.N / 数字编号 / 粗体短行
 _HEADING_RE = re.compile(
-    r"^\s*(第[0-9一二三四五六七八九十]+[章部分]|[0-9]{1,2}(\.[0-9]{1,2}){0,3}\s+[\u4e00-\u9fff].*|\d+\s*[、.．]\s*[\u4e00-\u9fff].*)$"
+    r"^\s*(第[0-9一二三四五六七八九十]+[章部分].*|[0-9]{1,2}(\.[0-9]{1,2}){1,3}\s+[\u4e00-\u9fff].*)$"
 )
 
 
@@ -64,6 +64,9 @@ def _extract_sections(doc: Document) -> List[tuple[str, List[tuple[str, int]]]]:
     current_lines: List[tuple[str, int]] = []
 
     for page in doc.pages:
+        if current_lines:
+            sections.append((current_title, current_lines))
+        current_title, current_lines = "", []
         if not page.text.strip():
             continue
         for line in page.text.splitlines():
@@ -74,7 +77,7 @@ def _extract_sections(doc: Document) -> List[tuple[str, List[tuple[str, int]]]]:
                 if current_lines or current_title:
                     sections.append((current_title, current_lines))
                 current_title = stripped
-                current_lines = []
+                current_lines = [(stripped, page.page_no)]
             else:
                 current_lines.append((stripped, page.page_no))
 
@@ -104,7 +107,7 @@ def _pack_sentences(
         nonlocal buf, buf_page, buf_len
         if not buf:
             return
-        text = "".join(buf).strip()
+        text = "\n".join(buf).strip()
         if text:
             chunks.append(Chunk(
                 chunk_id="",
@@ -117,12 +120,24 @@ def _pack_sentences(
         buf, buf_page, buf_len = [], 0, 0
 
     for s, pno in sentences:
-        if buf_len > 0 and buf_len + len(s) > chunk_size:
+        if buf and pno != buf_page:
+            flush()
+        # Split very long OCR lines without truncating or dropping the tail.
+        safe_size = min(chunk_size, max_chunk_size - max(overlap, 0) - 1)
+        if len(s) > safe_size:
+            flush()
+            for offset in range(0, len(s), safe_size):
+                buf_page = pno
+                buf = [s[offset:offset + safe_size]]
+                buf_len = len(buf[0])
+                flush()
+            continue
+        if buf_len > 0 and buf_len + len(s) + 1 > safe_size:
             flush()
         if not buf:
             buf_page = pno
         buf.append(s)
-        buf_len += len(s)
+        buf_len += len(s) + 1
 
     flush()
 
@@ -138,13 +153,10 @@ def _pack_sentences(
     result: List[Chunk] = []
     for i, ch in enumerate(overlapped):
         prefix = ""
-        if i > 0:
+        if i > 0 and overlapped[i - 1].page_no == ch.page_no:
             prev_text = overlapped[i - 1].text
             prefix = prev_text[-overlap:] if len(prev_text) > overlap else prev_text
-        text = (prefix + ch.text).strip() if prefix else ch.text
-        # 控制硬上限，避免超长
-        if len(text) > max_chunk_size:
-            text = text[:max_chunk_size]
+        text = (prefix + "\n" + ch.text).strip() if prefix else ch.text
         ch.text = text
         ch.char_len = len(text)
         result.append(ch)

@@ -1,0 +1,10 @@
+[
+  {"id":"roborock-connect","question":"怎样连接石头 APP？","source":"石头_G10S_Pro.pdf","page":11,"evidence_terms":["Roborock","扫码连接","上盖","二维码"],"answer_terms":["扫码连接","上盖","二维码","添加"],"forbidden_answer_terms":["3 秒","右上角","热点"]},
+  {"id":"roborock-wifi","question":"石头 G10S Pro 支持 5GHz WiFi 吗？","source":"石头_G10S_Pro.pdf","page":11,"evidence_terms":["2.4GHz","5GHz"],"answer_terms":["2.4","5"]},
+  {"id":"watch-heart","question":"华为 WATCH GT4 如何进行单次心率测量？","source":"华为_WATCH_GT4.pdf","page":29,"evidence_terms":["单次心率","关闭连续测量"],"answer_terms":["关闭","心率"],"forbidden_answer_terms":["首先需要确保设备已开启"]},
+  {"id":"drone-export","question":"DJI Mini 4 Pro 如何导出照片到电脑？","source":"大疆_Mini_4_Pro.pdf","page":67,"evidence_terms":["导出","数据线","读卡器"],"answer_terms":["导出","无需开启"],"forbidden_answer_terms":["请确保","必须插入"]},
+  {"id":"router-setup","question":"TP-LINK 路由器第一次如何设置管理员密码？","source":"TP-LINK_WiFi6_无线路由器.pdf","page":5,"evidence_terms":["tplogin.cn","6~32"],"answer_terms":["tplogin.cn"]},
+  {"id":"out-of-scope","question":"如何做红烧肉？","status":"no_answer"},
+  {"id":"ambiguous-device","question":"怎么连接手机？","status":"clarification"},
+  {"id":"ambiguous-brand","question":"大疆如何连接手机？","status":"clarification"}
+]

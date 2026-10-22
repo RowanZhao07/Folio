@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -41,6 +42,9 @@ class DenseRetriever:
         self._chunks_by_id: Dict[str, Chunk] = {}
         self._chunks: List[Chunk] = []
         self._collection = None
+        self._lock = threading.RLock()
+        self._embeddings = None
+        self._ids = None
 
     # ---------------- 嵌入模型 ----------------
     def _load_model(self):
@@ -55,15 +59,15 @@ class DenseRetriever:
                 "pip install sentence-transformers"
             ) from e
         logger.info("加载嵌入模型：%s", self.model_name)
-        self._model = SentenceTransformer(self.model_name)
+        self._model = SentenceTransformer(self.model_name, local_files_only=True)
         return self._model
 
     def embed(self, texts: List[str], is_query: bool = False) -> np.ndarray:
-        model = self._load_model()
-        if is_query:
-            texts = [self.query_instruction + t for t in texts]
-        # bge 需要归一化后做余弦相似度
-        return model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+        with self._lock:
+            model = self._load_model()
+            if is_query:
+                texts = [self.query_instruction + t for t in texts]
+            return model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
 
     # ---------------- 建库 ----------------
     def build(self, chunks: List[Chunk]) -> None:
@@ -122,16 +126,19 @@ class DenseRetriever:
         logger.info("numpy 向量库已写入 %d 条向量 → %s", len(ids), self.persist_dir)
 
     # ---------------- 检索 ----------------
-    def search(self, query: str, top_k: int = 5) -> List[Tuple[Chunk, float]]:
+    def search(self, query: str, top_k: int = 5, sources=None) -> List[Tuple[Chunk, float]]:
         qvec = self.embed([query], is_query=True)[0]
         if self.store == "chroma" and self._collection is not None:
-            return self._search_chroma(qvec, top_k)
-        return self._search_numpy(qvec, top_k)
+            return self._search_chroma(qvec, top_k, sources)
+        return self._search_numpy(qvec, top_k, sources)
 
-    def _search_chroma(self, qvec: np.ndarray, top_k: int) -> List[Tuple[Chunk, float]]:
+    def _search_chroma(self, qvec: np.ndarray, top_k: int, sources=None) -> List[Tuple[Chunk, float]]:
+        if sources is not None and not sources:
+            return []
+        kwargs = {"where": {"source": {"$in": list(sources)}}} if sources is not None else {}
         res = self._collection.query(
             query_embeddings=[qvec.tolist()], n_results=top_k,
-            include=["distances", "metadatas"],
+            include=["distances", "metadatas"], **kwargs,
         )
         out: List[Tuple[Chunk, float]] = []
         ids = res.get("ids", [[]])[0]
@@ -143,12 +150,17 @@ class DenseRetriever:
                 out.append((chunk, float(1.0 - d)))
         return out
 
-    def _search_numpy(self, qvec: np.ndarray, top_k: int) -> List[Tuple[Chunk, float]]:
-        emb = np.load(self.persist_dir / "dense_emb.npy")
-        ids = list(np.load(self.persist_dir / "dense_ids.npy", allow_pickle=True))
+    def _search_numpy(self, qvec: np.ndarray, top_k: int, sources=None) -> List[Tuple[Chunk, float]]:
+        if self._embeddings is None:
+            self._embeddings = np.load(self.persist_dir / "dense_emb.npy", mmap_mode="r")
+            self._ids = list(np.load(self.persist_dir / "dense_ids.npy", allow_pickle=True))
+        emb, ids = self._embeddings, self._ids
         sims = emb @ qvec  # 已归一化，点积即余弦
+        if sources is not None:
+            allowed = set(sources)
+            sims = np.array([s if self._chunks_by_id[cid].source in allowed else -np.inf for cid, s in zip(ids, sims)])
         order = np.argsort(-sims)[:top_k]
-        return [(self._chunks_by_id[ids[i]], float(sims[i])) for i in order if ids[i] in self._chunks_by_id]
+        return [(self._chunks_by_id[ids[i]], float(sims[i])) for i in order if ids[i] in self._chunks_by_id and np.isfinite(sims[i])]
 
     # ---------------- 加载（跨进程复用已建向量库） ----------------
     def load(self) -> None:

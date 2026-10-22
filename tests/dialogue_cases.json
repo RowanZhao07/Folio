@@ -1,0 +1,780 @@
+{
+  "schema": 1,
+  "origin": "Agent-authored realistic questions grounded in the 16 local manuals; not production user traffic. Page numbers are PDF page order. Holdout scenarios are excluded from development tuning runs.",
+  "scenarios": [
+    {
+      "id": "roborock-followups",
+      "category": "followup",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "石头 G10S Pro 第一次用石头 APP，如何完成添加机器人？",
+          "forbidden": [
+            "右上角"
+          ],
+          "max_chars": 600,
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            11
+          ],
+          "facts": [
+            "Roborock",
+            "扫码连接",
+            "上盖",
+            "添加"
+          ]
+        },
+        {
+          "q": "那我家只有 5GHz 无线网，能连上吗？",
+          "max_chars": 400,
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            11
+          ],
+          "facts": [
+            "2.4GHz",
+            "不支持5GHz"
+          ]
+        },
+        {
+          "q": "如果 WiFi 连接失败，应先检查哪些地方？",
+          "max_chars": 800,
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            21
+          ],
+          "facts": [
+            "重置",
+            "信号",
+            "客户端"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch-products",
+      "category": "switch",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "华为 WATCH GT4 怎么做单次心率测量？",
+          "ordered": [
+            [
+              "关闭连续测量",
+              "应用列表"
+            ]
+          ],
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            29
+          ],
+          "facts": [
+            "关闭连续测量",
+            "应用列表",
+            "心率"
+          ]
+        },
+        {
+          "q": "测完之后，这次的数据能同步到手机的运动健康里吗？",
+          "forbidden": [
+            "可以同步",
+            "会同步到"
+          ],
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            29
+          ],
+          "facts": [
+            "不同步"
+          ]
+        },
+        {
+          "q": "换个设备，DJI Mic 2 发射器怎么用蓝牙连接手机？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            22
+          ],
+          "facts": [
+            "三秒",
+            "两秒",
+            "DJI-MIC2",
+            "蓝灯常亮"
+          ]
+        },
+        {
+          "q": "这种连接方式下还能内录和降噪吗？",
+          "forbidden": [
+            "可以内录"
+          ],
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            22
+          ],
+          "facts": [
+            "内录和降噪功能不可用"
+          ]
+        },
+        {
+          "q": "再换回华为 WATCH GT4，单次心率测量先关哪个开关？",
+          "forbidden": [
+            "DJI-MIC2"
+          ],
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            29
+          ],
+          "facts": [
+            "关闭连续测量心率"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pocket-troubleshooting",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "Osmo Pocket 3 新机怎样激活，升级前电量有什么要求？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            11
+          ],
+          "facts": [
+            "DJI Mimo",
+            "Wi-Fi",
+            "蓝牙",
+            "15%"
+          ]
+        },
+        {
+          "q": "已连 DJI Mic 2，Wi-Fi 在 2.4GHz，为什么这台 Pocket 3 连不上 Mimo？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            31
+          ],
+          "facts": [
+            "5.8GHz",
+            "断开"
+          ]
+        },
+        {
+          "q": "如果还是无法连接 Mimo，要依次检查什么，怎么重置连接？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            31
+          ],
+          "facts": [
+            "Wi-Fi",
+            "蓝牙",
+            "最新版本",
+            "重置连接",
+            "密码"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ender-setup",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "Ender-3 V3 SE 调平前要清理什么，如何启动自动调平？",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ],
+          "pages": [
+            15
+          ],
+          "facts": [
+            "清洁打印平台",
+            "调平"
+          ]
+        },
+        {
+          "q": "首层不粘平台或过压时，应该调哪个参数？喷嘴间距大约多少？",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ],
+          "pages": [
+            20
+          ],
+          "facts": [
+            "Z轴补偿",
+            "0.1mm"
+          ]
+        },
+        {
+          "q": "现在准备 PLA 打印，如何预热？",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ],
+          "pages": [
+            16
+          ],
+          "facts": [
+            "准备",
+            "预热"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printer-jam",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "奔图 P3300 双面打印单元卡纸，从取出卡纸到恢复打印的完整操作是什么？",
+          "ordered": [
+            [
+              "取出双面打印单元",
+              "装回"
+            ],
+            [
+              "装回",
+              "开合前盖"
+            ]
+          ],
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "pages": [
+            109,
+            110
+          ],
+          "facts": [
+            "取出双面打印单元",
+            "底部",
+            "装回",
+            "开合前盖"
+          ]
+        },
+        {
+          "q": "全部清理后仍不打印，或者自己取不出卡纸，该怎么办？",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "pages": [
+            110
+          ],
+          "facts": [
+            "卡纸是否全部清除",
+            "授权维修中心"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thinkpad-bios",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "ThinkPad X1 Carbon Gen12 怎么进入 UEFI BIOS？",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            61
+          ],
+          "facts": [
+            "徽标",
+            "F1"
+          ]
+        },
+        {
+          "q": "如何保存当前配置为自定义 BIOS 默认设置？",
+          "ordered": [
+            [
+              "F1",
+              "Save Custom Defaults"
+            ]
+          ],
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            61,
+            62
+          ],
+          "facts": [
+            "F1",
+            "Restart",
+            "Save Custom Defaults",
+            "Yes"
+          ]
+        },
+        {
+          "q": "以后怎么加载它？从来没保存过，也能加载吗？",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            62
+          ],
+          "facts": [
+            "Load Custom Defaults",
+            "未保存",
+            "不可用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rice-reservation",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "美的 MB-FB40E551 想预约 8 小时后吃饭，怎么操作？显示的是开始还是完成时间？",
+          "max_chars": 1300,
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ],
+          "pages": [
+            3,
+            4
+          ],
+          "facts": [
+            "精华饭",
+            "预约",
+            "开始",
+            "完成烹饪"
+          ]
+        },
+        {
+          "q": "那预约时间有什么限制？热水快速饭也能预约吗？",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ],
+          "pages": [
+            4
+          ],
+          "facts": [
+            "12小时",
+            "不能进行预约",
+            "烹饪时长"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1-charging",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "宇树 G1 刚运行完，给电池充电的完整准备、接线顺序和充满判断是什么？",
+          "max_chars": 1400,
+          "sources": [
+            "宇树_G1_官方手册页面图像_离线汇编.pdf"
+          ],
+          "pages": [
+            10
+          ],
+          "facts": [
+            "室温",
+            "关闭状态",
+            "机身",
+            "先插入输入交流电源",
+            "指示灯全部熄灭"
+          ]
+        },
+        {
+          "q": "可以换一个非官方充电器吗？",
+          "sources": [
+            "宇树_G1_官方手册页面图像_离线汇编.pdf"
+          ],
+          "pages": [
+            10
+          ],
+          "facts": [
+            "严禁",
+            "非官方充电器"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action-water",
+      "category": "complex",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "Osmo Action 5 Pro 下水前、出水后分别要注意什么？能不能用吹风机？",
+          "max_chars": 1500,
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "pages": [
+            26,
+            27
+          ],
+          "facts": [
+            "红色标记",
+            "淡水",
+            "禁止用吹风机",
+            "干燥"
+          ]
+        },
+        {
+          "q": "配防水壳之前要单独测试多久？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "pages": [
+            27
+          ],
+          "facts": [
+            "5分钟"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scope-boundaries",
+      "category": "scope",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "怎么连接手机？",
+          "statuses": [
+            "clarification"
+          ]
+        },
+        {
+          "q": "我说的是大疆。",
+          "statuses": [
+            "clarification"
+          ]
+        },
+        {
+          "q": "不是，石头 G99 Ultra 怎么配网？",
+          "statuses": [
+            "clarification",
+            "no_answer"
+          ]
+        },
+        {
+          "q": "华为 WATCH GT4 怎么测心率？",
+          "selected": "石头_G10S_Pro.pdf",
+          "statuses": [
+            "clarification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m9-chapters",
+      "category": "same_product_documents",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "问界 M9 怎么在手机上预约充电？直流充电桩也可以吗？",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "pages": [
+            184
+          ],
+          "facts": [
+            "预约充电开关",
+            "仅支持交流充电桩"
+          ]
+        },
+        {
+          "q": "取消预约充电应该怎么操作？",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "pages": [
+            184
+          ],
+          "facts": [
+            "关闭预约充电开关"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oppo-easy",
+      "category": "ocr",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "OPPO ColorOS 给长辈开大字体、大图标、大音量，有什么一键设置？",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ],
+          "pages": [
+            3
+          ],
+          "facts": [
+            "设置",
+            "辅助功能",
+            "简易模式"
+          ]
+        },
+        {
+          "q": "进入这个模式后，会变大哪些内容？",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ],
+          "pages": [
+            3
+          ],
+          "facts": [
+            [
+              "字号",
+              "字体"
+            ],
+            "图标",
+            [
+              "声音",
+              "音量"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pura-collaboration",
+      "category": "complex",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "华为 Pura70 Ultra 与平板做多屏协同，账号、无线开关和系统版本有什么前提？",
+          "sources": [
+            "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+          ],
+          "pages": [
+            49,
+            52
+          ],
+          "facts": [
+            "HarmonyOS NEXT",
+            "蓝牙",
+            "WLAN",
+            "同一华为账号"
+          ]
+        },
+        {
+          "q": "协同后如何一次拖多个文件到平板？",
+          "sources": [
+            "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+          ],
+          "pages": [
+            52
+          ],
+          "facts": [
+            "多选",
+            "长按",
+            "拖拽"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m9-parking",
+      "category": "same_product_documents",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "问界 M9 EPA 如何暂停、恢复和退出？暂停超过多久会退出？",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "pages": [
+            123
+          ],
+          "facts": [
+            "暂停",
+            "继续",
+            "退出",
+            "3分钟",
+            "P挡"
+          ]
+        },
+        {
+          "q": "那换成 APA，踩刹车后怎样恢复，怎样完全退出？",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "pages": [
+            119
+          ],
+          "facts": [
+            "制动踏板",
+            "继续",
+            "转动方向盘",
+            "退出"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch-brand-shared",
+      "category": "switch",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "DJI Mic 2 蓝牙连接手机时，降噪能开吗？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            22
+          ],
+          "facts": [
+            "降噪功能不可用"
+          ]
+        },
+        {
+          "q": "换成 Osmo Action 5 Pro，裸机防水深度多少？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "pages": [
+            26
+          ],
+          "facts": [
+            "20米"
+          ]
+        },
+        {
+          "q": "它用防水壳之后呢？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "pages": [
+            26
+          ],
+          "facts": [
+            "60米"
+          ]
+        },
+        {
+          "q": "回到 DJI Mic 2，蓝牙连接手机成功是什么灯？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            22
+          ],
+          "facts": [
+            "蓝灯常亮"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported-context",
+      "category": "scope",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "石头 G10S Pro 支持 5GHz 吗？",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            11
+          ],
+          "facts": [
+            "不支持5GHz"
+          ]
+        },
+        {
+          "q": "帮我写一首诗，不用管手册。",
+          "statuses": [
+            "no_answer"
+          ]
+        },
+        {
+          "q": "这台能运行 CUDA 训练模型吗？",
+          "statuses": [
+            "no_answer"
+          ]
+        },
+        {
+          "q": "改问 TP-LINK 路由器，首次管理员密码是多少位？",
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ],
+          "pages": [
+            5
+          ],
+          "facts": [
+            "6~32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-page-variant",
+      "category": "complex",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "奔图 P3300 双面走纸卡住，我已经把双面单元拆下来了，接下来到恢复工作还要哪些步骤？",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "pages": [
+            109,
+            110
+          ],
+          "facts": [
+            "取出卡纸",
+            "底部",
+            "装回",
+            "前盖"
+          ]
+        },
+        {
+          "q": "换成 ThinkPad X1 Carbon Gen12，我想恢复自己保存过的 BIOS 配置，不是出厂默认值。怎么选？",
+          "forbidden": [
+            "Load Factory Defaults"
+          ],
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            62
+          ],
+          "facts": [
+            "Load Custom Defaults"
+          ]
+        }
+      ]
+    }
+  ]
+}

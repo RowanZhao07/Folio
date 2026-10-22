@@ -18,6 +18,31 @@ from typing import List, Optional
 logger = logging.getLogger(__name__)
 
 
+def extract_page_text(page) -> str:
+    """Respect clear column gutters on landscape manuals; preserve every text block."""
+    blocks = [b for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()]
+    if page.rect.width < page.rect.height * 1.2:
+        return page.get_text("text") or ""
+    width = page.rect.width
+    # Ignore tiny captions and spanning titles when finding vertical gutters.
+    intervals = sorted((b[0], b[2]) for b in blocks if width*.1 < b[2]-b[0] < width*.48)
+    merged = []
+    for left, right in intervals:
+        if merged and left <= merged[-1][1] + width*.012:
+            merged[-1][1] = max(merged[-1][1], right)
+        else:
+            merged.append([left,right])
+    if not 2 <= len(merged) <= 4:
+        return page.get_text("text") or ""
+    boundaries = [(a[1]+b[0])/2 for a,b in zip(merged,merged[1:])]
+    def key(block):
+        if block[2]-block[0] > width*.65:
+            return (-1, block[1])
+        column = sum(block[0] > boundary for boundary in boundaries)
+        return (column, block[1])
+    return "\n".join(b[4].strip() for b in sorted(blocks,key=key))
+
+
 @dataclasses.dataclass
 class PageText:
     """单页抽取结果。"""
@@ -55,7 +80,7 @@ def load_pdf(path: Path, min_text_len: int = 10) -> Document:
         ImportError: 未安装 PyMuPDF（pip install pymupdf）
     """
     try:
-        import fitz  # PyMuPDF
+        import pymupdf as fitz
     except ImportError as e:  # pragma: no cover
         raise ImportError(
             "缺少依赖 PyMuPDF，请执行：pip install pymupdf"
@@ -65,7 +90,7 @@ def load_pdf(path: Path, min_text_len: int = 10) -> Document:
     pages: List[PageText] = []
     try:
         for i, page in enumerate(doc):
-            text = page.get_text("text") or ""
+            text = extract_page_text(page)
             images = page.get_images(full=True)
             rect = page.rect
             pages.append(PageText(
@@ -90,7 +115,7 @@ def load_pdf(path: Path, min_text_len: int = 10) -> Document:
 def render_page_to_png(path: Path, page_no: int, out_path: Path, dpi: int = 120) -> Optional[Path]:
     """把指定页渲染为 PNG（用于图文问答展示手册原图）。"""
     try:
-        import fitz
+        import pymupdf as fitz
     except ImportError:  # pragma: no cover
         return None
     doc = fitz.open(str(path))

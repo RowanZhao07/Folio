@@ -123,7 +123,7 @@ def chat_turn(agent: ProductDocAgent, message: str, history: List[dict]):
     message = (message or "").strip()
     if not message:
         return history, "", []
-    result = agent.answer(message)
+    result = agent.answer(message, history=history)
     reply = format_answer(result)
     images = render_source_images(result.get("sources", []), agent.cfg)
     history = history + [

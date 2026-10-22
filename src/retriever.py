@@ -12,6 +12,9 @@
 from __future__ import annotations
 
 import logging
+import copy
+import threading
+from collections import OrderedDict
 from typing import Dict, List, Optional, Tuple
 
 from .chunker import Chunk
@@ -44,6 +47,9 @@ class Retriever:
         self.index = index
         self.cfg = cfg
         self.dense = dense
+        self._cache = OrderedDict()
+        self._cache_lock = threading.Lock()
+        self.dense_error = "" if dense is not None or not cfg.enable_dense else "稠密索引未就绪"
 
     def sparse_search(self, query: str, top_k: Optional[int] = None) -> List[Tuple[Chunk, float]]:
         k = top_k or self.cfg.top_k
@@ -62,38 +68,71 @@ class Retriever:
         dense = self.dense_search(query, top_k=k * 2)
         return rrf_fuse(sparse, dense, k=self.cfg.rrf_k)[:k]
 
-    def retrieve(self, question: str) -> dict:
+    def retrieve(self, question: str, sources=None) -> dict:
         """Agent 可调用的检索节点输出（稀疏或混合，按配置自动选择）。"""
         # 稀疏路：coverage 相关性
-        sparse = self.sparse_search(question, top_k=self.cfg.top_k)
+        key = (question, tuple(sorted(sources)) if sources is not None else None, self.cfg.enable_dense, self.cfg.top_k)
+        with self._cache_lock:
+            if key in self._cache:
+                self._cache.move_to_end(key)
+                result = copy.copy(self._cache[key])
+                result["cache_hit"] = True
+                return result
+        sparse = self.index.search(question, top_k=self.cfg.top_k * 3, sources=sources)
         sparse_top = sparse[0][1] if sparse else 0.0
         q_terms = tokenize(question)
         total_idf = sum(self.index.idf.get(t, 0.0) for t in q_terms)
         sparse_coverage = (sparse_top / total_idf) if total_idf > 0 else 0.0
         sparse_relevant = bool(sparse) and sparse_top >= self.cfg.min_score and sparse_coverage >= self.cfg.min_coverage
 
+        dense_hits = []
+        dense_sim = None
         if self.dense is not None and self.cfg.enable_dense:
-            fused = self.hybrid_search(question, top_k=self.cfg.top_k)
-            dense_top = self.dense_search(question, top_k=1)
-            dense_sim = dense_top[0][1] if dense_top else 0.0
+            try:
+                # One embedding/query per turn, reused for fusion and relevance.
+                dense_hits = self.dense.search(question, top_k=self.cfg.top_k * 3, sources=sources)
+                self.dense_error = ""
+            except Exception as exc:
+                logger.warning("稠密检索降级：%s", exc)
+                self.dense_error = type(exc).__name__
+        if dense_hits:
+            fused = rrf_fuse(sparse, dense_hits, k=self.cfg.rrf_k)
+            dense_sim = dense_hits[0][1]
             dense_relevant = dense_sim >= self.cfg.dense_threshold
-            chunks = [ch for ch, _ in fused]
-            scores = [round(s, 6) for _, s in fused]
+            hits = fused
             is_relevant = sparse_relevant or dense_relevant
             mode = "hybrid"
         else:
-            chunks = [ch for ch, _ in sparse]
-            scores = [round(s, 4) for _, s in sparse]
+            hits = sparse
             is_relevant = sparse_relevant
             mode = "sparse"
 
-        return {
+        # Remove substantially duplicated chunks while preserving distinct steps on a page.
+        selected = []
+        for ch, score in hits:
+            if any(ch.source == prev.source and ch.page_no == prev.page_no and
+                   (ch.text in prev.text or prev.text in ch.text) for prev, _ in selected):
+                continue
+            selected.append((ch, score))
+            if len(selected) >= self.cfg.top_k:
+                break
+        chunks = [ch for ch, _ in selected]
+        scores = [round(s, 6) for _, s in selected]
+        result = {
             "question": question,
             "mode": mode,
             "chunks": chunks,
             "scores": scores,
             "top_score": round(scores[0], 6) if scores else 0.0,
             "sparse_coverage": round(sparse_coverage, 4),
-            "dense_similarity": round(dense_sim, 4) if self.dense is not None and self.cfg.enable_dense else None,
+            "dense_similarity": round(dense_sim, 4) if dense_sim is not None else None,
             "is_relevant": is_relevant,
+            "cache_hit": False,
+            "warning": self.dense_error,
         }
+        if not self.dense_error:
+            with self._cache_lock:
+                self._cache[key] = result
+                if len(self._cache) > 128:
+                    self._cache.popitem(last=False)
+        return copy.copy(result)

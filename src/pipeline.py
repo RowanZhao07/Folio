@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import json
+import time
 from pathlib import Path
 from typing import List, Optional
 
@@ -40,20 +42,22 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
 
     for p in pdfs:
         doc = load_pdf(p)
-        if not doc.has_text_layer:
+        if any(len(page.text.strip()) < 10 for page in doc.pages):
             # 无文字层（扫描件/转曲）→ OCR
             if cfg.ocr_enabled:
                 try:
                     from .ocr import ocr_document
                     logger.info("  OCR 处理：%s", doc.source)
-                    doc = ocr_document(doc, dpi=cfg.ocr_dpi)
+                    doc = ocr_document(doc, dpi=cfg.ocr_dpi, cache_dir=cfg.index_dir / "ocr")
                 except Exception as e:
                     logger.warning("  OCR 失败，跳过：%s（%s）", doc.source, e)
                     skipped.append(doc.source)
-                    continue
+                    if not doc.has_text_layer:
+                        continue
             else:
                 skipped.append(doc.source)
-                continue
+                if not doc.has_text_layer:
+                    continue
         all_docs.append(doc)
         chunks = split_document(doc, cfg)
         for ch in chunks:
@@ -78,6 +82,10 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
 
     if skipped:
         logger.warning("以下 %d 份 PDF 无文字层，需 OCR 后补充：%s", len(skipped), ", ".join(skipped))
+    manifest = {"schema_version":3,"built_at":time.time(),"documents":len(all_docs),"chunks":len(all_chunks),
+                "dense":cfg.enable_dense,"chunk_size":cfg.chunk_size,"overlap":cfg.chunk_overlap,"ocr_failures":skipped,
+                "files":[{"name":p.name,"size":p.stat().st_size,"mtime_ns":p.stat().st_mtime_ns} for p in pdfs]}
+    (cfg.index_dir / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     return index, all_docs, all_chunks
 
 
@@ -88,7 +96,11 @@ def build_retriever(cfg: Config, index: BM25Index) -> Retriever:
         persist_dir = cfg.index_dir / ("chroma" if cfg.vector_store == "chroma" else "dense")
         dense = DenseRetriever(cfg.embedding_model, store=cfg.vector_store, persist_dir=persist_dir)
         dense.set_chunks(index.chunks)
-        dense.load()
+        try:
+            dense.load()
+        except Exception:
+            logger.exception("稠密索引不可用，使用 BM25；运行状态将显示降级")
+            dense = None
     return Retriever(index, cfg, dense)
 
 
@@ -97,6 +109,10 @@ def auto_enable_dense(cfg: Config) -> Config:
 
     让 `run_ui.py` / `run_cli.py` 开箱即用：建过稠密库就自动走 BM25 + bge 混合检索。
     """
-    if (cfg.index_dir / "chroma").exists() or (cfg.index_dir / "dense").exists():
+    if (cfg.index_dir / "chroma" / "chroma.sqlite3").exists():
         cfg.enable_dense = True
+        cfg.vector_store = "chroma"
+    elif (cfg.index_dir / "dense" / "dense_emb.npy").exists():
+        cfg.enable_dense = True
+        cfg.vector_store = "numpy"
     return cfg

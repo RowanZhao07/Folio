@@ -18,6 +18,7 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description="离线建库：加载 → 切分 → BM25 索引（可加稠密向量库）")
     parser.add_argument("--data-dir", type=Path, default=None, help="知识库 PDF 目录")
+    parser.add_argument("--output", type=Path, default=None, help="输出到独立索引目录（保留旧索引）")
     parser.add_argument("--chunk-size", type=int, default=None, help="块大小（字符）")
     parser.add_argument("--chunk-overlap", type=int, default=None, help="块重叠（字符）")
     parser.add_argument("--dense", action="store_true", help="启用稠密向量库（bge-small-zh-v1.5 + Chroma）与混合检索")
@@ -25,6 +26,8 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg: Config = load_config()
+    if args.output:
+        cfg.index_dir = args.output.resolve()
     if args.data_dir:
         cfg.data_dir = args.data_dir
     if args.chunk_size:

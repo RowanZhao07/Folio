@@ -2,11 +2,13 @@
 """端到端测试：分词 / 切分 / BM25 检索 / Agent 链路。
 
 用法：
-    python tests/test_pipeline.py           # 先自动建库（若索引不存在）再跑固定问题
+    python -m pytest tests/test_pipeline.py
 """
 from __future__ import annotations
 
 import sys
+import os
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -95,6 +97,8 @@ def test_agent(cfg=None) -> None:
             print("(未检索到相关资料，正确走兜底分支)")
 
 
+@pytest.mark.integration
+@pytest.mark.skipif(os.getenv('FOLIO_MODEL_TESTS') != '1', reason='Set FOLIO_MODEL_TESTS=1 for local model integration')
 def test_hybrid() -> None:
     """v2 混合检索：BM25 + bge 稠密 + RRF。未安装 sentence-transformers/chromadb 时跳过。"""
     try:
@@ -128,6 +132,8 @@ def test_hybrid() -> None:
     assert r2["status"] == "no_answer", "无关问题应走兜底"
 
 
+@pytest.mark.integration
+@pytest.mark.skipif(os.getenv('FOLIO_MODEL_TESTS') != '1', reason='Set FOLIO_MODEL_TESTS=1 for local model integration')
 def test_llm() -> None:
     """本地模型生成（GPU 优先）。未安装 torch/transformers 或模型未下载时跳过。"""
     try:
@@ -151,19 +157,12 @@ def test_llm() -> None:
         )
         print("[llm] 生成:", out[:120].replace("\n", " "))
         assert out.strip(), "本地模型应能生成文本"
-    except Exception as e:
-        print(f"[llm] 跳过（模型未就绪）：{e}")
+    except Exception:
+        raise  # Opt-in integration failures must fail, never masquerade as passes.
 
 
 def main() -> int:
-    test_tokenize()
-    test_chunker()
-    test_bm25()
-    test_agent()
-    test_hybrid()
-    test_llm()
-    print("\n全部测试通过 ✅")
-    return 0
+    return pytest.main([__file__, '-q'])
 
 
 if __name__ == "__main__":

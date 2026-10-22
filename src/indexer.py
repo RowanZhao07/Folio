@@ -87,7 +87,7 @@ class BM25Index:
             score += self.idf.get(q, 0.0) * (tfc * (self.k1 + 1)) / (tfc + denom_base)
         return score
 
-    def search(self, query: str, top_k: int = 5, verbose: bool = False) -> List[Tuple[Chunk, float]]:
+    def search(self, query: str, top_k: int = 5, verbose: bool = False, sources=None) -> List[Tuple[Chunk, float]]:
         """检索 top_k 个相关块，返回 [(chunk, score), ...]（按得分降序）。"""
         query_terms = tokenize(query)
         if verbose:
@@ -99,12 +99,19 @@ class BM25Index:
 
         if not query_terms:
             return []
-        scored: List[Tuple[int, float]] = []
-        for doc_id in range(len(self.chunks)):
-            s = self.score(query_terms, doc_id)
-            if s > 0:
-                scored.append((doc_id, s))
-        scored.sort(key=lambda x: x[1], reverse=True)
+        # Accumulate only matching postings; never rebuild every chunk's TF map.
+        scores: Dict[int, float] = defaultdict(float)
+        allowed = set(sources) if sources is not None else None
+        for term in query_terms:
+            idf = self.idf.get(term, 0.0)
+            if idf <= 0:
+                continue
+            for doc_id, tf in self.inverted.get(term, []):
+                if allowed is not None and self.chunks[doc_id].source not in allowed:
+                    continue
+                norm = self.k1 * (1 - self.b + self.b * self._doc_len[doc_id] / max(self.avgdl, 1e-9))
+                scores[doc_id] += idf * tf * (self.k1 + 1) / (tf + norm)
+        scored = sorted(scores.items(), key=lambda x: (-x[1], x[0]))
         return [(self.chunks[doc_id], s) for doc_id, s in scored[:top_k]]
 
     # ---------------- 持久化 ----------------

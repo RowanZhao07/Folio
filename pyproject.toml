@@ -1,7 +1,7 @@
 [project]
-name = "product-doc-agent"
-version = "0.2.0"
-description = "基于产品文档的大模型智能体：产品手册知识库 + RAG 混合检索 + LangGraph Agent + Gradio 界面"
+name = "folio-manual-agent"
+version = "0.4.0"
+description = "Folio: local product-manual agent with cited answers, streaming and a document workspace"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -10,6 +10,8 @@ dependencies = [
     "gradio>=4.0",
     "scikit-learn>=1.3",
     "langgraph>=0.2",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -20,9 +22,13 @@ dense = [
 llm = [
     "transformers>=4.40",
 ]
+ocr = ["rapidocr-onnxruntime>=1.2.3"]
+test = ["pytest>=8", "httpx>=0.27"]
 
 [tool.setuptools.packages.find]
 include = ["src*"]
 
-[tool.setuptools.package-dir]
-"" = "src"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: uses the local manuals, vector store and model weights"]

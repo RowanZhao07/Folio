@@ -1,114 +1,85 @@
-# 基于产品文档的大模型智能体（产品文档问答 Agent）
+# <img src="web/assets/folio-logo.png" width="48" alt="Folio logo"> Folio
 
-软件课程设计项目 —— 以产品说明书为知识库，设计并实现一个产品文档问答系统：
-用户输入有关安装、连接、设置、使用或故障处理的问题，系统检索相关文字（及图片），
-并由大模型根据检索内容组织回答，最终通过对话界面显示。
+**产品手册助手。让每一次操作，都有据可依。**
 
-> **v0.2**：完成「离线建库 → 混合检索 → LangGraph Agent → 本地模型生成 → 界面」全流程。
-> - 检索：从零实现 **BM25 稀疏检索** + **bge-small-zh-v1.5 稠密嵌入 + Chroma 向量库 + RRF 混合检索**。
-> - 生成：**本地模型**（GPU 优先，默认 Qwen2.5-1.5B-Instruct，可换 MiniMind / Qwen3）；无模型时回退规则式组装。
+本地产品手册知识库 + LangGraph 问答链路 + Qwen 本地推理。采用已确认的 Superdesign 浅色工作台方案，提供持久化会话、证据逐步展示、产品范围选择、原文引用、手册原页查看、停止生成与对话导出。
 
----
+项目标识使用用户提供的圆脸图标：[透明 PNG](web/assets/folio-logo.png)，已接入页面、回答头像和 favicon；后续 GitHub README 与项目展示复用此文件。
 
-## 目录结构
+## 启动
 
-```
-Agent4Data/
-├── README.md                 # 本文件
-├── pyproject.toml            # 包元数据与依赖声明
-├── requirements.txt          # 依赖（v1 核心 + v2 可选）
-├── .gitignore                # 忽略索引/PDF/venv
-├── data/
-│   └── manuals/              # 知识库 PDF（16 份产品手册，gitignore）
-├── course_docs/              # 课程任务书/指导书/PPT/报告模板
-├── docs/
-│   └── ARCHITECTURE.md       # 架构说明（对应课设四任务 + 理论映射）
-├── src/                      # 核心源码
-│   ├── config.py             # 集中配置（路径/切分/检索/模型/界面参数）
-│   ├── loader.py             # PyMuPDF 加载 PDF（文本 + 图片关联）
-│   ├── tokenizer.py          # jieba 分词 + 停用词 + token 估算
-│   ├── chunker.py            # 结构感知切分（章节/段落/句子 + 重叠）
-│   ├── indexer.py            # 从零实现 BM25（倒排索引 / TF / IDF / 长度归一）
-│   ├── dense.py              # bge-small-zh-v1.5 稠密嵌入 + Chroma/numpy 向量库
-│   ├── ocr.py                # 无文字层 PDF 的 OCR（RapidOCR 文字识别）
-│   ├── retriever.py          # 检索工具（稀疏 / 稠密 / RRF 混合检索）
-│   ├── llm.py                # 生成器（规则式 / Transformers 本地模型 GPU 推理）
-│   ├── agent.py              # LangGraph StateGraph 编排（检索→路由→生成）
-│   ├── pipeline.py           # 离线建库流水线
-│   └── ui.py                 # Gradio“深海/虎鲸”主题界面 + 命令行交互
-├── scripts/
-│   ├── build_index.py        # 离线建库入口（--dense 启用稠密向量库）
-│   ├── run_cli.py            # 命令行交互 demo
-│   └── run_ui.py             # Gradio 界面入口
-└── tests/
-    └── test_pipeline.py      # 端到端测试（分词/切分/BM25/混合检索/Agent）
+在项目根目录运行（当前工作区环境与模型已准备）：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_ui.py
 ```
 
-## 快速开始
+浏览器打开 **http://127.0.0.1:7860**。界面立即提供运行状态；首次启动会预热模型，等待侧栏显示“本地模型已就绪”。
 
-```bash
-# 1. 创建虚拟环境并安装依赖（Python 3.10+）
+```powershell
+# 不调用生成模型，只展示检索到的手册原文
+.\.venv\Scripts\python.exe scripts/run_ui.py --evidence-only
+# 对照 BM25 / 混合检索，或保留原课程 Gradio 入口
+.\.venv\Scripts\python.exe scripts/run_ui.py --sparse
+.\.venv\Scripts\python.exe scripts/run_ui.py --legacy
+```
+
+## 使用
+
+1. 输入带型号的问题，或从“产品范围”选择手册；型号不清楚时会要求补充。
+2. 查看检索状态与逐步显示的证据。模型选择原文编号，程序补齐同一流程的编号步骤并添加引用；点击编号可查看 PDF 原页。
+3. 在同一会话继续追问；也可明确说出另一产品型号。显式选择的产品范围优先。
+4. “只查手册”直接返回原文；模型异常或整理内容未通过原文一致性检查时，也会明确降级。
+5. 对话保存在 `runtime/conversations.sqlite3`，刷新和重启后仍可打开。顶部可导出 Markdown。
+
+## 新环境安装与建库
+
+Python 3.10+。先安装与机器匹配的 PyTorch，再安装项目依赖：
+
+```powershell
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# Linux/macOS:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-
-# 2. 放置知识库 PDF（16 份产品手册）到 data/manuals/ 目录
-#    （已在工作区就绪；目录默认加入 .gitignore）
-
-# 3. 离线建库（加载 → 切分 → BM25 索引）
-python scripts/build_index.py
-
-# 3.1 （可选，v2）同时构建稠密向量库 + 混合检索：
-#     先安装：pip install torch --index-url https://download.pytorch.org/whl/cpu
-#            pip install sentence-transformers chromadb
-python scripts/build_index.py --dense
-
-# 4. 交互方式二选一
-python scripts/run_cli.py      # 命令行交互
-python scripts/run_ui.py       # Gradio 网页界面（默认 http://127.0.0.1:7860）
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -e '.[dense,llm,ocr,test]'
 ```
 
-## 与课程四任务的对应
+模型需预先缓存或通过 `FOLIO_MODEL_PATH` 指向本地目录。可显式下载一次（需要联网）：
 
-| 课程任务 | 实现位置 | 说明 |
-|---|---|---|
-| 任务一：离线建库 | `loader.py` `chunker.py` `tokenizer.py` `indexer.py` `dense.py` `pipeline.py` | 加载→切分→索引→存储；稀疏(BM25) + 稠密(bge+Chroma) 双索引；保留源文档/页码/章节元数据 |
-| 任务二：Agent 链路 | `agent.py` `retriever.py` | LangGraph StateGraph 编排；检索封装为工具；检索→条件路由→生成；含"无资料/工具失败"兜底 |
-| 任务三：本地模型推理 | `llm.py` | GPU 优先的本地模型生成（默认 Qwen2.5-1.5B-Instruct）；模型不可用时回退规则式 |
-| 任务四：图文界面 | `ui.py` `loader.py` | Gradio“深海/虎鲸”暗色主题；答案 + 相关文字 + 命中章节页码渲染成手册原图（Gallery） |
+```powershell
+.\.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-1.5B-Instruct'); snapshot_download('BAAI/bge-small-zh-v1.5')"
+```
 
-## 关键设计（与《深入理解 AI Agent》的对应）
+应用运行时禁止自动下载模型。默认用 CUDA，无法使用 CUDA 时使用 CPU；可设置 `FOLIO_DEVICE=cpu`。索引与问题使用同一 BGE 嵌入模型。
 
-- **Agent = LLM + 上下文 + 工具**（第 1 章）：`ProductDocAgent` 把检索封装为工具，
-  上下文 = 问题 + 检索片段，生成器组织答案。
-- **RAG 稀疏检索 BM25**（第 3.2.3 节）：`indexer.py` 从零实现倒排索引 / TF / IDF / 长度归一。
-- **稠密检索 + 向量库**（第 3.2.2 节）：`dense.py` 用 bge-small-zh-v1.5 生成嵌入，Chroma 持久化（无 chromadb 时回退 numpy）。
-- **混合检索 RRF**（第 3.2.4 节）：`retriever.hybrid_search` 用 RRF（k=60）融合 BM25 与稠密两路排名。
-- **分词与 tokenization**（第 3.2.3 实验 3-5）：`tokenizer.py` 用 jieba 中文分词 + 去停用词，
-  并提供 token 数估算，用于切分长度控制。
-- **结构感知切分**（第 3.2.1 节）：`chunker.py` 按章节标题 → 句子递归切分 + 重叠。
-- **兜底与护栏**（第 1.2 节 Harness）：无相关资料的明确提示、工具失败的明确提示。
-- **LangGraph 编排**（课设任务二）：`agent.py` 用 `StateGraph` 声明「检索→条件路由→生成/兜底」图；
-  未安装 langgraph 时自动回退到语义一致的纯 Python 状态机。
+```powershell
+# 停止服务后建库；输出到独立目录，保留原 index/ 下的旧版索引
+.\.venv\Scripts\python.exe scripts/build_index.py --dense --output index/folio-v3
+```
 
-## 已完成 / 待办
+`data/manuals/` 是知识库，`course_docs/` 是需求依据。新版索引生成成功后，启动器自动优先加载 `index/folio-v3/`；可用 `FOLIO_INDEX_DIR` 指定其他目录。新增/替换手册后重新建库。
 
-- ✅ 文档加载、切分、分词与 tokenization
-- ✅ BM25 稀疏 + bge 稠密 + Chroma 向量库 + RRF 混合检索
-- ✅ LangGraph Agent 链路（含兜底）
-- ✅ 本地模型 GPU 生成（Qwen2.5-1.5B-Instruct）
-- ✅ 无文字层 PDF 的 OCR（RapidOCR）
-- ✅ 图文问答：命中章节页码渲染成手册原图（Gallery）
-- ⏳ 图片关联精化（按图注/章节建立更细的文字↔图片对应，可选）
+## 验证
 
-## 说明
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q -m 'not integration'
+# 需要服务已就绪；评测结束后删除该脚本创建的临时会话
+.\.venv\Scripts\python.exe scripts/evaluate.py
+.\.venv\Scripts\python.exe scripts/evaluate.py --generate --output runtime/evaluation-generation.json
+# 扩展连续对话与保留集；已揭示的保留集今后应作为回归集
+.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --split dev --output runtime/recheck-dev.json
+.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --split holdout --output runtime/recheck-holdout.json
+```
 
-- 知识库 16 份 PDF（含 OCR 后的 2 份）现**纳入 git 版本控制**（已从 `.gitignore` 移除 `data/manuals/`）；
-  上传 GitHub 时请注意仓库体积与版权（见 `docs/GITHUB.md`）。
-- 本地模型默认 **Qwen2.5-1.5B-Instruct**（约 3GB，首次运行自动下载到 HuggingFace 缓存）；
-  可在 `src/config.py` 换 `llm_model_path` 为 MiniMind / Qwen3-0.6B / MiniCPM-1B 等。
-- 模型不可用（未装 torch/transformers 或权重缺失）时，自动回退规则式答案组装，仍可交互。
+回归集覆盖操作步骤、参数、来源页码、资料不足与产品歧义；生成评测实际调用本地模型，记录首事件、首字与完整回答耗时。报告分别统计模型回答与原文降级。关键词检查只能作为回归信号，不能代替事实核对。
+
+v0.4 在本机完成 47 轮、17 场景真实服务调用：扩展集 12/31 → 30/31，独立保留集 9/16 → 10/16。扩展集首字/完整响应中位数为 0.229/0.454 秒；保留集为 0.248/0.779 秒。仍有 7 个失败，包括 OCR、多条件遗漏、口语检索与否定意图；不能将回归通过率解释为通用正确率。完整对比、P95 与逐例失败见 [验收报告](docs/QUALITY_REPORT.md)。
+
+## 实现位置
+
+| 课程要求 | 实现 |
+|---|---|
+| 全部手册建库、OCR、切分、向量库 | `loader.py`、`ocr.py`、`chunker.py`、`dense.py`、`pipeline.py` |
+| 状态、多轮产品范围、章节证据与条件路由 | `agent.py`、`dialogue.py`、`evidence.py`、`retriever.py`、`indexer.py` |
+| 本地模型推理 | `llm.py`，流式选择证据、停止条件、单实例加载 |
+| 答案、文字、原图及交互 | `server.py`、`store.py`、`web/`；`ui.py` 保留 Gradio 入口 |
+
+详见 [架构说明](docs/ARCHITECTURE.md)。本版本面向本机单用户；服务绑定回环地址。复杂多产品比较、低质量 OCR 和小模型事实忠实度仍需逐案评测。

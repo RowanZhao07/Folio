@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Folio · 产品手册助手</title>
+  <link rel="icon" type="image/png" href="/static/assets/folio-logo.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">跳到问题输入</a>
+  <div id="scrim" class="scrim" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="brand" href="/" aria-label="Folio 首页"><img src="/static/assets/folio-logo.png" alt="" width="29" height="29"><span>Folio</span><small>手册助手</small></a>
+    <button id="new-chat" class="new-chat"><span>新对话</span><span data-icon="plus"></span></button>
+    <nav>
+      <button id="nav-chat" class="nav-item active"><span data-icon="chat"></span>对话</button>
+      <button id="nav-library" class="nav-item"><span data-icon="library"></span>知识库<span id="manual-count" class="count">—</span></button>
+    </nav>
+    <div class="recents-heading">最近对话<span>保存在本机</span></div>
+    <div id="sessions" class="sessions"><p class="sidebar-empty">开始一次提问，对话会自动保存在这里。</p></div>
+    <div class="sidebar-bottom">
+      <button id="runtime-button" class="runtime-button"><span id="runtime-dot" class="status-dot warming"></span><span><strong id="runtime-title">正在连接服务</strong><small id="runtime-detail">检查知识库与本地模型</small></span><span data-icon="chevron-right"></span></button>
+      <div class="local-note"><span data-icon="shield"></span>本地运行 · 资料留在这台电脑</div>
+    </div>
+  </aside>
+  <main id="workspace" class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb"><button id="menu-button" class="icon-button mobile-only" aria-label="打开导航"><span data-icon="menu"></span></button><span id="view-label">对话</span><span class="separator">/</span><strong id="conversation-title">新对话</strong></div>
+      <div class="header-actions"><button id="export-button" class="icon-button" aria-label="导出对话" title="导出对话"><span data-icon="download"></span></button><button id="evidence-toggle" class="quiet-button" aria-expanded="false"><span data-icon="panel"></span><span>查看依据</span><span id="source-count" hidden></span></button></div>
+    </header>
+    <section id="chat-view" class="chat-view" aria-label="手册问答">
+      <div id="conversation-scroll" class="conversation-scroll">
+        <div id="welcome" class="welcome">
+          <div class="eyebrow"><span class="tiny-line"></span> KNOW YOUR PRODUCTS</div>
+          <h1>让每一次操作，<br><span>都有据可依。</span></h1>
+          <p>从产品手册里，找到清楚的答案。<br class="small-break">安装、连接、设置与排障，都可以从这里开始。</p>
+          <div class="suggestions">
+            <button class="suggestion" data-question="怎样连接石头 APP？"><span data-icon="link"></span><strong>连接与设置</strong><span>怎样连接石头 APP？</span><i data-icon="arrow-up-right"></i></button>
+            <button class="suggestion" data-question="华为 WATCH GT4 如何测量心率？"><span data-icon="activity"></span><strong>了解产品功能</strong><span>WATCH GT4 如何测量心率？</span><i data-icon="arrow-up-right"></i></button>
+            <button class="suggestion" data-question="DJI Mini 4 Pro 怎么导出照片？"><span data-icon="image"></span><strong>查找操作步骤</strong><span>Mini 4 Pro 怎么导出照片？</span><i data-icon="arrow-up-right"></i></button>
+          </div>
+          <div id="welcome-note" class="welcome-note"><span data-icon="book"></span>正在读取产品手册</div>
+        </div>
+        <div id="messages" class="messages" aria-label="对话记录"></div>
+      </div>
+      <div class="composer-wrap">
+        <div id="connection-banner" class="connection-banner" hidden></div>
+        <form id="composer" class="composer">
+          <div class="composer-controls">
+            <label class="select-wrap"><span data-icon="box"></span><span class="sr-only">产品范围</span><select id="product-select"><option value="">自动识别产品</option></select></label>
+            <label class="select-wrap"><span data-icon="spark"></span><span class="sr-only">回答模式</span><select id="mode-select"><option value="answer">智能回答</option><option value="evidence">只查手册</option></select></label>
+            <span class="local-pill"><span class="status-dot"></span>本地</span>
+          </div>
+          <label for="question" class="sr-only">输入产品问题</label>
+          <textarea id="question" rows="2" maxlength="2000" placeholder="描述你的问题，或继续追问…"></textarea>
+          <div class="composer-footer"><span id="composer-hint">Enter 发送 · Shift + Enter 换行</span><button id="send-button" class="send-button" type="submit" aria-label="发送问题" disabled><span data-icon="arrow-up"></span></button></div>
+        </form>
+        <p class="disclaimer">答案依据手册生成。关键操作请核对原文与适用型号。</p>
+      </div>
+    </section>
+    <section id="library-view" class="library-view" hidden>
+      <div class="library-heading"><div class="eyebrow">YOUR KNOWLEDGE, CONNECTED</div><h1>产品知识库</h1><p id="library-summary">正在读取手册…</p></div>
+      <label class="library-search"><span data-icon="search"></span><input id="library-search" type="search" placeholder="搜索产品、型号或品牌" aria-label="搜索手册"></label>
+      <div id="manual-list" class="manual-list"></div>
+      <p class="library-footnote">知识来源：本地产品手册。页码按 PDF 文件页序显示，可能与印刷页码不同。</p>
+    </section>
+  </main>
+  <aside id="evidence-panel" class="evidence-panel" aria-label="回答依据" hidden>
+    <div class="evidence-header"><div><strong>参考资料</strong><span id="evidence-subtitle">来自你的产品手册</span></div><button id="close-evidence" class="icon-button" aria-label="关闭参考资料"><span data-icon="close"></span></button></div>
+    <div id="evidence-content" class="evidence-content"><div class="evidence-empty"><span data-icon="book"></span><h3>答案的出处，就在这里</h3><p>提问后，可以查看相关原文和手册页面。点击答案中的引用编号即可定位。</p></div></div>
+  </aside>
+  <dialog id="page-dialog" class="page-dialog"><div class="dialog-header"><div><strong id="page-title">手册原页</strong><small id="page-subtitle"></small></div><button class="icon-button" data-close="page-dialog" aria-label="关闭手册预览"><span data-icon="close"></span></button></div><div class="page-toolbar"><button id="page-prev" class="quiet-button"><span data-icon="chevron-left"></span>上一页</button><span id="page-number"></span><button id="page-next" class="quiet-button">下一页<span data-icon="chevron-right"></span></button><a id="original-pdf" target="_blank" rel="noopener" class="quiet-button">打开 PDF<span data-icon="external"></span></a></div><div class="page-image-wrap"><p id="page-loading" role="status">正在读取手册原页…</p><img id="page-image" alt="产品手册原始页面"></div></dialog>
+  <dialog id="runtime-dialog" class="runtime-dialog"><div class="dialog-header"><div><strong>运行状态</strong><small>这台电脑上的 Folio</small></div><button class="icon-button" data-close="runtime-dialog" aria-label="关闭运行状态"><span data-icon="close"></span></button></div><div id="runtime-content" class="runtime-content"></div></dialog>
+  <dialog id="delete-dialog" class="confirm-dialog"><h2>删除这段对话？</h2><p>这会删除本机保存的对话记录。</p><div><button class="quiet-button" data-close="delete-dialog">保留对话</button><button id="confirm-delete" class="danger-button">删除</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="screen-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
