@@ -6,6 +6,8 @@
 
 项目标识使用用户提供的圆脸图标：[透明 PNG](web/assets/folio-logo.png)，已接入页面、回答头像和 favicon；后续 GitHub README 与项目展示复用此文件。
 
+私密仓库上传与邀请队友：[GitHub 操作教程](docs/GITHUB.md)。
+
 ## 启动
 
 在项目根目录运行（当前工作区环境与模型已准备）：
@@ -52,10 +54,10 @@ python -m venv .venv
 
 ```powershell
 # 停止服务后建库；输出到独立目录，保留原 index/ 下的旧版索引
-.\.venv\Scripts\python.exe scripts/build_index.py --dense --output index/folio-v3
+.\.venv\Scripts\python.exe scripts/build_index.py --dense --output index/folio-v5
 ```
 
-`data/manuals/` 是知识库，`course_docs/` 是需求依据。新版索引生成成功后，启动器自动优先加载 `index/folio-v3/`；可用 `FOLIO_INDEX_DIR` 指定其他目录。新增/替换手册后重新建库。
+`data/manuals/` 是知识库，`course_docs/` 是需求依据。新版索引生成成功后，启动器自动优先加载 `index/folio-v5/`；可用 `FOLIO_INDEX_DIR` 指定其他目录。新增/替换手册后重新建库。
 
 ## 验证
 
@@ -64,14 +66,15 @@ python -m venv .venv
 # 需要服务已就绪；评测结束后删除该脚本创建的临时会话
 .\.venv\Scripts\python.exe scripts/evaluate.py
 .\.venv\Scripts\python.exe scripts/evaluate.py --generate --output runtime/evaluation-generation.json
-# 扩展连续对话与保留集；已揭示的保留集今后应作为回归集
-.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --split dev --output runtime/recheck-dev.json
-.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --split holdout --output runtime/recheck-holdout.json
+# 47 轮回归（已纳入 v0.4 的全部旧保留题）
+.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --dataset tests/regression_cases.json --output runtime/recheck-regression.json
+# v0.5 新增 20 轮保留问题；本次验收后已揭示，下次调参需再准备新保留集
+.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --dataset tests/holdout_v05.json --output runtime/recheck-v05.json
 ```
 
 回归集覆盖操作步骤、参数、来源页码、资料不足与产品歧义；生成评测实际调用本地模型，记录首事件、首字与完整回答耗时。报告分别统计模型回答与原文降级。关键词检查只能作为回归信号，不能代替事实核对。
 
-v0.4 在本机完成 47 轮、17 场景真实服务调用：扩展集 12/31 → 30/31，独立保留集 9/16 → 10/16。扩展集首字/完整响应中位数为 0.229/0.454 秒；保留集为 0.248/0.779 秒。仍有 7 个失败，包括 OCR、多条件遗漏、口语检索与否定意图；不能将回归通过率解释为通用正确率。完整对比、P95 与逐例失败见 [验收报告](docs/QUALITY_REPORT.md)。
+v0.5 完成 67 轮真实服务调用：旧 47 轮全部转为回归，40/47 → 47/47；新保留 20 轮为 11/20 → 14/20。但人工查阅另发现 3 条混入其他功能步骤，按额外聚焦标准仍为 11/20 → 11/20。保留集首字/完整中位数为 0.221/0.401 秒，尾部延迟比 v0.4 上升。剩余 6 个断言失败、3 个聚焦问题、原文降级及全部对比见 [验收报告](docs/QUALITY_REPORT.md)。这仍是本地候选版，不能将回归成绩解释为通用正确率。
 
 ## 实现位置
 

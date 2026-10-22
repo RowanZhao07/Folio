@@ -12,7 +12,7 @@ def seconds(value):return f'{value/1000:.3f}' if value is not None else '—'
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=ROOT/'docs/QUALITY_REPORT.md')
+    parser.add_argument('--output',type=Path,default=ROOT/'docs/QUALITY_V04.md')
     args=parser.parse_args()
     pairs=[('扩展开发集',read('quality-v03-baseline.json'),read('quality-v04-dev.json')),
            ('独立保留集',read('quality-v03-holdout.json'),read('quality-v04-holdout.json'))]
@@ -65,8 +65,8 @@ def main():
             '- 现有索引、16 份手册和测试题 SHA 保持一致；字体标题缓存根据源文件大小和修改时间失效。','',
             '```powershell',
             '.\\.venv\\Scripts\\python.exe -m pytest -q -m "not integration"',
-            '.\\.venv\\Scripts\\python.exe scripts/evaluate_dialogues.py --split dev --output runtime/recheck-dev.json',
-            '.\\.venv\\Scripts\\python.exe scripts/evaluate_dialogues.py --split holdout --output runtime/recheck-holdout.json',
+            '.\\.venv\\Scripts\\python.exe scripts/evaluate_dialogues.py --dataset tests/dialogue_cases.json --split dev --output runtime/recheck-dev.json',
+            '.\\.venv\\Scripts\\python.exe scripts/evaluate_dialogues.py --dataset tests/dialogue_cases.json --split holdout --output runtime/recheck-holdout.json',
             '.\\.venv\\Scripts\\python.exe scripts/compare_evaluations.py','```','',
             '保留集现已揭示，今后用其调参应当作回归集；下一次独立验收需补充新场景。','',
             '原始逐轮结果：[旧版扩展](../runtime/quality-v03-baseline.json)、[新版扩展](../runtime/quality-v04-dev.json)、[旧版保留](../runtime/quality-v03-holdout.json)、[新版保留](../runtime/quality-v04-holdout.json)。这些 runtime 文件保留在本机，不随 Git 提交。','',

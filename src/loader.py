@@ -51,6 +51,7 @@ class PageText:
     num_images: int = 0     # 该页嵌入图片数
     width: float = 0.0
     height: float = 0.0
+    headings: list[str] = dataclasses.field(default_factory=list)
 
 
 @dataclasses.dataclass

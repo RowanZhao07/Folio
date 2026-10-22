@@ -91,7 +91,7 @@ class Runtime:
 
     def health(self):
         llm = self.agent.llm if self.agent else None
-        return {'product': 'Folio', 'version': '0.4.0', 'status': self.status, 'error': self.error,
+        return {'product': 'Folio', 'version': '0.5.0', 'status': self.status, 'error': self.error,
                 'manual_count': len(self.manuals), 'indexed_count': sum(m['indexed'] for m in self.manuals.values()),
                 'chunk_count': sum(m['chunks'] for m in self.manuals.values()),
                 'model': self.cfg.llm_model_path if self.cfg.llm_backend == 'transformers' else '手册原文模式',
@@ -124,7 +124,7 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
             for event in runtime.active.values():
                 event.set()
 
-    app = FastAPI(title='Folio', version='0.4.0', lifespan=lifespan)
+    app = FastAPI(title='Folio', version='0.5.0', lifespan=lifespan)
     app.state.runtime = runtime
 
     @app.middleware('http')

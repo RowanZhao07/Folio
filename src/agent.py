@@ -15,6 +15,7 @@ from .retriever import Retriever
 from .tokenizer import tokenize
 from .dialogue import DialogueResolver
 from .evidence import EvidencePlanner, render_units
+from .intent import parse_intent
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = '''你是 Folio 产品手册助手。根据问题选择直接相关的原文作答。
@@ -57,6 +58,7 @@ class State(TypedDict, total=False):
     complex_query: bool
     model_metrics: dict
     selection: dict
+    evidence_support: dict
 
 
 class ProductDocAgent:
@@ -85,6 +87,7 @@ class ProductDocAgent:
         self._trace(s, 'scope', '确认产品与问题')
         result=self.resolver.resolve(s['question'],s.get('sources_filter'),s.get('active_sources',[]),
                                      s.get('dialogue_context',{}),s['history'])
+        if result['status']=='prepared':result['query']=parse_intent(result['query']).query
         if result['status']=='prepared' and re.search(r'写.{0,4}诗|写.{0,4}作文|股票行情|天气预报',s['question']):
             result.update(status='no_answer',answer='我只能依据产品手册回答操作与功能问题。这个请求不在当前知识库范围内。')
         if result.get('product_changed'):
@@ -125,7 +128,7 @@ class ProductDocAgent:
                 return {'query':alternate,'status':'retry'}
             self._trace(s,'evidence','未找到足够资料')
             return {'status':'no_answer','chunks':[],'scores':[],
-                    'answer':'这问题超纲了bro'}
+                    'answer':'当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。'}
         # If scope is unknown, pin to a clearly dominant product before generation.
         chunks=s['chunks']
         if not s['active_sources'] and chunks:
@@ -134,6 +137,11 @@ class ProductDocAgent:
                 chunks=[c for c in chunks if c.source == top_source]
         complex_query=bool(re.search(r'完整|依次|分别|顺序|哪些|前.*后|从.+到|并且|以及|，|、',s['question']))
         chunks,units=self.planner.plan(s.get('resolved_question',s['question']),s['active_sources'],chunks,complex_query)
+        support=self.planner.support(s.get('resolved_question',s['question']),chunks)
+        if not support['ok']:
+            self._trace(s,'evidence','关键概念缺少来源支持，停止生成')
+            return {'status':'no_answer','answer':'当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。',
+                    'chunks':[],'scores':[],'units':[],'evidence_support':support}
         budget=self.cfg.context_max_chars if not complex_query else 6000
         bounded=[]
         for ch in chunks:
@@ -147,7 +155,7 @@ class ProductDocAgent:
         score_by_id={c.chunk_id:score for c,score in zip(s['chunks'],s['scores'])}
         return {'chunks':bounded,'scores':[score_by_id.get(c.chunk_id,0) for c in bounded],
                 'active_sources':s['active_sources'] or list(dict.fromkeys(c.source for c in bounded)),
-                'status':'ready','warnings':warnings,'units':units,'complex_query':complex_query}
+                'status':'ready','warnings':warnings,'units':units,'complex_query':complex_query,'evidence_support':support}
 
     def _generate(self, s):
         if s['cancel'].is_set():
@@ -166,8 +174,8 @@ class ProductDocAgent:
                 self._trace(s,'select','选择相关步骤并核对操作顺序')
                 published=''
                 procedural=bool(re.search(r'怎么|怎样|如何|步骤|检查|注意|前.*后|流程|顺序',s['question']))
-                notes=bool(re.search(r'检查|注意|限制|哪些',s['question']))
-                facets=re.findall(r'入水前|出水后|保存|加载|激活|升级',s['question'].replace('下水','入水'))
+                notes=procedural or bool(re.search(r'限制|哪些|前提|版本|要求',s['question']))
+                facets=re.findall(r'入水前|出水后|保存|加载|激活|升级',parse_intent(s['question']).query)
                 def complete_facets(ids):
                     # Explicitly requested phases cannot disappear merely because
                     # the selector focused on the final clause of a compound question.
@@ -180,6 +188,9 @@ class ProductDocAgent:
                         if first is None:first=round((time.perf_counter()-s['started'])*1000)
                         self._emit(s,'replace' if published else 'token',text=text);published=text
                 selected,model_metrics=llm.select(s.get('resolved_question',s['question']),s['units'],s['cancel'],on_selection=show_selection)
+                if not selected and not s['cancel'].is_set():
+                    return {'status':'no_answer','answer':'检索到的资料不足以回答当前问题，请补充具体功能或相关资料。','chunks':[],
+                            'scores':[],'backend':'none','model_metrics':model_metrics,'generation_ms':round((time.perf_counter()-started)*1000,1)}
                 answer,completed=render_units(s['units'],complete_facets(selected),complete=procedural,include_notes=notes)
                 selection={'model_selected':selected,'completed_units':completed,'unit_count':len(s['units'])}
                 if first is None:first=round((time.perf_counter()-s['started'])*1000)
@@ -288,7 +299,7 @@ class ProductDocAgent:
                'dialogue_context':dialogue_context or {},'resolved_question':question.strip(),'product_changed':False,
                'status':'idle','backend':'none','warnings':[],'trace':[],'attempts':0,'emit':emit or (lambda e:None),
                'cancel':cancel or threading.Event(),'started':time.perf_counter(),'first_token_ms':None,
-               'generation_ms':0,'retrieval_ms':0,'response_mode':response_mode,'units':[],'complex_query':False,'model_metrics':{},'selection':{}}
+               'generation_ms':0,'retrieval_ms':0,'response_mode':response_mode,'units':[],'complex_query':False,'model_metrics':{},'selection':{},'evidence_support':{}}
         if not state['question']:
             state.update(status='no_answer',answer='请输入问题。')
         else:
@@ -305,7 +316,7 @@ class ProductDocAgent:
                         state.update(self._generate(state));state.update(self._verify(state))
         if state['cancel'].is_set():state['status']='cancelled'
         if state['status']=='cancelled' and not state['answer']:state['answer']='已停止本次回答。'
-        result={k:state[k] for k in ['question','status','answer','chunks','scores','backend','warnings','trace','attempts','active_sources','dialogue_context','resolved_question','product_changed','selection']}
+        result={k:state[k] for k in ['question','status','answer','chunks','scores','backend','warnings','trace','attempts','active_sources','dialogue_context','resolved_question','product_changed','selection','evidence_support']}
         r=state.get('retrieved') or {}
         result.update(sources=self._sources(state['chunks']),mode=r.get('mode','sparse'),sparse_coverage=r.get('sparse_coverage'),dense_similarity=r.get('dense_similarity'),
                       metrics={'total_ms':round((time.perf_counter()-state['started'])*1000,1),'retrieval_ms':round(state['retrieval_ms'],1),

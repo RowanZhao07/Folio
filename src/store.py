@@ -78,6 +78,13 @@ class ConversationStore:
                            (json.dumps(result.get('active_sources', []), ensure_ascii=False), sid))
                 db.execute('UPDATE sessions SET dialogue_context=? WHERE id=?',
                            (json.dumps(result.get('dialogue_context', {}),ensure_ascii=False),sid))
+            elif result and result.get('status')=='no_answer' and result.get('active_sources'):
+                # Lack of an answer does not erase an explicitly identified product.
+                # A rejected question is not a new topic to inherit on follow-up.
+                db.execute('UPDATE sessions SET active_sources=? WHERE id=?',
+                           (json.dumps(result['active_sources'],ensure_ascii=False),sid))
+                if result.get('product_changed'):
+                    db.execute("UPDATE sessions SET dialogue_context='{}' WHERE id=?",(sid,))
         return mid
 
     def delete(self, sid):

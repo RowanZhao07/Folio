@@ -1,0 +1,2454 @@
+{
+  "dataset_sha256": "5b1f2eb2cbce51e28878fe34c3247b44b68036f182ca87fb8266ad4785bc41d9",
+  "split": "holdout",
+  "mode": "answer",
+  "started": 1792636812.9301918,
+  "health": {
+    "product": "Folio",
+    "version": "0.5.0",
+    "status": "ready",
+    "error": "",
+    "manual_count": 16,
+    "indexed_count": 16,
+    "chunk_count": 2306,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_state": "ready",
+    "device": "cuda",
+    "retrieval": "hybrid",
+    "retrieval_warning": "",
+    "orchestrator": "LangGraph",
+    "active_requests": 0,
+    "startup_ms": 14894
+  },
+  "origin": "20 new manual-authored turns in 10 scenarios, frozen on 2026-10-22 before v0.5 changes. Baseline output is sealed until final evaluation. Not production traffic or third-party blind evaluation.",
+  "cases": [
+    {
+      "scenario": "mic-local-recording",
+      "turn": 1,
+      "split": "holdout",
+      "category": "limits",
+      "question": "DJI Mic2 发射器独立录音怎么开始和停止？24-bit 格式能录多久、多久分一次文件？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 36.2,
+      "first_answer_ms": 660.1,
+      "wall_ms": 848.4,
+      "draft": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]\n\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。 3s 2s [1]",
+      "result": {
+        "question": "DJI Mic2 发射器独立录音怎么开始和停止？24-bit 格式能录多久、多久分一次文件？",
+        "status": "generated",
+        "answer": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]\n\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。 3s 2s [1]\n\n发射器独立录音 发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。 开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。 录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分 割文件，存储空间满后发射器自动停录。录制32-bit 浮点格式音频文件时，发射器总录制时长 约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连 接至电脑导出或删除，可通过接收器格式化。 1s [2]\n\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 58,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 58
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 58
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 787,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "发射器独立录音怎么开始和停止？24-bit 格式能录多久、多久分一次文件",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "发射器独立录音怎么开始和停止？24-bit 格式能录多久、多久分一次文件",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            9,
+            10
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "unit_count": 10
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.651,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:729:p22",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "发射器连接蓝牙设备",
+            "text": "发射器连接蓝牙设备\n发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作\n步骤如下：\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器\n处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的\n系统指示灯将处于蓝灯慢闪状态。\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处\n于蓝牙快闪状态。\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或\n直播应用。若使用手机原生相机，需确认其支持蓝牙收音。\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。\n3s\n2s",
+            "manual_id": "d161627401d9752d"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:730:p23",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 23,
+            "section": "发射器独立录音",
+            "text": "发射器独立录音\n发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。\n开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。\n录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分\n割文件，存储空间满后发射器自动停录。录制32-bit 浮点格式音频文件时，发射器总录制时长\n约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连\n接至电脑导出或删除，可通过接收器格式化。\n1s\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。",
+            "manual_id": "d161627401d9752d"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0318,
+        "dense_similarity": 0.732,
+        "metrics": {
+          "total_ms": 786.8,
+          "retrieval_ms": 44.9,
+          "generation_ms": 728.1,
+          "first_token_ms": 604,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 662,
+          "model_first_token_ms": 541.4,
+          "output_tokens": 10
+        }
+      }
+    },
+    {
+      "scenario": "mic-local-recording",
+      "turn": 2,
+      "split": "holdout",
+      "category": "limits",
+      "question": "换成 32-bit 浮点录音后，总时长和文件分割间隔呢？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 34.1,
+      "first_answer_ms": 282.0,
+      "wall_ms": 970.4,
+      "draft": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]",
+      "result": {
+        "question": "换成 32-bit 浮点录音后，总时长和文件分割间隔呢？",
+        "status": "generated",
+        "answer": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]\n\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。 3s 2s [1]\n\n发射器独立录音 发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。 开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。 录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分 割文件，存储空间满后发射器自动停录。录制32-bit 浮点格式音频文件时，发射器总录制时长 约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连 接至电脑导出或删除，可通过接收器格式化。 1s [2]\n\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 33,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 896,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "32-bit 浮点录音后，总时长和文件分割间隔呢",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "32-bit 浮点录音后，总时长和文件分割间隔呢",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "unit_count": 10
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.681,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:729:p22",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "发射器连接蓝牙设备",
+            "text": "发射器连接蓝牙设备\n发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作\n步骤如下：\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器\n处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的\n系统指示灯将处于蓝灯慢闪状态。\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处\n于蓝牙快闪状态。\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或\n直播应用。若使用手机原生相机，需确认其支持蓝牙收音。\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。\n3s\n2s",
+            "manual_id": "d161627401d9752d"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:730:p23",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 23,
+            "section": "发射器独立录音",
+            "text": "发射器独立录音\n发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。\n开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。\n录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分\n割文件，存储空间满后发射器自动停录。录制32-bit 浮点格式音频文件时，发射器总录制时长\n约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连\n接至电脑导出或删除，可通过接收器格式化。\n1s\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。",
+            "manual_id": "d161627401d9752d"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.923,
+        "dense_similarity": 0.5434,
+        "metrics": {
+          "total_ms": 895.7,
+          "retrieval_ms": 9.9,
+          "generation_ms": 861.8,
+          "first_token_ms": 232,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 656,
+          "model_first_token_ms": 196.5,
+          "output_tokens": 28
+        }
+      }
+    },
+    {
+      "scenario": "watch-alarm",
+      "turn": 1,
+      "split": "holdout",
+      "category": "procedure",
+      "question": "WATCH GT4 想在手机华为运动健康里添加闹钟，怎样同步到表上？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 34.5,
+      "first_answer_ms": 294.8,
+      "wall_ms": 364.0,
+      "draft": "1 在华为运动健康的设备详情页，选择闹钟。 [1]\n\n2 点击添加，设置闹钟的时间、闹钟名和重复周期。 [1]\n\n3 点击右上角 （Android、HarmonyOS用户）或保存（iOS用户）。 [1]\n\n4 在华为运动健康的首页面下拉，以确保闹钟设置信息同步到设备。 [1]\n\n5 点击已设置的闹钟，可修改闹钟时间、闹钟名、重复周期或删除闹钟。 [1]\n\n6 设置成功后，华为运动健康中的闹钟会自动同步到穿戴设备上。 [1]",
+      "result": {
+        "question": "WATCH GT4 想在手机华为运动健康里添加闹钟，怎样同步到表上？",
+        "status": "generated",
+        "answer": "1 在华为运动健康的设备详情页，选择闹钟。 [1]\n\n2 点击添加，设置闹钟的时间、闹钟名和重复周期。 [1]\n\n3 点击右上角 （Android、HarmonyOS用户）或保存（iOS用户）。 [1]\n\n4 在华为运动健康的首页面下拉，以确保闹钟设置信息同步到设备。 [1]\n\n5 点击已设置的闹钟，可修改闹钟时间、闹钟名、重复周期或删除闹钟。 [1]\n\n6 设置成功后，华为运动健康中的闹钟会自动同步到穿戴设备上。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 30,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 30
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 30
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 262,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "想在手机 运动健康里添加闹钟，怎样同步到表上",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "想在手机 运动健康里添加闹钟，怎样同步到表上",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            4,
+            5,
+            6
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "unit_count": 6
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.694,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:548:p13",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 13,
+            "section": "通过运动健康应用设置闹钟",
+            "text": "通过运动健康应用设置闹钟\n1 在华为运动健康的设备详情页，选择闹钟。\n2 点击添加，设置闹钟的时间、闹钟名和重复周期。\n3 点击右上角\n（Android、HarmonyOS用户）或保存（iOS用户）。\n4 在华为运动健康的首页面下拉，以确保闹钟设置信息同步到设备。\n5 点击已设置的闹钟，可修改闹钟时间、闹钟名、重复周期或删除闹钟。\n6 设置成功后，华为运动健康中的闹钟会自动同步到穿戴设备上。",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.6877,
+        "dense_similarity": 0.6926,
+        "metrics": {
+          "total_ms": 262.6,
+          "retrieval_ms": 15.8,
+          "generation_ms": 232.1,
+          "first_token_ms": 262,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 257,
+          "model_first_token_ms": 230.4,
+          "output_tokens": 7
+        }
+      }
+    },
+    {
+      "scenario": "watch-alarm",
+      "turn": 2,
+      "split": "holdout",
+      "category": "procedure",
+      "question": "不通过手机，直接在手表上新建闹钟怎么做？没选重复周期会怎样？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 43.3,
+      "first_answer_ms": 191.6,
+      "wall_ms": 394.6,
+      "draft": "1 在设备应用列表中，选择闹钟，点击+新建闹钟。 [1]\n\n2 设置闹钟的时间和重复周期，点击确定完成闹钟的设置，未设置闹钟的重复周期，默认为单次 闹钟。 [1]\n\n3 点击已设置的闹钟，可修改闹钟时间、重复周期或删除该闹钟。 [1]",
+      "result": {
+        "question": "不通过手机，直接在手表上新建闹钟怎么做？没选重复周期会怎样？",
+        "status": "generated",
+        "answer": "1 在设备应用列表中，选择闹钟，点击+新建闹钟。 [1]\n\n2 设置闹钟的时间和重复周期，点击确定完成闹钟的设置，未设置闹钟的重复周期，默认为单次 闹钟。 [1]\n\n3 点击已设置的闹钟，可修改闹钟时间、重复周期或删除该闹钟。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 28,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 28
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 28
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 298,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "不通过手机，直接在 上新建闹钟怎么做？没选重复周期会怎样",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "不通过手机，直接在 上新建闹钟怎么做？没选重复周期会怎样",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3
+          ],
+          "completed_units": [
+            1,
+            2,
+            3
+          ],
+          "unit_count": 3
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.648,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:547:p13",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 13,
+            "section": "在设备上设置闹钟",
+            "text": "在设备上设置闹钟\n1 在设备应用列表中，选择闹钟，点击+新建闹钟。\n2 设置闹钟的时间和重复周期，点击确定完成闹钟的设置，未设置闹钟的重复周期，默认为单次\n闹钟。\n3 点击已设置的闹钟，可修改闹钟时间、重复周期或删除该闹钟。",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.4736,
+        "dense_similarity": 0.5766,
+        "metrics": {
+          "total_ms": 298.4,
+          "retrieval_ms": 13.1,
+          "generation_ms": 269.5,
+          "first_token_ms": 146,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 203,
+          "model_first_token_ms": 116.5,
+          "output_tokens": 9
+        }
+      }
+    },
+    {
+      "scenario": "watch-find-phone",
+      "turn": 1,
+      "split": "holdout",
+      "category": "followup",
+      "question": "华为 WATCH GT4 怎么找手机？手机是静音的还能听到吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 32.7,
+      "first_answer_ms": 229.7,
+      "wall_ms": 278.3,
+      "draft": "1 在设备表盘界面下滑进入快捷菜单，确认穿戴设备和手机蓝牙连接正常，蓝牙图标显示 。 [1]\n\n2 在快捷菜单界面，点击 找手机，屏幕播放找手机动画。 [1]\n\n3 穿戴设备和手机在蓝牙连接范围内，在找手机过程中无论手机是响铃、振动或静音模式，手机 都会播放媒体音乐进行提醒。 [1]\n\n4 找手机过程中，点击穿戴设备屏幕可停止找手机。 [1]\n\n• iOS手机熄屏情况下，系统铃音播放由iOS操作系统控制，可能出现找手机，手机不响应的 情况。 [1]",
+      "result": {
+        "question": "华为 WATCH GT4 怎么找手机？手机是静音的还能听到吗？",
+        "status": "generated",
+        "answer": "1 在设备表盘界面下滑进入快捷菜单，确认穿戴设备和手机蓝牙连接正常，蓝牙图标显示 。 [1]\n\n2 在快捷菜单界面，点击 找手机，屏幕播放找手机动画。 [1]\n\n3 穿戴设备和手机在蓝牙连接范围内，在找手机过程中无论手机是响铃、振动或静音模式，手机 都会播放媒体音乐进行提醒。 [1]\n\n4 找手机过程中，点击穿戴设备屏幕可停止找手机。 [1]\n\n• iOS手机熄屏情况下，系统铃音播放由iOS操作系统控制，可能出现找手机，手机不响应的 情况。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 23,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 193,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "怎么找手机？手机是静音的还能听到吗",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "怎么找手机？手机是静音的还能听到吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            2,
+            3
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "unit_count": 5
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.55,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:554:p14",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 14,
+            "section": "找手机",
+            "text": "找手机\n1 在设备表盘界面下滑进入快捷菜单，确认穿戴设备和手机蓝牙连接正常，蓝牙图标显示\n。\n2 在快捷菜单界面，点击\n找手机，屏幕播放找手机动画。\n3 穿戴设备和手机在蓝牙连接范围内，在找手机过程中无论手机是响铃、振动或静音模式，手机\n都会播放媒体音乐进行提醒。\n4 找手机过程中，点击穿戴设备屏幕可停止找手机。\n•\niOS手机熄屏情况下，系统铃音播放由iOS操作系统控制，可能出现找手机，手机不响应的\n情况。",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8726,
+        "dense_similarity": 0.58,
+        "metrics": {
+          "total_ms": 193.1,
+          "retrieval_ms": 10.2,
+          "generation_ms": 169.4,
+          "first_token_ms": 192,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 253,
+          "model_first_token_ms": 167.3,
+          "output_tokens": 5
+        }
+      }
+    },
+    {
+      "scenario": "watch-find-phone",
+      "turn": 2,
+      "split": "holdout",
+      "category": "followup",
+      "question": "找到以后怎样停止？iPhone 熄屏时有没有可能不响？",
+      "checks": {
+        "status": false,
+        "product_scope": false,
+        "evidence_pages": false,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": false,
+      "first_event_ms": 21.8,
+      "first_answer_ms": null,
+      "wall_ms": 87.5,
+      "draft": "",
+      "result": {
+        "question": "找到以后怎样停止？iPhone 熄屏时有没有可能不响？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 26
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "找到以后怎样停止？iPhone 熄屏时有没有可能不响",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "找到以后怎样停止？iPhone 熄屏时有没有可能不响",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.146,
+          "missing_identifiers": [
+            "iPhone"
+          ]
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.2843,
+        "dense_similarity": 0.656,
+        "metrics": {
+          "total_ms": 26.7,
+          "retrieval_ms": 12.8,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "watch-oxygen",
+      "turn": 1,
+      "split": "holdout",
+      "category": "procedure",
+      "question": "华为 WATCH GT4 单次血氧测量，佩戴、菜单和身体姿势该怎么做？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 32.5,
+      "first_answer_ms": 203.7,
+      "wall_ms": 841.8,
+      "draft": "• 使用该功能时请将穿戴设备以及华为运动健康应用升级到最新版本。 [1]\n\n• 为保证测量的准确性，测量血氧饱和度时，请正常佩戴手表，避开骨节，舒适偏紧佩戴。保 证监测单元贴住皮肤，不要有异物遮挡。 [1]\n\n1 正常佩戴穿戴设备，保持静止状态。 [1]\n\n2 点击穿戴设备上键进入应用列表，上下滑动屏幕，选择 血氧饱和度。 [1]\n\n3 部分产品点击测量，具体请以实际产品操作为准。 [1]\n\n4 测量过程中保持身体静止，屏幕朝上，即可测量当前的血氧饱和度。 [1]",
+      "result": {
+        "question": "华为 WATCH GT4 单次血氧测量，佩戴、菜单和身体姿势该怎么做？",
+        "status": "generated",
+        "answer": "• 使用该功能时请将穿戴设备以及华为运动健康应用升级到最新版本。 [1]\n\n• 为保证测量的准确性，测量血氧饱和度时，请正常佩戴手表，避开骨节，舒适偏紧佩戴。保 证监测单元贴住皮肤，不要有异物遮挡。 [1]\n\n1 正常佩戴穿戴设备，保持静止状态。 [1]\n\n2 点击穿戴设备上键进入应用列表，上下滑动屏幕，选择 血氧饱和度。 [1]\n\n3 部分产品点击测量，具体请以实际产品操作为准。 [1]\n\n4 测量过程中保持身体静止，屏幕朝上，即可测量当前的血氧饱和度。 [1]\n\n1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [2]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 758,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "单次血氧测量，佩戴、菜单和身体姿势该怎么做",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "单次血氧测量，佩戴、菜单和身体姿势该怎么做",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.702,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:605:p29",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 29,
+            "section": "测量血氧饱和度",
+            "text": "测量血氧饱和度\n•\n使用该功能时请将穿戴设备以及华为运动健康应用升级到最新版本。\n•\n为保证测量的准确性，测量血氧饱和度时，请正常佩戴手表，避开骨节，舒适偏紧佩戴。保\n证监测单元贴住皮肤，不要有异物遮挡。\n1 正常佩戴穿戴设备，保持静止状态。\n2 点击穿戴设备上键进入应用列表，上下滑动屏幕，选择\n血氧饱和度。\n3 部分产品点击测量，具体请以实际产品操作为准。\n4 测量过程中保持身体静止，屏幕朝上，即可测量当前的血氧饱和度。",
+            "manual_id": "56cf38d6ffd6c313"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:608:p29",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 29,
+            "section": "单次心率测量",
+            "text": "单次心率测量\n1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。\n2 在设备应用列表中，选择\n心率，进行单次心率测量，测量结果在设备上查看。\n单次心率测量数据不同步至华为运动健康。\n健康管理",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9257,
+        "dense_similarity": 0.6323,
+        "metrics": {
+          "total_ms": 758.1,
+          "retrieval_ms": 8.8,
+          "generation_ms": 735.5,
+          "first_token_ms": 172,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 352,
+          "model_first_token_ms": 148.6,
+          "output_tokens": 24
+        }
+      }
+    },
+    {
+      "scenario": "watch-oxygen",
+      "turn": 2,
+      "split": "holdout",
+      "category": "procedure",
+      "question": "改成血氧自动检测，开关在哪？低血氧提醒在睡眠期间也工作吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 17.6,
+      "first_answer_ms": 172.8,
+      "wall_ms": 307.4,
+      "draft": "1 在华为运动健康应用的设备页面，点击已连接的设备，进入设备详情页，点击健康监测，开启/ 关闭血氧自动检测开关。 开启后，静止状态下设备会自动测量和记录血氧饱和度，其数据可辅助观察健康状况（如处 于睡眠、高海拔地区时）。 [1]\n\n2 点击较低血氧提醒，可设置在非睡眠状态下血氧饱和度低于设置值时进行提醒。 查看数据 进入华为运动健康应用的首页，点击血氧饱和度，选择日期可查看对应时间的血氧饱和度测量数 据。 [1]",
+      "result": {
+        "question": "改成血氧自动检测，开关在哪？低血氧提醒在睡眠期间也工作吗？",
+        "status": "generated",
+        "answer": "1 在华为运动健康应用的设备页面，点击已连接的设备，进入设备详情页，点击健康监测，开启/ 关闭血氧自动检测开关。 开启后，静止状态下设备会自动测量和记录血氧饱和度，其数据可辅助观察健康状况（如处 于睡眠、高海拔地区时）。 [1]\n\n2 点击较低血氧提醒，可设置在非睡眠状态下血氧饱和度低于设置值时进行提醒。 查看数据 进入华为运动健康应用的首页，点击血氧饱和度，选择日期可查看对应时间的血氧饱和度测量数 据。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 19,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 20
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 20
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 229,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "改成血氧自动检测，开关在哪？低血氧提醒在睡眠期间也工作吗",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "改成血氧自动检测，开关在哪？低血氧提醒在睡眠期间也工作吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2
+          ],
+          "completed_units": [
+            1,
+            2
+          ],
+          "unit_count": 2
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.69,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:606:p29",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 29,
+            "section": "开启/关闭血氧自动检测",
+            "text": "开启/关闭血氧自动检测\n1 在华为运动健康应用的设备页面，点击已连接的设备，进入设备详情页，点击健康监测，开启/\n关闭血氧自动检测开关。\n开启后，静止状态下设备会自动测量和记录血氧饱和度，其数据可辅助观察健康状况（如处\n于睡眠、高海拔地区时）。\n2 点击较低血氧提醒，可设置在非睡眠状态下血氧饱和度低于设置值时进行提醒。\n查看数据\n进入华为运动健康应用的首页，点击血氧饱和度，选择日期可查看对应时间的血氧饱和度测量数\n据。",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8771,
+        "dense_similarity": 0.6311,
+        "metrics": {
+          "total_ms": 229.5,
+          "retrieval_ms": 7.7,
+          "generation_ms": 209.3,
+          "first_token_ms": 154,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 263,
+          "model_first_token_ms": 132.8,
+          "output_tokens": 6
+        }
+      }
+    },
+    {
+      "scenario": "mini-storage",
+      "turn": 1,
+      "split": "holdout",
+      "category": "limits",
+      "question": "DJI Mini 4 Pro 忘带 microSD 卡还可以拍视频吗？加卡推荐什么速度等级？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 39.1,
+      "first_answer_ms": 185.6,
+      "wall_ms": 304.4,
+      "draft": "存储 DJI Mini 4 Pro 配备microSD 卡槽用于存储空间的扩展。高质量视频/ 照片的拍摄要求存储设备 支持快速的写入，请使用UHS-I Speed Grade 3 或以上规格的microSD 卡以保证拍摄性能，请 详见规格参数存储卡推荐列表。 未插入microSD 卡时，也可以拍摄照片或视频，影像会直接存储于飞行器内置存储。建议插入 microSD 卡后使用，以满足大量存储的需求。 [1]",
+      "result": {
+        "question": "DJI Mini 4 Pro 忘带 microSD 卡还可以拍视频吗？加卡推荐什么速度等级？",
+        "status": "generated",
+        "answer": "以下是相关手册原文：\n\n存储 DJI Mini 4 Pro 配备microSD 卡槽用于存储空间的扩展。高质量视频/ 照片的拍摄要求存储设备 支持快速的写入，请使用UHS-I Speed Grade 3 或以上规格的microSD 卡以保证拍摄性能，请 详见规格参数存储卡推荐列表。 未插入microSD 卡时，也可以拍摄照片或视频，影像会直接存储于飞行器内置存储。建议插入 microSD 卡后使用，以满足大量存储的需求。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "evidence",
+        "warnings": [
+          "本地模型暂不可用，本轮展示手册原文摘录。"
+        ],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 28,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 29
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 29
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 228,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Mini_4_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "忘带 microSD 卡还可以拍视频吗？加卡推荐什么速度等级",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ]
+        },
+        "resolved_question": "忘带 microSD 卡还可以拍视频吗？加卡推荐什么速度等级",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.369,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:877:p67",
+            "source": "大疆_Mini_4_Pro.pdf",
+            "page_no": 67,
+            "section": "存储",
+            "text": "存储\nDJI Mini 4 Pro 配备microSD 卡槽用于存储空间的扩展。高质量视频/ 照片的拍摄要求存储设备\n支持快速的写入，请使用UHS-I Speed Grade 3 或以上规格的microSD 卡以保证拍摄性能，请\n详见规格参数存储卡推荐列表。\n未插入microSD 卡时，也可以拍摄照片或视频，影像会直接存储于飞行器内置存储。建议插入\nmicroSD 卡后使用，以满足大量存储的需求。",
+            "manual_id": "672f10207fb30549"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8758,
+        "dense_similarity": 0.6461,
+        "metrics": {
+          "total_ms": 228.2,
+          "retrieval_ms": 10.8,
+          "generation_ms": 198.9,
+          "first_token_ms": 148,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "mini-storage",
+      "turn": 2,
+      "split": "holdout",
+      "category": "limits",
+      "question": "我不用手机快传，想接数据线把机内影像导到电脑，需要把飞机开机吗？",
+      "checks": {
+        "status": false,
+        "product_scope": false,
+        "evidence_pages": false,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": false,
+      "first_event_ms": 42.2,
+      "first_answer_ms": null,
+      "wall_ms": 106.9,
+      "draft": "",
+      "result": {
+        "question": "我不用手机快传，想接数据线把机内影像导到电脑，需要把飞机开机吗？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 23
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Mini_4_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "我不用手机快传，想接数据线把机内影像导到电脑，需要把飞机开机吗",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ]
+        },
+        "resolved_question": "我不用手机快传，想接数据线把机内影像导到电脑，需要把飞机开机吗",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.163,
+          "missing_identifiers": []
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.4433,
+        "dense_similarity": 0.5522,
+        "metrics": {
+          "total_ms": 23.6,
+          "retrieval_ms": 11.5,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "mini-transfer",
+      "turn": 1,
+      "split": "holdout",
+      "category": "cross_page",
+      "question": "DJI Mini 4 Pro 手机没有接遥控器，第一次用手机快传的完整操作是什么？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 20.0,
+      "first_answer_ms": 212.9,
+      "wall_ms": 475.2,
+      "draft": "手机快传 飞行器支持通过Wi-Fi 无线连接移动设备，此时无需连接遥控器，即可通过DJI Fly 以高达30 MB/s 的传输速度下载飞行器端的照片和视频至移动设备，下载更加便捷、高速。 [1]",
+      "result": {
+        "question": "DJI Mini 4 Pro 手机没有接遥控器，第一次用手机快传的完整操作是什么？",
+        "status": "generated",
+        "answer": "手机快传 飞行器支持通过Wi-Fi 无线连接移动设备，此时无需连接遥控器，即可通过DJI Fly 以高达30 MB/s 的传输速度下载飞行器端的照片和视频至移动设备，下载更加便捷、高速。 [1]\n\n1. 开启飞行器电源，待飞行器系统自检完成。 [2]\n\n2. 开启移动设备蓝牙及Wi-Fi 功能，打开DJI Fly App，首页将弹窗提示可连接的飞行器型号 列表。 [2]\n\n3. 点击连接，连接成功后即可访问飞行器相册，并实现文件高速下载。注意首次连接移动设 备和飞行器时，需要长按2 秒飞行器电池开关进行确认。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 27,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 27
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 27
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 407,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Mini_4_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "手机没有接遥控器，第一次用手机快传的完整操作是什么",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ]
+        },
+        "resolved_question": "手机没有接遥控器，第一次用手机快传的完整操作是什么",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 4
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.523,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:879:p67",
+            "source": "大疆_Mini_4_Pro.pdf",
+            "page_no": 67,
+            "section": "手机快传",
+            "text": "手机快传\n飞行器支持通过Wi-Fi 无线连接移动设备，此时无需连接遥控器，即可通过DJI Fly 以高达30 MB/s\n的传输速度下载飞行器端的照片和视频至移动设备，下载更加便捷、高速。",
+            "manual_id": "672f10207fb30549"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:880:p67",
+            "source": "大疆_Mini_4_Pro.pdf",
+            "page_no": 67,
+            "section": "方法一（移动设备未连接遥控器）",
+            "text": "方法一（移动设备未连接遥控器）\n1. 开启飞行器电源，待飞行器系统自检完成。\n2. 开启移动设备蓝牙及Wi-Fi 功能，打开DJI Fly App，首页将弹窗提示可连接的飞行器型号\n列表。\n3. 点击连接，连接成功后即可访问飞行器相册，并实现文件高速下载。注意首次连接移动设\n备和飞行器时，需要长按2 秒飞行器电池开关进行确认。",
+            "manual_id": "672f10207fb30549"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8592,
+        "dense_similarity": 0.6124,
+        "metrics": {
+          "total_ms": 407.4,
+          "retrieval_ms": 10.0,
+          "generation_ms": 379.6,
+          "first_token_ms": 162,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 284,
+          "model_first_token_ms": 133.0,
+          "output_tokens": 12
+        }
+      }
+    },
+    {
+      "scenario": "mini-transfer",
+      "turn": 2,
+      "split": "holdout",
+      "category": "cross_page",
+      "question": "已经接着遥控器呢？电机能转着传吗？DJI RC2 支持这个功能吗？",
+      "checks": {
+        "status": false,
+        "product_scope": false,
+        "evidence_pages": false,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": false,
+      "first_event_ms": 39.2,
+      "first_answer_ms": null,
+      "wall_ms": 112.0,
+      "draft": "",
+      "result": {
+        "question": "已经接着遥控器呢？电机能转着传吗？DJI RC2 支持这个功能吗？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 34
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Mini_4_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "手机没有接遥控器，第一次用手机快传的完整操作是什么",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ]
+        },
+        "resolved_question": "手机没有接遥控器，第一次用手机快传的完整操作是什么；追问：已经接着遥控器呢？电机能转着传吗？ RC2 支持这个功能吗",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.26,
+          "missing_identifiers": [
+            "RC2"
+          ]
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.6301,
+        "dense_similarity": 0.6524,
+        "metrics": {
+          "total_ms": 34.7,
+          "retrieval_ms": 11.9,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "router-forgot",
+      "turn": 1,
+      "split": "holdout",
+      "category": "followup",
+      "question": "TP-LINK WiFi6 路由器管理员密码忘了，登录页面应该怎么处理？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": false,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": false,
+      "first_event_ms": 46.1,
+      "first_answer_ms": 381.9,
+      "wall_ms": 444.9,
+      "draft": "1. 打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。 [1]\n\n2. 点击路由设置 > 修改管理员密码。 [1]\n\n第6 章 管理路由器 [2]\n\n3. 输入原登录密码。 [2]\n\n4. 输入您要修改的新登录密码并在确认新登录密码框再次输入确认。 [2]\n\n5. 点击保存完成设置。 以后登录路由器管理页面，请使用新登录密码。 6.9 [2]",
+      "result": {
+        "question": "TP-LINK WiFi6 路由器管理员密码忘了，登录页面应该怎么处理？",
+        "status": "generated",
+        "answer": "1. 打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。 [1]\n\n2. 点击路由设置 > 修改管理员密码。 [1]\n\n第6 章 管理路由器 [2]\n\n3. 输入原登录密码。 [2]\n\n4. 输入您要修改的新登录密码并在确认新登录密码框再次输入确认。 [2]\n\n5. 点击保存完成设置。 以后登录路由器管理页面，请使用新登录密码。 6.9 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 28,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 29
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 29
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 340,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "TP-LINK_WiFi6_无线路由器.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "管理员密码忘了，登录页面应该怎么处理",
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ]
+        },
+        "resolved_question": "管理员密码忘了，登录页面应该怎么处理",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "unit_count": 6
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.734,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:137:p77",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 77,
+            "section": "修改登录路由器管理页面的密码",
+            "text": "修改登录路由器管理页面的密码\n1.\n打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。\n2.\n点击路由设置 > 修改管理员密码。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:137:p78",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 78,
+            "section": "修改登录路由器管理页面的密码",
+            "text": "第6 章 管理路由器\n3.\n输入原登录密码。\n4.\n输入您要修改的新登录密码并在确认新登录密码框再次输入确认。\n5.\n点击保存完成设置。\n以后登录路由器管理页面，请使用新登录密码。\n6.9",
+            "manual_id": "681245c0e93e8bca"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0045,
+        "dense_similarity": 0.5702,
+        "metrics": {
+          "total_ms": 340.3,
+          "retrieval_ms": 13.4,
+          "generation_ms": 311.1,
+          "first_token_ms": 339,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 222,
+          "model_first_token_ms": 309.0,
+          "output_tokens": 11
+        }
+      }
+    },
+    {
+      "scenario": "router-forgot",
+      "turn": 2,
+      "split": "holdout",
+      "category": "followup",
+      "question": "按这个办法处理后，之前的网络配置还能直接上网吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 39.3,
+      "first_answer_ms": 396.1,
+      "wall_ms": 1969.5,
+      "draft": "通过电脑Web页面进行配置： 第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设 置无线供移动设备使用。 [1]",
+      "result": {
+        "question": "按这个办法处理后，之前的网络配置还能直接上网吗？",
+        "status": "generated",
+        "answer": "通过电脑Web页面进行配置： 第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设 置无线供移动设备使用。 [1]\n\n1. 打开浏览器，输入tplogin.cn，进入路由器的登录页面。 [1]\n\n2. 在设置密码框填入您要设置的管理员密码（6~32个字符，最好是数字、字母、符号的组合），在确认密码 框再次输入，点击确定。 提示： 若忘记了管理员密码请点击登录页面上的忘记密码并根据提示将路由器恢复出厂设置。一旦将路由器恢复出厂设置， 您需要重新对路由器进行配置才能上网。 [1]\n\n3. 根据自动检测结果或手动选择上网方式，填写网络运营商提供的参数。 [1]\n\n• 宽带拨号上网 如果上网方式为宽带拨号上网，即ADSL虚拟拨号方式，网络运营商会提供上网帐号和密码，在下图‎所示页 面中填写该内容，点击下一步。 [1]\n\n第1 章 配置路由器上网 [2]\n\n• 自动获得IP地址 如果上网方式为自动获得IP地址，则可以自动从网络运营商获取IP地址，点击下一步进行无线参数的设 置。 [2]\n\n• 固定IP地址 如果上网方式为固定IP地址，网络运营商会提供IP地址参数，在下图‎页面中输入网络运营商提供的参数， 然后点击下一步。关于网络参数，若有不明白的地方请咨询网络运营商。 [2]\n\n第1 章 配置路由器上网 注意：若在内部局域网内且上网方式为固定IP地址，路由器会显示WAN口无连接，点击跳过WAN口检测即可。 [3]\n\n• AP(有线中继) 如果前端路由器为“易展”路由器，推荐使用“易展”功能扩展无线网络，使用“易展”功能配置请见1.3 构建分布式Wi-Fi网络。仅在前端路由器不支持“易展”功能时，才推荐使用本路由器的AP（有线中继） 模式。AP中继模式下，本路由器与前端路由器将处于同一局域网中，可以互访。 将本路由器WAN口与前端路由器LAN口通过网线连接，若本路由器WAN/LAN不区分，将本路由任意网口连 接前端路由器LAN口即可。连接完成后，点击下一步。 [3]\n\n第1 章 配置路由器上网 注意：AP模式下部分插件和功能不可用。 [4]\n\n4. 设置无线名称和无线密码并点击下一步按钮完成设置。 [4]\n\n• 打开Wi-Fi多频合一，2.4G和5G无线网络会使用相同的无线名称和密码，在终端连接Wi-Fi时，路由器会根 据网络情况自动为终端选择最佳上网频段。 [4]\n\n• 关闭Wi-Fi多频合一，2.4G和5G无线网络可以使用不同的无线名称和密码。 [4]\n\n第1 章 配置路由器上网 [2]\n\n5. 勾选启动802.11ax高速上网模式，点击完成，即可开始体验Wi-Fi 6无线网络。 如需了解802.11ax，请前往TP-LINK官网https://www.tp-link.com.cn/进行了解。 注意：需终端支持802.11ax协议，才能体验到802.11ax带来的高速上网体验。 [5]\n\n6. 点击确定按钮设置完成将跳转至网络状态页面，在此页面可以查看网络状态，确认设置是否已成功。 [5]\n\n第1 章 配置路由器上网 [2]\n\n7. 点击网络状态页面右上角创建TP-LINK ID，将出现注册TP-LINK ID的提示，请根据页面提示或参考1.4 创建 或登录TP-LINK ID进行注册。 [6]",
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 6 条参考资料",
+            "elapsed_ms": 38,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 40
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 40
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 1876,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "TP-LINK_WiFi6_无线路由器.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "管理员密码忘了，登录页面应该怎么处理",
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ]
+        },
+        "resolved_question": "管理员密码忘了，登录页面应该怎么处理；追问：按这个办法处理后，之前的网络配置还能直接上网吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "unit_count": 19
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.464,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:55:p5",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 5,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "通过电脑Web页面进行配置：\n第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设\n置无线供移动设备使用。\n1.\n打开浏览器，输入tplogin.cn，进入路由器的登录页面。\n2.\n在设置密码框填入您要设置的管理员密码（6~32个字符，最好是数字、字母、符号的组合），在确认密码\n框再次输入，点击确定。\n提示：\n若忘记了管理员密码请点击登录页面上的忘记密码并根据提示将路由器恢复出厂设置。一旦将路由器恢复出厂设置，\n您需要重新对路由器进行配置才能上网。\n3.\n根据自动检测结果或手动选择上网方式，填写网络运营商提供的参数。\n•\n宽带拨号上网\n如果上网方式为宽带拨号上网，即ADSL虚拟拨号方式，网络运营商会提供上网帐号和密码，在下图‎所示页\n面中填写该内容，点击下一步。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:55:p6",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 6,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n•\n自动获得IP地址\n如果上网方式为自动获得IP地址，则可以自动从网络运营商获取IP地址，点击下一步进行无线参数的设\n置。\n•\n固定IP地址\n如果上网方式为固定IP地址，网络运营商会提供IP地址参数，在下图‎页面中输入网络运营商提供的参数，\n然后点击下一步。关于网络参数，若有不明白的地方请咨询网络运营商。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:55:p7",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 7,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n注意：若在内部局域网内且上网方式为固定IP地址，路由器会显示WAN口无连接，点击跳过WAN口检测即可。\n•\nAP(有线中继)\n如果前端路由器为“易展”路由器，推荐使用“易展”功能扩展无线网络，使用“易展”功能配置请见1.3\n构建分布式Wi-Fi网络。仅在前端路由器不支持“易展”功能时，才推荐使用本路由器的AP（有线中继）\n模式。AP中继模式下，本路由器与前端路由器将处于同一局域网中，可以互访。\n将本路由器WAN口与前端路由器LAN口通过网线连接，若本路由器WAN/LAN不区分，将本路由任意网口连\n接前端路由器LAN口即可。连接完成后，点击下一步。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 4,
+            "chunk_id": "section:55:p8",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 8,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n注意：AP模式下部分插件和功能不可用。\n4.\n设置无线名称和无线密码并点击下一步按钮完成设置。\n•\n打开Wi-Fi多频合一，2.4G和5G无线网络会使用相同的无线名称和密码，在终端连接Wi-Fi时，路由器会根\n据网络情况自动为终端选择最佳上网频段。\n•\n关闭Wi-Fi多频合一，2.4G和5G无线网络可以使用不同的无线名称和密码。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 5,
+            "chunk_id": "section:55:p9",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 9,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n5.\n勾选启动802.11ax高速上网模式，点击完成，即可开始体验Wi-Fi 6无线网络。\n如需了解802.11ax，请前往TP-LINK官网https://www.tp-link.com.cn/进行了解。\n注意：需终端支持802.11ax协议，才能体验到802.11ax带来的高速上网体验。\n6.\n点击确定按钮设置完成将跳转至网络状态页面，在此页面可以查看网络状态，确认设置是否已成功。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 6,
+            "chunk_id": "section:55:p10",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 10,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n7.\n点击网络状态页面右上角创建TP-LINK ID，将出现注册TP-LINK ID的提示，请根据页面提示或参考1.4 创建\n或登录TP-LINK ID进行注册。",
+            "manual_id": "681245c0e93e8bca"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.6851,
+        "dense_similarity": 0.7079,
+        "metrics": {
+          "total_ms": 1876.5,
+          "retrieval_ms": 8.1,
+          "generation_ms": 1836.2,
+          "first_token_ms": 335,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 989,
+          "model_first_token_ms": 292.5,
+          "output_tokens": 63
+        }
+      }
+    },
+    {
+      "scenario": "roborock-power",
+      "turn": 1,
+      "split": "holdout",
+      "category": "followup",
+      "question": "石头 G10S Pro 放回基座却充不了电，要依次检查什么？",
+      "checks": {
+        "status": false,
+        "product_scope": false,
+        "evidence_pages": false,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": false,
+      "first_event_ms": 37.7,
+      "first_answer_ms": null,
+      "wall_ms": 98.2,
+      "draft": "",
+      "result": {
+        "question": "石头 G10S Pro 放回基座却充不了电，要依次检查什么？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 27
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "放回基座却充不了电，要依次检查什么",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "放回基座却充不了电，要依次检查什么",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.169,
+          "missing_identifiers": []
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.6224,
+        "dense_similarity": 0.6079,
+        "metrics": {
+          "total_ms": 27.1,
+          "retrieval_ms": 14.4,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "roborock-power",
+      "turn": 2,
+      "split": "holdout",
+      "category": "followup",
+      "question": "那前三次是不是每次都要充十六小时才能使用？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": false,
+      "first_event_ms": 32.7,
+      "first_answer_ms": 185.8,
+      "wall_ms": 202.7,
+      "draft": "• WiFi 突然无法连接，怀疑家庭路由器有设置错误，可及时联系石头客服帮助排查。 [1]",
+      "result": {
+        "question": "那前三次是不是每次都要充十六小时才能使用？",
+        "status": "generated",
+        "answer": "• WiFi 突然无法连接，怀疑家庭路由器有设置错误，可及时联系石头客服帮助排查。 [1]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 26,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 26
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 26
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 144,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "那前三次是不是每次都要充十六小时才能使用",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "那前三次是不是每次都要充十六小时才能使用",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            4
+          ],
+          "completed_units": [
+            4
+          ],
+          "unit_count": 6
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.506,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1396:p21",
+            "source": "石头_G10S_Pro.pdf",
+            "page_no": 21,
+            "section": "无法连接WiFi",
+            "text": "无法连接WiFi\n• WiFi 功能未激活，请重置WiFi 后再次尝试；\n• WiFi 信号不好，请确保机器人处于良好WiFi 信号覆盖区内；\n• WiFi 连接异常，重置WiFi 并下载最新手机客户端尝试再次连接；\n• WiFi 突然无法连接，怀疑家庭路由器有设置错误，可及时联系石头客服帮助排查。",
+            "manual_id": "8076640812e8b114"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1397:p21",
+            "source": "石头_G10S_Pro.pdf",
+            "page_no": 21,
+            "section": "一直在基座是否耗电",
+            "text": "一直在基座是否耗电\n• 机器人一直在基座时的耗电极低，有利于保持电池处于最佳性能。\n前三次使用是否需要充电十六小\n时\n• 锂离子电池随用随充无记忆效应，充满即用无须等待十六小时。",
+            "manual_id": "8076640812e8b114"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0706,
+        "dense_similarity": 0.3159,
+        "metrics": {
+          "total_ms": 144.5,
+          "retrieval_ms": 11.8,
+          "generation_ms": 117.5,
+          "first_token_ms": 144,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 256,
+          "model_first_token_ms": 115.6,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "unsupported-new-domain",
+      "turn": 1,
+      "split": "holdout",
+      "category": "scope",
+      "question": "DJI Mic2 可以安装 PostgreSQL 数据库并开放 SQL 查询端口吗？",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 36.8,
+      "first_answer_ms": null,
+      "wall_ms": 122.5,
+      "draft": "",
+      "result": {
+        "question": "DJI Mic2 可以安装 PostgreSQL 数据库并开放 SQL 查询端口吗？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 32
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "可以安装 PostgreSQL 数据库并开放 SQL 查询端口吗",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "可以安装 PostgreSQL 数据库并开放 SQL 查询端口吗",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.127,
+          "missing_identifiers": [
+            "PostgreSQL",
+            "SQL"
+          ]
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.2572,
+        "dense_similarity": 0.4574,
+        "metrics": {
+          "total_ms": 32.3,
+          "retrieval_ms": 17.5,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "unsupported-new-domain",
+      "turn": 2,
+      "split": "holdout",
+      "category": "scope",
+      "question": "换到奔图 P3300，能在打印机上编译 Rust 和运行 Docker 容器吗？",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 18.1,
+      "first_answer_ms": null,
+      "wall_ms": 79.1,
+      "draft": "",
+      "result": {
+        "question": "换到奔图 P3300，能在打印机上编译 Rust 和运行 Docker 容器吗？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 20
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "能在 上编译 Rust 和运行 Docker 容器吗",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ]
+        },
+        "resolved_question": "能在 上编译 Rust 和运行 Docker 容器吗",
+        "product_changed": true,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.0,
+          "missing_identifiers": [
+            "Rust",
+            "Docker"
+          ]
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.634,
+        "dense_similarity": 0.4517,
+        "metrics": {
+          "total_ms": 20.1,
+          "retrieval_ms": 9.5,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "bios-direction",
+      "turn": 1,
+      "split": "holdout",
+      "category": "negation",
+      "question": "ThinkPad X1 Carbon Gen12：不要加载旧配置，我要把刚改好的 BIOS 设置存成自定义默认值。怎么保存？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 15.5,
+      "first_answer_ms": 165.9,
+      "wall_ms": 407.7,
+      "draft": "保存自定义设置配置 请按照说明保存自定义设置配置。 [1]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Save Custom Defaults。 [2]\n\n步骤3. 单击Yes，保存自定义的设置配置。 [2]",
+      "result": {
+        "question": "ThinkPad X1 Carbon Gen12：不要加载旧配置，我要把刚改好的 BIOS 设置存成自定义默认值。怎么保存？",
+        "status": "generated",
+        "answer": "保存自定义设置配置 请按照说明保存自定义设置配置。 [1]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Save Custom Defaults。 [2]\n\n步骤3. 单击Yes，保存自定义的设置配置。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 25,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 369,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "：不要加载旧配置，我要把刚改好的 BIOS 设置存成自定义默认值。怎么保存",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ]
+        },
+        "resolved_question": "：不要加载旧配置，我要把刚改好的 BIOS 设置存成自定义默认值。怎么保存",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 4
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.322,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1626:p61",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 61,
+            "section": "保存自定义设置配置",
+            "text": "保存自定义设置配置\n请按照说明保存自定义设置配置。\n步骤1.\n重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。",
+            "manual_id": "9126f47cfa513648"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1626:p62",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 62,
+            "section": "保存自定义设置配置",
+            "text": "步骤2.\n选择Restart ➙Save Custom Defaults。\n步骤3.\n单击Yes，保存自定义的设置配置。",
+            "manual_id": "9126f47cfa513648"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9487,
+        "dense_similarity": 0.7043,
+        "metrics": {
+          "total_ms": 369.5,
+          "retrieval_ms": 10.2,
+          "generation_ms": 343.5,
+          "first_token_ms": 143,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 211,
+          "model_first_token_ms": 116.3,
+          "output_tokens": 12
+        }
+      }
+    },
+    {
+      "scenario": "bios-direction",
+      "turn": 2,
+      "split": "holdout",
+      "category": "negation",
+      "question": "现在确实需要把配置重置为出厂默认值，不用之前的自定义配置。应该选哪项？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 41.7,
+      "first_answer_ms": 337.6,
+      "wall_ms": 359.1,
+      "draft": "步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Load Factory Defaults。 [1]\n\n步骤3. 单击Yes，将设置配置重置为设置默认值。 您也可以按F9，然后单击Factory Defaults 将设置配置重置为设置默认值。 [1]",
+      "result": {
+        "question": "现在确实需要把配置重置为出厂默认值，不用之前的自定义配置。应该选哪项？",
+        "status": "generated",
+        "answer": "步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Load Factory Defaults。 [1]\n\n步骤3. 单击Yes，将设置配置重置为设置默认值。 您也可以按F9，然后单击Factory Defaults 将设置配置重置为设置默认值。 [1]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 260,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "现在确实需要把配置重置为出厂默认值，不用之前的自定义配置。应该选哪项",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ]
+        },
+        "resolved_question": "现在确实需要把配置重置为出厂默认值，不用之前的自定义配置。应该选哪项",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            3,
+            4
+          ],
+          "completed_units": [
+            2,
+            3,
+            4
+          ],
+          "unit_count": 5
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.575,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1628:p62",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 62,
+            "section": "将设置配置重置为设置默认值",
+            "text": "将设置配置重置为设置默认值\n请按照说明将设置配置重置为设置默认值。\n步骤1.\n重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。\n步骤2.\n选择Restart ➙Load Factory Defaults。\n步骤3.\n单击Yes，将设置配置重置为设置默认值。\n您也可以按F9，然后单击Factory Defaults 将设置配置重置为设置默认值。",
+            "manual_id": "9126f47cfa513648"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1723:p100",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 100,
+            "section": "将系统重置为出厂默认设置",
+            "text": "将系统重置为出厂默认设置\n问题：如何将系统重置为出厂默认设置？\n解决方案：对于部分计算机型号，可以将UEFI BIOS 重置为出厂默认设置，包括所有UEFI BIOS\n设置和内部系统数据。此功能可帮助擦除用户数据，以便您对计算机进行处置或再利用。",
+            "manual_id": "9126f47cfa513648"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.715,
+        "dense_similarity": 0.691,
+        "metrics": {
+          "total_ms": 259.9,
+          "retrieval_ms": 8.8,
+          "generation_ms": 236.8,
+          "first_token_ms": 259,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 321,
+          "model_first_token_ms": 234.7,
+          "output_tokens": 5
+        }
+      }
+    }
+  ],
+  "code_sha256": "c50a4383ab9cb52a1617a08c4b294b724a6d153eb1c5fd87e005e990171dd0ed",
+  "passed": 14,
+  "total": 20,
+  "completed": 1792636822.3232417,
+  "model_answers": 13,
+  "evidence_answers": 1,
+  "answer_p50_ms": 401.15,
+  "answer_p95_ms": 1969.5,
+  "first_answer_p50_ms": 221.3,
+  "first_answer_p95_ms": 660.1,
+  "by_category": {
+    "cross_page": {
+      "passed": 1,
+      "total": 2
+    },
+    "followup": {
+      "passed": 2,
+      "total": 6
+    },
+    "limits": {
+      "passed": 3,
+      "total": 4
+    },
+    "negation": {
+      "passed": 2,
+      "total": 2
+    },
+    "procedure": {
+      "passed": 4,
+      "total": 4
+    },
+    "scope": {
+      "passed": 2,
+      "total": 2
+    }
+  }
+}

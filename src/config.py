@@ -98,9 +98,11 @@ class Config:
 def load_config() -> Config:
     """返回集中配置对象。所有可调参数都集中在本文件，便于报告说明与统一管理。"""
     cfg = Config()
-    current = REPO_ROOT / "index" / "folio-v3"
-    if (current / "manifest.json").exists():
-        cfg.index_dir = current
+    for version in ("folio-v5", "folio-v3"):
+        current = REPO_ROOT / "index" / version
+        if (current / "manifest.json").exists():
+            cfg.index_dir = current
+            break
     if os.getenv("FOLIO_INDEX_DIR"):
         cfg.index_dir = Path(os.environ["FOLIO_INDEX_DIR"]).resolve()
     cfg.llm_backend = os.getenv("FOLIO_LLM_BACKEND", cfg.llm_backend)

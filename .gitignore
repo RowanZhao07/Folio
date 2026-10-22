@@ -28,3 +28,5 @@ AI-Agents-in-Depth-zh-CN(1).pdf
 !.env.example
 *.log
 .pytest_cache/
+models/
+*.safetensors

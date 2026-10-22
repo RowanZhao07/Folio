@@ -29,6 +29,8 @@ def check_turn(turn,result):
         checks['product_scope']=bool(sources) and all(s['source'] in turn['sources'] for s in sources)
     if turn.get('pages'):
         checks['evidence_pages']=all(p in {s['page_no'] for s in sources} for p in turn['pages'])
+    if turn.get('page_groups'):
+        checks['evidence_pages']=all(set(group)&{s['page_no'] for s in sources} for group in turn['page_groups'])
     checks['required_facts']=groups_present(answer,turn.get('facts',[]))
     checks['no_contradictions']=all(norm(t) not in norm(answer) for t in turn.get('forbidden',[]))
     checks['step_order']=all(0<=norm(answer).find(norm(a))<norm(answer).find(norm(b)) for a,b in turn.get('ordered',[]))
@@ -44,12 +46,13 @@ def percentile(values,p):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--url',default='http://127.0.0.1:7860')
-    parser.add_argument('--split',choices=['dev','holdout','all'],default='all')
+    parser.add_argument('--split',choices=['dev','regression','holdout','all'],default='all')
+    parser.add_argument('--dataset',type=Path,default=ROOT/'tests/regression_cases.json')
     parser.add_argument('--mode',choices=['answer','evidence'],default='answer')
     parser.add_argument('--scenario',action='append')
     parser.add_argument('--output',type=Path,default=ROOT/'runtime/dialogue-evaluation.json')
     args=parser.parse_args()
-    dataset_path=ROOT/'tests/dialogue_cases.json';dataset=json.loads(dataset_path.read_text(encoding='utf8'))
+    dataset_path=args.dataset;dataset=json.loads(dataset_path.read_text(encoding='utf8'))
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     def request(path,method='GET',data=None):
         body=json.dumps(data,ensure_ascii=False).encode() if data is not None else None
@@ -59,7 +62,8 @@ def main():
     manuals={m['name']:m['id'] for m in json.load(request('/api/manuals'))}
     rows=[];started=time.time()
     report={'dataset_sha256':hashlib.sha256(dataset_path.read_bytes()).hexdigest(),'split':args.split,'mode':args.mode,
-            'started':started,'health':health,'origin':dataset['origin'],'cases':rows}
+            'started':started,'health':health,'origin':dataset['origin'],'cases':rows,
+            'code_sha256':hashlib.sha256(b''.join(str(p.relative_to(ROOT)).encode()+p.read_bytes() for p in sorted((ROOT/'src').glob('*.py')))).hexdigest()}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     def save():args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     for scenario in dataset['scenarios']:

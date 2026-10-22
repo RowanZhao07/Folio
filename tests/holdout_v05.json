@@ -1,0 +1,360 @@
+{
+  "schema": 2,
+  "origin": "20 new manual-authored turns in 10 scenarios, frozen on 2026-10-22 before v0.5 changes. Baseline output is sealed until final evaluation. Not production traffic or third-party blind evaluation.",
+  "scenarios": [
+    {
+      "id": "mic-local-recording",
+      "category": "limits",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "DJI Mic2 发射器独立录音怎么开始和停止？24-bit 格式能录多久、多久分一次文件？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            23
+          ],
+          "facts": [
+            "短按",
+            "再次短按",
+            "14小时",
+            "31分钟"
+          ]
+        },
+        {
+          "q": "换成 32-bit 浮点录音后，总时长和文件分割间隔呢？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            23
+          ],
+          "facts": [
+            "11小时",
+            "23分钟"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watch-alarm",
+      "category": "procedure",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "WATCH GT4 想在手机华为运动健康里添加闹钟，怎样同步到表上？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            13
+          ],
+          "facts": [
+            "设备详情页",
+            "添加",
+            "首页面下拉",
+            "同步"
+          ]
+        },
+        {
+          "q": "不通过手机，直接在手表上新建闹钟怎么做？没选重复周期会怎样？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            13
+          ],
+          "facts": [
+            "应用列表",
+            "新建闹钟",
+            "单次闹钟"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watch-find-phone",
+      "category": "followup",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "华为 WATCH GT4 怎么找手机？手机是静音的还能听到吗？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            14
+          ],
+          "facts": [
+            "蓝牙",
+            "找手机",
+            "静音",
+            "媒体音乐"
+          ]
+        },
+        {
+          "q": "找到以后怎样停止？iPhone 熄屏时有没有可能不响？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            14
+          ],
+          "facts": [
+            "点击穿戴设备屏幕",
+            "iOS",
+            "不响应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watch-oxygen",
+      "category": "procedure",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "华为 WATCH GT4 单次血氧测量，佩戴、菜单和身体姿势该怎么做？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            29
+          ],
+          "facts": [
+            "保持静止",
+            "应用列表",
+            "血氧饱和度",
+            "屏幕朝上"
+          ]
+        },
+        {
+          "q": "改成血氧自动检测，开关在哪？低血氧提醒在睡眠期间也工作吗？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            29
+          ],
+          "facts": [
+            "健康监测",
+            "血氧自动检测",
+            "非睡眠"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini-storage",
+      "category": "limits",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "DJI Mini 4 Pro 忘带 microSD 卡还可以拍视频吗？加卡推荐什么速度等级？",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ],
+          "pages": [
+            67
+          ],
+          "facts": [
+            "内置存储",
+            "UHS-I",
+            "Grade 3"
+          ]
+        },
+        {
+          "q": "我不用手机快传，想接数据线把机内影像导到电脑，需要把飞机开机吗？",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ],
+          "pages": [
+            67
+          ],
+          "facts": [
+            "数据线",
+            "电脑",
+            "无需开启"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini-transfer",
+      "category": "cross_page",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "DJI Mini 4 Pro 手机没有接遥控器，第一次用手机快传的完整操作是什么？",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ],
+          "pages": [
+            67
+          ],
+          "facts": [
+            "蓝牙",
+            "Wi-Fi",
+            "DJI Fly",
+            "长按2秒"
+          ]
+        },
+        {
+          "q": "已经接着遥控器呢？电机能转着传吗？DJI RC2 支持这个功能吗？",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ],
+          "pages": [
+            68
+          ],
+          "facts": [
+            "未启动电机",
+            "回放相册",
+            "不支持手机快传"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "router-forgot",
+      "category": "followup",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "TP-LINK WiFi6 路由器管理员密码忘了，登录页面应该怎么处理？",
+          "page_groups": [
+            [
+              5,
+              10,
+              86
+            ]
+          ],
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ],
+          "facts": [
+            "忘记密码",
+            "恢复出厂设置"
+          ]
+        },
+        {
+          "q": "按这个办法处理后，之前的网络配置还能直接上网吗？",
+          "page_groups": [
+            [
+              5,
+              10,
+              85,
+              86
+            ]
+          ],
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ],
+          "facts": [
+            [
+              "重新对路由器进行配置",
+              "重新配置",
+              "重新进行配置"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roborock-power",
+      "category": "followup",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "石头 G10S Pro 放回基座却充不了电，要依次检查什么？",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            21
+          ],
+          "facts": [
+            "电源线",
+            "充电触片",
+            "指示灯"
+          ]
+        },
+        {
+          "q": "那前三次是不是每次都要充十六小时才能使用？",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            21
+          ],
+          "facts": [
+            "无记忆效应",
+            "无须等待十六小时"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported-new-domain",
+      "category": "scope",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "DJI Mic2 可以安装 PostgreSQL 数据库并开放 SQL 查询端口吗？",
+          "statuses": [
+            "no_answer"
+          ]
+        },
+        {
+          "q": "换到奔图 P3300，能在打印机上编译 Rust 和运行 Docker 容器吗？",
+          "statuses": [
+            "no_answer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bios-direction",
+      "category": "negation",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "ThinkPad X1 Carbon Gen12：不要加载旧配置，我要把刚改好的 BIOS 设置存成自定义默认值。怎么保存？",
+          "forbidden": [
+            "Load Factory Defaults",
+            "Load Custom Defaults"
+          ],
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            61,
+            62
+          ],
+          "facts": [
+            "F1",
+            "Save Custom Defaults",
+            "Yes"
+          ]
+        },
+        {
+          "q": "现在确实需要把配置重置为出厂默认值，不用之前的自定义配置。应该选哪项？",
+          "forbidden": [
+            "Save Custom Defaults"
+          ],
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            62
+          ],
+          "facts": [
+            "Load Factory Defaults",
+            "Yes"
+          ]
+        }
+      ]
+    }
+  ]
+}

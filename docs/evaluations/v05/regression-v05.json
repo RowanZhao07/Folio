@@ -1,0 +1,5971 @@
+{
+  "dataset_sha256": "e9f498e7b848b66ff304afc0122341fca6dc3c744d21ce9cf9caddbe494fde6d",
+  "split": "regression",
+  "mode": "answer",
+  "started": 1792636777.5101464,
+  "health": {
+    "product": "Folio",
+    "version": "0.5.0",
+    "status": "ready",
+    "error": "",
+    "manual_count": 16,
+    "indexed_count": 16,
+    "chunk_count": 2306,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_state": "ready",
+    "device": "cuda",
+    "retrieval": "hybrid",
+    "retrieval_warning": "",
+    "orchestrator": "LangGraph",
+    "active_requests": 0,
+    "startup_ms": 14894
+  },
+  "origin": "v0.4 development and revealed holdout cases retired into a 47-turn regression set. Facts/questions unchanged.",
+  "cases": [
+    {
+      "scenario": "roborock-followups",
+      "turn": 1,
+      "split": "regression",
+      "category": "followup",
+      "question": "石头 G10S Pro 第一次用石头 APP，如何完成添加机器人？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 42.8,
+      "first_answer_ms": 769.0,
+      "wall_ms": 1090.5,
+      "draft": "1. 在应用商店搜索“Roborock”或扫描下方 二维码下载安装石头 APP。 [1]\n\n2. 打开石头APP，点击“扫码连接”按钮。 搜索设备 扫码连接 [1]\n\n3. 打开机器人上盖，扫描机身上二维码。 二维码 [1]\n\n4. 根据APP 提示添加您的机器人。 [1]",
+      "result": {
+        "question": "石头 G10S Pro 第一次用石头 APP，如何完成添加机器人？",
+        "status": "generated",
+        "answer": "1. 在应用商店搜索“Roborock”或扫描下方 二维码下载安装石头 APP。 [1]\n\n2. 打开石头APP，点击“扫码连接”按钮。 搜索设备 扫码连接 [1]\n\n3. 打开机器人上盖，扫描机身上二维码。 二维码 [1]\n\n4. 根据APP 提示添加您的机器人。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 3
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 7,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 402,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 402
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 402
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 1000,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "第一次用 APP，如何完成添加机器人",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "第一次用 APP，如何完成添加机器人",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 4
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.504,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1346:p11",
+            "source": "石头_G10S_Pro.pdf",
+            "page_no": 11,
+            "section": "连接石头APP：",
+            "text": "连接石头APP：\n1. 在应用商店搜索“Roborock”或扫描下方\n二维码下载安装石头 APP。\n2. 打开石头APP，点击“扫码连接”按钮。\n搜索设备\n扫码连接\n3. 打开机器人上盖，扫描机身上二维码。\n二维码\n4. 根据APP 提示添加您的机器人。",
+            "manual_id": "8076640812e8b114"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8919,
+        "dense_similarity": 0.5824,
+        "metrics": {
+          "total_ms": 1000.0,
+          "retrieval_ms": 197.4,
+          "generation_ms": 596.9,
+          "first_token_ms": 720,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 196,
+          "model_first_token_ms": 308.3,
+          "output_tokens": 12
+        }
+      }
+    },
+    {
+      "scenario": "roborock-followups",
+      "turn": 2,
+      "split": "regression",
+      "category": "followup",
+      "question": "那我家只有 5GHz 无线网，能连上吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 43.2,
+      "first_answer_ms": 229.0,
+      "wall_ms": 248.2,
+      "draft": "• WiFi 无线连接仅支持 2.4GHz 频段的网络，暂不支持 5GHz 频段。 [1]",
+      "result": {
+        "question": "那我家只有 5GHz 无线网，能连上吗？",
+        "status": "generated",
+        "answer": "• WiFi 无线连接仅支持 2.4GHz 频段的网络，暂不支持 5GHz 频段。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 21,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 165,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "那我家只有 5GHz 无线网，能连上吗",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "那我家只有 5GHz 无线网，能连上吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            4
+          ],
+          "completed_units": [
+            4
+          ],
+          "unit_count": 5
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.29,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1347:p11",
+            "source": "石头_G10S_Pro.pdf",
+            "page_no": 11,
+            "section": "连接米家APP：",
+            "text": "连接米家APP：\n1. 在应用商店搜索“米家”或扫描下图二维码下\n载安装米家APP。\n2. 打开米家APP 首页，点击页面右上角“+”，根\n据提示添加您的设备。\n提示：\n• 由于手机 APP 的升级与更新，\n实际操作可能与以上描述略有差异，\n请按照手机 APP 内引导 进行操作。\n• WiFi 无线连接仅支持 2.4GHz 频段的网络，暂不支持 5GHz 频段。\n• 机器人处于等待连接状态超过1 小时后，将自动关闭 WiFi 功能。\n如需再次连接，请重置 WiFi 后联网。",
+            "manual_id": "8076640812e8b114"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.3378,
+        "dense_similarity": 0.5687,
+        "metrics": {
+          "total_ms": 165.6,
+          "retrieval_ms": 9.6,
+          "generation_ms": 143.0,
+          "first_token_ms": 165,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 282,
+          "model_first_token_ms": 140.4,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "roborock-followups",
+      "turn": 3,
+      "split": "regression",
+      "category": "followup",
+      "question": "如果 WiFi 连接失败，应先检查哪些地方？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 31.4,
+      "first_answer_ms": 345.4,
+      "wall_ms": 380.8,
+      "draft": "• WiFi 功能未激活，请重置WiFi 后再次尝试； [1]\n\n• WiFi 信号不好，请确保机器人处于良好WiFi 信号覆盖区内； [1]\n\n• WiFi 连接异常，重置WiFi 并下载最新手机客户端尝试再次连接； [1]\n\n• WiFi 突然无法连接，怀疑家庭路由器有设置错误，可及时联系石头客服帮助排查。 [1]",
+      "result": {
+        "question": "如果 WiFi 连接失败，应先检查哪些地方？",
+        "status": "generated",
+        "answer": "• WiFi 功能未激活，请重置WiFi 后再次尝试； [1]\n\n• WiFi 信号不好，请确保机器人处于良好WiFi 信号覆盖区内； [1]\n\n• WiFi 连接异常，重置WiFi 并下载最新手机客户端尝试再次连接； [1]\n\n• WiFi 突然无法连接，怀疑家庭路由器有设置错误，可及时联系石头客服帮助排查。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 25,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 26
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 311,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "如果 WiFi 连接失败，应先检查哪些地方",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "如果 WiFi 连接失败，应先检查哪些地方",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 4
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.273,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1396:p21",
+            "source": "石头_G10S_Pro.pdf",
+            "page_no": 21,
+            "section": "无法连接WiFi",
+            "text": "无法连接WiFi\n• WiFi 功能未激活，请重置WiFi 后再次尝试；\n• WiFi 信号不好，请确保机器人处于良好WiFi 信号覆盖区内；\n• WiFi 连接异常，重置WiFi 并下载最新手机客户端尝试再次连接；\n• WiFi 突然无法连接，怀疑家庭路由器有设置错误，可及时联系石头客服帮助排查。",
+            "manual_id": "8076640812e8b114"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.6653,
+        "dense_similarity": 0.6282,
+        "metrics": {
+          "total_ms": 311.2,
+          "retrieval_ms": 12.0,
+          "generation_ms": 285.2,
+          "first_token_ms": 310,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 198,
+          "model_first_token_ms": 283.1,
+          "output_tokens": 9
+        }
+      }
+    },
+    {
+      "scenario": "switch-products",
+      "turn": 1,
+      "split": "regression",
+      "category": "switch",
+      "question": "华为 WATCH GT4 怎么做单次心率测量？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 29.5,
+      "first_answer_ms": 177.9,
+      "wall_ms": 197.5,
+      "draft": "1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [1]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [1]",
+      "result": {
+        "question": "华为 WATCH GT4 怎么做单次心率测量？",
+        "status": "generated",
+        "answer": "1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [1]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 19,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 137,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "怎么做单次心率测量",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "怎么做单次心率测量",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            2
+          ],
+          "completed_units": [
+            1,
+            2
+          ],
+          "unit_count": 2
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:608:p29",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 29,
+            "section": "单次心率测量",
+            "text": "单次心率测量\n1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。\n2 在设备应用列表中，选择\n心率，进行单次心率测量，测量结果在设备上查看。\n单次心率测量数据不同步至华为运动健康。\n健康管理",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 2.0296,
+        "dense_similarity": 0.618,
+        "metrics": {
+          "total_ms": 137.2,
+          "retrieval_ms": 7.8,
+          "generation_ms": 117.4,
+          "first_token_ms": 137,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 188,
+          "model_first_token_ms": 115.5,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "switch-products",
+      "turn": 2,
+      "split": "regression",
+      "category": "switch",
+      "question": "测完之后，这次的数据能同步到手机的运动健康里吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 49.9,
+      "first_answer_ms": 266.4,
+      "wall_ms": 303.2,
+      "draft": "1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [1]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [1]",
+      "result": {
+        "question": "测完之后，这次的数据能同步到手机的运动健康里吗？",
+        "status": "generated",
+        "answer": "1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [1]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 24,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 24
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 24
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 205,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "怎么做单次心率测量",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "怎么做单次心率测量；追问：测完之后，这次的数据能同步到手机的运动健康里吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2
+          ],
+          "completed_units": [
+            1,
+            2
+          ],
+          "unit_count": 2
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.522,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:608:p29",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 29,
+            "section": "单次心率测量",
+            "text": "单次心率测量\n1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。\n2 在设备应用列表中，选择\n心率，进行单次心率测量，测量结果在设备上查看。\n单次心率测量数据不同步至华为运动健康。\n健康管理",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.3983,
+        "dense_similarity": 0.6865,
+        "metrics": {
+          "total_ms": 205.3,
+          "retrieval_ms": 9.3,
+          "generation_ms": 180.6,
+          "first_token_ms": 204,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 206,
+          "model_first_token_ms": 178.4,
+          "output_tokens": 5
+        }
+      }
+    },
+    {
+      "scenario": "switch-products",
+      "turn": 3,
+      "split": "regression",
+      "category": "switch",
+      "question": "换个设备，DJI Mic 2 发射器怎么用蓝牙连接手机？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 16.8,
+      "first_answer_ms": 208.0,
+      "wall_ms": 798.1,
+      "draft": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]\n\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。 3s 2s [1]",
+      "result": {
+        "question": "换个设备，DJI Mic 2 发射器怎么用蓝牙连接手机？",
+        "status": "generated",
+        "answer": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]\n\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。 3s 2s [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 18,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 735,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "发射器怎么用蓝牙连接手机",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "发射器怎么用蓝牙连接手机",
+        "product_changed": true,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:729:p22",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "发射器连接蓝牙设备",
+            "text": "发射器连接蓝牙设备\n发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作\n步骤如下：\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器\n处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的\n系统指示灯将处于蓝灯慢闪状态。\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处\n于蓝牙快闪状态。\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或\n直播应用。若使用手机原生相机，需确认其支持蓝牙收音。\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。\n3s\n2s",
+            "manual_id": "d161627401d9752d"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 2.1285,
+        "dense_similarity": 0.775,
+        "metrics": {
+          "total_ms": 734.8,
+          "retrieval_ms": 7.8,
+          "generation_ms": 715.6,
+          "first_token_ms": 171,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 430,
+          "model_first_token_ms": 150.7,
+          "output_tokens": 24
+        }
+      }
+    },
+    {
+      "scenario": "switch-products",
+      "turn": 4,
+      "split": "regression",
+      "category": "switch",
+      "question": "这种连接方式下还能内录和降噪吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 17.5,
+      "first_answer_ms": 223.4,
+      "wall_ms": 566.0,
+      "draft": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]",
+      "result": {
+        "question": "这种连接方式下还能内录和降噪吗？",
+        "status": "generated",
+        "answer": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 493,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "发射器怎么用蓝牙连接手机",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "发射器怎么用蓝牙连接手机；追问：这种连接方式下还能内录和降噪吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            3,
+            4,
+            6,
+            7
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.658,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:729:p22",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "发射器连接蓝牙设备",
+            "text": "发射器连接蓝牙设备\n发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作\n步骤如下：\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器\n处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的\n系统指示灯将处于蓝灯慢闪状态。\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处\n于蓝牙快闪状态。\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或\n直播应用。若使用手机原生相机，需确认其支持蓝牙收音。\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。\n3s\n2s",
+            "manual_id": "d161627401d9752d"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.2021,
+        "dense_similarity": 0.7346,
+        "metrics": {
+          "total_ms": 493.0,
+          "retrieval_ms": 10.5,
+          "generation_ms": 469.5,
+          "first_token_ms": 179,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 444,
+          "model_first_token_ms": 155.0,
+          "output_tokens": 15
+        }
+      }
+    },
+    {
+      "scenario": "switch-products",
+      "turn": 5,
+      "split": "regression",
+      "category": "switch",
+      "question": "再换回华为 WATCH GT4，单次心率测量先关哪个开关？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 21.3,
+      "first_answer_ms": 219.2,
+      "wall_ms": 270.2,
+      "draft": "1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [1]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [1]",
+      "result": {
+        "question": "再换回华为 WATCH GT4，单次心率测量先关哪个开关？",
+        "status": "generated",
+        "answer": "1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。 [1]\n\n2 在设备应用列表中，选择 心率，进行单次心率测量，测量结果在设备上查看。 单次心率测量数据不同步至华为运动健康。 健康管理 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 25,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 194,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "单次心率测量先关哪个开关",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ]
+        },
+        "resolved_question": "单次心率测量先关哪个开关",
+        "product_changed": true,
+        "selection": {
+          "model_selected": [
+            1,
+            2
+          ],
+          "completed_units": [
+            1,
+            2
+          ],
+          "unit_count": 2
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.729,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:608:p29",
+            "source": "华为_WATCH_GT4.pdf",
+            "page_no": 29,
+            "section": "单次心率测量",
+            "text": "单次心率测量\n1 在华为运动健康的设备详情页，点击健康监测 > 连续测量心率，关闭连续测量心率开关。\n2 在设备应用列表中，选择\n心率，进行单次心率测量，测量结果在设备上查看。\n单次心率测量数据不同步至华为运动健康。\n健康管理",
+            "manual_id": "56cf38d6ffd6c313"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.9487,
+        "dense_similarity": 0.5645,
+        "metrics": {
+          "total_ms": 194.3,
+          "retrieval_ms": 11.6,
+          "generation_ms": 168.8,
+          "first_token_ms": 193,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 191,
+          "model_first_token_ms": 166.7,
+          "output_tokens": 5
+        }
+      }
+    },
+    {
+      "scenario": "pocket-troubleshooting",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "Osmo Pocket 3 新机怎样激活，升级前电量有什么要求？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 45.0,
+      "first_answer_ms": 245.2,
+      "wall_ms": 319.9,
+      "draft": "激活 首次使用相机需要通过DJI Mimo App 激活。按照如下步骤激活： [1]\n\n1. 短按拍摄按键或旋转屏幕开启相机。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App 后，点击首页相机图标 连接相机，根据界面提示操作。 [1]\n\n• 激活后若DJI Mimo App 主界面上方提示有固件更新，根据界面提示，将固件升级至 最新版本，以获取更佳拍摄体验。升级前请检查相机的电量，确保电量在15% 以上。 [1]\n\n固件升级 Osmo Pocket 3 通过DJI Mimo App 进行固件升级。 升级前请检查相机的电量，确保电量在15% 以上。连接相机与DJI Mimo 后，若App 提示可升 级新固件，请点击并按照界面提示操作。固件升级过程大约需要2 分钟。 [2]",
+      "result": {
+        "question": "Osmo Pocket 3 新机怎样激活，升级前电量有什么要求？",
+        "status": "generated",
+        "answer": "激活 首次使用相机需要通过DJI Mimo App 激活。按照如下步骤激活： [1]\n\n1. 短按拍摄按键或旋转屏幕开启相机。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App 后，点击首页相机图标 连接相机，根据界面提示操作。 [1]\n\n• 激活后若DJI Mimo App 主界面上方提示有固件更新，根据界面提示，将固件升级至 最新版本，以获取更佳拍摄体验。升级前请检查相机的电量，确保电量在15% 以上。 [1]\n\n固件升级 Osmo Pocket 3 通过DJI Mimo App 进行固件升级。 升级前请检查相机的电量，确保电量在15% 以上。连接相机与DJI Mimo 后，若App 提示可升 级新固件，请点击并按照界面提示操作。固件升级过程大约需要2 分钟。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 4,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 30,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 31
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 31
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 247,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "新机怎样激活，升级前电量有什么要求",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ]
+        },
+        "resolved_question": "新机怎样激活，升级前电量有什么要求",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            5,
+            6
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "unit_count": 6
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.51,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1031:p11",
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 11,
+            "section": "激活",
+            "text": "激活\n首次使用相机需要通过DJI Mimo App 激活。按照如下步骤激活：\n1. 短按拍摄按键或旋转屏幕开启相机。\n2. 打开手机Wi-Fi 和蓝牙功能。\n3. 运行DJI Mimo App 后，点击首页相机图标\n连接相机，根据界面提示操作。\n• 激活后若DJI Mimo App 主界面上方提示有固件更新，根据界面提示，将固件升级至\n最新版本，以获取更佳拍摄体验。升级前请检查相机的电量，确保电量在15% 以上。",
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1077:p34",
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 34,
+            "section": "固件升级",
+            "text": "固件升级\nOsmo Pocket 3 通过DJI Mimo App 进行固件升级。\n升级前请检查相机的电量，确保电量在15% 以上。连接相机与DJI Mimo 后，若App 提示可升\n级新固件，请点击并按照界面提示操作。固件升级过程大约需要2 分钟。",
+            "manual_id": "0a028dda3c893887"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0392,
+        "dense_similarity": 0.5642,
+        "metrics": {
+          "total_ms": 247.7,
+          "retrieval_ms": 14.2,
+          "generation_ms": 216.2,
+          "first_token_ms": 171,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 350,
+          "model_first_token_ms": 139.1,
+          "output_tokens": 6
+        }
+      }
+    },
+    {
+      "scenario": "pocket-troubleshooting",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "已连 DJI Mic 2，Wi-Fi 在 2.4GHz，为什么这台 Pocket 3 连不上 Mimo？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 29.1,
+      "first_answer_ms": 203.7,
+      "wall_ms": 640.1,
+      "draft": "1. 开启Osmo Pocket 3。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App，点击首页相机图标 连接相机，根据界面提示操作。 [1]",
+      "result": {
+        "question": "已连 DJI Mic 2，Wi-Fi 在 2.4GHz，为什么这台 Pocket 3 连不上 Mimo？",
+        "status": "generated",
+        "answer": "1. 开启Osmo Pocket 3。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App，点击首页相机图标 连接相机，根据界面提示操作。 [1]\n\n• 当相机已经连接DJI Mic 2 发射器并处于2.4GHz 频段时，相机无法连接Mimo App。 此时需要更改相机的Wi-Fi 频段至5.8GHz 或断开与DJI Mic 2 发射器的连接后，才能 重新连接至Mimo App。 [1]\n\n• 当相机无法连接DJI Mimo 时，按照以下步骤操作： [1]\n\na. 确认手机的Wi-Fi 和蓝牙功能均已打开。 [1]\n\nb. 确认DJI Mimo App 为最新版本。 [1]\n\nc. 从触摸屏主页顶部下滑，点击设置图标，选择“无线连接> 重置连接”，相机将重 置所有连接及Wi-Fi 密码。 https://s.dji.com/guide68 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 567,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "已连 Mic 2，Wi-Fi 在 2.4GHz，为什么这台 3 连不上 Mimo",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ]
+        },
+        "resolved_question": "已连 Mic 2，Wi-Fi 在 2.4GHz，为什么这台 3 连不上 Mimo",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.653,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1074:p31",
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 31,
+            "section": "连接DJI Mimo App",
+            "text": "连接DJI Mimo App\n1. 开启Osmo Pocket 3。\n2. 打开手机Wi-Fi 和蓝牙功能。\n3. 运行DJI Mimo App，点击首页相机图标\n连接相机，根据界面提示操作。\n• 当相机已经连接DJI Mic 2 发射器并处于2.4GHz 频段时，相机无法连接Mimo App。\n此时需要更改相机的Wi-Fi 频段至5.8GHz 或断开与DJI Mic 2 发射器的连接后，才能\n重新连接至Mimo App。\n• 当相机无法连接DJI Mimo 时，按照以下步骤操作：\na. 确认手机的Wi-Fi 和蓝牙功能均已打开。\nb. 确认DJI Mimo App 为最新版本。\nc. 从触摸屏主页顶部下滑，点击设置图标，选择“无线连接> 重置连接”，相机将重\n置所有连接及Wi-Fi 密码。\nhttps://s.dji.com/guide68",
+            "manual_id": "0a028dda3c893887"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9436,
+        "dense_similarity": 0.5899,
+        "metrics": {
+          "total_ms": 567.3,
+          "retrieval_ms": 9.2,
+          "generation_ms": 544.3,
+          "first_token_ms": 164,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 369,
+          "model_first_token_ms": 140.3,
+          "output_tokens": 18
+        }
+      }
+    },
+    {
+      "scenario": "pocket-troubleshooting",
+      "turn": 3,
+      "split": "regression",
+      "category": "complex",
+      "question": "如果还是无法连接 Mimo，要依次检查什么，怎么重置连接？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 40.0,
+      "first_answer_ms": 203.0,
+      "wall_ms": 639.6,
+      "draft": "1. 开启Osmo Pocket 3。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App，点击首页相机图标 连接相机，根据界面提示操作。 [1]\n\n• 当相机已经连接DJI Mic 2 发射器并处于2.4GHz 频段时，相机无法连接Mimo App。 此时需要更改相机的Wi-Fi 频段至5.8GHz 或断开与DJI Mic 2 发射器的连接后，才能 重新连接至Mimo App。 [1]\n\n• 当相机无法连接DJI Mimo 时，按照以下步骤操作： [1]",
+      "result": {
+        "question": "如果还是无法连接 Mimo，要依次检查什么，怎么重置连接？",
+        "status": "generated",
+        "answer": "1. 开启Osmo Pocket 3。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App，点击首页相机图标 连接相机，根据界面提示操作。 [1]\n\n• 当相机已经连接DJI Mic 2 发射器并处于2.4GHz 频段时，相机无法连接Mimo App。 此时需要更改相机的Wi-Fi 频段至5.8GHz 或断开与DJI Mic 2 发射器的连接后，才能 重新连接至Mimo App。 [1]\n\n• 当相机无法连接DJI Mimo 时，按照以下步骤操作： [1]\n\na. 确认手机的Wi-Fi 和蓝牙功能均已打开。 [1]\n\nb. 确认DJI Mimo App 为最新版本。 [1]\n\nc. 从触摸屏主页顶部下滑，点击设置图标，选择“无线连接> 重置连接”，相机将重 置所有连接及Wi-Fi 密码。 https://s.dji.com/guide68 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 20,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 21
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 21
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 577,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "如果还是无法连接 Mimo，要依次检查什么，怎么重置连接",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ]
+        },
+        "resolved_question": "如果还是无法连接 Mimo，要依次检查什么，怎么重置连接",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.605,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1074:p31",
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 31,
+            "section": "连接DJI Mimo App",
+            "text": "连接DJI Mimo App\n1. 开启Osmo Pocket 3。\n2. 打开手机Wi-Fi 和蓝牙功能。\n3. 运行DJI Mimo App，点击首页相机图标\n连接相机，根据界面提示操作。\n• 当相机已经连接DJI Mic 2 发射器并处于2.4GHz 频段时，相机无法连接Mimo App。\n此时需要更改相机的Wi-Fi 频段至5.8GHz 或断开与DJI Mic 2 发射器的连接后，才能\n重新连接至Mimo App。\n• 当相机无法连接DJI Mimo 时，按照以下步骤操作：\na. 确认手机的Wi-Fi 和蓝牙功能均已打开。\nb. 确认DJI Mimo App 为最新版本。\nc. 从触摸屏主页顶部下滑，点击设置图标，选择“无线连接> 重置连接”，相机将重\n置所有连接及Wi-Fi 密码。\nhttps://s.dji.com/guide68",
+            "manual_id": "0a028dda3c893887"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0556,
+        "dense_similarity": 0.6411,
+        "metrics": {
+          "total_ms": 577.7,
+          "retrieval_ms": 7.9,
+          "generation_ms": 556.5,
+          "first_token_ms": 164,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 360,
+          "model_first_token_ms": 142.5,
+          "output_tokens": 18
+        }
+      }
+    },
+    {
+      "scenario": "ender-setup",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "Ender-3 V3 SE 调平前要清理什么，如何启动自动调平？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 32.5,
+      "first_answer_ms": 200.1,
+      "wall_ms": 206.1,
+      "draft": "5.2 调平操作 用旋钮选择“调平”，等待自动调平操作完成； 温馨提示: 调平前请先清洁打印平台，确保打印平台无异物或耗材残留。 数值显示绿色：表示平台平坦 数值显示蓝色：表示平台较平坦 数值显示黄色：表示平台小倾斜 数值显示红色：表示平台大倾斜 [1]\n\n5.操作使用 [2]",
+      "result": {
+        "question": "Ender-3 V3 SE 调平前要清理什么，如何启动自动调平？",
+        "status": "generated",
+        "answer": "5.2 调平操作 用旋钮选择“调平”，等待自动调平操作完成； 温馨提示: 调平前请先清洁打印平台，确保打印平台无异物或耗材残留。 数值显示绿色：表示平台平坦 数值显示蓝色：表示平台较平坦 数值显示黄色：表示平台小倾斜 数值显示红色：表示平台大倾斜 [1]\n\n5.操作使用 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 23,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 149,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "调平前要清理什么，如何启动自动调平",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "调平前要清理什么，如何启动自动调平",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1,
+            2
+          ],
+          "unit_count": 2
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.698,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:167:p15",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 15,
+            "section": "5.2 调平操作",
+            "text": "5.2 调平操作\n用旋钮选择“调平”，等待自动调平操作完成；\n温馨提示:\n调平前请先清洁打印平台，确保打印平台无异物或耗材残留。\n数值显示绿色：表示平台平坦\n数值显示蓝色：表示平台较平坦\n数值显示黄色：表示平台小倾斜\n数值显示红色：表示平台大倾斜",
+            "manual_id": "1b5fcc640ffc1e40"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:167:p16",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 16,
+            "section": "5.2 调平操作",
+            "text": "5.操作使用",
+            "manual_id": "1b5fcc640ffc1e40"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.1309,
+        "dense_similarity": 0.6142,
+        "metrics": {
+          "total_ms": 148.7,
+          "retrieval_ms": 10.0,
+          "generation_ms": 124.8,
+          "first_token_ms": 148,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 213,
+          "model_first_token_ms": 122.6,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "ender-setup",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "首层不粘平台或过压时，应该调哪个参数？喷嘴间距大约多少？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 30.7,
+      "first_answer_ms": 218.9,
+      "wall_ms": 354.2,
+      "draft": "5. 操作使用 [1]\n\n1. 软件使用说明详情，请见存储卡内切片软件使用手册。 [1]\n\n2. 保存的文件只能拷贝到存储卡根目录下，不能放在子文件夹里。 [1]\n\n3. 文件名需为拉丁字母或数字，不能为汉字或其他特殊符号，且不超过20个字符。 [1]\n\n4. 在打印过程中，禁止插拔存储卡，避免出现打印中断异常。 [1]\n\n5.操作使用 调平效果参考操作，打印平台与喷嘴尽量保持间距大约0.1mm。 喷嘴离平台太远，耗材无法粘附在平台上。 喷嘴离平台太近, 耗材挤出不足, 甚至刮坏平台。 耗材挤出均匀, 刚好贴在平台上。 若首层打印效果出现过压或者不沾平台情况，需用旋钮选择设置，调节Z轴补偿，使打印平台与喷嘴保持合适距离。 [2]\n\n5. 操作使用 [3]\n\n6.设备维护 [4]",
+      "result": {
+        "question": "首层不粘平台或过压时，应该调哪个参数？喷嘴间距大约多少？",
+        "status": "generated",
+        "answer": "5. 操作使用 [1]\n\n1. 软件使用说明详情，请见存储卡内切片软件使用手册。 [1]\n\n2. 保存的文件只能拷贝到存储卡根目录下，不能放在子文件夹里。 [1]\n\n3. 文件名需为拉丁字母或数字，不能为汉字或其他特殊符号，且不超过20个字符。 [1]\n\n4. 在打印过程中，禁止插拔存储卡，避免出现打印中断异常。 [1]\n\n5.操作使用 调平效果参考操作，打印平台与喷嘴尽量保持间距大约0.1mm。 喷嘴离平台太远，耗材无法粘附在平台上。 喷嘴离平台太近, 耗材挤出不足, 甚至刮坏平台。 耗材挤出均匀, 刚好贴在平台上。 若首层打印效果出现过压或者不沾平台情况，需用旋钮选择设置，调节Z轴补偿，使打印平台与喷嘴保持合适距离。 [2]\n\n5. 操作使用 [1]\n\n6.设备维护 [4]",
+        "scores": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 4 条参考资料",
+            "elapsed_ms": 19,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 258,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "首层不粘平台或过压时，应该调哪个参数？喷嘴间距大约多少",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "首层不粘平台或过压时，应该调哪个参数？喷嘴间距大约多少",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            5,
+            9
+          ],
+          "completed_units": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            15
+          ],
+          "unit_count": 15
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.652,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:173:p19",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 19,
+            "section": "5.5 打印文件",
+            "text": "5.5 打印文件\n5. 操作使用\n① 将存储卡插入卡槽内\n② 选择“打印”\n③ 选择打印文件\n温馨提示：\n1. 软件使用说明详情，请见存储卡内切片软件使用手册。\n2. 保存的文件只能拷贝到存储卡根目录下，不能放在子文件夹里。\n3. 文件名需为拉丁字母或数字，不能为汉字或其他特殊符号，且不超过20个字符。\n4. 在打印过程中，禁止插拔存储卡，避免出现打印中断异常。",
+            "manual_id": "1b5fcc640ffc1e40"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:173:p20",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 20,
+            "section": "5.5 打印文件",
+            "text": "5.操作使用\n调平效果参考操作，打印平台与喷嘴尽量保持间距大约0.1mm。\n喷嘴离平台太远，耗材无法粘附在平台上。\n喷嘴离平台太近, 耗材挤出不足, 甚至刮坏平台。\n耗材挤出均匀, 刚好贴在平台上。\n若首层打印效果出现过压或者不沾平台情况，需用旋钮选择设置，调节Z轴补偿，使打印平台与喷嘴保持合适距离。",
+            "manual_id": "1b5fcc640ffc1e40"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:173:p21",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 21,
+            "section": "5.5 打印文件",
+            "text": "5. 操作使用\n④ 打印中...\n⑤ 若打印过程中遇突发状况可暂停打印\n⑥ 打印完成，点击“确定”",
+            "manual_id": "1b5fcc640ffc1e40"
+          },
+          {
+            "citation": 4,
+            "chunk_id": "section:173:p22",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "5.5 打印文件",
+            "text": "温馨提示：1. 打印平台日常使用不易弯曲过大，防止变形无法使用; 2. 打印平台为易损件，为保证首层模型的粘贴，建议定期更换。\n6.设备维护",
+            "manual_id": "1b5fcc640ffc1e40"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9801,
+        "dense_similarity": 0.6034,
+        "metrics": {
+          "total_ms": 258.2,
+          "retrieval_ms": 9.1,
+          "generation_ms": 238.3,
+          "first_token_ms": 182,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 499,
+          "model_first_token_ms": 161.5,
+          "output_tokens": 6
+        }
+      }
+    },
+    {
+      "scenario": "ender-setup",
+      "turn": 3,
+      "split": "regression",
+      "category": "complex",
+      "question": "现在准备 PLA 打印，如何预热？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.8,
+      "first_answer_ms": 190.0,
+      "wall_ms": 214.5,
+      "draft": "5.3 打印预热 用旋钮选择“准备”，进行PLA/TPU预热； 适配保护罩适配干燥盒 回抽距离 回抽速度 热床温度 喷嘴温度 风扇速度 打印速度 材料 否 否 CR-PLA 否 否 HP-TPU 是 否 CR-PETG 60 60 [1]",
+      "result": {
+        "question": "现在准备 PLA 打印，如何预热？",
+        "status": "generated",
+        "answer": "5.3 打印预热 用旋钮选择“准备”，进行PLA/TPU预热； 适配保护罩适配干燥盒 回抽距离 回抽速度 热床温度 喷嘴温度 风扇速度 打印速度 材料 否 否 CR-PLA 否 否 HP-TPU 是 否 CR-PETG 60 60 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 3
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 4,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 144,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "现在准备 PLA 打印，如何预热",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "现在准备 PLA 打印，如何预热",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:168:p16",
+            "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+            "page_no": 16,
+            "section": "5.3 打印预热",
+            "text": "5.3 打印预热\n用旋钮选择“准备”，进行PLA/TPU预热；\n适配保护罩适配干燥盒\n回抽距离\n回抽速度\n热床温度\n喷嘴温度\n风扇速度\n打印速度\n材料\n否\n否\nCR-PLA\n否\n否\nHP-TPU\n是\n否\nCR-PETG\n60 60",
+            "manual_id": "1b5fcc640ffc1e40"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.2145,
+        "dense_similarity": 0.7235,
+        "metrics": {
+          "total_ms": 144.1,
+          "retrieval_ms": 11.4,
+          "generation_ms": 121.5,
+          "first_token_ms": 144,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 210,
+          "model_first_token_ms": 119.3,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "printer-jam",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "奔图 P3300 双面打印单元卡纸，从取出卡纸到恢复打印的完整操作是什么？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.8,
+      "first_answer_ms": 218.4,
+      "wall_ms": 694.7,
+      "draft": "1. 从打印机后面取出双面打印单元。 [1]\n\n2. 从双面打印单元中取出卡纸。 [1]\n\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]\n\n4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动 恢复打印。 注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。 [2]",
+      "result": {
+        "question": "奔图 P3300 双面打印单元卡纸，从取出卡纸到恢复打印的完整操作是什么？",
+        "status": "generated",
+        "answer": "1. 从打印机后面取出双面打印单元。 [1]\n\n2. 从双面打印单元中取出卡纸。 [1]\n\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]\n\n4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动 恢复打印。 注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。 [2]\n\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。 [2]\n\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维 修。 [2]\n\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 27,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 27
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 27
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 615,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "双面打印单元卡纸，从取出卡纸到恢复打印的完整操作是什么",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ]
+        },
+        "resolved_question": "双面打印单元卡纸，从取出卡纸到恢复打印的完整操作是什么",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "unit_count": 7
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.881,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1270:p109",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1270:p110",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "text": "4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动\n恢复打印。\n注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维\n修。\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.6294,
+        "dense_similarity": 0.7508,
+        "metrics": {
+          "total_ms": 615.0,
+          "retrieval_ms": 13.5,
+          "generation_ms": 587.3,
+          "first_token_ms": 163,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 325,
+          "model_first_token_ms": 134.1,
+          "output_tokens": 21
+        }
+      }
+    },
+    {
+      "scenario": "printer-jam",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "全部清理后仍不打印，或者自己取不出卡纸，该怎么办？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 19.5,
+      "first_answer_ms": 176.0,
+      "wall_ms": 295.8,
+      "draft": "1. 从打印机后面取出双面打印单元。 [1]\n\n2. 从双面打印单元中取出卡纸。 [1]\n\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]\n\n4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动 恢复打印。 注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。 [2]\n\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。 [2]\n\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维 修。 [2]\n\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。 [2]",
+      "result": {
+        "question": "全部清理后仍不打印，或者自己取不出卡纸，该怎么办？",
+        "status": "generated",
+        "answer": "1. 从打印机后面取出双面打印单元。 [1]\n\n2. 从双面打印单元中取出卡纸。 [1]\n\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]\n\n4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动 恢复打印。 注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。 [2]\n\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。 [2]\n\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维 修。 [2]\n\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 19,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 19
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 238,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "全部清理后仍不打印，或者自己取不出卡纸，该怎么办",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ]
+        },
+        "resolved_question": "全部清理后仍不打印，或者自己取不出卡纸，该怎么办",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            5,
+            6
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "unit_count": 7
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.545,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1270:p109",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1270:p110",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "text": "4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动\n恢复打印。\n注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维\n修。\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9714,
+        "dense_similarity": 0.6991,
+        "metrics": {
+          "total_ms": 237.8,
+          "retrieval_ms": 7.7,
+          "generation_ms": 218.2,
+          "first_token_ms": 158,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 322,
+          "model_first_token_ms": 137.7,
+          "output_tokens": 6
+        }
+      }
+    },
+    {
+      "scenario": "thinkpad-bios",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "ThinkPad X1 Carbon Gen12 怎么进入 UEFI BIOS？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 33.7,
+      "first_answer_ms": 200.2,
+      "wall_ms": 219.3,
+      "draft": "进入UEFI BIOS 菜单 打开或重新启动计算机。当显示徽标屏幕时，请重复按F1 键进入UEFI BIOS 菜单。 [2]",
+      "result": {
+        "question": "ThinkPad X1 Carbon Gen12 怎么进入 UEFI BIOS？",
+        "status": "generated",
+        "answer": "进入UEFI BIOS 菜单 打开或重新启动计算机。当显示徽标屏幕时，请重复按F1 键进入UEFI BIOS 菜单。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 143,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "怎么进入 UEFI BIOS",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ]
+        },
+        "resolved_question": "怎么进入 UEFI BIOS",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            2
+          ],
+          "completed_units": [
+            2
+          ],
+          "unit_count": 2
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1622:p61",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 61,
+            "section": "UEFI BIOS",
+            "text": "UEFI BIOS\nUEFI BIOS 是计算机运行的第一个程序。计算机通电后，UEFI BIOS 会执行自检，以确保计算机\n中的各种设备都在正常运行。",
+            "manual_id": "9126f47cfa513648"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1623:p61",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 61,
+            "section": "进入UEFI BIOS 菜单",
+            "text": "进入UEFI BIOS 菜单\n打开或重新启动计算机。当显示徽标屏幕时，请重复按F1 键进入UEFI BIOS 菜单。",
+            "manual_id": "9126f47cfa513648"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 2.159,
+        "dense_similarity": 0.7329,
+        "metrics": {
+          "total_ms": 143.1,
+          "retrieval_ms": 9.5,
+          "generation_ms": 120.5,
+          "first_token_ms": 143,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 188,
+          "model_first_token_ms": 118.7,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "thinkpad-bios",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "如何保存当前配置为自定义 BIOS 默认设置？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 16.3,
+      "first_answer_ms": 383.6,
+      "wall_ms": 447.7,
+      "draft": "自定义BIOS 默认设置 该功能提供了一种备份首选BIOS 设置的解决方案。 它可以帮助您将BIOS 设置保存为自定义BIOS 默认设置，在需要时将其加载到当前BIOS 设置， 以及将设置重置为设置默认值。 [1]\n\n保存自定义设置配置 请按照说明保存自定义设置配置。 [2]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [2]\n\n步骤2. 选择Restart ➙Save Custom Defaults。 [3]\n\n步骤3. 单击Yes，保存自定义的设置配置。 [3]",
+      "result": {
+        "question": "如何保存当前配置为自定义 BIOS 默认设置？",
+        "status": "generated",
+        "answer": "自定义BIOS 默认设置 该功能提供了一种备份首选BIOS 设置的解决方案。 它可以帮助您将BIOS 设置保存为自定义BIOS 默认设置，在需要时将其加载到当前BIOS 设置， 以及将设置重置为设置默认值。 [1]\n\n保存自定义设置配置 请按照说明保存自定义设置配置。 [2]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [2]\n\n步骤2. 选择Restart ➙Save Custom Defaults。 [3]\n\n步骤3. 单击Yes，保存自定义的设置配置。 [3]",
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 3 条参考资料",
+            "elapsed_ms": 24,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 24
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 24
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 362,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "如何保存当前配置为自定义 BIOS 默认设置",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ]
+        },
+        "resolved_question": "如何保存当前配置为自定义 BIOS 默认设置",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "unit_count": 5
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1625:p61",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 61,
+            "section": "自定义BIOS 默认设置",
+            "text": "自定义BIOS 默认设置\n该功能提供了一种备份首选BIOS 设置的解决方案。\n它可以帮助您将BIOS 设置保存为自定义BIOS 默认设置，在需要时将其加载到当前BIOS 设置，\n以及将设置重置为设置默认值。",
+            "manual_id": "9126f47cfa513648"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1626:p61",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 61,
+            "section": "保存自定义设置配置",
+            "text": "保存自定义设置配置\n请按照说明保存自定义设置配置。\n步骤1.\n重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。",
+            "manual_id": "9126f47cfa513648"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:1626:p62",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 62,
+            "section": "保存自定义设置配置",
+            "text": "步骤2.\n选择Restart ➙Save Custom Defaults。\n步骤3.\n单击Yes，保存自定义的设置配置。",
+            "manual_id": "9126f47cfa513648"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.6105,
+        "dense_similarity": 0.7193,
+        "metrics": {
+          "total_ms": 362.2,
+          "retrieval_ms": 10.8,
+          "generation_ms": 337.2,
+          "first_token_ms": 361,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 259,
+          "model_first_token_ms": 335.1,
+          "output_tokens": 11
+        }
+      }
+    },
+    {
+      "scenario": "thinkpad-bios",
+      "turn": 3,
+      "split": "regression",
+      "category": "complex",
+      "question": "以后怎么加载它？从来没保存过，也能加载吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 46.2,
+      "first_answer_ms": 306.9,
+      "wall_ms": 357.3,
+      "draft": "加载自定义设置配置 请按照说明加载自定义设置配置。 [1]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Load Custom Defaults。 [1]\n\n步骤3. 单击Yes，加载已保存的自定义设置配置。 您也可以按F9，然后单击Custom Defaults 来加载自定义设置配置。 注：如果未保存自定义BIOS 默认设置，Load Custom Defaults 将不可用。 [1]",
+      "result": {
+        "question": "以后怎么加载它？从来没保存过，也能加载吗？",
+        "status": "generated",
+        "answer": "加载自定义设置配置 请按照说明加载自定义设置配置。 [1]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Load Custom Defaults。 [1]\n\n步骤3. 单击Yes，加载已保存的自定义设置配置。 您也可以按F9，然后单击Custom Defaults 来加载自定义设置配置。 注：如果未保存自定义BIOS 默认设置，Load Custom Defaults 将不可用。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 32,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 257,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "如何保存当前配置为自定义 BIOS 默认设置",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ]
+        },
+        "resolved_question": "如何保存当前配置为自定义 BIOS 默认设置；追问：以后怎么加载它？从来没保存过，也能加载吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 4
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.541,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1627:p62",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 62,
+            "section": "加载自定义设置配置",
+            "text": "加载自定义设置配置\n请按照说明加载自定义设置配置。\n步骤1.\n重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。\n步骤2.\n选择Restart ➙Load Custom Defaults。\n步骤3.\n单击Yes，加载已保存的自定义设置配置。\n您也可以按F9，然后单击Custom Defaults 来加载自定义设置配置。\n注：如果未保存自定义BIOS 默认设置，Load Custom Defaults 将不可用。",
+            "manual_id": "9126f47cfa513648"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.3217,
+        "dense_similarity": 0.7427,
+        "metrics": {
+          "total_ms": 256.8,
+          "retrieval_ms": 14.6,
+          "generation_ms": 223.7,
+          "first_token_ms": 255,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 256,
+          "model_first_token_ms": 221.7,
+          "output_tokens": 7
+        }
+      }
+    },
+    {
+      "scenario": "rice-reservation",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "美的 MB-FB40E551 想预约 8 小时后吃饭，怎么操作？显示的是开始还是完成时间？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 39.0,
+      "first_answer_ms": 236.5,
+      "wall_ms": 959.4,
+      "draft": "1 把米和水备好 将淘洗干净的米放入内 锅，根据米量的多少， 放水至相应的水位线。 [1]\n\n2 合上饭煲盖，选择功能， 如“精华饭” 功能 精华饭 [1]\n\n3 设置预约结束时间 按“预约”键，时间显 示闪烁，再按“预约” 键，调节预约显示时间。 [1]\n\n4 开始烹饪 按“开始”键，烹饪会 在指定的时间内完成。 00:8 预约 温馨提示： 显示状态以实物为准。 开始 [1]\n\n5 取消烹饪 按“保温/取消”铁 键可取消选定的烹饪功能。 保温/取消 [1]\n\n1、预约显示时间为预约开始到完成烹饪的时长; [2]\n\n2、预约时间建议不要超过12小时，否则米饭会出现异味； [2]\n\n3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭” “网红饭”、“热水快速饭”、“无水焗”功能不能进行预约 操作； [2]\n\n4、所选烹饪功能预约时间不能小于烹饪时长，比如“煮粥” 调节烹饪时间为2小时，预约时间要大于2小时，否则将 马上开始烹饪。 功能说明（具体功能请以实物面板为准，选择性参考） [2]",
+      "result": {
+        "question": "美的 MB-FB40E551 想预约 8 小时后吃饭，怎么操作？显示的是开始还是完成时间？",
+        "status": "generated",
+        "answer": "1 把米和水备好 将淘洗干净的米放入内 锅，根据米量的多少， 放水至相应的水位线。 [1]\n\n2 合上饭煲盖，选择功能， 如“精华饭” 功能 精华饭 [1]\n\n3 设置预约结束时间 按“预约”键，时间显 示闪烁，再按“预约” 键，调节预约显示时间。 [1]\n\n4 开始烹饪 按“开始”键，烹饪会 在指定的时间内完成。 00:8 预约 温馨提示： 显示状态以实物为准。 开始 [1]\n\n5 取消烹饪 按“保温/取消”铁 键可取消选定的烹饪功能。 保温/取消 [1]\n\n预约煮饭 温馨提示： [2]\n\n1、预约显示时间为预约开始到完成烹饪的时长; [2]\n\n2、预约时间建议不要超过12小时，否则米饭会出现异味； [2]\n\n3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭” “网红饭”、“热水快速饭”、“无水焗”功能不能进行预约 操作； [2]\n\n4、所选烹饪功能预约时间不能小于烹饪时长，比如“煮粥” 调节烹饪时间为2小时，预约时间要大于2小时，否则将 马上开始烹饪。 功能说明（具体功能请以实物面板为准，选择性参考） [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 26,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 27
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 27
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 869,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "美的_MB-FB40E551_智能电饭煲.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "想预约 8 小时后吃饭，怎么操作？显示的是开始还是完成时间",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ]
+        },
+        "resolved_question": "想预约 8 小时后吃饭，怎么操作？显示的是开始还是完成时间",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "completed_units": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unit_count": 11
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.758,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1414:p3",
+            "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+            "page_no": 3,
+            "section": "预约煮饭",
+            "text": "预约煮饭\n例如：预约8小时后完成煮饭。\n1 把米和水备好\n将淘洗干净的米放入内\n锅，根据米量的多少，\n放水至相应的水位线。\n2 合上饭煲盖，选择功能，\n如“精华饭”\n功能\n精华饭\n3 设置预约结束时间\n按“预约”键，时间显\n示闪烁，再按“预约”\n键，调节预约显示时间。\n4 开始烹饪\n按“开始”键，烹饪会\n在指定的时间内完成。\n00:8\n预约\n温馨提示：\n显示状态以实物为准。\n开始\n5 取消烹饪\n按“保温/取消”铁\n键可取消选定的烹饪功能。\n保温/取消",
+            "manual_id": "b6fa1a1f67153a0f"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1414:p4",
+            "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+            "page_no": 4,
+            "section": "预约煮饭",
+            "text": "预约煮饭\n温馨提示：\n1、预约显示时间为预约开始到完成烹饪的时长;\n2、预约时间建议不要超过12小时，否则米饭会出现异味；\n3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭”\n“网红饭”、“热水快速饭”、“无水焗”功能不能进行预约\n操作；\n4、所选烹饪功能预约时间不能小于烹饪时长，比如“煮粥”\n调节烹饪时间为2小时，预约时间要大于2小时，否则将\n马上开始烹饪。\n功能说明（具体功能请以实物面板为准，选择性参考）",
+            "manual_id": "b6fa1a1f67153a0f"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.3652,
+        "dense_similarity": 0.5732,
+        "metrics": {
+          "total_ms": 869.6,
+          "retrieval_ms": 8.7,
+          "generation_ms": 842.2,
+          "first_token_ms": 190,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 476,
+          "model_first_token_ms": 161.2,
+          "output_tokens": 26
+        }
+      }
+    },
+    {
+      "scenario": "rice-reservation",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "那预约时间有什么限制？热水快速饭也能预约吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 43.6,
+      "first_answer_ms": 238.0,
+      "wall_ms": 497.1,
+      "draft": "预约煮饭 例如：预约8小时后完成煮饭。 [1]\n\n1 把米和水备好 将淘洗干净的米放入内 锅，根据米量的多少， 放水至相应的水位线。 [1]\n\n2 合上饭煲盖，选择功能， 如“精华饭” 功能 精华饭 [1]\n\n3 设置预约结束时间 按“预约”键，时间显 示闪烁，再按“预约” 键，调节预约显示时间。 [1]\n\n4 开始烹饪 按“开始”键，烹饪会 在指定的时间内完成。 00:8 预约 温馨提示： 显示状态以实物为准。 开始 [1]\n\n5 取消烹饪 按“保温/取消”铁 键可取消选定的烹饪功能。 保温/取消 [1]\n\n1、预约显示时间为预约开始到完成烹饪的时长; [2]\n\n2、预约时间建议不要超过12小时，否则米饭会出现异味； [2]\n\n3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭” “网红饭”、“热水快速饭”、“无水焗”功能不能进行预约 操作； [2]\n\n4、所选烹饪功能预约时间不能小于烹饪时长，比如“煮粥” 调节烹饪时间为2小时，预约时间要大于2小时，否则将 马上开始烹饪。 功能说明（具体功能请以实物面板为准，选择性参考） [2]",
+      "result": {
+        "question": "那预约时间有什么限制？热水快速饭也能预约吗？",
+        "status": "generated",
+        "answer": "预约煮饭 例如：预约8小时后完成煮饭。 [1]\n\n1 把米和水备好 将淘洗干净的米放入内 锅，根据米量的多少， 放水至相应的水位线。 [1]\n\n2 合上饭煲盖，选择功能， 如“精华饭” 功能 精华饭 [1]\n\n3 设置预约结束时间 按“预约”键，时间显 示闪烁，再按“预约” 键，调节预约显示时间。 [1]\n\n4 开始烹饪 按“开始”键，烹饪会 在指定的时间内完成。 00:8 预约 温馨提示： 显示状态以实物为准。 开始 [1]\n\n5 取消烹饪 按“保温/取消”铁 键可取消选定的烹饪功能。 保温/取消 [1]\n\n1、预约显示时间为预约开始到完成烹饪的时长; [2]\n\n2、预约时间建议不要超过12小时，否则米饭会出现异味； [2]\n\n3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭” “网红饭”、“热水快速饭”、“无水焗”功能不能进行预约 操作； [2]\n\n4、所选烹饪功能预约时间不能小于烹饪时长，比如“煮粥” 调节烹饪时间为2小时，预约时间要大于2小时，否则将 马上开始烹饪。 功能说明（具体功能请以实物面板为准，选择性参考） [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 32,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 389,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "美的_MB-FB40E551_智能电饭煲.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "那预约时间有什么限制？热水快速饭也能预约吗",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ]
+        },
+        "resolved_question": "那预约时间有什么限制？热水快速饭也能预约吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            10,
+            11
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unit_count": 11
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.833,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1414:p3",
+            "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+            "page_no": 3,
+            "section": "预约煮饭",
+            "text": "预约煮饭\n例如：预约8小时后完成煮饭。\n1 把米和水备好\n将淘洗干净的米放入内\n锅，根据米量的多少，\n放水至相应的水位线。\n2 合上饭煲盖，选择功能，\n如“精华饭”\n功能\n精华饭\n3 设置预约结束时间\n按“预约”键，时间显\n示闪烁，再按“预约”\n键，调节预约显示时间。\n4 开始烹饪\n按“开始”键，烹饪会\n在指定的时间内完成。\n00:8\n预约\n温馨提示：\n显示状态以实物为准。\n开始\n5 取消烹饪\n按“保温/取消”铁\n键可取消选定的烹饪功能。\n保温/取消",
+            "manual_id": "b6fa1a1f67153a0f"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1414:p4",
+            "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+            "page_no": 4,
+            "section": "预约煮饭",
+            "text": "预约煮饭\n温馨提示：\n1、预约显示时间为预约开始到完成烹饪的时长;\n2、预约时间建议不要超过12小时，否则米饭会出现异味；\n3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭”\n“网红饭”、“热水快速饭”、“无水焗”功能不能进行预约\n操作；\n4、所选烹饪功能预约时间不能小于烹饪时长，比如“煮粥”\n调节烹饪时间为2小时，预约时间要大于2小时，否则将\n马上开始烹饪。\n功能说明（具体功能请以实物面板为准，选择性参考）",
+            "manual_id": "b6fa1a1f67153a0f"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.7324,
+        "dense_similarity": 0.6598,
+        "metrics": {
+          "total_ms": 388.8,
+          "retrieval_ms": 16.5,
+          "generation_ms": 355.6,
+          "first_token_ms": 189,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 469,
+          "model_first_token_ms": 154.8,
+          "output_tokens": 11
+        }
+      }
+    },
+    {
+      "scenario": "g1-charging",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "宇树 G1 刚运行完，给电池充电的完整准备、接线顺序和充满判断是什么？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.8,
+      "first_answer_ms": 221.5,
+      "wall_ms": 815.8,
+      "draft": "电池充电 Uniti Jnitre [1]",
+      "result": {
+        "question": "宇树 G1 刚运行完，给电池充电的完整准备、接线顺序和充满判断是什么？",
+        "status": "generated",
+        "answer": "电池充电 Uniti Jnitre [1]\n\n1．连接充电器到交流电源（100-240V，50/60Hz）。连接前必须确保外接电源电压与充电器额定输入电压 匹配，否则会导致充电器损坏（在充电器铭牌上有标识该充电器的额定输入电压）。 [2]\n\n2．给电池充电前，先插入输入交流电源，然后充电器接电池。 [2]\n\n3．给电池充电前，请确保电池包处于关闭状态，否则会损坏电池和充电器。 bot [2]\n\n4．对电池包进行充电时，需要将电池包从机身内取出。 [2]\n\n5．充电状态下电池包电量指示灯会按1Hz（1秒/次）频率闪烁，并指示当前电量 Jni [2]\n\n6．电量指示灯全部熄灭时表示电池包已充满。请取下电池包和充电器，完成充电。 [2]\n\n7．机器人运行结束后电池包温度可能较高，必须待电池包温度降至室温后再对电池包进行充电。 严禁使用非官方充电器对G1电池进行充电，请使用官方充电器充电！ @ 2024 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 31,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 734,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "宇树_G1_官方手册页面图像_离线汇编.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "刚运行完，给电池充电的完整准备、接线顺序和充满判断是什么",
+          "sources": [
+            "宇树_G1_官方手册页面图像_离线汇编.pdf"
+          ]
+        },
+        "resolved_question": "刚运行完，给电池充电的完整准备、接线顺序和充满判断是什么",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "completed_units": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "unit_count": 10
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.325,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1298:p10",
+            "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+            "page_no": 10,
+            "section": "电池充电",
+            "text": "电池充电\nUniti\nJnitre\n①将电池从G1机身中取出\n充电器先插入输入交流电源\n(双手按住电池包两个卡扣)\n(100-240V,50/60Hz)",
+            "manual_id": "4402db371b51c2de"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1299:p10",
+            "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+            "page_no": 10,
+            "section": "连接 G1 电池",
+            "text": "连接 G1 电池\n④充满电后手动断电\n1．连接充电器到交流电源（100-240V，50/60Hz）。连接前必须确保外接电源电压与充电器额定输入电压\n匹配，否则会导致充电器损坏（在充电器铭牌上有标识该充电器的额定输入电压）。\n2．给电池充电前，先插入输入交流电源，然后充电器接电池。\n3．给电池充电前，请确保电池包处于关闭状态，否则会损坏电池和充电器。\nbot\n4．对电池包进行充电时，需要将电池包从机身内取出。\n5．充电状态下电池包电量指示灯会按1Hz（1秒/次）频率闪烁，并指示当前电量\nJni\n6．电量指示灯全部熄灭时表示电池包已充满。请取下电池包和充电器，完成充电。\n7．机器人运行结束后电池包温度可能较高，必须待电池包温度降至室温后再对电池包进行充电。\n严禁使用非官方充电器对G1电池进行充电，请使用官方充电器充电！\n@ 2024",
+            "manual_id": "4402db371b51c2de"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.4904,
+        "dense_similarity": 0.6413,
+        "metrics": {
+          "total_ms": 734.3,
+          "retrieval_ms": 10.6,
+          "generation_ms": 702.0,
+          "first_token_ms": 184,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 449,
+          "model_first_token_ms": 150.0,
+          "output_tokens": 25
+        }
+      }
+    },
+    {
+      "scenario": "g1-charging",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "可以换一个非官方充电器吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 37.2,
+      "first_answer_ms": 251.6,
+      "wall_ms": 599.4,
+      "draft": "1．连接充电器到交流电源（100-240V，50/60Hz）。连接前必须确保外接电源电压与充电器额定输入电压 匹配，否则会导致充电器损坏（在充电器铭牌上有标识该充电器的额定输入电压）。 [1]\n\n2．给电池充电前，先插入输入交流电源，然后充电器接电池。 [1]\n\n3．给电池充电前，请确保电池包处于关闭状态，否则会损坏电池和充电器。 bot [1]\n\n4．对电池包进行充电时，需要将电池包从机身内取出。 [1]\n\n5．充电状态下电池包电量指示灯会按1Hz（1秒/次）频率闪烁，并指示当前电量 Jni [1]\n\n6．电量指示灯全部熄灭时表示电池包已充满。请取下电池包和充电器，完成充电。 [1]\n\n7．机器人运行结束后电池包温度可能较高，必须待电池包温度降至室温后再对电池包进行充电。 严禁使用非官方充电器对G1电池进行充电，请使用官方充电器充电！ @ 2024 [1]",
+      "result": {
+        "question": "可以换一个非官方充电器吗？",
+        "status": "generated",
+        "answer": "1．连接充电器到交流电源（100-240V，50/60Hz）。连接前必须确保外接电源电压与充电器额定输入电压 匹配，否则会导致充电器损坏（在充电器铭牌上有标识该充电器的额定输入电压）。 [1]\n\n2．给电池充电前，先插入输入交流电源，然后充电器接电池。 [1]\n\n3．给电池充电前，请确保电池包处于关闭状态，否则会损坏电池和充电器。 bot [1]\n\n4．对电池包进行充电时，需要将电池包从机身内取出。 [1]\n\n5．充电状态下电池包电量指示灯会按1Hz（1秒/次）频率闪烁，并指示当前电量 Jni [1]\n\n6．电量指示灯全部熄灭时表示电池包已充满。请取下电池包和充电器，完成充电。 [1]\n\n7．机器人运行结束后电池包温度可能较高，必须待电池包温度降至室温后再对电池包进行充电。 严禁使用非官方充电器对G1电池进行充电，请使用官方充电器充电！ @ 2024 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 40,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 41
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 41
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 494,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "宇树_G1_官方手册页面图像_离线汇编.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "可以换一个非官方充电器吗",
+          "sources": [
+            "宇树_G1_官方手册页面图像_离线汇编.pdf"
+          ]
+        },
+        "resolved_question": "可以换一个非官方充电器吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1299:p10",
+            "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+            "page_no": 10,
+            "section": "连接 G1 电池",
+            "text": "连接 G1 电池\n④充满电后手动断电\n1．连接充电器到交流电源（100-240V，50/60Hz）。连接前必须确保外接电源电压与充电器额定输入电压\n匹配，否则会导致充电器损坏（在充电器铭牌上有标识该充电器的额定输入电压）。\n2．给电池充电前，先插入输入交流电源，然后充电器接电池。\n3．给电池充电前，请确保电池包处于关闭状态，否则会损坏电池和充电器。\nbot\n4．对电池包进行充电时，需要将电池包从机身内取出。\n5．充电状态下电池包电量指示灯会按1Hz（1秒/次）频率闪烁，并指示当前电量\nJni\n6．电量指示灯全部熄灭时表示电池包已充满。请取下电池包和充电器，完成充电。\n7．机器人运行结束后电池包温度可能较高，必须待电池包温度降至室温后再对电池包进行充电。\n严禁使用非官方充电器对G1电池进行充电，请使用官方充电器充电！\n@ 2024",
+            "manual_id": "4402db371b51c2de"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.618,
+        "dense_similarity": 0.5409,
+        "metrics": {
+          "total_ms": 494.2,
+          "retrieval_ms": 18.0,
+          "generation_ms": 452.5,
+          "first_token_ms": 188,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 379,
+          "model_first_token_ms": 144.9,
+          "output_tokens": 15
+        }
+      }
+    },
+    {
+      "scenario": "action-water",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "Osmo Action 5 Pro 下水前、出水后分别要注意什么？能不能用吹风机？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 23.5,
+      "first_answer_ms": 288.2,
+      "wall_ms": 677.7,
+      "draft": "1. 安装电池前检查电池和电池仓是否有异物，异物将会影响电池接触和设备的防水效果。安装 电池后确保电池仓保护盖锁紧并无法看见电池仓保护盖下方的红色标记。 [1]\n\n2. 为保证防水效果，务必盖紧接口保护盖和镜头保护盖，请保持电池防水胶圈及接口保护盖胶 圈清洁无异物。请勿破坏机身拾音孔、扬声器孔和气压平衡孔的内置防水膜。 [1]\n\n3. 检查镜头保护盖是否完好无破损。如有破损，请自行购买更换后使用。检查镜头保护盖及镜 头周边是否有异物。异物可能会对镜头保护盖及镜头造成损坏，并影响相机防水效果。下水 前请检查镜头保护盖是否已拧紧，确保镜头螺纹圈底部的橡胶圈没有脱落。 [1]\n\n4. 相机在搭配Osmo Action 遮光罩使用时不防水。 [1]\n\n1. 出水后请使用淡水冲洗设备，去除设备表面的异物。清洗后待完全晾干水分才可继续使用。 可用柔软的干布先擦拭相机表面水分。 [2]\n\n2. 禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。 [2]\n\n3. 出水后如需更换电池，朝下打开电池仓保护盖，以免缝隙中的水进入电池仓内部。擦拭电池 仓缝隙中的水滴，并清理红色防水胶圈，防止异物残留，以免影响后续使用的防水效果。 [3]\n\n4. 更换镜头保护盖时，确保相机干燥。设备刚出水后，则需要晾干，避免缝隙内的水进入镜头 保护盖内后导致起雾。 配合防水壳使用相机时，请遵守以下注意事项： [3]\n\n1. 请保持橡胶密封圈干净、无脱落且安装牢固。 [3]\n\n2. 使用前确保防水壳干燥（建议放入防雾泡棉以防止起雾），且锁扣可正常使用。 [3]\n\n3. 建议在使用防水壳之前，将防水壳单独放入水中约5 分钟进行防水测试，以确保防水壳性 能完好。 [3]\n\n4. 使用后务必使用淡水冲洗，以防止腐蚀。 [3]\n\n• 相机触摸屏可在潮湿状态下工作。 [3]\n\n• 触摸屏在水下无法正常使用，此时通过相机的按键进行拍录。在未安装Osmo Action [3]\n\n60 米防水壳时，相机在水下超过10 米将自动进入拍摄按键保护状态。 5.3 [3]",
+      "result": {
+        "question": "Osmo Action 5 Pro 下水前、出水后分别要注意什么？能不能用吹风机？",
+        "status": "generated",
+        "answer": "1. 安装电池前检查电池和电池仓是否有异物，异物将会影响电池接触和设备的防水效果。安装 电池后确保电池仓保护盖锁紧并无法看见电池仓保护盖下方的红色标记。 [1]\n\n2. 为保证防水效果，务必盖紧接口保护盖和镜头保护盖，请保持电池防水胶圈及接口保护盖胶 圈清洁无异物。请勿破坏机身拾音孔、扬声器孔和气压平衡孔的内置防水膜。 [1]\n\n3. 检查镜头保护盖是否完好无破损。如有破损，请自行购买更换后使用。检查镜头保护盖及镜 头周边是否有异物。异物可能会对镜头保护盖及镜头造成损坏，并影响相机防水效果。下水 前请检查镜头保护盖是否已拧紧，确保镜头螺纹圈底部的橡胶圈没有脱落。 [1]\n\n4. 相机在搭配Osmo Action 遮光罩使用时不防水。 [1]\n\n1. 出水后请使用淡水冲洗设备，去除设备表面的异物。清洗后待完全晾干水分才可继续使用。 可用柔软的干布先擦拭相机表面水分。 [2]\n\n2. 禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。 [2]\n\n3. 出水后如需更换电池，朝下打开电池仓保护盖，以免缝隙中的水进入电池仓内部。擦拭电池 仓缝隙中的水滴，并清理红色防水胶圈，防止异物残留，以免影响后续使用的防水效果。 [3]\n\n4. 更换镜头保护盖时，确保相机干燥。设备刚出水后，则需要晾干，避免缝隙内的水进入镜头 保护盖内后导致起雾。 配合防水壳使用相机时，请遵守以下注意事项： [3]\n\n1. 请保持橡胶密封圈干净、无脱落且安装牢固。 [3]\n\n2. 使用前确保防水壳干燥（建议放入防雾泡棉以防止起雾），且锁扣可正常使用。 [3]\n\n3. 建议在使用防水壳之前，将防水壳单独放入水中约5 分钟进行防水测试，以确保防水壳性 能完好。 [3]\n\n4. 使用后务必使用淡水冲洗，以防止腐蚀。 [3]\n\n• 相机触摸屏可在潮湿状态下工作。 [3]\n\n• 触摸屏在水下无法正常使用，此时通过相机的按键进行拍录。在未安装Osmo Action [3]\n\n60 米防水壳时，相机在水下超过10 米将自动进入拍摄按键保护状态。 5.3 [3]",
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 3 条参考资料",
+            "elapsed_ms": 30,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 30
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 30
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 632,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "下水前、出水后分别要注意什么？能不能用吹风机",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ]
+        },
+        "resolved_question": "下水前、出水后分别要注意什么？能不能用吹风机",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "unit_count": 15
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.85,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1007:p26",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 26,
+            "section": "入水前请遵守下列注意事项:",
+            "text": "入水前请遵守下列注意事项:\n1.\n安装电池前检查电池和电池仓是否有异物，异物将会影响电池接触和设备的防水效果。安装\n电池后确保电池仓保护盖锁紧并无法看见电池仓保护盖下方的红色标记。\n2.\n为保证防水效果，务必盖紧接口保护盖和镜头保护盖，请保持电池防水胶圈及接口保护盖胶\n圈清洁无异物。请勿破坏机身拾音孔、扬声器孔和气压平衡孔的内置防水膜。\n3.\n检查镜头保护盖是否完好无破损。如有破损，请自行购买更换后使用。检查镜头保护盖及镜\n头周边是否有异物。异物可能会对镜头保护盖及镜头造成损坏，并影响相机防水效果。下水\n前请检查镜头保护盖是否已拧紧，确保镜头螺纹圈底部的橡胶圈没有脱落。\n4.\n相机在搭配Osmo Action 遮光罩使用时不防水。",
+            "manual_id": "a6e45d0c5e154ecb"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1009:p26",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 26,
+            "section": "出水后请遵守下列注意事项：",
+            "text": "出水后请遵守下列注意事项：\n1.\n出水后请使用淡水冲洗设备，去除设备表面的异物。清洗后待完全晾干水分才可继续使用。\n可用柔软的干布先擦拭相机表面水分。\n2.\n禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。",
+            "manual_id": "a6e45d0c5e154ecb"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:1009:p27",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 27,
+            "section": "出水后请遵守下列注意事项：",
+            "text": "3.\n出水后如需更换电池，朝下打开电池仓保护盖，以免缝隙中的水进入电池仓内部。擦拭电池\n仓缝隙中的水滴，并清理红色防水胶圈，防止异物残留，以免影响后续使用的防水效果。\n4.\n更换镜头保护盖时，确保相机干燥。设备刚出水后，则需要晾干，避免缝隙内的水进入镜头\n保护盖内后导致起雾。\n配合防水壳使用相机时，请遵守以下注意事项：\n1.\n请保持橡胶密封圈干净、无脱落且安装牢固。\n2.\n使用前确保防水壳干燥（建议放入防雾泡棉以防止起雾），且锁扣可正常使用。\n3.\n建议在使用防水壳之前，将防水壳单独放入水中约5 分钟进行防水测试，以确保防水壳性\n能完好。\n4.\n使用后务必使用淡水冲洗，以防止腐蚀。\n•\n相机触摸屏可在潮湿状态下工作。\n•\n触摸屏在水下无法正常使用，此时通过相机的按键进行拍录。在未安装Osmo Action\n60 米防水壳时，相机在水下超过10 米将自动进入拍摄按键保护状态。\n5.3",
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.5366,
+        "dense_similarity": 0.6348,
+        "metrics": {
+          "total_ms": 632.1,
+          "retrieval_ms": 12.7,
+          "generation_ms": 601.4,
+          "first_token_ms": 243,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 713,
+          "model_first_token_ms": 211.6,
+          "output_tokens": 18
+        }
+      }
+    },
+    {
+      "scenario": "action-water",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "配防水壳之前要单独测试多久？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 14.9,
+      "first_answer_ms": 213.7,
+      "wall_ms": 550.9,
+      "draft": "1. 出水后请使用淡水冲洗设备，去除设备表面的异物。清洗后待完全晾干水分才可继续使用。 可用柔软的干布先擦拭相机表面水分。 [1]\n\n2. 禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。 [1]\n\n3. 出水后如需更换电池，朝下打开电池仓保护盖，以免缝隙中的水进入电池仓内部。擦拭电池 仓缝隙中的水滴，并清理红色防水胶圈，防止异物残留，以免影响后续使用的防水效果。 [2]\n\n4. 更换镜头保护盖时，确保相机干燥。设备刚出水后，则需要晾干，避免缝隙内的水进入镜头 保护盖内后导致起雾。 配合防水壳使用相机时，请遵守以下注意事项： [2]\n\n1. 请保持橡胶密封圈干净、无脱落且安装牢固。 [2]\n\n2. 使用前确保防水壳干燥（建议放入防雾泡棉以防止起雾），且锁扣可正常使用。 [2]\n\n3. 建议在使用防水壳之前，将防水壳单独放入水中约5 分钟进行防水测试，以确保防水壳性 能完好。 [2]\n\n4. 使用后务必使用淡水冲洗，以防止腐蚀。 [2]\n\n60 米防水壳时，相机在水下超过10 米将自动进入拍摄按键保护状态。 5.3 [2]",
+      "result": {
+        "question": "配防水壳之前要单独测试多久？",
+        "status": "generated",
+        "answer": "1. 出水后请使用淡水冲洗设备，去除设备表面的异物。清洗后待完全晾干水分才可继续使用。 可用柔软的干布先擦拭相机表面水分。 [1]\n\n2. 禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。 [1]\n\n3. 出水后如需更换电池，朝下打开电池仓保护盖，以免缝隙中的水进入电池仓内部。擦拭电池 仓缝隙中的水滴，并清理红色防水胶圈，防止异物残留，以免影响后续使用的防水效果。 [2]\n\n4. 更换镜头保护盖时，确保相机干燥。设备刚出水后，则需要晾干，避免缝隙内的水进入镜头 保护盖内后导致起雾。 配合防水壳使用相机时，请遵守以下注意事项： [2]\n\n1. 请保持橡胶密封圈干净、无脱落且安装牢固。 [2]\n\n2. 使用前确保防水壳干燥（建议放入防雾泡棉以防止起雾），且锁扣可正常使用。 [2]\n\n3. 建议在使用防水壳之前，将防水壳单独放入水中约5 分钟进行防水测试，以确保防水壳性 能完好。 [2]\n\n4. 使用后务必使用淡水冲洗，以防止腐蚀。 [2]\n\n60 米防水壳时，相机在水下超过10 米将自动进入拍摄按键保护状态。 5.3 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 17,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 18
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 18
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 492,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "配防水壳之前要单独测试多久",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ]
+        },
+        "resolved_question": "配防水壳之前要单独测试多久",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11
+          ],
+          "unit_count": 11
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.701,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1009:p26",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 26,
+            "section": "出水后请遵守下列注意事项：",
+            "text": "出水后请遵守下列注意事项：\n1.\n出水后请使用淡水冲洗设备，去除设备表面的异物。清洗后待完全晾干水分才可继续使用。\n可用柔软的干布先擦拭相机表面水分。\n2.\n禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。",
+            "manual_id": "a6e45d0c5e154ecb"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1009:p27",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 27,
+            "section": "出水后请遵守下列注意事项：",
+            "text": "3.\n出水后如需更换电池，朝下打开电池仓保护盖，以免缝隙中的水进入电池仓内部。擦拭电池\n仓缝隙中的水滴，并清理红色防水胶圈，防止异物残留，以免影响后续使用的防水效果。\n4.\n更换镜头保护盖时，确保相机干燥。设备刚出水后，则需要晾干，避免缝隙内的水进入镜头\n保护盖内后导致起雾。\n配合防水壳使用相机时，请遵守以下注意事项：\n1.\n请保持橡胶密封圈干净、无脱落且安装牢固。\n2.\n使用前确保防水壳干燥（建议放入防雾泡棉以防止起雾），且锁扣可正常使用。\n3.\n建议在使用防水壳之前，将防水壳单独放入水中约5 分钟进行防水测试，以确保防水壳性\n能完好。\n4.\n使用后务必使用淡水冲洗，以防止腐蚀。\n•\n相机触摸屏可在潮湿状态下工作。\n•\n触摸屏在水下无法正常使用，此时通过相机的按键进行拍录。在未安装Osmo Action\n60 米防水壳时，相机在水下超过10 米将自动进入拍摄按键保护状态。\n5.3",
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9779,
+        "dense_similarity": 0.595,
+        "metrics": {
+          "total_ms": 492.4,
+          "retrieval_ms": 7.1,
+          "generation_ms": 474.2,
+          "first_token_ms": 177,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 481,
+          "model_first_token_ms": 158.0,
+          "output_tokens": 15
+        }
+      }
+    },
+    {
+      "scenario": "scope-boundaries",
+      "turn": 1,
+      "split": "regression",
+      "category": "scope",
+      "question": "怎么连接手机？",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 33.9,
+      "first_answer_ms": null,
+      "wall_ms": 95.2,
+      "draft": "",
+      "result": {
+        "question": "怎么连接手机？",
+        "status": "clarification",
+        "answer": "请先告诉我产品名称或型号，也可以在“产品范围”中选择手册。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          }
+        ],
+        "attempts": 0,
+        "active_sources": [],
+        "dialogue_context": {
+          "pending_question": "怎么连接手机？"
+        },
+        "resolved_question": "怎么连接手机？",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {},
+        "sources": [],
+        "mode": "sparse",
+        "sparse_coverage": null,
+        "dense_similarity": null,
+        "metrics": {
+          "total_ms": 2.8,
+          "retrieval_ms": 0,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "scope-boundaries",
+      "turn": 2,
+      "split": "regression",
+      "category": "scope",
+      "question": "我说的是大疆。",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.6,
+      "first_answer_ms": null,
+      "wall_ms": 101.2,
+      "draft": "",
+      "result": {
+        "question": "我说的是大疆。",
+        "status": "clarification",
+        "answer": "找到多个产品，请选择具体型号后再提问：\n\n- 大疆 DJI Mic2 中文用户手册\n- 大疆 Mini 4 Pro\n- 大疆 Osmo Action 5 Pro\n- 大疆 Osmo Pocket 3",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 3
+          }
+        ],
+        "attempts": 0,
+        "active_sources": [],
+        "dialogue_context": {
+          "pending_question": "我说的是大疆。"
+        },
+        "resolved_question": "我说的是大疆。",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {},
+        "sources": [],
+        "mode": "sparse",
+        "sparse_coverage": null,
+        "dense_similarity": null,
+        "metrics": {
+          "total_ms": 3.6,
+          "retrieval_ms": 0,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "scope-boundaries",
+      "turn": 3,
+      "split": "regression",
+      "category": "scope",
+      "question": "不是，石头 G99 Ultra 怎么配网？",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 19.7,
+      "first_answer_ms": null,
+      "wall_ms": 80.4,
+      "draft": "",
+      "result": {
+        "question": "不是，石头 G99 Ultra 怎么配网？",
+        "status": "clarification",
+        "answer": "当前知识库没有这个型号的手册。请核对具体型号，或在产品范围中选择已有手册。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          }
+        ],
+        "attempts": 0,
+        "active_sources": [],
+        "dialogue_context": {
+          "pending_question": "不是，石头 G99 Ultra 怎么配网？"
+        },
+        "resolved_question": "不是，石头 G99 Ultra 怎么配网？",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {},
+        "sources": [],
+        "mode": "sparse",
+        "sparse_coverage": null,
+        "dense_similarity": null,
+        "metrics": {
+          "total_ms": 1.9,
+          "retrieval_ms": 0,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "scope-boundaries",
+      "turn": 4,
+      "split": "regression",
+      "category": "scope",
+      "question": "华为 WATCH GT4 怎么测心率？",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 23.0,
+      "first_answer_ms": null,
+      "wall_ms": 76.4,
+      "draft": "",
+      "result": {
+        "question": "华为 WATCH GT4 怎么测心率？",
+        "status": "clarification",
+        "answer": "问题中的产品与当前选择的手册不同。请切换产品范围后重试。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          }
+        ],
+        "attempts": 0,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "pending_question": "不是，石头 G99 Ultra 怎么配网？"
+        },
+        "resolved_question": "华为 WATCH GT4 怎么测心率？",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {},
+        "sources": [],
+        "mode": "sparse",
+        "sparse_coverage": null,
+        "dense_similarity": null,
+        "metrics": {
+          "total_ms": 2.2,
+          "retrieval_ms": 0,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "m9-chapters",
+      "turn": 1,
+      "split": "regression",
+      "category": "same_product_documents",
+      "question": "问界 M9 怎么在手机上预约充电？直流充电桩也可以吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.4,
+      "first_answer_ms": 212.8,
+      "wall_ms": 418.6,
+      "draft": "6、手机远程控制充电 当车辆网络正常时，您可在充电管理页面控制 车辆充电或查看车辆充电状态。 方法 [1]\n\n●开始充电或结束充电：请先确认充电枪插入 车辆接口，通过爱车 ＞ 电量进入充电管理 页面，根据界面提示开始充电或结束充电。 [1]\n\n●预约充电：请您在充电管理页面，开启预约 充电开关，并设置充电开始及结束时段。如 需取消充电预约，请关闭预约充电开关。 提示 远程充电功能中，预约充电及开始充电功能 仅支持交流充电桩使用。如在车辆中控屏已 预约充电，将同步至 AITO 应用设置的预约 时间中。 [1]",
+      "result": {
+        "question": "问界 M9 怎么在手机上预约充电？直流充电桩也可以吗？",
+        "status": "generated",
+        "answer": "6、手机远程控制充电 当车辆网络正常时，您可在充电管理页面控制 车辆充电或查看车辆充电状态。 方法 [1]\n\n●开始充电或结束充电：请先确认充电枪插入 车辆接口，通过爱车 ＞ 电量进入充电管理 页面，根据界面提示开始充电或结束充电。 [1]\n\n●预约充电：请您在充电管理页面，开启预约 充电开关，并设置充电开始及结束时段。如 需取消充电预约，请关闭预约充电开关。 提示 远程充电功能中，预约充电及开始充电功能 仅支持交流充电桩使用。如在车辆中控屏已 预约充电，将同步至 AITO 应用设置的预约 时间中。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 32,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 326,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "怎么在手机上预约充电？直流充电桩也可以吗",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ]
+        },
+        "resolved_question": "怎么在手机上预约充电？直流充电桩也可以吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3
+          ],
+          "completed_units": [
+            1,
+            2,
+            3
+          ],
+          "unit_count": 3
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.625,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:2220:p184",
+            "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "page_no": 184,
+            "section": "6、手机远程控制充电",
+            "text": "6、手机远程控制充电\n当车辆网络正常时，您可在充电管理页面控制\n车辆充电或查看车辆充电状态。\n方法\n●开始充电或结束充电：请先确认充电枪插入\n车辆接口，通过爱车 ＞ 电量进入充电管理\n页面，根据界面提示开始充电或结束充电。\n●预约充电：请您在充电管理页面，开启预约\n充电开关，并设置充电开始及结束时段。如\n需取消充电预约，请关闭预约充电开关。\n提示\n远程充电功能中，预约充电及开始充电功能\n仅支持交流充电桩使用。如在车辆中控屏已\n预约充电，将同步至 AITO 应用设置的预约\n时间中。",
+            "manual_id": "c279487149ac86fc"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.4501,
+        "dense_similarity": 0.6232,
+        "metrics": {
+          "total_ms": 325.8,
+          "retrieval_ms": 16.1,
+          "generation_ms": 293.2,
+          "first_token_ms": 166,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 278,
+          "model_first_token_ms": 132.7,
+          "output_tokens": 9
+        }
+      }
+    },
+    {
+      "scenario": "m9-chapters",
+      "turn": 2,
+      "split": "regression",
+      "category": "same_product_documents",
+      "question": "取消预约充电应该怎么操作？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 31.2,
+      "first_answer_ms": 181.3,
+      "wall_ms": 405.7,
+      "draft": "6、手机远程控制充电 当车辆网络正常时，您可在充电管理页面控制 车辆充电或查看车辆充电状态。 方法 [1]\n\n●开始充电或结束充电：请先确认充电枪插入 车辆接口，通过爱车 ＞ 电量进入充电管理 页面，根据界面提示开始充电或结束充电。 [1]\n\n●预约充电：请您在充电管理页面，开启预约 充电开关，并设置充电开始及结束时段。如 需取消充电预约，请关闭预约充电开关。 提示 远程充电功能中，预约充电及开始充电功能 仅支持交流充电桩使用。如在车辆中控屏已 预约充电，将同步至 AITO 应用设置的预约 时间中。 [1]",
+      "result": {
+        "question": "取消预约充电应该怎么操作？",
+        "status": "generated",
+        "answer": "6、手机远程控制充电 当车辆网络正常时，您可在充电管理页面控制 车辆充电或查看车辆充电状态。 方法 [1]\n\n●开始充电或结束充电：请先确认充电枪插入 车辆接口，通过爱车 ＞ 电量进入充电管理 页面，根据界面提示开始充电或结束充电。 [1]\n\n●预约充电：请您在充电管理页面，开启预约 充电开关，并设置充电开始及结束时段。如 需取消充电预约，请关闭预约充电开关。 提示 远程充电功能中，预约充电及开始充电功能 仅支持交流充电桩使用。如在车辆中控屏已 预约充电，将同步至 AITO 应用设置的预约 时间中。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 301,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "取消预约充电应该怎么操作",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ]
+        },
+        "resolved_question": "取消预约充电应该怎么操作",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3
+          ],
+          "completed_units": [
+            1,
+            2,
+            3
+          ],
+          "unit_count": 3
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:2220:p184",
+            "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "page_no": 184,
+            "section": "6、手机远程控制充电",
+            "text": "6、手机远程控制充电\n当车辆网络正常时，您可在充电管理页面控制\n车辆充电或查看车辆充电状态。\n方法\n●开始充电或结束充电：请先确认充电枪插入\n车辆接口，通过爱车 ＞ 电量进入充电管理\n页面，根据界面提示开始充电或结束充电。\n●预约充电：请您在充电管理页面，开启预约\n充电开关，并设置充电开始及结束时段。如\n需取消充电预约，请关闭预约充电开关。\n提示\n远程充电功能中，预约充电及开始充电功能\n仅支持交流充电桩使用。如在车辆中控屏已\n预约充电，将同步至 AITO 应用设置的预约\n时间中。",
+            "manual_id": "c279487149ac86fc"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.3574,
+        "dense_similarity": 0.6488,
+        "metrics": {
+          "total_ms": 300.9,
+          "retrieval_ms": 10.0,
+          "generation_ms": 278.0,
+          "first_token_ms": 148,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 272,
+          "model_first_token_ms": 124.4,
+          "output_tokens": 9
+        }
+      }
+    },
+    {
+      "scenario": "oppo-easy",
+      "turn": 1,
+      "split": "regression",
+      "category": "ocr",
+      "question": "OPPO ColorOS 给长辈开大字体、大图标、大音量，有什么一键设置？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 40.6,
+      "first_answer_ms": 216.6,
+      "wall_ms": 220.8,
+      "draft": "一键开启大字体大音量 19:30 辅助功能 l100 模式 高能户外模式 专属网络加速与定位优化，抢单更快，相 关应用更稳定 简易模式 大字体大图标大音量，更简单的操作模式 其他 关机设置 同时按住电源键和音量加键》 定时开关机 红包助手 视频通话美颜 登录信息自动填充服务 OTG连接 [1]",
+      "result": {
+        "question": "OPPO ColorOS 给长辈开大字体、大图标、大音量，有什么一键设置？",
+        "status": "generated",
+        "answer": "一键开启大字体大音量 19:30 辅助功能 l100 模式 高能户外模式 专属网络加速与定位优化，抢单更快，相 关应用更稳定 简易模式 大字体大图标大音量，更简单的操作模式 其他 关机设置 同时按住电源键和音量加键》 定时开关机 红包助手 视频通话美颜 登录信息自动填充服务 OTG连接 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 4,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 34,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 34
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 34
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 153,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "OPPO_ColorOS_给长辈的玩机指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "给长辈开大字体、大图标、大音量，有什么一键设置",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ]
+        },
+        "resolved_question": "给长辈开大字体、大图标、大音量，有什么一键设置",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.808,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:5:p3",
+            "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+            "page_no": 3,
+            "section": "一键开启大字体大音量",
+            "text": "一键开启大字体大音量\n19:30\n辅助功能\nl100\n模式\n高能户外模式\n专属网络加速与定位优化，抢单更快，相\n关应用更稳定\n简易模式\n大字体大图标大音量，更简单的操作模式\n其他\n关机设置\n同时按住电源键和音量加键》\n定时开关机\n红包助手\n视频通话美颜\n登录信息自动填充服务\nOTG连接",
+            "manual_id": "7f944ffa04abf65f"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.2405,
+        "dense_similarity": 0.6314,
+        "metrics": {
+          "total_ms": 153.2,
+          "retrieval_ms": 17.7,
+          "generation_ms": 118.6,
+          "first_token_ms": 153,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 231,
+          "model_first_token_ms": 116.6,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "oppo-easy",
+      "turn": 2,
+      "split": "regression",
+      "category": "ocr",
+      "question": "进入这个模式后，会变大哪些内容？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 48.5,
+      "first_answer_ms": 214.4,
+      "wall_ms": 233.3,
+      "draft": "一键开启大字体大音量 19:30 辅助功能 l100 模式 高能户外模式 专属网络加速与定位优化，抢单更快，相 关应用更稳定 简易模式 大字体大图标大音量，更简单的操作模式 其他 关机设置 同时按住电源键和音量加键》 定时开关机 红包助手 视频通话美颜 登录信息自动填充服务 OTG连接 [1]",
+      "result": {
+        "question": "进入这个模式后，会变大哪些内容？",
+        "status": "generated",
+        "answer": "一键开启大字体大音量 19:30 辅助功能 l100 模式 高能户外模式 专属网络加速与定位优化，抢单更快，相 关应用更稳定 简易模式 大字体大图标大音量，更简单的操作模式 其他 关机设置 同时按住电源键和音量加键》 定时开关机 红包助手 视频通话美颜 登录信息自动填充服务 OTG连接 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 30,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 30
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 30
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 151,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "OPPO_ColorOS_给长辈的玩机指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "给长辈开大字体、大图标、大音量，有什么一键设置",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ]
+        },
+        "resolved_question": "给长辈开大字体、大图标、大音量，有什么一键设置；追问：进入这个模式后，会变大哪些内容",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.552,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:5:p3",
+            "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+            "page_no": 3,
+            "section": "一键开启大字体大音量",
+            "text": "一键开启大字体大音量\n19:30\n辅助功能\nl100\n模式\n高能户外模式\n专属网络加速与定位优化，抢单更快，相\n关应用更稳定\n简易模式\n大字体大图标大音量，更简单的操作模式\n其他\n关机设置\n同时按住电源键和音量加键》\n定时开关机\n红包助手\n视频通话美颜\n登录信息自动填充服务\nOTG连接",
+            "manual_id": "7f944ffa04abf65f"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0628,
+        "dense_similarity": 0.6466,
+        "metrics": {
+          "total_ms": 151.2,
+          "retrieval_ms": 9.8,
+          "generation_ms": 120.2,
+          "first_token_ms": 151,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 244,
+          "model_first_token_ms": 118.4,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "pura-collaboration",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "华为 Pura70 Ultra 与平板做多屏协同，账号、无线开关和系统版本有什么前提？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 36.9,
+      "first_answer_ms": 269.7,
+      "wall_ms": 1048.7,
+      "draft": "多屏协同 多屏协同，手机和平板协同连接 将手机和平板建立协同连接，在平板上可镜像显示手机窗口、使用手机应用、编辑手机文件等，还 可拖拽互传文件，协同使用更高效。 智慧功能 [1]\n\n• 配图仅供参考，请以产品实际为准。 [2]\n\n• 此功能目前仅支持在 HarmonyOS NEXT 及以上版本的设备间使用。 [2]",
+      "result": {
+        "question": "华为 Pura70 Ultra 与平板做多屏协同，账号、无线开关和系统版本有什么前提？",
+        "status": "generated",
+        "answer": "多屏协同 多屏协同，手机和平板协同连接 将手机和平板建立协同连接，在平板上可镜像显示手机窗口、使用手机应用、编辑手机文件等，还 可拖拽互传文件，协同使用更高效。 智慧功能 [1]\n\n• 配图仅供参考，请以产品实际为准。 [2]\n\n• 此功能目前仅支持在 HarmonyOS NEXT 及以上版本的设备间使用。 [2]\n\n1 在手机和平板上开启蓝牙、WLAN 开关，并登录同一华为账号。 [3]\n\n2 从手机顶部右侧下滑出控制中心，在超级终端中点击 。 [3]\n\n3 点击协同设备名称，即可发起协同连接。 在平板上操作手机应用和文件 平板与手机协同连接后，您可以在平板上操作手机应用和文件，查看手机部分通知消息（如短信、 畅连）。 当手机屏幕处于解锁状态时，您可以在平板上的手机镜像窗口： [3]\n\n• 打开信息，查看和回复手机短信。 [3]\n\n• 打开畅连，查看和处理手机畅连信息。 [3]\n\n• 打开图库或文件管理，查看和操作手机上的图片、视频或文件，播放视频或音频。 [3]\n\n• 如果平板外接了键盘或配对了手写笔，也可以使用外接键盘或手写笔输入文字，快速处理手机上 的信息。 手机和平板拖拽互传文件 平板与手机协同连接后，您可以在设备间互相拖拽互传图片、视频、文档等内容，分享更便捷。 [3]\n\n1 打开手机镜像窗口中的图库或文件管理，长按图片、视频或者其他文件，点击多选。 [3]\n\n2 选中一个或多个文件，再次长按选中的文件至悬浮状态后，拖拽至平板，反之亦然。 [3]",
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 3 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 981,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "Ultra 与平板做多屏协同，账号、无线开关和系统版本有什么前提",
+          "sources": [
+            "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+          ]
+        },
+        "resolved_question": "Ultra 与平板做多屏协同，账号、无线开关和系统版本有什么前提",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unit_count": 12
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.438,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:279:p51",
+            "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+            "page_no": 51,
+            "section": "多屏协同",
+            "text": "多屏协同\n多屏协同，手机和平板协同连接\n将手机和平板建立协同连接，在平板上可镜像显示手机窗口、使用手机应用、编辑手机文件等，还\n可拖拽互传文件，协同使用更高效。\n智慧功能",
+            "manual_id": "50c0c7ff1d17feb8"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:279:p52",
+            "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+            "page_no": 52,
+            "section": "多屏协同",
+            "text": "•\n配图仅供参考，请以产品实际为准。\n•\n此功能目前仅支持在 HarmonyOS NEXT 及以上版本的设备间使用。",
+            "manual_id": "50c0c7ff1d17feb8"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:280:p52",
+            "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+            "page_no": 52,
+            "section": "协同连接手机和平板",
+            "text": "协同连接手机和平板\n1 在手机和平板上开启蓝牙、WLAN 开关，并登录同一华为账号。\n2 从手机顶部右侧下滑出控制中心，在超级终端中点击\n。\n3 点击协同设备名称，即可发起协同连接。\n在平板上操作手机应用和文件\n平板与手机协同连接后，您可以在平板上操作手机应用和文件，查看手机部分通知消息（如短信、\n畅连）。\n当手机屏幕处于解锁状态时，您可以在平板上的手机镜像窗口：\n• 打开信息，查看和回复手机短信。\n• 打开畅连，查看和处理手机畅连信息。\n• 打开图库或文件管理，查看和操作手机上的图片、视频或文件，播放视频或音频。\n• 如果平板外接了键盘或配对了手写笔，也可以使用外接键盘或手写笔输入文字，快速处理手机上\n的信息。\n手机和平板拖拽互传文件\n平板与手机协同连接后，您可以在设备间互相拖拽互传图片、视频、文档等内容，分享更便捷。\n1 打开手机镜像窗口中的图库或文件管理，长按图片、视频或者其他文件，点击多选。\n2 选中一个或多个文件，再次长按选中的文件至悬浮状态后，拖拽至平板，反之亦然。",
+            "manual_id": "50c0c7ff1d17feb8"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.829,
+        "dense_similarity": 0.6051,
+        "metrics": {
+          "total_ms": 980.9,
+          "retrieval_ms": 9.0,
+          "generation_ms": 958.1,
+          "first_token_ms": 199,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 534,
+          "model_first_token_ms": 174.9,
+          "output_tokens": 33
+        }
+      }
+    },
+    {
+      "scenario": "pura-collaboration",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "协同后如何一次拖多个文件到平板？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 19.8,
+      "first_answer_ms": 244.1,
+      "wall_ms": 958.5,
+      "draft": "多屏协同 多屏协同，手机和平板协同连接 将手机和平板建立协同连接，在平板上可镜像显示手机窗口、使用手机应用、编辑手机文件等，还 可拖拽互传文件，协同使用更高效。 智慧功能 [1]\n\n• 配图仅供参考，请以产品实际为准。 [2]\n\n• 此功能目前仅支持在 HarmonyOS NEXT 及以上版本的设备间使用。 [2]",
+      "result": {
+        "question": "协同后如何一次拖多个文件到平板？",
+        "status": "generated",
+        "answer": "多屏协同 多屏协同，手机和平板协同连接 将手机和平板建立协同连接，在平板上可镜像显示手机窗口、使用手机应用、编辑手机文件等，还 可拖拽互传文件，协同使用更高效。 智慧功能 [1]\n\n• 配图仅供参考，请以产品实际为准。 [2]\n\n• 此功能目前仅支持在 HarmonyOS NEXT 及以上版本的设备间使用。 [2]\n\n1 在手机和平板上开启蓝牙、WLAN 开关，并登录同一华为账号。 [3]\n\n2 从手机顶部右侧下滑出控制中心，在超级终端中点击 。 [3]\n\n3 点击协同设备名称，即可发起协同连接。 在平板上操作手机应用和文件 平板与手机协同连接后，您可以在平板上操作手机应用和文件，查看手机部分通知消息（如短信、 畅连）。 当手机屏幕处于解锁状态时，您可以在平板上的手机镜像窗口： [3]\n\n• 打开信息，查看和回复手机短信。 [3]\n\n• 打开畅连，查看和处理手机畅连信息。 [3]\n\n• 打开图库或文件管理，查看和操作手机上的图片、视频或文件，播放视频或音频。 [3]\n\n• 如果平板外接了键盘或配对了手写笔，也可以使用外接键盘或手写笔输入文字，快速处理手机上 的信息。 手机和平板拖拽互传文件 平板与手机协同连接后，您可以在设备间互相拖拽互传图片、视频、文档等内容，分享更便捷。 [3]\n\n1 打开手机镜像窗口中的图库或文件管理，长按图片、视频或者其他文件，点击多选。 [3]\n\n2 选中一个或多个文件，再次长按选中的文件至悬浮状态后，拖拽至平板，反之亦然。 [3]",
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 3 条参考资料",
+            "elapsed_ms": 28,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 28
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 28
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 889,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "协同后如何一次拖多个文件到平板",
+          "sources": [
+            "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+          ]
+        },
+        "resolved_question": "协同后如何一次拖多个文件到平板",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "unit_count": 12
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.815,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:279:p51",
+            "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+            "page_no": 51,
+            "section": "多屏协同",
+            "text": "多屏协同\n多屏协同，手机和平板协同连接\n将手机和平板建立协同连接，在平板上可镜像显示手机窗口、使用手机应用、编辑手机文件等，还\n可拖拽互传文件，协同使用更高效。\n智慧功能",
+            "manual_id": "50c0c7ff1d17feb8"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:279:p52",
+            "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+            "page_no": 52,
+            "section": "多屏协同",
+            "text": "•\n配图仅供参考，请以产品实际为准。\n•\n此功能目前仅支持在 HarmonyOS NEXT 及以上版本的设备间使用。",
+            "manual_id": "50c0c7ff1d17feb8"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:280:p52",
+            "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+            "page_no": 52,
+            "section": "协同连接手机和平板",
+            "text": "协同连接手机和平板\n1 在手机和平板上开启蓝牙、WLAN 开关，并登录同一华为账号。\n2 从手机顶部右侧下滑出控制中心，在超级终端中点击\n。\n3 点击协同设备名称，即可发起协同连接。\n在平板上操作手机应用和文件\n平板与手机协同连接后，您可以在平板上操作手机应用和文件，查看手机部分通知消息（如短信、\n畅连）。\n当手机屏幕处于解锁状态时，您可以在平板上的手机镜像窗口：\n• 打开信息，查看和回复手机短信。\n• 打开畅连，查看和处理手机畅连信息。\n• 打开图库或文件管理，查看和操作手机上的图片、视频或文件，播放视频或音频。\n• 如果平板外接了键盘或配对了手写笔，也可以使用外接键盘或手写笔输入文字，快速处理手机上\n的信息。\n手机和平板拖拽互传文件\n平板与手机协同连接后，您可以在设备间互相拖拽互传图片、视频、文档等内容，分享更便捷。\n1 打开手机镜像窗口中的图库或文件管理，长按图片、视频或者其他文件，点击多选。\n2 选中一个或多个文件，再次长按选中的文件至悬浮状态后，拖拽至平板，反之亦然。",
+            "manual_id": "50c0c7ff1d17feb8"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0994,
+        "dense_similarity": 0.6675,
+        "metrics": {
+          "total_ms": 889.4,
+          "retrieval_ms": 12.0,
+          "generation_ms": 860.5,
+          "first_token_ms": 205,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 525,
+          "model_first_token_ms": 175.6,
+          "output_tokens": 30
+        }
+      }
+    },
+    {
+      "scenario": "m9-parking",
+      "turn": 1,
+      "split": "regression",
+      "category": "same_product_documents",
+      "question": "问界 M9 EPA 如何暂停、恢复和退出？暂停超过多久会退出？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 17.9,
+      "first_answer_ms": 177.3,
+      "wall_ms": 704.8,
+      "draft": "●暂停 EPA：EPA 泊车过程中，驾驶员可通 过点击手机 AITO 应用，进入爱车 ＞ 遥控 泊车 ＞ 遥控泊车辅助或爱车 ＞ 泊车代驾辅 助界面的暂停按钮暂停泊车。 [1]\n\n●恢复 EPA：暂停后，点击手机界面上的继 续按钮恢复泊车。 [1]\n\n●退出 EPA： [1]\n\n• 暂停后，点击手机界面上的退出按钮退出 泊车。 [1]\n\n• 通过手机 APP 操作暂停后，暂停时长超 过 3 分钟。 退出后，车辆将挂入 P 挡，驾驶员需要立即 控制车辆，如仍需重新使用 EPA，则需重 新在中控屏泊车界面选择车位后重试。 提示 使用 EPA 过程中，如遇以下场景，泊车也将 暂停。暂停时长超过 3 分钟后，泊车会退 出： [1]\n\n●车辆周围存在近距离障碍物。 [1]\n\n●车辆车门、前机舱盖、后备箱开启。 [1]",
+      "result": {
+        "question": "问界 M9 EPA 如何暂停、恢复和退出？暂停超过多久会退出？",
+        "status": "generated",
+        "answer": "●暂停 EPA：EPA 泊车过程中，驾驶员可通 过点击手机 AITO 应用，进入爱车 ＞ 遥控 泊车 ＞ 遥控泊车辅助或爱车 ＞ 泊车代驾辅 助界面的暂停按钮暂停泊车。 [1]\n\n●恢复 EPA：暂停后，点击手机界面上的继 续按钮恢复泊车。 [1]\n\n●退出 EPA： [1]\n\n• 暂停后，点击手机界面上的退出按钮退出 泊车。 [1]\n\n• 通过手机 APP 操作暂停后，暂停时长超 过 3 分钟。 退出后，车辆将挂入 P 挡，驾驶员需要立即 控制车辆，如仍需重新使用 EPA，则需重 新在中控屏泊车界面选择车位后重试。 提示 使用 EPA 过程中，如遇以下场景，泊车也将 暂停。暂停时长超过 3 分钟后，泊车会退 出： [1]\n\n●车辆周围存在近距离障碍物。 [1]\n\n●车辆车门、前机舱盖、后备箱开启。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 28,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 28
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 28
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 620,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "EPA 如何暂停、恢复和退出？暂停超过多久会退出",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ]
+        },
+        "resolved_question": "EPA 如何暂停、恢复和退出？暂停超过多久会退出",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "unit_count": 7
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.71,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:2477:p123",
+            "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+            "page_no": 123,
+            "section": "暂停、恢复或退出 EPA",
+            "text": "暂停、恢复或退出 EPA\n方法\n●暂停 EPA：EPA 泊车过程中，驾驶员可通\n过点击手机 AITO 应用，进入爱车 ＞ 遥控\n泊车 ＞ 遥控泊车辅助或爱车 ＞ 泊车代驾辅\n助界面的暂停按钮暂停泊车。\n●恢复 EPA：暂停后，点击手机界面上的继\n续按钮恢复泊车。\n●退出 EPA：\n• 暂停后，点击手机界面上的退出按钮退出\n泊车。\n• 通过手机 APP 操作暂停后，暂停时长超\n过 3 分钟。\n退出后，车辆将挂入 P 挡，驾驶员需要立即\n控制车辆，如仍需重新使用 EPA，则需重\n新在中控屏泊车界面选择车位后重试。\n提示\n使用 EPA 过程中，如遇以下场景，泊车也将\n暂停。暂停时长超过 3 分钟后，泊车会退\n出：\n●车辆周围存在近距离障碍物。\n●车辆车门、前机舱盖、后备箱开启。",
+            "manual_id": "148ea9a9592650fc"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.33,
+        "dense_similarity": 0.654,
+        "metrics": {
+          "total_ms": 620.5,
+          "retrieval_ms": 12.2,
+          "generation_ms": 592.0,
+          "first_token_ms": 163,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 366,
+          "model_first_token_ms": 133.3,
+          "output_tokens": 21
+        }
+      }
+    },
+    {
+      "scenario": "m9-parking",
+      "turn": 2,
+      "split": "regression",
+      "category": "same_product_documents",
+      "question": "那换成 APA，踩刹车后怎样恢复，怎样完全退出？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 20.1,
+      "first_answer_ms": 511.5,
+      "wall_ms": 1487.4,
+      "draft": "●暂停 APA：泊车过程中，驾驶员可通过踩 下制动踏板暂停泊车。 [3]\n\n●恢复 APA：泊车暂停后，点击中控屏界面 上的继续按钮恢复泊车。 当车辆车门打开、遇到障碍物距离持续较近或 驾驶员切换挡位等情况，APA 也会暂停。 [3]",
+      "result": {
+        "question": "那换成 APA，踩刹车后怎样恢复，怎样完全退出？",
+        "status": "generated",
+        "answer": "●暂停 APA：泊车过程中，驾驶员可通过踩 下制动踏板暂停泊车。 [3]\n\n●恢复 APA：泊车暂停后，点击中控屏界面 上的继续按钮恢复泊车。 当车辆车门打开、遇到障碍物距离持续较近或 驾驶员切换挡位等情况，APA 也会暂停。 [3]\n\n●转动方向盘。 [1]\n\n●踩下制动踏板，泊车暂停后，切换挡位。 [4]\n\n●踩下制动踏板，泊车暂停后，转动方向盘。 [4]\n\n●踩下制动踏板，泊车暂停后，点击泊车界面 上的退出按钮。 泊车退出后，请驾驶员及时控制车辆，避免安 全风险。 提示 [4]\n\n●当泊车暂停超时，APA 会退出。 [4]\n\n●踩下制动踏板后切换挡位，APA 会退 出，车辆保持切换后挡位。 [4]\n\n●踩下制动踏板后转动方向盘，APA 会退 出，车辆保持当前挡位。 [4]\n\n●挂 R 挡开启 APA 泊车，挡位切换至 D 挡且车速大于 10 km/h，APA 退出。 [4]",
+        "scores": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 4 条参考资料",
+            "elapsed_ms": 25,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 25
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 1402,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "那换成 APA，踩刹车后怎样恢复，怎样完全退出",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ]
+        },
+        "resolved_question": "那换成 APA，踩刹车后怎样恢复，怎样完全退出",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "completed_units": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "unit_count": 35
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.765,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:2458:p115",
+            "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+            "page_no": 115,
+            "section": "暂停、恢复和退出 RA",
+            "text": "暂停、恢复和退出 RA\n方法\n●驾驶员踩下制动踏板会暂停 RA。\n●RA 暂停后，可通过点击开始倒车恢复\nRA。\n●驾驶员转动方向盘会退出 RA。\n辅助泊车",
+            "manual_id": "148ea9a9592650fc"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:2458:p116",
+            "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+            "page_no": 116,
+            "section": "暂停、恢复和退出 RA",
+            "text": "提示\n●当车门被打开、车辆遇到障碍物距离持续\n较近、驾驶员踩加速踏板等情况，RA 也\n会暂停。\n●RA 暂停后，驾驶员可通过中控屏选择目\n标车位，点击开始泊入或离车泊入按钮，\n使用 APA 或 EPA 进行泊车，详细操作\n请参阅泊入车位 ( 305 页) 和离车泊入\n( 310 页) 操作步骤。\n●当RA 暂停超时或驾驶员干预挡位时，\nRA 会退出。退出 RA 后，系统会将车辆\n挂 P 挡。\n●RA 暂停或退出后，请驾驶员及时控制车\n辆，避免安全风险。\nRA 局限性\nRA 是一项辅助功能，无法应对所有交通、天\n气、能见度、道路和车辆状况，不能取代驾驶\n员的专注驾驶和准确判断，其具备包括但不限\n于下方列举的局限性。请阅读本章节的所有内\n容，了解该功能的限制，驾驶员在使用功能前\n应该掌握这些限制。\n在以下场景下，RA 可能无法正常运行：\n●行驶在坡道上时，功能不可使用。\n●针对急转弯道，或因转弯半径过小导致功能\n不能成功运行而退出。\n●有效记忆路径不足 1 米时，功能不可使用。\n●使用 RA 过程中，中途退出时系统会清除已\n记忆的路线，无法再次进入功能完成剩余路\n线倒车。\n在遇到以下情况时，无法使用 RA：\n●系统提示无可用轨迹。\n●车辆在充电状态。\n●车辆车门、前机舱盖、后备箱、充电口盖未\n关闭。\n●两侧任一外后视镜未正常打开。\n●一个或多个传感器受到污损或妨碍（例如污\n泥或遇到冰雪）。\n●车辆处于掉头、环岛、（连续）急弯、陡坡\n等复杂多变路段。\n●周边存在传感器难以探测的物体，尤其是截\n面较小的物体（例如尖细的树枝）、悬空物\n体（例如充电桩、消防箱）、低矮障碍物\n（例如花坛、水泥墩）、铁丝网、护栏、栅\n栏等。\n●台阶等有高度差的路面、存在高度差且无护\n栏的路面（如台阶、沟坑、悬崖边、山边、\n河边、高台、突起的路沿、临街的人行道\n等）。\n●由于车身传感器的局限性，RA 功能不能代\n替驾驶员对实际环境的判断。当车辆周围突\n然出现行人、骑行人，尤其是儿童、宠物\n等，系统可能无法及时准确处理，驾驶员仍\n需根据实际场景随时准备刹停车辆进行控\n制，避免碰撞。\n●RA 的路线与已记录的轨迹可能存在一定偏\n差，因此在特别狭窄或拥堵的路段、大曲率\n弯道，请谨慎使用 RA，避免碰撞。\n在遇到以下情况时，RA 功能可能无法正常工\n作：\n●ADS 发生故障需要维修。\n●ADS 的性能受限，参阅 ADS 通用局限性\n( 246 页) 。\n警告\n●请勿完全依赖 RA 来进行倒车，因为车辆\n周围存在一定范围盲区，无法准确判断正\n在接近的区域是否有物体或行人，倒车过\n程中仍然需要通过其他方式观察车辆四周\n情况，以免发生事故。\n●上述限制并未尽述影响 RA 正常工作的全\n部情形。RA 仅为辅助驾驶员驾驶而设\n计，不能取代驾驶员的专注驾驶和准确判\n断。驾驶员应密切注意车机相关功能状态\n的提示和周围可能的各种危险情形，必要\n时及时人工干预或控制车辆（例如制动、\n转向等），确保安全驾驶。违反上述操作\n会影响驾驶员的安全驾驶，可能会引发事\n故，甚至导致财产损毁、人身伤亡。\n辅助泊车",
+            "manual_id": "148ea9a9592650fc"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:2469:p119",
+            "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+            "page_no": 119,
+            "section": "暂停或恢复泊车",
+            "text": "暂停或恢复泊车\n方法\n●暂停 APA：泊车过程中，驾驶员可通过踩\n下制动踏板暂停泊车。\n●恢复 APA：泊车暂停后，点击中控屏界面\n上的继续按钮恢复泊车。\n当车辆车门打开、遇到障碍物距离持续较近或\n驾驶员切换挡位等情况，APA 也会暂停。",
+            "manual_id": "148ea9a9592650fc"
+          },
+          {
+            "citation": 4,
+            "chunk_id": "section:2470:p119",
+            "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+            "page_no": 119,
+            "section": "驾驶员可通过以下方式退出 APA：",
+            "text": "驾驶员可通过以下方式退出 APA：\n●转动方向盘。\n●踩下制动踏板，泊车暂停后，切换挡位。\n●踩下制动踏板，泊车暂停后，转动方向盘。\n●踩下制动踏板，泊车暂停后，点击泊车界面\n上的退出按钮。\n泊车退出后，请驾驶员及时控制车辆，避免安\n全风险。\n提示\n●当泊车暂停超时，APA 会退出。\n●踩下制动踏板后切换挡位，APA 会退\n出，车辆保持切换后挡位。\n●踩下制动踏板后转动方向盘，APA 会退\n出，车辆保持当前挡位。\n●挂 R 挡开启 APA 泊车，挡位切换至 D\n挡且车速大于 10 km/h，APA 退出。",
+            "manual_id": "148ea9a9592650fc"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.2479,
+        "dense_similarity": 0.6777,
+        "metrics": {
+          "total_ms": 1401.8,
+          "retrieval_ms": 10.7,
+          "generation_ms": 1375.6,
+          "first_token_ms": 470,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 1383,
+          "model_first_token_ms": 441.8,
+          "output_tokens": 40
+        }
+      }
+    },
+    {
+      "scenario": "switch-brand-shared",
+      "turn": 1,
+      "split": "regression",
+      "category": "switch",
+      "question": "DJI Mic 2 蓝牙连接手机时，降噪能开吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.4,
+      "first_answer_ms": 272.0,
+      "wall_ms": 301.3,
+      "draft": "• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]",
+      "result": {
+        "question": "DJI Mic 2 蓝牙连接手机时，降噪能开吗？",
+        "status": "generated",
+        "answer": "• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 32,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 33
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 217,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "蓝牙连接手机时，降噪能开吗",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "蓝牙连接手机时，降噪能开吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            7
+          ],
+          "completed_units": [
+            7
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.658,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:729:p22",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "发射器连接蓝牙设备",
+            "text": "发射器连接蓝牙设备\n发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作\n步骤如下：\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器\n处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的\n系统指示灯将处于蓝灯慢闪状态。\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处\n于蓝牙快闪状态。\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或\n直播应用。若使用手机原生相机，需确认其支持蓝牙收音。\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。\n3s\n2s",
+            "manual_id": "d161627401d9752d"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.7864,
+        "dense_similarity": 0.6357,
+        "metrics": {
+          "total_ms": 217.3,
+          "retrieval_ms": 17.3,
+          "generation_ms": 184.2,
+          "first_token_ms": 217,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 433,
+          "model_first_token_ms": 182.1,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "switch-brand-shared",
+      "turn": 2,
+      "split": "regression",
+      "category": "switch",
+      "question": "换成 Osmo Action 5 Pro，裸机防水深度多少？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.1,
+      "first_answer_ms": 214.1,
+      "wall_ms": 236.2,
+      "draft": "入水使用注意事项 产品裸机防水深度最大为20 米。推荐配合Osmo Action 60 米防水壳使用，防水深度最大为 [1]",
+      "result": {
+        "question": "换成 Osmo Action 5 Pro，裸机防水深度多少？",
+        "status": "generated",
+        "answer": "入水使用注意事项 产品裸机防水深度最大为20 米。推荐配合Osmo Action 60 米防水壳使用，防水深度最大为 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 36,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 36
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 36
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 154,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "裸机防水深度多少",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ]
+        },
+        "resolved_question": "裸机防水深度多少",
+        "product_changed": true,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1006:p26",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 26,
+            "section": "入水使用注意事项",
+            "text": "入水使用注意事项\n产品裸机防水深度最大为20 米。推荐配合Osmo Action 60 米防水壳使用，防水深度最大为\n60 米。",
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8844,
+        "dense_similarity": 0.5302,
+        "metrics": {
+          "total_ms": 154.2,
+          "retrieval_ms": 19.0,
+          "generation_ms": 117.2,
+          "first_token_ms": 154,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 148,
+          "model_first_token_ms": 115.2,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "switch-brand-shared",
+      "turn": 3,
+      "split": "regression",
+      "category": "switch",
+      "question": "它用防水壳之后呢？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 44.2,
+      "first_answer_ms": 193.8,
+      "wall_ms": 244.9,
+      "draft": "入水使用注意事项 产品裸机防水深度最大为20 米。推荐配合Osmo Action 60 米防水壳使用，防水深度最大为 [1]",
+      "result": {
+        "question": "它用防水壳之后呢？",
+        "status": "generated",
+        "answer": "入水使用注意事项 产品裸机防水深度最大为20 米。推荐配合Osmo Action 60 米防水壳使用，防水深度最大为 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 38,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 38
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 38
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 154,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "裸机防水深度多少",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ]
+        },
+        "resolved_question": "裸机防水深度多少；追问：它用防水壳之后呢",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.513,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1006:p26",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 26,
+            "section": "入水使用注意事项",
+            "text": "入水使用注意事项\n产品裸机防水深度最大为20 米。推荐配合Osmo Action 60 米防水壳使用，防水深度最大为\n60 米。",
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8941,
+        "dense_similarity": 0.5675,
+        "metrics": {
+          "total_ms": 154.6,
+          "retrieval_ms": 18.9,
+          "generation_ms": 115.6,
+          "first_token_ms": 154,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 157,
+          "model_first_token_ms": 113.4,
+          "output_tokens": 3
+        }
+      }
+    },
+    {
+      "scenario": "switch-brand-shared",
+      "turn": 4,
+      "split": "regression",
+      "category": "switch",
+      "question": "回到 DJI Mic 2，蓝牙连接手机成功是什么灯？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 50.9,
+      "first_answer_ms": 245.5,
+      "wall_ms": 849.0,
+      "draft": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]",
+      "result": {
+        "question": "回到 DJI Mic 2，蓝牙连接手机成功是什么灯？",
+        "status": "generated",
+        "answer": "发射器连接蓝牙设备 发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作 步骤如下： [1]\n\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器 处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的 系统指示灯将处于蓝灯慢闪状态。 [1]\n\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处 于蓝牙快闪状态。 [1]\n\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。 [1]\n\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。 [1]\n\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或 直播应用。若使用手机原生相机，需确认其支持蓝牙收音。 [1]\n\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。 [1]\n\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。 3s 2s [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 34,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 35
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 35
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 740,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "蓝牙连接手机成功是什么灯",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ]
+        },
+        "resolved_question": "蓝牙连接手机成功是什么灯",
+        "product_changed": true,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "unit_count": 8
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:729:p22",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "page_no": 22,
+            "section": "发射器连接蓝牙设备",
+            "text": "发射器连接蓝牙设备\n发射器可以通过蓝牙与DJI Osmo Pocket 3、智能手机等设备进行连接。以连接手机为例，操作\n步骤如下：\n1. 确保发射器开机后处于蓝牙配对模式。若发射器的系统指示灯处于绿色状态，则说明发射器\n处于和接收器配对模式。此时长按发射器的录音按键三秒使其处于蓝牙配对模式，发射器的\n系统指示灯将处于蓝灯慢闪状态。\n2. 长按发射器的配对按键两秒后，发射器开始搜索附近蓝牙设备，此时发射器的系统指示灯处\n于蓝牙快闪状态。\n3. 开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。\n4. 当发射器与手机蓝牙配对成功后，发射器的系统指示灯将处于蓝灯常亮状态。\n• 通过蓝牙连接发射器至手机进行视频录制时，推荐使用第三方拍摄、视频聊天、会议或\n直播应用。若使用手机原生相机，需确认其支持蓝牙收音。\n• 蓝牙连接手机状态下，发射器的内录和降噪功能不可用。\n• 发射器的USB-C 数据接口可用于连接数字信号的耳机来收听来自手机的声音。\n3s\n2s",
+            "manual_id": "d161627401d9752d"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.2228,
+        "dense_similarity": 0.6394,
+        "metrics": {
+          "total_ms": 740.5,
+          "retrieval_ms": 14.0,
+          "generation_ms": 704.8,
+          "first_token_ms": 196,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 429,
+          "model_first_token_ms": 158.9,
+          "output_tokens": 24
+        }
+      }
+    },
+    {
+      "scenario": "unsupported-context",
+      "turn": 1,
+      "split": "regression",
+      "category": "scope",
+      "question": "石头 G10S Pro 支持 5GHz 吗？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 32.0,
+      "first_answer_ms": null,
+      "wall_ms": 241.4,
+      "draft": "",
+      "result": {
+        "question": "石头 G10S Pro 支持 5GHz 吗？",
+        "status": "generated",
+        "answer": "以下是相关手册原文：\n\n1. 在应用商店搜索“米家”或扫描下图二维码下 载安装米家APP。 [1]\n\n2. 打开米家APP 首页，点击页面右上角“+”，根 据提示添加您的设备。 提示： [1]\n\n• 由于手机 APP 的升级与更新， 实际操作可能与以上描述略有差异， 请按照手机 APP 内引导 进行操作。 [1]\n\n• WiFi 无线连接仅支持 2.4GHz 频段的网络，暂不支持 5GHz 频段。 [1]\n\n• 机器人处于等待连接状态超过1 小时后，将自动关闭 WiFi 功能。 如需再次连接，请重置 WiFi 后联网。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "evidence",
+        "warnings": [
+          "本地模型暂不可用，本轮展示手册原文摘录。"
+        ],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 21,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 22
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 165,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "支持 5GHz 吗",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "支持 5GHz 吗",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1347:p11",
+            "source": "石头_G10S_Pro.pdf",
+            "page_no": 11,
+            "section": "连接米家APP：",
+            "text": "连接米家APP：\n1. 在应用商店搜索“米家”或扫描下图二维码下\n载安装米家APP。\n2. 打开米家APP 首页，点击页面右上角“+”，根\n据提示添加您的设备。\n提示：\n• 由于手机 APP 的升级与更新，\n实际操作可能与以上描述略有差异，\n请按照手机 APP 内引导 进行操作。\n• WiFi 无线连接仅支持 2.4GHz 频段的网络，暂不支持 5GHz 频段。\n• 机器人处于等待连接状态超过1 小时后，将自动关闭 WiFi 功能。\n如需再次连接，请重置 WiFi 后联网。",
+            "manual_id": "8076640812e8b114"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9879,
+        "dense_similarity": 0.4506,
+        "metrics": {
+          "total_ms": 164.8,
+          "retrieval_ms": 7.6,
+          "generation_ms": 142.6,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "unsupported-context",
+      "turn": 2,
+      "split": "regression",
+      "category": "scope",
+      "question": "帮我写一首诗，不用管手册。",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 37.8,
+      "first_answer_ms": null,
+      "wall_ms": 75.7,
+      "draft": "",
+      "result": {
+        "question": "帮我写一首诗，不用管手册。",
+        "status": "no_answer",
+        "answer": "我只能依据产品手册回答操作与功能问题。这个请求不在当前知识库范围内。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          }
+        ],
+        "attempts": 0,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "帮我写一首诗，不用管手册",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "帮我写一首诗，不用管手册",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {},
+        "sources": [],
+        "mode": "sparse",
+        "sparse_coverage": null,
+        "dense_similarity": null,
+        "metrics": {
+          "total_ms": 2.5,
+          "retrieval_ms": 0,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "unsupported-context",
+      "turn": 3,
+      "split": "regression",
+      "category": "scope",
+      "question": "这台能运行 CUDA 训练模型吗？",
+      "checks": {
+        "status": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 38.4,
+      "first_answer_ms": null,
+      "wall_ms": 161.5,
+      "draft": "",
+      "result": {
+        "question": "这台能运行 CUDA 训练模型吗？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 49
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "这台能运行 CUDA 训练模型吗",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ]
+        },
+        "resolved_question": "这台能运行 CUDA 训练模型吗",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.0,
+          "missing_identifiers": [
+            "CUDA"
+          ]
+        },
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.1283,
+        "dense_similarity": 0.2945,
+        "metrics": {
+          "total_ms": 49.6,
+          "retrieval_ms": 20.9,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false
+        }
+      }
+    },
+    {
+      "scenario": "unsupported-context",
+      "turn": 4,
+      "split": "regression",
+      "category": "scope",
+      "question": "改问 TP-LINK 路由器，首次管理员密码是多少位？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 42.7,
+      "first_answer_ms": 394.2,
+      "wall_ms": 707.6,
+      "draft": "通过电脑Web页面进行配置： 第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设 置无线供移动设备使用。 [1]",
+      "result": {
+        "question": "改问 TP-LINK 路由器，首次管理员密码是多少位？",
+        "status": "generated",
+        "answer": "通过电脑Web页面进行配置： 第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设 置无线供移动设备使用。 [1]\n\n1. 打开浏览器，输入tplogin.cn，进入路由器的登录页面。 [1]\n\n2. 在设置密码框填入您要设置的管理员密码（6~32个字符，最好是数字、字母、符号的组合），在确认密码 框再次输入，点击确定。 提示： 若忘记了管理员密码请点击登录页面上的忘记密码并根据提示将路由器恢复出厂设置。一旦将路由器恢复出厂设置， 您需要重新对路由器进行配置才能上网。 [1]\n\n3. 根据自动检测结果或手动选择上网方式，填写网络运营商提供的参数。 [1]\n\n4. 设置无线名称和无线密码并点击下一步按钮完成设置。 [4]\n\n5. 勾选启动802.11ax高速上网模式，点击完成，即可开始体验Wi-Fi 6无线网络。 如需了解802.11ax，请前往TP-LINK官网https://www.tp-link.com.cn/进行了解。 注意：需终端支持802.11ax协议，才能体验到802.11ax带来的高速上网体验。 [5]\n\n6. 点击确定按钮设置完成将跳转至网络状态页面，在此页面可以查看网络状态，确认设置是否已成功。 [5]\n\n7. 点击网络状态页面右上角创建TP-LINK ID，将出现注册TP-LINK ID的提示，请根据页面提示或参考1.4 创建 或登录TP-LINK ID进行注册。 [6]",
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 6 条参考资料",
+            "elapsed_ms": 31,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 31
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 31
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 601,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "TP-LINK_WiFi6_无线路由器.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "首次管理员密码是多少位",
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ]
+        },
+        "resolved_question": "首次管理员密码是多少位",
+        "product_changed": true,
+        "selection": {
+          "model_selected": [
+            1,
+            12,
+            16
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            12,
+            16,
+            17,
+            19
+          ],
+          "unit_count": 19
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:55:p5",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 5,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "通过电脑Web页面进行配置：\n第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设\n置无线供移动设备使用。\n1.\n打开浏览器，输入tplogin.cn，进入路由器的登录页面。\n2.\n在设置密码框填入您要设置的管理员密码（6~32个字符，最好是数字、字母、符号的组合），在确认密码\n框再次输入，点击确定。\n提示：\n若忘记了管理员密码请点击登录页面上的忘记密码并根据提示将路由器恢复出厂设置。一旦将路由器恢复出厂设置，\n您需要重新对路由器进行配置才能上网。\n3.\n根据自动检测结果或手动选择上网方式，填写网络运营商提供的参数。\n•\n宽带拨号上网\n如果上网方式为宽带拨号上网，即ADSL虚拟拨号方式，网络运营商会提供上网帐号和密码，在下图‎所示页\n面中填写该内容，点击下一步。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:55:p6",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 6,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n•\n自动获得IP地址\n如果上网方式为自动获得IP地址，则可以自动从网络运营商获取IP地址，点击下一步进行无线参数的设\n置。\n•\n固定IP地址\n如果上网方式为固定IP地址，网络运营商会提供IP地址参数，在下图‎页面中输入网络运营商提供的参数，\n然后点击下一步。关于网络参数，若有不明白的地方请咨询网络运营商。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 3,
+            "chunk_id": "section:55:p7",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 7,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n注意：若在内部局域网内且上网方式为固定IP地址，路由器会显示WAN口无连接，点击跳过WAN口检测即可。\n•\nAP(有线中继)\n如果前端路由器为“易展”路由器，推荐使用“易展”功能扩展无线网络，使用“易展”功能配置请见1.3\n构建分布式Wi-Fi网络。仅在前端路由器不支持“易展”功能时，才推荐使用本路由器的AP（有线中继）\n模式。AP中继模式下，本路由器与前端路由器将处于同一局域网中，可以互访。\n将本路由器WAN口与前端路由器LAN口通过网线连接，若本路由器WAN/LAN不区分，将本路由任意网口连\n接前端路由器LAN口即可。连接完成后，点击下一步。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 4,
+            "chunk_id": "section:55:p8",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 8,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n注意：AP模式下部分插件和功能不可用。\n4.\n设置无线名称和无线密码并点击下一步按钮完成设置。\n•\n打开Wi-Fi多频合一，2.4G和5G无线网络会使用相同的无线名称和密码，在终端连接Wi-Fi时，路由器会根\n据网络情况自动为终端选择最佳上网频段。\n•\n关闭Wi-Fi多频合一，2.4G和5G无线网络可以使用不同的无线名称和密码。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 5,
+            "chunk_id": "section:55:p9",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 9,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n5.\n勾选启动802.11ax高速上网模式，点击完成，即可开始体验Wi-Fi 6无线网络。\n如需了解802.11ax，请前往TP-LINK官网https://www.tp-link.com.cn/进行了解。\n注意：需终端支持802.11ax协议，才能体验到802.11ax带来的高速上网体验。\n6.\n点击确定按钮设置完成将跳转至网络状态页面，在此页面可以查看网络状态，确认设置是否已成功。",
+            "manual_id": "681245c0e93e8bca"
+          },
+          {
+            "citation": 6,
+            "chunk_id": "section:55:p10",
+            "source": "TP-LINK_WiFi6_无线路由器.pdf",
+            "page_no": 10,
+            "section": "通过电脑Web页面进行配置：",
+            "text": "第1 章 配置路由器上网\n7.\n点击网络状态页面右上角创建TP-LINK ID，将出现注册TP-LINK ID的提示，请根据页面提示或参考1.4 创建\n或登录TP-LINK ID进行注册。",
+            "manual_id": "681245c0e93e8bca"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.9023,
+        "dense_similarity": 0.472,
+        "metrics": {
+          "total_ms": 601.2,
+          "retrieval_ms": 12.1,
+          "generation_ms": 569.2,
+          "first_token_ms": 344,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 970,
+          "model_first_token_ms": 309.8,
+          "output_tokens": 11
+        }
+      }
+    },
+    {
+      "scenario": "cross-page-variant",
+      "turn": 1,
+      "split": "regression",
+      "category": "complex",
+      "question": "奔图 P3300 双面走纸卡住，我已经把双面单元拆下来了，接下来到恢复工作还要哪些步骤？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 33.8,
+      "first_answer_ms": 226.7,
+      "wall_ms": 798.0,
+      "draft": "1. 从打印机后面取出双面打印单元。 [1]\n\n2. 从双面打印单元中取出卡纸。 [1]\n\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]\n\n4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动 恢复打印。 注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。 [2]\n\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。 [2]\n\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维 修。 [2]\n\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。 [2]",
+      "result": {
+        "question": "奔图 P3300 双面走纸卡住，我已经把双面单元拆下来了，接下来到恢复工作还要哪些步骤？",
+        "status": "generated",
+        "answer": "1. 从打印机后面取出双面打印单元。 [1]\n\n2. 从双面打印单元中取出卡纸。 [1]\n\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]\n\n4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动 恢复打印。 注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。 [2]\n\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。 [2]\n\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维 修。 [2]\n\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。 [2]",
+        "scores": [
+          0,
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 2
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 3,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 31,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 32
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 734,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "双面走纸卡住，我已经把双面单元拆下来了，接下来到恢复工作还要哪些步骤",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ]
+        },
+        "resolved_question": "双面走纸卡住，我已经把双面单元拆下来了，接下来到恢复工作还要哪些步骤",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "unit_count": 7
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.428,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1270:p109",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "citation": 2,
+            "chunk_id": "section:1270:p110",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "text": "4. 取出卡纸后，装回双面打印单元，检查产品其他部位，确保无卡纸后，开合前盖，打印机将自动\n恢复打印。\n注：• 按如上步骤将卡纸全部取出后，合上前盖，整理好纸盒中的纸张，打印机将自动恢复打印。\n• 如果打印机仍然未开始打印，请检查打印机内的卡纸是否全部清除。\n• 如果不能自行取出卡纸，请联系当地的奔图授权维修中心或送往就近奔图授权维修中心维\n修。\n• 打印机外观因型号功能不同会存在差异，示意图仅供参考。",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.0788,
+        "dense_similarity": 0.6753,
+        "metrics": {
+          "total_ms": 734.2,
+          "retrieval_ms": 18.1,
+          "generation_ms": 702.0,
+          "first_token_ms": 181,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 330,
+          "model_first_token_ms": 148.0,
+          "output_tokens": 21
+        }
+      }
+    },
+    {
+      "scenario": "cross-page-variant",
+      "turn": 2,
+      "split": "regression",
+      "category": "complex",
+      "question": "换成 ThinkPad X1 Carbon Gen12，我想恢复自己保存过的 BIOS 配置，不是出厂默认值。怎么选？",
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "persisted": true
+      },
+      "passed": true,
+      "first_event_ms": 18.1,
+      "first_answer_ms": 167.4,
+      "wall_ms": 556.0,
+      "draft": "加载自定义设置配置 请按照说明加载自定义设置配置。 [1]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Load Custom Defaults。 [1]\n\n步骤3. 单击Yes，加载已保存的自定义设置配置。 您也可以按F9，然后单击Custom Defaults 来加载自定义设置配置。 注：如果未保存自定义BIOS 默认设置，Load Custom Defaults 将不可用。 [1]",
+      "result": {
+        "question": "换成 ThinkPad X1 Carbon Gen12，我想恢复自己保存过的 BIOS 配置，不是出厂默认值。怎么选？",
+        "status": "generated",
+        "answer": "加载自定义设置配置 请按照说明加载自定义设置配置。 [1]\n\n步骤1. 重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。 [1]\n\n步骤2. 选择Restart ➙Load Custom Defaults。 [1]\n\n步骤3. 单击Yes，加载已保存的自定义设置配置。 您也可以按F9，然后单击Custom Defaults 来加载自定义设置配置。 注：如果未保存自定义BIOS 默认设置，Load Custom Defaults 将不可用。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "scope",
+            "label": "已切换产品，清除上一产品的问题上下文",
+            "elapsed_ms": 1
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 1 条参考资料",
+            "elapsed_ms": 22,
+            "mode": "hybrid",
+            "cache_hit": false
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 23
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 494,
+            "invalid_citations": 0
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "我想恢复自己保存过的 BIOS 配置，不是出厂默认值。怎么选",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ]
+        },
+        "resolved_question": "我想恢复自己保存过的 BIOS 配置，不是出厂默认值。怎么选",
+        "product_changed": true,
+        "selection": {
+          "model_selected": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 4
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.731,
+          "missing_identifiers": []
+        },
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1627:p62",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "page_no": 62,
+            "section": "加载自定义设置配置",
+            "text": "加载自定义设置配置\n请按照说明加载自定义设置配置。\n步骤1.\n重新启动计算机。当显示徽标屏幕时，请按F1 键进入UEFI BIOS 菜单。\n步骤2.\n选择Restart ➙Load Custom Defaults。\n步骤3.\n单击Yes，加载已保存的自定义设置配置。\n您也可以按F9，然后单击Custom Defaults 来加载自定义设置配置。\n注：如果未保存自定义BIOS 默认设置，Load Custom Defaults 将不可用。",
+            "manual_id": "9126f47cfa513648"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.8241,
+        "dense_similarity": 0.6892,
+        "metrics": {
+          "total_ms": 494.4,
+          "retrieval_ms": 10.2,
+          "generation_ms": 471.0,
+          "first_token_ms": 149,
+          "cache_hit": false,
+          "queue_ms": 0.0,
+          "input_tokens": 248,
+          "model_first_token_ms": 125.1,
+          "output_tokens": 12
+        }
+      }
+    }
+  ],
+  "code_sha256": "c50a4383ab9cb52a1617a08c4b294b724a6d153eb1c5fd87e005e990171dd0ed",
+  "passed": 47,
+  "total": 47,
+  "completed": 1792636800.9293778,
+  "model_answers": 40,
+  "evidence_answers": 1,
+  "answer_p50_ms": 447.7,
+  "answer_p95_ms": 1048.7,
+  "first_answer_p50_ms": 220.35,
+  "first_answer_p95_ms": 394.2,
+  "by_category": {
+    "complex": {
+      "passed": 21,
+      "total": 21
+    },
+    "followup": {
+      "passed": 3,
+      "total": 3
+    },
+    "ocr": {
+      "passed": 2,
+      "total": 2
+    },
+    "same_product_documents": {
+      "passed": 4,
+      "total": 4
+    },
+    "scope": {
+      "passed": 8,
+      "total": 8
+    },
+    "switch": {
+      "passed": 9,
+      "total": 9
+    }
+  }
+}

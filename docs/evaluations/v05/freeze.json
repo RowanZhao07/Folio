@@ -1,0 +1,34 @@
+{
+  "frozen_at": 1792636805.9685907,
+  "frozen_before_v05_holdout": true,
+  "baseline_git_commit": "e94250f",
+  "code_sha256": "c50a4383ab9cb52a1617a08c4b294b724a6d153eb1c5fd87e005e990171dd0ed",
+  "source_files": {
+    "src\\__init__.py": "8a9614ee6d9e1d2ffd4ff149401b01bd76359821446a5d4b8b03c8a74ceb7f1f",
+    "src\\agent.py": "d203cf6b0087a513c7ab8541feffc17bc55ae4d64b49b16a44bd4e9900a44fd5",
+    "src\\chunker.py": "9efe53ef7170e376f7226f7e1f7b51a25ac9de3078973e5e3ea9357e3fbe27fe",
+    "src\\config.py": "3a7548aa77b26916be9da08dfaf9cb1521f676be74f8b9f01fee61d5a628e111",
+    "src\\dense.py": "9afa0daa9959745bd15c6195c21385e4ba6688a079ab3931f32640a8327a93b8",
+    "src\\dialogue.py": "4f0e7f660b0143f317d5719ea9e34310ac65ff3d4c148b90ada06aa413a9f769",
+    "src\\evidence.py": "d98b0d2e9aa345a272007ea945afdca79b0c820b5e17e73ab676dd095662f6eb",
+    "src\\indexer.py": "a6d8d4f985359b66b63de4650ea2fa4ddb7e7a58e6f85907a9925fb3b13d8674",
+    "src\\intent.py": "cf3c25cfa05d81f4233b704e6bc53da8d890e67b1d16657b277ec0e34544b7fd",
+    "src\\llm.py": "ab2e98c2177f45956b6f0cdd64024ec0e7dfb5bbdccc274d661c2228a7581694",
+    "src\\loader.py": "68a88f9ba185fb3e0a92cae0a6724730b69940686b013ee399c7904e83e71d66",
+    "src\\ocr.py": "a7755d8072380ba0719eb84acf266cc01d8eaf2636eca0d782aef81dc50f5e76",
+    "src\\pipeline.py": "2b5ba47b7475b611e6908455355e3c9b74b8fc17a97755500634a50183878c9a",
+    "src\\retriever.py": "39157feec74c213ed6abefff462755c1f9cc8ba4265bb18afb65684c5cdf3ed3",
+    "src\\server.py": "f834f8fcc3fb9669cd715e17b6f65e648b2bee0b185620bd3cf8c90b8a4f756a",
+    "src\\store.py": "efe7378139538d85bbf25da55edc059716d6bc27fae03d2506cf5bd814c1aa1d",
+    "src\\tokenizer.py": "5009aabdaab69e19af0ad679140b9a5c8235c790cbb51caed62aa63df5514b8c",
+    "src\\ui.py": "6510ecfaf19bad5afb34af3ef6e8ebf91ff7474aa812105728e9b2397ecfe91f"
+  },
+  "regression_sha256": "e9f498e7b848b66ff304afc0122341fca6dc3c744d21ce9cf9caddbe494fde6d",
+  "holdout_sha256": "5b1f2eb2cbce51e28878fe34c3247b44b68036f182ca87fb8266ad4785bc41d9",
+  "index_files": {
+    "index\\folio-v3\\manifest.json": "b104eb53e14b4136feb817383bfc373e15358d5b0211d9d6507c99f277fdd9b5",
+    "index\\folio-v5\\manifest.json": "4b26bd40c548571a2a9d331e32304aed65571cab9404106145cf7dfefcdc4aa1",
+    "index\\folio-v5\\pages.json": "421b8bee08ca10034d60802bc87208a884cc46c3c376122ee8db368c6e8759ed",
+    "index\\folio-v5\\bm25_index.pkl": "8cd4c70e4eddf883b36a97e14f81475a85fc2560e6097e9fe7f4a8882322f1c0"
+  }
+}

@@ -1,112 +1,94 @@
-# 上传到 GitHub 手把手教程（私密仓库 + 拉队友）
+# 上传 Folio 到私密 GitHub 仓库
 
-本教程假设你已完成本地提交（`git log` 有记录），且已安装 Git 并登录 GitHub 账号。
+项目已在本地 Git 的 `main` 分支保存。以下步骤由你操作；当前没有关联远程仓库，也没有上传或发送邀请。
 
-## 第 0 步：确认本地仓库已就绪
+## 1. 确认本地版本
 
-在项目根目录打开终端，确认分支为 `main` 且工作区干净：
+在 PowerShell 中执行：
 
-```bash
-cd D:\brat\Agent4Data
-git status          # 应显示 nothing to commit / clean
-git log --oneline   # 应有 3+ 条提交记录
+```powershell
+Set-Location 'D:\brat\Agent4Data'
+git status
+git log -3 --oneline
+git remote -v
 ```
 
-> 若 `git status` 有未提交改动，先 `git add -A && git commit -m "..."` 提交。
+预期：分支为 `main`，显示 `working tree clean`，能看到 v0.5 修复提交，最后一条命令暂无输出。若出现新的未提交修改，先查看 `git diff`，确认要提交哪些文件。
 
----
+代码、测试、评测记录、16 份手册、课程文件和圆脸 Logo 随仓库上传；模型、索引、虚拟环境、会话数据库和本地环境配置不上传。队友需要按 README 安装并建库。
 
-## 第 1 步：在 GitHub 网页新建「私有」仓库
+## 2. 你在网页创建 Private 仓库
 
-1. 打开 <https://github.com> 并登录。
-2. 点右上角 **「+」→「New repository」**（或直接访问 <https://github.com/new>）。
-3. 填写：
-   - **Repository name**：`Agent4Data`（或任意英文名，如 `product-doc-agent`）
-   - **Description**（可选）：`基于产品文档的大模型智能体（软件课程设计）`
-   - **可见性**：选 **Private**（私有）⚠️ 务必选私有
-   - 其余（README / .gitignore / license）**全部不要勾选**（本地已有，避免冲突）
-4. 点 **Create repository**。
+打开 [GitHub 新建仓库](https://github.com/new)，登录你的账号：
 
----
+1. **Owner** 选你自己。
+2. **Repository name** 建议填写 `folio`。
+3. 描述可填 `Local product-manual assistant with cited answers`。
+4. 可见性选 **Private**。
+5. **Add README** 关闭，`.gitignore` 和 `license` 都选不添加。本地已经有内容，远程先保持空仓库。
+6. 点 **Create repository**。创建后复制页面中的 **HTTPS** 仓库地址。
 
-## 第 2 步：关联本地仓库并推送
+预期地址形如 `https://github.com/你的账号/folio.git`。这是你的仓库地址，不是队友主页地址。[GitHub 官方建库说明](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 
-在本地终端执行（把 `你的用户名` 换成你的 GitHub 用户名）：
+## 3. 关联并上传
 
-```bash
-cd D:\brat\Agent4Data
+把下面的 `YOUR_ACCOUNT` 替换为你自己的 GitHub 用户名；若用了其他仓库名，也替换 `folio`：
 
-# 关联远程仓库（复制 GitHub 新建成功后页面上的 HTTPS 地址）
-git remote add origin https://github.com/你的用户名/Agent4Data.git
-
-# 推送（首次用 -u 建立追踪）
+```powershell
+Set-Location 'D:\brat\Agent4Data'
+git remote add origin https://github.com/YOUR_ACCOUNT/folio.git
+git remote -v
 git push -u origin main
 ```
 
-- 若提示登录：GitHub 已不支持密码推送，请用 **Personal Access Token** 或 **浏览器登录窗口**。
-- 最简单：安装 GitHub Desktop 或执行 `git push` 后按弹窗授权；或用 Token：
-  1. GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token
-  2. 勾选 `repo` 权限，生成后复制
-  3. 推送时密码处粘贴该 Token（Windows 会记住，之后无需再输）
+`git remote -v` 应显示你刚建的地址。首次推送若打开浏览器认证，登录拥有该仓库的账号，按 Git Credential Manager 提示完成。不要把登录密码或令牌写进代码、远程地址或聊天。
 
-推送成功后刷新 GitHub 页面，应能看到全部代码（`src/`、`scripts/`、`tests/`、`docs/` 等）。
+完成后终端应显示 `main -> main`，并建立 `origin/main` 跟踪。刷新仓库网页，应看到 **Private** 标记、代码和 README 的圆脸 Logo。[GitHub 官方上传说明](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 
-> 注意：`data/manuals/`（16 份产品手册 PDF）现已**纳入版本控制**，会随仓库一起上传；
-> 请确认这些厂商手册允许你上传（课设内部使用一般没问题，公开/私密仓库自行权衡版权）。
-> `index/`（建库产物）仍在 `.gitignore` 中，队友拉取后自行重建即可。
+如果提示 `origin already exists`，先运行 `git remote -v` 核对；地址正确就直接推送，确认地址错误后才执行 `git remote set-url origin 你的正确HTTPS地址`。若提示远程已有提交，先停下查看原因，不使用强制推送。
 
----
+## 4. 邀请 Maxiaofei328
 
-## 第 3 步：拉队友 Maxiaofei328（协作者）
+在你新建的仓库页面中：
 
-私有仓库只有被邀请为协作者才能访问。操作：
+1. 打开 **Settings**。
+2. 左侧 **Access → Collaborators**。
+3. 点 **Add people**，输入 `Maxiaofei328`，核对是 [该账号](https://github.com/Maxiaofei328)。
+4. 选择该用户，点 **Add Maxiaofei328 to folio**。
+5. 让队友打开 GitHub 邀请邮件并接受。接受后，队友用自己的账号才能访问、克隆和提交这个私密仓库。
 
-1. 打开你的仓库页面 → 顶部 **Settings**。
-2. 左侧栏 **Collaborators**（在 Access 分组下，旧版叫「Collaborators」）。
-3. 点 **Add people**，输入队友的 GitHub 用户名：`Maxiaofei328`
-4. 点 **Add Maxiaofei328 to this repository**。
-5. 队友会收到 GitHub 邮件/通知，**接受邀请**后即可访问（私有仓库协作者无需付费，仅你可邀请）。
+预期：Collaborators 页面由等待邀请变为已加入。个人私密仓库可以邀请协作者，GitHub Free 也支持。[GitHub 官方邀请说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)
 
-> 若提示“This repository is part of a free plan / 无法邀请”：
-> - 确认仓库是 **Private**；
-> - 用队友的**用户名**（不是邮箱、不是昵称），`Maxiaofei328` 需与对方 GitHub 用户名完全一致。
+## 5. 队友克隆与启动
 
----
+队友接受邀请后，在自己的 PowerShell 执行：
 
-## 第 4 步：队友拉取与协作
-
-队友在自己电脑上：
-
-```bash
-git clone https://github.com/你的用户名/Agent4Data.git
-cd Agent4Data
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-# 放入产品手册 PDF 到 data/manuals/（若仓库已含则无需），再建库：
-python scripts/build_index.py
-python scripts/run_ui.py
+```powershell
+git clone https://github.com/YOUR_ACCOUNT/folio.git
+Set-Location folio
 ```
 
-日常协作（队友提交 → 你拉取）：
+接着依次完成 [README 的新环境安装、模型下载和建库](../README.md#新环境安装与建库)，再运行 `scripts/run_ui.py`。不要复制你电脑上的 `.venv` 或会话数据库。手册已包含在仓库中，无需重复放入。
 
-```bash
-git pull origin main            # 拉取最新
-git add -A && git commit -m "..."   # 提交自己的改动
-git push origin main            # 推送
+预期：浏览器打开 `http://127.0.0.1:7860`，等待侧栏显示模型已就绪。无 NVIDIA GPU 的机器可使用 CPU，但本报告中的 GPU 延迟不能代表队友电脑的速度。
+
+## 6. 两个人日常协作
+
+开始新任务前，确保当前改动已妥善保存，然后更新主分支并创建功能分支：
+
+```powershell
+git switch main
+git pull --ff-only
+git switch -c feature/your-change
 ```
 
-> 两人同时改同一文件可能冲突，尽量分工到不同文件（例如一人做 `dense.py`、一人做 `ui.py`），
-> 冲突时用 `git pull` 后手动合并。
+修改后查看差异，按文件提交，例如：
 
----
+```powershell
+git diff
+git add src/intent.py tests/test_quality.py
+git commit -m "Improve intent handling"
+git push -u origin feature/your-change
+```
 
-## 常见问题
-
-| 现象 | 解决 |
-|---|---|
-| `git push` 提示认证失败 | 用 Personal Access Token 替代密码（见第 2 步） |
-| `fatal: remote origin already exists` | `git remote set-url origin <新地址>` |
-| 队友看不到仓库 | 确认是 Private 且已 Add people，并让对方接受邀请 |
-| 想把 PDF 从仓库移除 | 在 `.gitignore` 加回 `data/manuals/`，再 `git rm -r --cached data/manuals` |
-| 默认分支是 master | `git branch -M main` 后再推送 |
+在 GitHub 点 **Compare & pull request**，由另一位队友检查改动和测试结果，再合并到 `main`。下一次工作先拉取最新主分支；不同任务使用不同分支。

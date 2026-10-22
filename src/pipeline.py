@@ -68,6 +68,8 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
 
     index.build()
     index.save(cfg.index_dir / "bm25_index.pkl")
+    (cfg.index_dir/'pages.json').write_text(json.dumps(
+        [{'source':d.source,'page_no':p.page_no,'text':p.text,'headings':p.headings} for d in all_docs for p in d.pages],ensure_ascii=False),encoding='utf8')
     logger.info("稀疏索引完成：%s", index.stats())
 
     # 稠密向量库（v2）
@@ -82,7 +84,7 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
 
     if skipped:
         logger.warning("以下 %d 份 PDF 无文字层，需 OCR 后补充：%s", len(skipped), ", ".join(skipped))
-    manifest = {"schema_version":3,"built_at":time.time(),"documents":len(all_docs),"chunks":len(all_chunks),
+    manifest = {"schema_version":4,"built_at":time.time(),"documents":len(all_docs),"chunks":len(all_chunks),
                 "dense":cfg.enable_dense,"chunk_size":cfg.chunk_size,"overlap":cfg.chunk_overlap,"ocr_failures":skipped,
                 "files":[{"name":p.name,"size":p.stat().st_size,"mtime_ns":p.stat().st_mtime_ns} for p in pdfs]}
     (cfg.index_dir / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")

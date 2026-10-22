@@ -12,6 +12,8 @@ from __future__ import annotations
 import logging
 import hashlib
 import json
+import re
+import statistics
 from functools import lru_cache
 from pathlib import Path
 from typing import List, Optional
@@ -48,17 +50,44 @@ def _get_engine():
         utils.SessionOptions = factory
 
 
+def reading_order(records):
+    """Recursive whitespace cuts: columns first, then separated rows/panels.
+
+    Coordinates belong to OCR, not to a particular manual or question. Every
+    recognized box is emitted once, including captions and numbered steps.
+    """
+    boxes=[]
+    for box,text,score in records:
+        if str(text).strip():
+            xs=[p[0] for p in box];ys=[p[1] for p in box]
+            boxes.append((min(xs),min(ys),max(xs),max(ys),str(text).strip()))
+    def order(items,depth=0):
+        if len(items)<3 or depth>14:return sorted(items,key=lambda b:(b[1],b[0]))
+        h=statistics.median(b[3]-b[1] for b in items)
+        for axis,threshold in [(0,max(h*.9,(max(b[2] for b in items)-min(b[0] for b in items))*.025)),(1,h*.75)]:
+            intervals=sorted((b[axis],b[axis+2]) for b in items);right=intervals[0][1];gaps=[]
+            for start,end in intervals[1:]:
+                if start-right>threshold:gaps.append((start-right,(start+right)/2))
+                right=max(right,end)
+            if gaps:
+                _,cut=max(gaps);left=[b for b in items if b[axis]<cut];right=[b for b in items if b[axis]>=cut]
+                return order(left,depth+1)+order(right,depth+1)
+        return sorted(items,key=lambda b:(round(b[1]/max(h*.7,1)),b[0]))
+    return order(boxes)
+
+def ocr_layout(img,engine):
+    result,_=engine(img)
+    boxes=reading_order(result or [])
+    heights=[b[3]-b[1] for b in boxes if len(b[4])>8]
+    body=statistics.median(heights) if heights else 20
+    headings=[b[4] for b in boxes if 2<=len(b[4])<=35 and b[3]-b[1]>=body*1.18
+              and not re.match(r'^\d',b[4]) and not re.search(r'[，。；]',b[4])]
+    lines=[re.sub(r'^(\d{1,2})(?=[\u4e00-\u9fff])',r'\1 ',b[4]) for b in boxes]
+    return '\n'.join(lines),headings
+
 def ocr_image(img: "numpy.ndarray", engine) -> str:
     """对单张图像 OCR，返回按阅读顺序拼接的文本。"""
-    result, _ = engine(img)
-    if not result:
-        return ""
-    # RapidOCR 返回 [[box, text, score], ...]，按 (top, left) 排序即近似阅读顺序
-    lines = []
-    for box, text, _score in result:
-        if text and str(text).strip():
-            lines.append(str(text).strip())
-    return "\n".join(lines)
+    return ocr_layout(img,engine)[0]
 
 
 def ocr_document(doc: Document, dpi: int = 200, cache_dir: Optional[Path] = None) -> Document:
@@ -79,11 +108,12 @@ def ocr_document(doc: Document, dpi: int = 200, cache_dir: Optional[Path] = None
                 pages.append(existing)
                 continue
             stat = doc.path.stat()
-            key = hashlib.sha256(f"{doc.source}:{stat.st_size}:{stat.st_mtime_ns}:{page.number}:{dpi}".encode()).hexdigest()
+            layout_version=':xycut-v1' if page.rect.width>page.rect.height*1.2 else ''
+            key = hashlib.sha256(f"{doc.source}:{stat.st_size}:{stat.st_mtime_ns}:{page.number}:{dpi}{layout_version}".encode()).hexdigest()
             cache = cache_dir / f"{key}.json" if cache_dir else None
             if cache and cache.exists():
-                text = json.loads(cache.read_text(encoding="utf-8"))["text"]
-                pages.append(PageText(page_no=page.number+1,text=text,num_images=existing.num_images,width=page.rect.width,height=page.rect.height))
+                cached = json.loads(cache.read_text(encoding="utf-8"));text=cached['text']
+                pages.append(PageText(page_no=page.number+1,text=text,num_images=existing.num_images,width=page.rect.width,height=page.rect.height,headings=cached.get('headings',[])))
                 continue
             if engine is None:
                 engine = _get_engine()
@@ -92,16 +122,17 @@ def ocr_document(doc: Document, dpi: int = 200, cache_dir: Optional[Path] = None
             img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
             if pix.n == 4:  # RGBA → RGB
                 img = img[:, :, :3]
-            text = ocr_image(img, engine)
+            text,headings = ocr_layout(img, engine)
             if cache:
                 cache.parent.mkdir(parents=True, exist_ok=True)
-                cache.write_text(json.dumps({"text":text},ensure_ascii=False),encoding="utf-8")
+                cache.write_text(json.dumps({"text":text,"headings":headings},ensure_ascii=False),encoding="utf-8")
             pages.append(PageText(
                 page_no=page.number + 1,
                 text=text.strip(),
                 num_images=0,
                 width=page.rect.width,
                 height=page.rect.height,
+                headings=headings,
             ))
             logger.info("  OCR 第 %d/%d 页（%d 字）", page.number + 1, pdf.page_count, len(text))
     finally:
