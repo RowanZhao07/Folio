@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -24,6 +24,7 @@ from .llm import build_llm
 from .loader import render_page_cached
 from .pipeline import auto_enable_dense, build_retriever
 from .store import ConversationStore
+from .maintenance import verify_index_sources,IndexRevisionError
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +42,8 @@ class RenameRequest(BaseModel):
 class Runtime:
     def __init__(self, cfg, agent=None, store_path=None):
         self.cfg = cfg
+        self.code_revision = hashlib.sha256(b''.join(str(p.relative_to(REPO_ROOT)).encode()+p.read_bytes()
+            for p in sorted((REPO_ROOT/'src').glob('*.py')))).hexdigest()
         self.agent = agent
         self.store = ConversationStore(store_path or REPO_ROOT / 'runtime' / 'conversations.sqlite3')
         self.manuals = {}
@@ -54,6 +57,7 @@ class Runtime:
     def initialize(self):
         try:
             if self.agent is None:
+                verify_index_sources(self.cfg)
                 index = BM25Index.load(self.cfg.index_dir / 'bm25_index.pkl')
                 retriever = build_retriever(self.cfg, index)
                 self.agent = ProductDocAgent(retriever, build_llm(self.cfg), self.cfg)
@@ -86,12 +90,12 @@ class Runtime:
             self.startup_ms = round((time.perf_counter()-self.started)*1000)
         except Exception as exc:
             logger.exception('启动失败')
-            self.error = type(exc).__name__
+            self.error = str(exc) if isinstance(exc,IndexRevisionError) else type(exc).__name__
             self.status = 'error'
 
     def health(self):
         llm = self.agent.llm if self.agent else None
-        return {'product': 'Folio', 'version': '0.5.0', 'status': self.status, 'error': self.error,
+        return {'product': 'Folio', 'version': '0.6.0', 'code_sha256':self.code_revision,'status': self.status, 'error': self.error,
                 'manual_count': len(self.manuals), 'indexed_count': sum(m['indexed'] for m in self.manuals.values()),
                 'chunk_count': sum(m['chunks'] for m in self.manuals.values()),
                 'model': self.cfg.llm_model_path if self.cfg.llm_backend == 'transformers' else '手册原文模式',
@@ -100,12 +104,18 @@ class Runtime:
                 'retrieval': 'hybrid' if self.agent and self.agent.retriever.dense and not self.agent.retriever.dense_error else 'sparse',
                 'retrieval_warning': self.agent.retriever.dense_error if self.agent else '',
                 'orchestrator': 'LangGraph' if self.agent and self.agent._langgraph_app else 'Python',
-                'active_requests': len(self.active), 'startup_ms': self.startup_ms}
+                'active_requests': len(self.active), 'startup_ms': self.startup_ms,
+                'figure_count':sum(len(v) for v in self.agent.figure_index.by_page.values()) if self.agent else 0,
+                'index_version':self.cfg.index_dir.name,
+                'figure_catalog_state':(self.agent.figure_index.error or 'ready') if self.agent else 'starting'}
 
     def decorate(self, result):
         result = {k:v for k,v in result.items() if k != 'chunks'}
         by_name = {m['name']:mid for mid,m in self.manuals.items()}
-        result['sources'] = [{**s, 'manual_id': by_name.get(s['source'])} for s in result.get('sources', [])]
+        result['sources'] = [{**s, 'manual_id': by_name.get(s['source']),
+                              'figures':[{**f,'manual_id':by_name.get(s['source']),
+                                          'url':f"/api/manuals/{by_name.get(s['source'])}/figures/{f['id']}"}
+                                         for f in s.get('figures',[])]} for s in result.get('sources', [])]
         return result
 
 
@@ -124,7 +134,7 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
             for event in runtime.active.values():
                 event.set()
 
-    app = FastAPI(title='Folio', version='0.5.0', lifespan=lifespan)
+    app = FastAPI(title='Folio', version='0.6.0', lifespan=lifespan)
     app.state.runtime = runtime
 
     @app.middleware('http')
@@ -141,6 +151,8 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
         response = await call_next(request)
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['Referrer-Policy'] = 'same-origin'
+        if request.url.path in {'/static/app.js', '/static/style.css'}:
+            response.headers['Cache-Control'] = 'no-cache'
         return response
 
     @app.get('/api/health')
@@ -169,6 +181,16 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
         path = render_page_cached(m['name'], page_no, cfg.data_dir, cfg.index_dir)
         if path is None:
             raise HTTPException(404, '无法读取该页')
+        return FileResponse(path, media_type='image/png', headers={'Cache-Control':'private, max-age=3600'})
+
+    @app.get('/api/manuals/{mid}/figures/{figure_id}')
+    def figure(mid: str, figure_id: str):
+        m = manual(mid)
+        if runtime.agent is None:
+            raise HTTPException(503, '知识库正在启动')
+        path = runtime.agent.figure_index.render(figure_id, m['name'])
+        if path is None:
+            raise HTTPException(404, '配图不存在或手册已更新，请重新建立配图目录')
         return FileResponse(path, media_type='image/png', headers={'Cache-Control':'private, max-age=3600'})
 
     @app.get('/api/sessions')
@@ -288,6 +310,10 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
 
     @app.get('/')
     def home():
-        return FileResponse(static / 'index.html')
+        html = (static / 'index.html').read_text(encoding='utf-8')
+        for name in ('app.js', 'style.css'):
+            revision = hashlib.sha256((static / name).read_bytes()).hexdigest()[:16]
+            html = html.replace(f'/static/{name}"', f'/static/{name}?v={revision}"')
+        return HTMLResponse(html, headers={'Cache-Control':'no-store'})
 
     return app

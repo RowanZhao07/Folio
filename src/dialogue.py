@@ -42,7 +42,18 @@ class DialogueResolver:
     def strip_products(self,text,sources):
         for source in sources:
             for alias in sorted(self.aliases.get(source,()),key=len,reverse=True):
-                text=re.sub(alias_pattern(alias),' ',text,flags=re.I)
+                pattern=alias_pattern(alias)
+                if alias in {self.brands.get(source),'dji'}:
+                    # A later brand may be part of the requested application
+                    # name. Strip only a leading manufacturer, not every mention.
+                    pattern=r'^\s*'+pattern
+                text=re.sub(pattern,' ',text,flags=re.I)
+            # A manual's descriptive name is bibliographic context, not the
+            # requested operation (e.g. a guide for seniors).
+            for part in source.removesuffix('.pdf').split('_'):
+                if part.lower() in {'ultra','pro','se'}:text=re.sub(r'\b'+re.escape(part)+r'\b',' ',text,flags=re.I)
+                if len(part)>=4 and re.search(r'指南|手册|汇编|摘录',part):
+                    text=text.replace(part,' ')
         return re.sub(r'\s+',' ',text).strip(' ，。？?')
 
     def resolve(self,question,selected,active,context,history):
@@ -73,12 +84,12 @@ class DialogueResolver:
         if len({self.groups.get(s,s) for s in scope})>1:
             return {'status':'clarification','answer':'找到多个产品，请选择具体型号后再提问：\n\n'+'\n'.join('- '+s.removesuffix('.pdf').replace('_',' ') for s in scope),
                     'active_sources':[], 'dialogue_context':{'pending_question':question}}
-        if not scope and re.search(r'连接|配网|开机|充电|重置|恢复出厂|没声音|怎么用|上网',question):
+        if not scope and re.search(r'连接|配网|开机|充电|重置|恢复出厂|没声音|怎么用|上网|清洁|清理|安装|设置|配对|调节|导出|测量',question):
             return {'status':'clarification','answer':'请先告诉我产品名称或型号，也可以在“产品范围”中选择手册。','active_sources':[],
                     'dialogue_context':{'pending_question':question}}
         changed=bool(scope and active and set(scope)!=set(active))
-        task=self.strip_products(question,scope)
-        task=re.sub(r'^(?:换个设备|再换回|换成|换到|换回|改问|回到)[，, ]*','',task).strip()
+        task=re.sub(r'^(?:换个设备|再换回|换成|换到|换回|改问|回到)[，, ]*','',question).strip()
+        task=self.strip_products(task,scope)
         prior=context.get('topic','') if not changed else ''
         if not prior and history and not changed:
             prior=next((self.strip_products(m['content'],scope) for m in reversed(history) if m['role']=='user'), '')
@@ -87,8 +98,17 @@ class DialogueResolver:
             task=self.strip_products(pending,scope)
         # Carry a compact task anchor only for actual anaphora/ellipsis. A new,
         # fully named Wi-Fi question does not inherit the old APP installation.
-        unresolved=bool(re.search(r'这种|这个|那次|这次|它|之后.*数据|测完|以后.*加载|先关哪个|还能|同步到手机',task))
-        resolved=f'{prior}；追问：{task}' if unresolved and prior else task
+        unresolved=bool(re.search(r'这种|这个|那次|这次|它|之后.*数据|测完|找到以后|找到后|以后.*加载|先关哪个|还能|同步到手机|^那(?:只有|我|要|能)|等了.{0,18}(?:还没|怎么办)|^换成\s*[\d×x*]|^\d+[×x*]\d+.*模式|不需要.{0,12}了',task))
+        anchor=context.get('evidence_topic') or prior
+        if context.get('evidence_topic'):
+            from .intent import content_terms
+            if not any(word in anchor for word in content_terms(prior)):
+                anchor=prior
+        # The follow-up owns any new numeric setting; the old number must not
+        # constrain a comparison such as switching from one panorama to another.
+        if re.search(r'\d',task):
+            anchor=re.sub(r'\d+(?:\.\d+)?(?:\s*[×x*]\s*\d+)?\s*(?:°|小时|分钟|秒|GHz|bit)?','',anchor,flags=re.I)
+        resolved=f'{anchor}；追问：{task}' if unresolved and anchor else task
         return {'status':'prepared','query':resolved or question,'resolved_question':resolved or question,
                 'active_sources':scope,'product_changed':changed,'history':[],
                 'dialogue_context':{'topic':prior if unresolved and prior else task,'sources':scope}}

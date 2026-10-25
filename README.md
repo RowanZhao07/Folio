@@ -2,7 +2,11 @@
 
 **产品手册助手。让每一次操作，都有据可依。**
 
-本地产品手册知识库 + LangGraph 问答链路 + Qwen 本地推理。采用已确认的 Superdesign 浅色工作台方案，提供持久化会话、证据逐步展示、产品范围选择、原文引用、手册原页查看、停止生成与对话导出。
+本地产品手册知识库 + LangGraph 问答链路 + Qwen 本地推理。v0.6 提供持久化会话、产品范围选择、智能回答与只查手册、原文引用、操作局部配图、手册原页查看、停止生成与对话导出。
+
+本机启动与维护见 [本机使用说明](本机使用说明.md)，目录与上传范围见 [文件说明](docs/PROJECT_LAYOUT.md)。当前电脑已配置本地 Qwen；新克隆的仓库需要按下文安装、下载模型并建库。
+
+本机已增加操作步骤与局部配图关联：回答下方展示对应区域，支持放大、引用页码和原页跳转；配图目录校验源 PDF 指纹，关联数据随会话保存。构建、人工核对和当前验证结果见[配图说明](docs/FIGURES.md)。
 
 项目标识使用用户提供的圆脸图标：[透明 PNG](web/assets/folio-logo.png)，已接入页面、回答头像和 favicon；后续 GitHub README 与项目展示复用此文件。
 
@@ -13,7 +17,7 @@
 在项目根目录运行（当前工作区环境与模型已准备）：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_ui.py
+.\.venv\Scripts\python.exe scripts/launch_local.py
 ```
 
 浏览器打开 **http://127.0.0.1:7860**。界面立即提供运行状态；首次启动会预热模型，等待侧栏显示“本地模型已就绪”。
@@ -29,9 +33,9 @@
 ## 使用
 
 1. 输入带型号的问题，或从“产品范围”选择手册；型号不清楚时会要求补充。
-2. 查看检索状态与逐步显示的证据。模型选择原文编号，程序补齐同一流程的编号步骤并添加引用；点击编号可查看 PDF 原页。
+2. “智能回答”使用本地 Qwen 筛选相关原文，核对并补齐同一操作的必要步骤和条件；“只查手册”直接展示原文。
 3. 在同一会话继续追问；也可明确说出另一产品型号。显式选择的产品范围优先。
-4. “只查手册”直接返回原文；模型异常或整理内容未通过原文一致性检查时，也会明确降级。
+4. 查看对应操作的局部图、放大和 PDF 原页。没有可靠图文关联时提供原页入口。“只查手册”直接返回原文；模型异常时明确标记来源摘录。
 5. 对话保存在 `runtime/conversations.sqlite3`，刷新和重启后仍可打开。顶部可导出 Markdown。
 
 ## 新环境安装与建库
@@ -54,15 +58,16 @@ python -m venv .venv
 
 ```powershell
 # 停止服务后建库；输出到独立目录，保留原 index/ 下的旧版索引
-.\.venv\Scripts\python.exe scripts/build_index.py --dense --output index/folio-v5
+.\.venv\Scripts\python.exe scripts/build_index.py --dense --output index/folio-v6
 ```
 
-`data/manuals/` 是知识库，`course_docs/` 是需求依据。新版索引生成成功后，启动器自动优先加载 `index/folio-v5/`；可用 `FOLIO_INDEX_DIR` 指定其他目录。新增/替换手册后重新建库。
+`data/manuals/` 是知识库，`course_docs/` 是需求依据。启动器优先加载完整的 `index/folio-v6/`；可用 `FOLIO_INDEX_DIR` 指定其他目录。BGE 文本块包含特殊 token 后不超过 512 token；扫描页、混合文字/图像页做 OCR，校正记录与手册 SHA256 绑定。新增/替换手册后重新建库；源文件与索引不一致时应用会提示，避免使用过期证据。
 
 ## 验证
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q -m 'not integration'
+.\.venv\Scripts\python.exe scripts/check_install.py
 # 需要服务已就绪；评测结束后删除该脚本创建的临时会话
 .\.venv\Scripts\python.exe scripts/evaluate.py
 .\.venv\Scripts\python.exe scripts/evaluate.py --generate --output runtime/evaluation-generation.json
@@ -70,11 +75,25 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --dataset tests/regression_cases.json --output runtime/recheck-regression.json
 # v0.5 新增 20 轮保留问题；本次验收后已揭示，下次调参需再准备新保留集
 .\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --dataset tests/holdout_v05.json --output runtime/recheck-v05.json
+.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --dataset tests/course_acceptance.json --output runtime/recheck-course40.json
+.\.venv\Scripts\python.exe scripts/evaluate_dialogues.py --dataset tests/course_holdout_v06.json --output runtime/recheck-v06.json
+.\.venv\Scripts\python.exe scripts/evaluate_twenty.py --output runtime/recheck-twenty
 ```
 
 回归集覆盖操作步骤、参数、来源页码、资料不足与产品歧义；生成评测实际调用本地模型，记录首事件、首字与完整回答耗时。报告分别统计模型回答与原文降级。关键词检查只能作为回归信号，不能代替事实核对。
 
-v0.5 完成 67 轮真实服务调用：旧 47 轮全部转为回归，40/47 → 47/47；新保留 20 轮为 11/20 → 14/20。但人工查阅另发现 3 条混入其他功能步骤，按额外聚焦标准仍为 11/20 → 11/20。保留集首字/完整中位数为 0.221/0.401 秒，尾部延迟比 v0.4 上升。剩余 6 个断言失败、3 个聚焦问题、原文降级及全部对比见 [验收报告](docs/QUALITY_REPORT.md)。这仍是本地候选版，不能将回归成绩解释为通用正确率。
+可选真实模型集成测试需要先停止服务，避免同时加载两个 Qwen 实例：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/stop_local.py
+$env:FOLIO_MODEL_TESTS = '1'
+$env:HF_HOME = Join-Path (Get-Location) 'models/huggingface'
+$env:FOLIO_MODEL_PATH = Join-Path (Get-Location) 'models/Qwen2.5-1.5B-Instruct'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/launch_local.py
+```
+
+全部题集均为手册自编题，已用于开发的题目属于回归测试；`holdout` 文件名保留历史，不再表示独立盲测。具体用例包括步骤顺序、关闭/开启方向、并列子问题、同一产品的多份手册、跨产品切换、参数限制、拒答和图文。旧版记录见 [v0.5 归档](docs/QUALITY_REPORT.md)，当前软件验证以本机使用说明列出的运行记录为准。
 
 ## 实现位置
 

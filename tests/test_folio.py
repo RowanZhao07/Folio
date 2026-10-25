@@ -213,6 +213,30 @@ def test_stream_api_and_reload(client):
     assert len(messages)==2 and messages[-1]['result']['sources'][0]['manual_id']
 
 
+def test_frontend_upgrade_uses_fresh_asset_urls(setup_agent, tmp_path, monkeypatch):
+    import re
+    import src.server as server
+    static = tmp_path / 'web'
+    static.mkdir()
+    (static / 'index.html').write_text('<script src="/static/app.js"></script><link href="/static/style.css">')
+    (static / 'app.js').write_text('old interface')
+    (static / 'style.css').write_text('body{}')
+    monkeypatch.setattr(server, 'REPO_ROOT', tmp_path)
+    cfg, agent = setup_agent
+    with TestClient(create_app(cfg, agent, tmp_path / 'assets.sqlite3', warmup=False)) as browser:
+        before = browser.get('/')
+        old_url = re.search(r'src="([^"]+)"', before.text)[1]
+        assert before.headers['cache-control'] == 'no-store'
+        assert browser.get(old_url).text == 'old interface'
+        (static / 'app.js').write_text('new figure interface')
+        after = browser.get('/')
+        new_url = re.search(r'src="([^"]+)"', after.text)[1]
+        assert new_url != old_url
+        asset = browser.get(new_url)
+        assert asset.text == 'new figure interface'
+        assert asset.headers['cache-control'] == 'no-cache'
+
+
 @pytest.mark.parametrize('question',['','   ','x'*2001])
 def test_question_validation(client,question):
     sid=client.post('/api/sessions').json()['id']

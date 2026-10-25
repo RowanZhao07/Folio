@@ -10,12 +10,13 @@ import threading
 import time
 from typing import Any, TypedDict
 from .config import Config
-from .llm import BaseLLM, RuleBasedLLM, build_prompt
+from .llm import BaseLLM, RuleBasedLLM, EvidenceSelectionError, build_prompt
 from .retriever import Retriever
 from .tokenizer import tokenize
 from .dialogue import DialogueResolver
 from .evidence import EvidencePlanner, render_units
-from .intent import parse_intent
+from .intent import parse_intent, procedural_question,requested_toggle
+from .figures import FigureIndex
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = '''你是 Folio 产品手册助手。根据问题选择直接相关的原文作答。
@@ -59,6 +60,7 @@ class State(TypedDict, total=False):
     model_metrics: dict
     selection: dict
     evidence_support: dict
+    answer_style: str
 
 
 class ProductDocAgent:
@@ -70,6 +72,7 @@ class ProductDocAgent:
         self.planner=EvidencePlanner(retriever.index,cfg.data_dir,cfg.index_dir)
         self.resolver=DialogueResolver(self.catalog)
         self.aliases=self.resolver.aliases
+        self.figure_index=FigureIndex(cfg.data_dir,cfg.index_dir)
 
     def infer_sources(self, question):
         return self.resolver.infer(question)
@@ -173,13 +176,22 @@ class ProductDocAgent:
             elif hasattr(llm,'select') and s.get('units'):
                 self._trace(s,'select','选择相关步骤并核对操作顺序')
                 published=''
-                procedural=bool(re.search(r'怎么|怎样|如何|步骤|检查|注意|前.*后|流程|顺序',s['question']))
+                procedural=procedural_question(s['question'])
                 notes=procedural or bool(re.search(r'限制|哪些|前提|版本|要求',s['question']))
                 facets=re.findall(r'入水前|出水后|保存|加载|激活|升级',parse_intent(s['question']).query)
                 def complete_facets(ids):
                     # Explicitly requested phases cannot disappear merely because
                     # the selector focused on the final clause of a compound question.
                     extra=[u['id'] for u in s['units'] if len(facets)>1 and any(f in u['title'] for f in facets)]
+                    if ids:extra.extend(u['id'] for u in s['units'] if u.get('required'))
+                    # The focused pool can contain complementary facts (for
+                    # example an address and a length). Retain both when the
+                    # model chose only one; an explicit empty selection stays empty.
+                    current=parse_intent(s.get('resolved_question',s['question'])).query.split('；追问：')[-1]
+                    multiple=len([q for q in re.split(r'[？?；;]',current) if q.strip()])>1
+                    cap=8 if multiple or re.search(r'限制|注意事项|哪些|前提|要求',current) else 3
+                    if ids and not procedural and len(s['units'])<=cap and all(u.get('focused') for u in s['units']):
+                        extra.extend(u['id'] for u in s['units'])
                     return sorted(set(ids+extra))
                 def show_selection(ids):
                     nonlocal first,published
@@ -205,21 +217,27 @@ class ProductDocAgent:
                     self._emit(s,'token',text=delta)
             if not answer.strip() and not s['cancel'].is_set():
                 raise RuntimeError('模型没有返回有效文本')
-        except Exception:
+        except Exception as exc:
             logger.exception('生成失败，提供原文证据')
             if s['cancel'].is_set():
                 return {'answer':'','status':'cancelled','backend':backend,'generation_ms':round((time.perf_counter()-started)*1000,1)}
             answer=self._evidence_answer(s)
             backend='evidence'
-            warnings.append('本地模型暂不可用，本轮展示手册原文摘录。')
+            warnings.append('模型的证据编号未通过校验，本轮展示直接相关的手册原文。' if isinstance(exc,EvidenceSelectionError)
+                            else '本地模型暂不可用，本轮展示直接相关的手册原文。')
             self._emit(s,'replace',text=answer)
+        if not answer.strip() and not s['cancel'].is_set():
+            return {'status':'no_answer','answer':'当前资料没有足以回答问题的直接依据。请补充具体功能或相关资料。',
+                    'chunks':[],'scores':[],'backend':'none','warnings':warnings}
         return {'answer':answer,'status':'cancelled' if s['cancel'].is_set() else 'generated','backend':backend,
-                'warnings':warnings,'first_token_ms':first,'generation_ms':round((time.perf_counter()-started)*1000,1),'model_metrics':model_metrics,'selection':selection}
+                'warnings':warnings,'first_token_ms':first,'generation_ms':round((time.perf_counter()-started)*1000,1),'model_metrics':model_metrics,'selection':selection,
+                'answer_style':'extractive'}
 
     def _evidence_answer(self,s):
         if s.get('units'):
-            answer,_=render_units(s['units'],list(range(1,len(s['units'])+1)))
-            return '以下是相关手册原文：\n\n'+answer
+            selected=self.planner.fallback_units(s.get('resolved_question',s['question']),s['units'])
+            answer,_=render_units(s['units'],selected,complete=procedural_question(s['question']))
+            return '以下是相关手册原文：\n\n'+answer if answer else ''
         return RuleBasedLLM().generate(self.system_prompt,s.get('resolved_question',s['question']),s['chunks'])
 
     def _verify(self,s):
@@ -252,8 +270,10 @@ class ProductDocAgent:
         This intentionally rejects paraphrases from the small local model.
         """
         originals={i:normalize(c.text) for i,c in enumerate(chunks,1)}
-        output=[]
+        output=[];matched_count=0
         for line in answer.splitlines():
+            if re.fullmatch(r'\s*\*\*(?:操作步骤|条件与限制|注意事项|回答|对比)\*\*\s*',line):
+                output.append(line.strip());continue
             clean=re.sub(r'\[(\d+)\]','',line).strip()
             text=re.sub(r'^\s*(?:[-*]\s+|\d+[.、)]\s+)','',clean)
             text=normalize(text)
@@ -262,7 +282,8 @@ class ProductDocAgent:
             matches=[n for n,original in originals.items() if text in original]
             if not matches or (cited and not set(cited).intersection(matches)):return None
             output.append(f'{clean} [{matches[0]}]')
-        return '\n\n'.join(output) if output else None
+            matched_count+=1
+        return '\n\n'.join(output) if matched_count else None
 
     @staticmethod
     def _grounded_excerpt(answer,chunks):
@@ -299,7 +320,7 @@ class ProductDocAgent:
                'dialogue_context':dialogue_context or {},'resolved_question':question.strip(),'product_changed':False,
                'status':'idle','backend':'none','warnings':[],'trace':[],'attempts':0,'emit':emit or (lambda e:None),
                'cancel':cancel or threading.Event(),'started':time.perf_counter(),'first_token_ms':None,
-               'generation_ms':0,'retrieval_ms':0,'response_mode':response_mode,'units':[],'complex_query':False,'model_metrics':{},'selection':{},'evidence_support':{}}
+               'generation_ms':0,'retrieval_ms':0,'response_mode':response_mode,'units':[],'complex_query':False,'model_metrics':{},'selection':{},'evidence_support':{},'answer_style':'extractive'}
         if not state['question']:
             state.update(status='no_answer',answer='请输入问题。')
         else:
@@ -316,9 +337,24 @@ class ProductDocAgent:
                         state.update(self._generate(state));state.update(self._verify(state))
         if state['cancel'].is_set():state['status']='cancelled'
         if state['status']=='cancelled' and not state['answer']:state['answer']='已停止本次回答。'
-        result={k:state[k] for k in ['question','status','answer','chunks','scores','backend','warnings','trace','attempts','active_sources','dialogue_context','resolved_question','product_changed','selection','evidence_support']}
+        if state['status']=='generated':
+            if requested_toggle(state['question'])=='off' and re.search(r'开启\s*[/／]\s*关闭',state['answer']):
+                state['answer']=re.sub(r'开启\s*[/／]\s*关闭','关闭',state['answer'])
+                state['selection']['controlled_operation']='在原文提供的开启/关闭选项中选择关闭'
+                self._trace(state,'verify','按本轮关闭要求收敛原文中的开关选项')
+            # Final references contain only pages actually used in the answer.
+            used=sorted({int(n) for n in re.findall(r'\[(\d+)\]',state['answer']) if 1<=int(n)<=len(state['chunks'])})
+            if used:
+                mapping={old:new for new,old in enumerate(used,1)}
+                state['answer']=re.sub(r'\[(\d+)\]',lambda m:f'[{mapping.get(int(m[1]),int(m[1]))}]',state['answer'])
+                state['chunks']=[state['chunks'][n-1] for n in used]
+                state['scores']=[state['scores'][n-1] for n in used]
+            # Remember source topics, not the previous model's claims or old
+            # numeric settings. A new turn can use this compact evidence anchor.
+            state['dialogue_context']['evidence_topic']=' / '.join(dict.fromkeys(c.section for c in state['chunks'] if c.section))[:140]
+        result={k:state[k] for k in ['question','status','answer','chunks','scores','backend','warnings','trace','attempts','active_sources','dialogue_context','resolved_question','product_changed','selection','evidence_support','answer_style']}
         r=state.get('retrieved') or {}
-        result.update(sources=self._sources(state['chunks']),mode=r.get('mode','sparse'),sparse_coverage=r.get('sparse_coverage'),dense_similarity=r.get('dense_similarity'),
+        result.update(sources=self._sources(state['chunks'],state['answer'] if state['status']=='generated' else ''),mode=r.get('mode','sparse'),sparse_coverage=r.get('sparse_coverage'),dense_similarity=r.get('dense_similarity'),
                       metrics={'total_ms':round((time.perf_counter()-state['started'])*1000,1),'retrieval_ms':round(state['retrieval_ms'],1),
                                'generation_ms':state['generation_ms'],'first_token_ms':state['first_token_ms'],'cache_hit':r.get('cache_hit',False),**state.get('model_metrics',{})})
         return result
@@ -327,6 +363,6 @@ class ProductDocAgent:
         result=self.answer(question)
         return build_prompt(self.system_prompt,question,result['chunks']) if result['chunks'] else result['answer']
 
-    @staticmethod
-    def _sources(chunks):
-        return [{'citation':i,'chunk_id':c.chunk_id,'source':c.source,'page_no':c.page_no,'section':c.section,'text':c.text} for i,c in enumerate(chunks,1)]
+    def _sources(self,chunks,answer=''):
+        return [{'citation':i,'chunk_id':c.chunk_id,'source':c.source,'page_no':c.page_no,'section':c.section,'text':c.text,
+                 'figures':self.figure_index.associate(c.source,c.page_no,answer,i)} for i,c in enumerate(chunks,1)]

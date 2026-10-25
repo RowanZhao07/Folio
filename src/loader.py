@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import logging
 from pathlib import Path
 from typing import List, Optional
@@ -33,7 +34,15 @@ def extract_page_text(page) -> str:
         else:
             merged.append([left,right])
     if not 2 <= len(merged) <= 4:
-        return page.get_text("text") or ""
+        return page.get_text("text",sort=True) or ""
+    # A diagram beside its instructions is not a pair of text columns. Require
+    # at least two aligned body rows on either side of a proposed gutter.
+    if len(merged)==2:
+        midpoint=(merged[0][1]+merged[1][0])/2
+        left=[b for b in blocks if b[2]<midpoint and b[3]<page.rect.height*.94]
+        right=[b for b in blocks if b[0]>midpoint and b[3]<page.rect.height*.94]
+        aligned=sum(any(abs((a[1]+a[3]-b[1]-b[3])/2)<25 for b in right) for a in left)
+        if aligned<2:return page.get_text('text',sort=True) or ''
     boundaries = [(a[1]+b[0])/2 for a,b in zip(merged,merged[1:])]
     def key(block):
         if block[2]-block[0] > width*.65:
@@ -52,6 +61,35 @@ class PageText:
     width: float = 0.0
     height: float = 0.0
     headings: list[str] = dataclasses.field(default_factory=list)
+    ocr_regions: list[list[float]] = dataclasses.field(default_factory=list)
+
+
+def textless_regions(page):
+    """Find substantial raster or vector panels without native text.
+
+    Some PDFs mix native text on one side and outlined/scanned text on the
+    other. A page-level 'has text' check alone loses that second panel.
+    """
+    import pymupdf
+    blocks=[b for b in page.get_text('blocks') if b[6]==0 and b[4].strip()]
+    if sum(len(b[4].strip()) for b in blocks)<10:return []
+    def native(rect):
+        return sum(len(b[4].strip()) for b in blocks if
+            (rect & pymupdf.Rect(b[:4])).get_area()/max(1,pymupdf.Rect(b[:4]).get_area())>.5)
+    regions=[]
+    # Facing-page layouts also occur with outlined (vector) text rather than
+    # an embedded bitmap. Preserve each half's native text independently.
+    if page.rect.width>page.rect.height*1.35:
+        middle=page.rect.width/2
+        halves=[pymupdf.Rect(0,0,middle,page.rect.height),pymupdf.Rect(middle,0,page.rect.width,page.rect.height)]
+        counts=[native(rect) for rect in halves]
+        for n,rect in enumerate(halves):
+            if counts[n]<20 and counts[1-n]>40:regions.append(rect)
+    for info in page.get_image_info():
+        rect=pymupdf.Rect(info['bbox']) & page.rect
+        if rect.get_area()>=page.rect.get_area()*.18 and native(rect)<40:
+            if not any(existing.contains(rect) for existing in regions):regions.append(rect)
+    return [[round(v,2) for v in rect] for rect in regions if not rect.is_empty]
 
 
 @dataclasses.dataclass
@@ -100,6 +138,7 @@ def load_pdf(path: Path, min_text_len: int = 10) -> Document:
                 num_images=len(images),
                 width=rect.width,
                 height=rect.height,
+                ocr_regions=textless_regions(page),
             ))
     finally:
         doc.close()
@@ -137,11 +176,13 @@ def render_page_cached(source_name: str, page_no: int, data_dir: Path, cache_dir
     缓存命名：<cache_dir>/page_images/<source>#p<page_no>.png
     用于 Task 4 图文问答：把检索命中的章节页码渲染成手册原图展示。
     """
-    out = cache_dir / "page_images" / f"{source_name}#p{page_no}.png"
-    if out.exists():
-        return out
     src = data_dir / source_name
     if not src.exists():
         logger.warning("渲染页面失败：找不到源文档 %s", src)
         return None
+    stat = src.stat()
+    fingerprint = hashlib.sha256(f'{stat.st_size}:{stat.st_mtime_ns}:{dpi}'.encode()).hexdigest()[:16]
+    out = cache_dir / "page_images" / f"{source_name}#p{page_no}-{fingerprint}.png"
+    if out.exists():
+        return out
     return render_page_to_png(src, page_no, out, dpi=dpi)

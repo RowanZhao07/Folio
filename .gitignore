@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.python/
 venv/
 
 # 索引与中间产物（离线建库生成，可重建）
@@ -30,3 +31,16 @@ AI-Agents-in-Depth-zh-CN(1).pdf
 .pytest_cache/
 models/
 *.safetensors
+
+# Local development scratch files and full machine environment snapshots.
+/work/
+/not-exists/
+/installed-versions.txt
+
+# Tool caches and local credentials.
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.pem
+*.key

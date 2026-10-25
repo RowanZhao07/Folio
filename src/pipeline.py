@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import json
 import time
+import hashlib
 from pathlib import Path
 from typing import List, Optional
 
@@ -17,6 +18,22 @@ from .retriever import Retriever
 from .tokenizer import count_tokens
 
 logger = logging.getLogger(__name__)
+
+
+def reviewed_text_corrections(doc,path):
+    """Apply only exact, source-fingerprinted transcription corrections."""
+    if not path.is_file():return []
+    data=json.loads(path.read_text(encoding='utf-8')).get('documents',{}).get(doc.source)
+    if not data:return []
+    if hashlib.sha256(doc.path.read_bytes()).hexdigest()!=data['sha256']:
+        raise ValueError('已核对文字的源文件已改变，请重新核对校正记录')
+    applied=[]
+    for page in doc.pages:
+        for fix in data.get('pages',{}).get(str(page.page_no),[]):
+            if fix['original'] in page.text:
+                page.text=page.text.replace(fix['original'],fix['replacement'])
+                applied.append({'source':doc.source,'page_no':page.page_no,**fix})
+    return applied
 
 
 def discover_pdfs(data_dir: Path) -> List[Path]:
@@ -32,6 +49,8 @@ def discover_pdfs(data_dir: Path) -> List[Path]:
 def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
     """加载全部 PDF → 切分 → 构建 BM25 索引（含可选稠密向量库）。返回 (index, documents, chunks)。"""
     cfg.ensure_dirs()
+    building=cfg.index_dir/'.building'
+    building.write_text('building; this index must not be opened by the application',encoding='utf-8')
     pdfs = discover_pdfs(cfg.data_dir)
     logger.info("发现 %d 份 PDF，开始建库…", len(pdfs))
 
@@ -39,10 +58,19 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
     all_chunks: List[Chunk] = []
     all_docs: List[Document] = []
     skipped: List[str] = []
+    corrections=[]
+    dense = None
+    encoder_tokenizer = None
+    if cfg.enable_dense:
+        dense = DenseRetriever(cfg.embedding_model,store=cfg.vector_store,
+            persist_dir=cfg.index_dir / ('chroma' if cfg.vector_store=='chroma' else 'dense'))
+        encoder = dense._load_model()
+        encoder_tokenizer = encoder.tokenizer
+        cfg.embedding_max_tokens=min(cfg.embedding_max_tokens,encoder.max_seq_length)
 
     for p in pdfs:
         doc = load_pdf(p)
-        if any(len(page.text.strip()) < 10 for page in doc.pages):
+        if any(len(page.text.strip()) < 10 or page.ocr_regions for page in doc.pages):
             # 无文字层（扫描件/转曲）→ OCR
             if cfg.ocr_enabled:
                 try:
@@ -58,10 +86,15 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
                 skipped.append(doc.source)
                 if not doc.has_text_layer:
                     continue
+        corrections.extend(reviewed_text_corrections(doc,Path(__file__).resolve().parent.parent/'data/text_corrections.json'))
         all_docs.append(doc)
-        chunks = split_document(doc, cfg)
+        from .evidence import layout_headings
+        headings=layout_headings(cfg.data_dir,{doc.source},cfg.index_dir)
+        for page in doc.pages:
+            page.headings=list(dict.fromkeys(page.headings+sorted(headings.get((doc.source,page.page_no),set()))))
+        chunks = split_document(doc, cfg,encoder_tokenizer,cfg.embedding_max_tokens)
         for ch in chunks:
-            ch.token_len = count_tokens(ch.text)
+            if encoder_tokenizer is None:ch.token_len = count_tokens(ch.text)
             index.add(ch)
         all_chunks.extend(chunks)
         logger.info("  %-45s 页数=%3d 块数=%d", doc.source, len(doc.pages), len(chunks))
@@ -74,20 +107,24 @@ def build_index(cfg: Config) -> tuple[BM25Index, List[Document], List[Chunk]]:
 
     # 稠密向量库（v2）
     if cfg.enable_dense:
-        dense = DenseRetriever(
-            cfg.embedding_model,
-            store=cfg.vector_store,
-            persist_dir=cfg.index_dir / ("chroma" if cfg.vector_store == "chroma" else "dense"),
-        )
         dense.build(all_chunks)
         logger.info("稠密向量库完成：%d 条向量（%s）", len(all_chunks), cfg.embedding_model)
 
     if skipped:
         logger.warning("以下 %d 份 PDF 无文字层，需 OCR 后补充：%s", len(skipped), ", ".join(skipped))
-    manifest = {"schema_version":4,"built_at":time.time(),"documents":len(all_docs),"chunks":len(all_chunks),
+    from .figures import build_figure_catalog
+    from .config import REPO_ROOT
+    figures = build_figure_catalog(cfg.data_dir, cfg.index_dir, REPO_ROOT / 'data' / 'figure_annotations.json')
+    manifest = {"schema_version":6,"built_at":time.time(),"documents":len(all_docs),"chunks":len(all_chunks),"bm25_scoring":"positive_log1p",
                 "dense":cfg.enable_dense,"chunk_size":cfg.chunk_size,"overlap":cfg.chunk_overlap,"ocr_failures":skipped,
-                "files":[{"name":p.name,"size":p.stat().st_size,"mtime_ns":p.stat().st_mtime_ns} for p in pdfs]}
+                "embedding_model":cfg.embedding_model,"embedding_max_tokens":cfg.embedding_max_tokens,
+                "max_chunk_tokens":max((c.token_len for c in all_chunks),default=0),
+                "reviewed_text_corrections":corrections,
+                "figure_count":len(figures['figures']),"figure_review_pages":len(figures['review_pages']),
+                "files":[{"name":p.name,"size":p.stat().st_size,"mtime_ns":p.stat().st_mtime_ns,
+                    "sha256":figures['documents'][p.name]['sha256']} for p in pdfs]}
     (cfg.index_dir / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+    building.unlink(missing_ok=True)
     return index, all_docs, all_chunks
 
 

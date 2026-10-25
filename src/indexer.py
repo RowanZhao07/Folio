@@ -64,9 +64,11 @@ class BM25Index:
         self.avgdl = sum(self._doc_len) / n
         for t, postings in self.inverted.items():
             self.df[t] = len(postings)
-            # BM25 IDF：ln((N - df + 0.5) / (df + 0.5))，并设下限 0 避免负值
-            idf = math.log((n - len(postings) + 0.5) / (len(postings) + 0.5) + 1e-9)
-            self.idf[t] = max(idf, 0.0)
+            # Positive BM25 IDF keeps a real match retrievable even in a
+            # one-section library. Clamping the unsmoothed log to zero made
+            # every term vanish whenever it occurred in >= half the corpus.
+            self.idf[t] = math.log1p((n-len(postings)+.5)/(len(postings)+.5))
+        self.scoring_version=2
 
     # ---------------- 检索 ----------------
     def score(self, query_terms: List[str], doc_id: int) -> float:
@@ -124,7 +126,9 @@ class BM25Index:
     @staticmethod
     def load(path: Path) -> "BM25Index":
         with open(path, "rb") as f:
-            return pickle.load(f)
+            index=pickle.load(f)
+        if getattr(index,'scoring_version',0)<2:index.build()
+        return index
 
     def stats(self) -> dict:
         return {

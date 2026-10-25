@@ -67,6 +67,11 @@ class DenseRetriever:
             model = self._load_model()
             if is_query:
                 texts = [self.query_instruction + t for t in texts]
+            # Queries may be abbreviated; indexed knowledge must never be
+            # silently truncated by SentenceTransformer.
+            if not is_query:
+                too_long=[i for i,text in enumerate(texts) if len(model.tokenizer.encode(text,add_special_tokens=True))>model.max_seq_length]
+                if too_long:raise ValueError(f'文档片段超过嵌入上限，请先按token切分：{too_long[:5]}')
             return model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
 
     # ---------------- 建库 ----------------
@@ -108,12 +113,12 @@ class DenseRetriever:
         existing = self._collection.get()["ids"]
         if existing:
             self._collection.delete(ids=existing)
-        self._collection.add(
-            ids=ids,
-            embeddings=embeddings.tolist(),
-            metadatas=metadatas,
-            documents=[c.text for c in self._chunks],
-        )
+        # Chroma has a per-request batch limit; larger manual sets must not
+        # silently switch backends because one add() exceeded that limit.
+        for start in range(0,len(ids),512):
+            end=start+512
+            self._collection.add(ids=ids[start:end],embeddings=embeddings[start:end].tolist(),
+                metadatas=metadatas[start:end],documents=[c.text for c in self._chunks[start:end]])
         logger.info("Chroma 向量库已写入 %d 条向量 → %s", len(ids), self.persist_dir)
 
     def _build_numpy(self, ids: List[str], embeddings: np.ndarray) -> None:

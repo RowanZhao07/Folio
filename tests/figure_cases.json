@@ -1,0 +1,8 @@
+[
+  {"id":"roborock-app","question":"怎样连接石头 APP？","source":"石头_G10S_Pro.pdf","page":11,"count":3,"captions":["下载安装石头","扫码连接","上盖"],"forbidden":["米家","水箱"]},
+  {"id":"mijia-app","question":"石头 G10S Pro 如何连接米家 APP？","source":"石头_G10S_Pro.pdf","page":11,"count":1,"captions":["米家"],"forbidden":["石头 APP","水箱"]},
+  {"id":"roborock-water","question":"石头 G10S Pro 怎样给清水箱加水？","source":"石头_G10S_Pro.pdf","page":11,"count":1,"captions":["清水箱"],"forbidden":["扫码","米家"]},
+  {"id":"mic-record","question":"DJI Mic2 发射器如何开始和停止独立录音？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":23,"count":1,"captions":["独立录音"],"forbidden":["电脑导出","格式化"]},
+  {"id":"watch-heart-icon","question":"华为 WATCH GT4 如何进行单次心率测量？","source":"华为_WATCH_GT4.pdf","page":29,"count":1,"captions":["单次心率测量"],"forbidden":["血氧"]},
+  {"id":"ender-gantry","question":"Ender3 V3 SE 的龙门架如何安装？","source":"创想三维_Ender3_V3_SE_中文用户手册.pdf","page":7,"count":3,"captions":["对齐底座","M3×14","M3×8"],"forbidden":[]}
+]

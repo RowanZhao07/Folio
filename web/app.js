@@ -19,7 +19,7 @@ const paths = {
 const icon=(name)=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.file}"/></svg>`;
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const esc=(value)=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state={session:null,sessions:[],manuals:[],health:null,busy:false,sources:[],view:'chat',controller:null,page:null,pendingDelete:null};
+const state={session:null,sessions:[],manuals:[],health:null,busy:false,sources:[],view:'chat',controller:null,page:null,figure:null,pendingDelete:null};
 let toastTimer;
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
 async function api(path,options={}){
@@ -41,12 +41,16 @@ function renderSessions(){
 }
 async function refreshSessions(){state.sessions=await api('/api/sessions');renderSessions();}
 function manualFor(id){return state.manuals.find(m=>m.id===id);}
+function figureMarkup(figures,compact=false){
+  return `<div class="figure-grid ${compact?'compact':''}">${figures.map(f=>`<figure class="answer-figure"><button class="figure-open" data-figure="${esc(f.id)}" aria-label="放大配图：${esc(f.caption)}"><img class="figure-image" loading="lazy" src="/api/manuals/${encodeURIComponent(f.manual_id)}/figures/${encodeURIComponent(f.id)}" alt="${esc(f.caption)}"></button><figcaption>${esc(f.caption)}<small>PDF 第 ${f.page_no} 页 · 引用 ${f.citation}</small></figcaption></figure>`).join('')}</div>`;
+}
+function sourceFigures(sources){const seen=new Set();return sources.flatMap(s=>s.figures||[]).filter(f=>{if(seen.has(f.id))return false;seen.add(f.id);return true;});}
 function setSources(sources,open=false,citation=null){
   state.sources=sources||[];$('source-count').textContent=state.sources.length;$('source-count').hidden=!state.sources.length;
   $('evidence-subtitle').textContent=state.sources.length?`${state.sources.length} 条原文 · 可查看 PDF 原页`:'来自你的产品手册';
   if(!state.sources.length){$('evidence-content').innerHTML=`<div class="evidence-empty"><span>${icon('book')}</span><h3>答案的出处，就在这里</h3><p>提问后，可以查看相关原文和手册页面。点击答案中的引用编号即可定位。</p></div>`;}
   else{
-    $('evidence-content').innerHTML=state.sources.map((s,i)=>`<article class="evidence-card ${(citation||1)===s.citation?'selected':''}" id="evidence-${s.citation}"><div class="evidence-card-title"><span>${s.citation}</span><div><strong>${esc(manualFor(s.manual_id)?.title||s.source)}</strong><small>PDF 第 ${s.page_no} 页${s.section?' · '+esc(s.section.slice(0,35)):''}</small></div></div><p class="evidence-excerpt">${esc(s.text)}</p>${s.manual_id&&i===0?`<img class="evidence-preview" loading="lazy" src="/api/manuals/${s.manual_id}/pages/${s.page_no}" alt="${esc(s.source)} 第 ${s.page_no} 页" data-source="${i}">`:''}<button class="quiet-button" data-source="${i}" ${s.manual_id?'':'disabled'}>${icon('external')}查看手册原页</button></article>`).join('');
+    $('evidence-content').innerHTML=state.sources.map((s,i)=>`<article class="evidence-card ${(citation||1)===s.citation?'selected':''}" id="evidence-${s.citation}"><div class="evidence-card-title"><span>${s.citation}</span><div><strong>${esc(manualFor(s.manual_id)?.title||s.source)}</strong><small>PDF 第 ${s.page_no} 页${s.section?' · '+esc(s.section.slice(0,35)):''}</small></div></div><p class="evidence-excerpt">${esc(s.text)}</p>${s.figures?.length?figureMarkup(s.figures,true):''}<button class="quiet-button" data-source="${i}" ${s.manual_id?'':'disabled'}>${icon('external')}查看手册原页</button></article>`).join('');
   }
   if(open)setEvidence(true);
   if(citation)setTimeout(()=>$(`evidence-${citation}`)?.scrollIntoView({block:'nearest',behavior:'smooth'}),20);
@@ -71,9 +75,10 @@ function createMessage(role,content,result=null){
   const article=document.createElement('article');article.className=`message ${role}-message`;
   if(role==='user'){article.innerHTML=`<div class="user-bubble">${esc(content)}</div>`;}
   else{
-    article.innerHTML=`<div class="assistant-heading"><img src="/static/assets/folio-logo.png" alt=""><strong>Folio</strong><span class="backend-label"></span></div><div class="run-stage" hidden></div><div class="answer"></div><div class="warnings"></div><div class="answer-meta"></div><div class="trace-container"></div>`;
+    article.innerHTML=`<div class="assistant-heading"><img src="/static/assets/folio-logo.png" alt=""><strong>Folio</strong><span class="backend-label"></span></div><div class="run-stage" hidden></div><div class="answer"></div><div class="answer-figures" hidden></div><div class="warnings"></div><div class="answer-meta"></div><div class="trace-container"></div>`;
     article._content=content;article._result=result;renderAssistant(article,content,result);
     article.addEventListener('click',async e=>{
+      const figure=e.target.closest('[data-figure]');if(figure){const f=sourceFigures(article._sources||[]).find(f=>f.id===figure.dataset.figure);if(f)openFigure(f);return;}
       const cite=e.target.closest('[data-citation]');if(cite){setSources(article._sources||[],true,Number(cite.dataset.citation));return;}
       if(e.target.closest('[data-show-sources]')){setSources(article._sources||[],true);return;}
       if(e.target.closest('[data-copy]')){try{await navigator.clipboard.writeText(article._content);toast('已复制回答');}catch{toast('复制失败，请手动选择文本');}}
@@ -86,6 +91,8 @@ function renderAssistant(article,text,result){
   if(result){article._result=result;article._sources=result.sources||[];}
   article.querySelector('.answer').innerHTML=markdown(text,article._sources||[]);
   if(!result)return;
+  const figures=sourceFigures(article._sources||[]),gallery=article.querySelector('.answer-figures');
+  gallery.hidden=!figures.length;gallery.innerHTML=figures.length?`<h3>对应操作配图</h3>${figureMarkup(figures)}`:'';
   const labels={generated:result.backend==='evidence'?'手册原文':'回答完成',cancelled:'已停止',no_answer:'资料不足',clarification:'需要确认产品',error:'回答失败'};
   article.querySelector('.backend-label').textContent=result.backend==='local_model'?'本地模型整理':result.backend==='evidence'?'原文摘录':'';
   const stage=article.querySelector('.run-stage');stage.hidden=false;stage.classList.remove('running');stage.innerHTML=icon(result.status==='generated'?'check':'book')+esc(labels[result.status]||'已完成');
@@ -158,7 +165,7 @@ async function pollHealth(){
     $('runtime-title').textContent=warming?'模型与知识库准备中':h.status==='error'?'启动失败':h.model_state==='ready'?'本地模型已就绪':'手册原文模式';
     $('runtime-detail').textContent=h.model?.split('/').at(-1)||'正在启动';
     $('connection-banner').hidden=h.status==='ready'&&h.model_state!=='unavailable';
-    $('connection-banner').textContent=h.status==='error'?'知识库未能启动，请检查服务日志并重新建库。':warming?'正在预热本地模型，手册检索已就绪后即可提问。':h.model_state==='unavailable'?'本地模型不可用。你仍可查询手册，回答将标记为原文摘录。':'';
+    $('connection-banner').textContent=h.status==='error'?(h.error||'知识库未能启动，请检查服务日志并重新建库。'):warming?'正在预热本地模型，手册检索已就绪后即可提问。':h.model_state==='unavailable'?'本地模型不可用。你仍可查询手册，回答将标记为原文摘录。':'';
     if(h.manual_count!==state.manuals.length)await loadManuals();renderRuntime();updateSend();
   }catch{
     state.health={status:'offline'};$('runtime-dot').className='status-dot error';$('runtime-title').textContent='服务未连接';$('runtime-detail').textContent='请启动 Folio 本地服务';$('connection-banner').hidden=false;$('connection-banner').textContent='连接已断开，正在尝试重新连接本地服务。';updateSend();
@@ -166,6 +173,53 @@ async function pollHealth(){
   healthTimer=setTimeout(pollHealth,state.health?.status==='ready'?30000:4000);
 }
 function openPage(id,pageNo){const manual=manualFor(id);if(!manual)return;state.page={id,pageNo};$('page-title').textContent=manual.title;$('page-subtitle').textContent='手册原页 · 可滚动查看';$('page-number').textContent=`${pageNo} / ${manual.pages}`;$('page-prev').disabled=pageNo<=1;$('page-next').disabled=pageNo>=manual.pages;$('original-pdf').href=`/api/manuals/${id}/pdf#page=${pageNo}`;$('page-loading').hidden=false;$('page-loading').textContent='正在读取手册原页…';$('page-image').hidden=true;$('page-image').src=`/api/manuals/${id}/pages/${pageNo}`;$('page-image').alt=`${manual.title}，PDF 第 ${pageNo} 页`;if(!$('page-dialog').open)$('page-dialog').showModal();}
+const figureView={scale:1,x:0,y:0,width:0,height:0,drag:null};
+function setFigureZoomEnabled(loaded){
+  $('figure-zoom-out').disabled=!loaded||figureView.scale<=.25;
+  $('figure-zoom-in').disabled=!loaded||figureView.scale>=8;
+  $('figure-zoom-reset').disabled=!loaded;
+}
+function renderFigureView(){
+  const viewport=$('figure-viewport'),image=$('figure-image'),v=figureView;
+  if(image.hidden||!v.width)return;
+  const maxX=Math.max(0,(v.width*v.scale-viewport.clientWidth)/2);
+  const maxY=Math.max(0,(v.height*v.scale-viewport.clientHeight)/2);
+  v.x=Math.max(-maxX,Math.min(maxX,v.x));v.y=Math.max(-maxY,Math.min(maxY,v.y));
+  image.style.width=`${v.width}px`;image.style.height=`${v.height}px`;
+  image.style.transform=`translate(${viewport.clientWidth/2+v.x-v.width*v.scale/2}px,${viewport.clientHeight/2+v.y-v.height*v.scale/2}px) scale(${v.scale})`;
+  viewport.classList.toggle('can-pan',maxX>0||maxY>0);
+  $('figure-zoom-level').textContent=`${Math.round(v.scale*100)}%`;setFigureZoomEnabled(true);
+}
+function fitFigureView(){
+  const viewport=$('figure-viewport'),image=$('figure-image');
+  if(!$('figure-dialog').open||image.hidden||!image.naturalWidth||!viewport.clientWidth)return;
+  const fit=Math.min(1,(viewport.clientWidth-40)/image.naturalWidth,(viewport.clientHeight-40)/image.naturalHeight);
+  figureView.width=image.naturalWidth*fit;figureView.height=image.naturalHeight*fit;
+  figureView.scale=1;figureView.x=0;figureView.y=0;renderFigureView();
+}
+function zoomFigure(factor,clientX,clientY){
+  const viewport=$('figure-viewport'),v=figureView;
+  if($('figure-image').hidden||!v.width)return;
+  const rect=viewport.getBoundingClientRect(),next=Math.max(.25,Math.min(8,v.scale*factor));
+  const px=clientX===undefined?0:clientX-rect.left-viewport.clientWidth/2;
+  const py=clientY===undefined?0:clientY-rect.top-viewport.clientHeight/2;
+  const ratio=next/v.scale;
+  v.x=px-(px-v.x)*ratio;v.y=py-(py-v.y)*ratio;v.scale=next;renderFigureView();
+}
+function stopFigureDrag(){
+  const viewport=$('figure-viewport'),drag=figureView.drag;figureView.drag=null;
+  viewport.classList.remove('dragging');
+  if(drag&&viewport.hasPointerCapture(drag.id))viewport.releasePointerCapture(drag.id);
+}
+function openFigure(figure){
+  stopFigureDrag();state.figure=figure;Object.assign(figureView,{scale:1,x:0,y:0,width:0,height:0});
+  $('figure-zoom-level').textContent='100%';setFigureZoomEnabled(false);
+  $('figure-title').textContent=figure.caption;
+  $('figure-subtitle').textContent=`${manualFor(figure.manual_id)?.title||figure.source} · PDF 第 ${figure.page_no} 页`;
+  $('figure-loading').hidden=false;$('figure-loading').textContent='正在读取操作配图…';
+  $('figure-image').hidden=true;$('figure-image').src=`/api/manuals/${encodeURIComponent(figure.manual_id)}/figures/${encodeURIComponent(figure.id)}`;
+  $('figure-image').alt=figure.caption;if(!$('figure-dialog').open)$('figure-dialog').showModal();
+}
 async function exportConversation(){if(!state.session?.id){toast('当前还没有可导出的对话');return;}try{const session=await api(`/api/sessions/${state.session.id}`);const text=`# ${session.title}\n\n`+session.messages.map(m=>`## ${m.role==='user'?'你':'Folio'}\n\n${m.content}\n\n${m.result?.sources?.length?'参考资料：\n'+m.result.sources.map(s=>`- [${s.citation}] ${s.source}，PDF 第 ${s.page_no} 页`).join('\n'):''}`).join('\n\n');const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`Folio-${session.title.replace(/[\\/:*?"<>|]/g,'').slice(0,40)}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('对话已导出');}catch(e){toast(e.message);}}
 $('composer').addEventListener('submit',e=>{e.preventDefault();send($('question').value);});
 $('question').addEventListener('input',()=>{updateSend();$('question').style.height='auto';$('question').style.height=Math.min($('question').scrollHeight,170)+'px';});
@@ -175,12 +229,40 @@ $('sessions').onclick=e=>{const open=e.target.closest('[data-session]'),del=e.ta
 $('confirm-delete').onclick=async()=>{try{await api(`/api/sessions/${state.pendingDelete}`,{method:'DELETE'});if(state.session?.id===state.pendingDelete)newChat();await refreshSessions();$('delete-dialog').close();toast('对话已删除');}catch(e){toast(e.message);}};
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>send(b.dataset.question));
 $('evidence-toggle').onclick=()=>setEvidence($('evidence-panel').hidden);$('close-evidence').onclick=()=>setEvidence(false);
-$('evidence-content').onclick=e=>{const b=e.target.closest('[data-source]');if(b){const s=state.sources[Number(b.dataset.source)];openPage(s.manual_id,s.page_no);}};
+$('evidence-content').onclick=e=>{const f=e.target.closest('[data-figure]');if(f){const figure=sourceFigures(state.sources).find(x=>x.id===f.dataset.figure);if(figure)openFigure(figure);return;}const b=e.target.closest('[data-source]');if(b){const s=state.sources[Number(b.dataset.source)];openPage(s.manual_id,s.page_no);}};
 $('library-search').oninput=renderLibrary;$('manual-list').onclick=e=>{const ask=e.target.closest('[data-ask-manual]'),open=e.target.closest('[data-open-manual]');if(ask){newChat();$('product-select').value=ask.dataset.askManual;$('question').focus();}if(open)openPage(open.dataset.openManual,1);};
 $('runtime-button').onclick=()=>{renderRuntime();$('runtime-dialog').showModal();};
 $('menu-button').onclick=()=>{$('sidebar').classList.add('open');$('scrim').hidden=false;syncSidebar();$('new-chat').focus();};$('scrim').onclick=closeSidebar;
 $('page-prev').onclick=()=>openPage(state.page.id,state.page.pageNo-1);$('page-next').onclick=()=>openPage(state.page.id,state.page.pageNo+1);
 $('page-image').onload=()=>{$('page-loading').hidden=true;$('page-image').hidden=false;};$('page-image').onerror=()=>{$('page-loading').hidden=false;$('page-loading').textContent='页面加载失败。可点击“打开 PDF”查看原文件。';};
+$('figure-image').onload=()=>{$('figure-loading').hidden=true;$('figure-image').hidden=false;fitFigureView();};
+$('figure-image').onerror=()=>{$('figure-image').hidden=true;setFigureZoomEnabled(false);$('figure-loading').hidden=false;$('figure-loading').textContent='配图暂不可用，可查看手册原页。';};
+$('figure-viewport').addEventListener('wheel',e=>{
+  if(!$('figure-dialog').open||$('figure-image').hidden||!e.deltaY)return;
+  e.preventDefault();const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?$('figure-viewport').clientHeight:1);
+  zoomFigure(Math.exp(-Math.max(-240,Math.min(240,pixels))*.0015),e.clientX,e.clientY);
+},{passive:false});
+$('figure-viewport').addEventListener('pointerdown',e=>{
+  const viewport=$('figure-viewport');
+  if(e.button!==0||figureView.drag||!viewport.classList.contains('can-pan'))return;
+  e.preventDefault();figureView.drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:figureView.x,y:figureView.y};
+  viewport.setPointerCapture(e.pointerId);viewport.classList.add('dragging');
+});
+$('figure-viewport').addEventListener('pointermove',e=>{
+  const drag=figureView.drag;if(!drag||drag.id!==e.pointerId)return;
+  figureView.x=drag.x+e.clientX-drag.startX;figureView.y=drag.y+e.clientY-drag.startY;renderFigureView();
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>$('figure-viewport').addEventListener(type,stopFigureDrag));
+$('figure-viewport').addEventListener('dblclick',fitFigureView);
+$('figure-viewport').addEventListener('keydown',e=>{
+  if(['+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0')fitFigureView();else zoomFigure(e.key==='-'?1/1.25:1.25);}
+});
+$('figure-zoom-in').onclick=()=>zoomFigure(1.25);$('figure-zoom-out').onclick=()=>zoomFigure(1/1.25);
+$('figure-zoom-reset').onclick=fitFigureView;$('figure-dialog').addEventListener('close',stopFigureDrag);
+new ResizeObserver(()=>{if($('figure-dialog').open)fitFigureView();}).observe($('figure-viewport'));
+
+$('figure-original').onclick=()=>{const f=state.figure;if(f){$('figure-dialog').close();openPage(f.manual_id,f.page_no);}};
+document.addEventListener('error',e=>{if(e.target.matches?.('.figure-image')){e.target.hidden=true;const figure=e.target.closest('figure');if(figure&&!figure.querySelector('.figure-error')){const message=document.createElement('p');message.className='figure-error';message.textContent='配图暂不可用，请查看手册原页。';figure.append(message);}}},true);
 $('export-button').onclick=exportConversation;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));

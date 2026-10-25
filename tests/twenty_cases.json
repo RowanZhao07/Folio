@@ -1,0 +1,33 @@
+{
+  "origin": "用户确认的20组手工测试题，2026-10-24；含2组各3轮对话，共24轮。公开回归题，不是盲测集。PDF页码均为页序。",
+  "scenarios": [
+    {"id":1,"name":"石头APP连接","turns":[{"q":"怎样连接石头 APP？","source":"石头_G10S_Pro.pdf","page":11,"facts":["Roborock","扫码连接","上盖","二维码","添加"],"ordered":[["扫码连接","打开机器人上盖"]],"figures":{"count":3,"captions":["下载安装石头","扫码连接","上盖"],"forbidden":["米家","水箱"]}}]},
+    {"id":2,"name":"米家APP连接","turns":[{"q":"石头 G10S Pro 如何连接米家 APP？","source":"石头_G10S_Pro.pdf","page":11,"facts":["米家","右上角","添加"],"figures":{"count":1,"captions":["米家"],"forbidden":["石头APP","水箱"]}}]},
+    {"id":3,"name":"清水箱加水","turns":[{"q":"石头 G10S Pro 怎样给清水箱加水？","source":"石头_G10S_Pro.pdf","page":11,"facts":["清水箱","上盖","自来水","MAX","卡扣","基座"],"figures":{"count":1,"captions":["清水箱"],"forbidden":["扫码","米家"]}}]},
+    {"id":4,"name":"Mic2独立录音配图","turns":[{"q":"DJI Mic2 发射器如何开始和停止独立录音？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":23,"facts":["短按","再次短按","停止录音"],"forbidden":["蓝牙配对","电脑导出","格式化"],"figures":{"count":1,"captions":["独立录音"],"forbidden":["蓝牙","电脑导出","格式化"]}}]},
+    {"id":5,"name":"WATCH单次心率配图","turns":[{"q":"华为 WATCH GT4 如何进行单次心率测量？","source":"华为_WATCH_GT4.pdf","page":29,"facts":["关闭连续测量心率","应用列表","心率"],"ordered":[["关闭连续测量心率","应用列表"]],"figures":{"count":1,"captions":["单次心率测量"],"forbidden":["血氧"]}}]},
+    {"id":6,"name":"龙门架安装","turns":[{"q":"Ender3 V3 SE 的龙门架如何安装？","source":"创想三维_Ender3_V3_SE_中文用户手册.pdf","page":7,"facts":["底座卡槽","M3*14","M3*8"],"ordered":[["M3*14","M3*8"]],"figures":{"count":3,"captions":["对齐底座","M3×14","M3×8"],"forbidden":[]}}]},
+    {"id":7,"name":"WiFi频段","turns":[{"q":"石头 G10S Pro 支持 5GHz Wi-Fi 吗？","source":"石头_G10S_Pro.pdf","page":11,"facts":["2.4GHz",["不支持5GHz","暂不支持5GHz"]]}]},
+    {"id":8,"name":"等待联网超时","turns":[{"q":"石头 G10S Pro 等待联网超过一小时后，还能直接连接吗？","source":"石头_G10S_Pro.pdf","page":11,"facts":[["1小时","一小时"],"自动关闭","重置WiFi"]}]},
+    {"id":9,"name":"清洁液与水位","turns":[{"q":"石头 G10S Pro 加清洁液时，建议加多少？水能超过 MAX 线吗？","source":"石头_G10S_Pro.pdf","page":11,"facts":["15毫升","官方清洁液","请勿超过MAX"]}]},
+    {"id":10,"name":"单次心率同步","turns":[{"q":"WATCH GT4 的单次心率测量结果会同步到手机运动健康吗？","source":"华为_WATCH_GT4.pdf","page":29,"facts":["不同步","设备上查看"]}]},
+    {"id":11,"name":"24bit录音时长","turns":[{"q":"DJI Mic2 使用 24-bit 格式独立录音，能录多久？多久分割一次文件？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":23,"facts":["24-bit","14小时","31分钟"]}]},
+    {"id":12,"name":"32bit录音时长","turns":[{"q":"DJI Mic2 改用 32-bit 浮点录音后，时长和分割间隔有什么变化？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":23,"facts":["32-bit","11小时","23分钟"]}]},
+    {"id":13,"name":"蓝牙模式限制","turns":[{"q":"DJI Mic2 用蓝牙连接手机时，还能使用内录和降噪吗？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":22,"facts":["内录和降噪功能不可用"]}]},
+    {"id":14,"name":"路由器管理密码","turns":[{"q":"TP-LINK 路由器首次设置管理员密码，要访问哪个地址？密码长度是多少？","source":"TP-LINK_WiFi6_无线路由器.pdf","page":5,"facts":["tplogin.cn",["6~32","6～32","6至32","6到32"]]}]},
+    {"id":15,"name":"电脑导出是否开机","turns":[{"q":"DJI Mini 4 Pro 用数据线向电脑导出影像时，必须开机吗？","source":"大疆_Mini_4_Pro.pdf","page":67,"facts":["数据线","电脑","无需开启飞行器"]}]},
+    {"id":16,"name":"未插卡拍摄","turns":[{"q":"DJI Mini 4 Pro 没插 microSD 卡，还能拍摄照片和视频吗？","source":"大疆_Mini_4_Pro.pdf","page":67,"facts":["未插入microSD卡","也可以拍摄照片或视频","内置存储"]}]},
+    {"id":17,"name":"同产品连续追问","turns":[
+      {"q":"石头 G10S Pro 怎样连接石头 APP？","source":"石头_G10S_Pro.pdf","page":11,"facts":["扫码连接","上盖","添加"]},
+      {"q":"那只有 5GHz 网络能连接吗？","source":"石头_G10S_Pro.pdf","page":11,"facts":["2.4GHz",["不支持5GHz","暂不支持5GHz"]]},
+      {"q":"等了一个多小时还没连，现在该怎么办？","source":"石头_G10S_Pro.pdf","page":11,"facts":["自动关闭","重置WiFi"]}
+    ]},
+    {"id":18,"name":"切换产品后追问","turns":[
+      {"q":"WATCH GT4 如何进行单次心率测量？","source":"华为_WATCH_GT4.pdf","page":29,"facts":["关闭连续测量心率","应用列表"]},
+      {"q":"换个设备，DJI Mic2 怎么通过蓝牙连接手机？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":22,"facts":["三秒","两秒","DJI-MIC2","蓝灯常亮"]},
+      {"q":"这种连接方式下还能内录吗？","source":"大疆_DJI_Mic2_中文用户手册.pdf","page":22,"facts":["内录和降噪功能不可用"]}
+    ]},
+    {"id":19,"name":"缺少型号澄清","turns":[{"q":"怎么连接手机？","status":"clarification","facts":[]}]},
+    {"id":20,"name":"超出知识库","turns":[{"q":"请根据产品手册教我做红烧肉。","status":"no_answer","facts":[]}]}
+  ]
+}

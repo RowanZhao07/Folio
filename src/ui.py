@@ -98,23 +98,37 @@ def format_answer(result: dict) -> str:
 
 
 def render_source_images(sources: List[dict], cfg: Config, max_images: int = 4) -> List[Tuple[str, str]]:
-    """把检索命中的章节页码渲染成手册原图（带缓存），供 Gallery 展示。
+    """优先展示已关联的局部配图，无关联时明确展示手册原页。
 
     对应课程 Task 4：“根据问题展示对应文字与手册图片”；
-    图文关联在程序中完成（来源文件名 + 页码 → 渲染该页原图），不让模型生造路径。
+    来源指纹、页码和区域由程序核验，不让模型生成路径或裁切坐标。
     """
     imgs: List[Tuple[str, str]] = []
     seen = set()
     for s in sources:
         if len(imgs) >= max_images:
             break
+        figures = s.get('figures', [])
+        if figures:
+            from .figures import FigureIndex
+            catalog = FigureIndex(cfg.data_dir, cfg.index_dir)
+            for figure in figures:
+                if len(imgs) >= max_images:
+                    break
+                if figure['id'] in seen:
+                    continue
+                seen.add(figure['id'])
+                png = catalog.render(figure['id'], s['source'])
+                if png is not None:
+                    imgs.append((str(png), f"{figure['caption']} · PDF 第 {figure['page_no']} 页"))
+            continue
         key = (s["source"], s["page_no"])
         if key in seen:
             continue
         seen.add(key)
         png = render_page_cached(s["source"], s["page_no"], cfg.data_dir, cfg.index_dir)
         if png is not None:
-            imgs.append((str(png), f"{s['source']} · 第 {s['page_no']} 页"))
+            imgs.append((str(png), f"手册原页 · {s['source']} · 第 {s['page_no']} 页"))
     return imgs
 
 

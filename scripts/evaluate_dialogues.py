@@ -59,11 +59,14 @@ def main():
         return opener.open(urllib.request.Request(args.url+path,data=body,method=method,headers={'Content-Type':'application/json'}),timeout=180)
     health=json.load(request('/api/health'))
     if health['status']!='ready':raise RuntimeError('Folio is not ready')
+    revision=hashlib.sha256(b''.join(str(p.relative_to(ROOT)).encode()+p.read_bytes() for p in sorted((ROOT/'src').glob('*.py')))).hexdigest()
+    if health.get('code_sha256') and health['code_sha256']!=revision:
+        raise RuntimeError('Running Folio revision differs from local code; restart Folio before evaluating')
     manuals={m['name']:m['id'] for m in json.load(request('/api/manuals'))}
     rows=[];started=time.time()
     report={'dataset_sha256':hashlib.sha256(dataset_path.read_bytes()).hexdigest(),'split':args.split,'mode':args.mode,
             'started':started,'health':health,'origin':dataset['origin'],'cases':rows,
-            'code_sha256':hashlib.sha256(b''.join(str(p.relative_to(ROOT)).encode()+p.read_bytes() for p in sorted((ROOT/'src').glob('*.py')))).hexdigest()}
+            'code_sha256':revision,'server_code_sha256':health.get('code_sha256')}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     def save():args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     for scenario in dataset['scenarios']:

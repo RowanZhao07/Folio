@@ -60,20 +60,21 @@ def _extract_sections(doc: Document) -> List[tuple[str, List[tuple[str, int]]]]:
     没有标题时，整个文档视为一个默认 section。
     """
     sections: List[tuple[str, List[tuple[str, int]]]] = []
-    current_title = ""
+    current_title = doc.source.removesuffix('.pdf').replace('_',' ')
     current_lines: List[tuple[str, int]] = []
 
     for page in doc.pages:
         if current_lines:
             sections.append((current_title, current_lines))
-        current_title, current_lines = "", []
+        current_lines = []
         if not page.text.strip():
             continue
+        known={re.sub(r'\s+','',t).lower() for t in page.headings}
         for line in page.text.splitlines():
             stripped = line.strip()
             if not stripped:
                 continue
-            if _looks_like_heading(stripped):
+            if _looks_like_heading(stripped) or re.sub(r'\s+','',stripped).lower() in known:
                 if current_lines or current_title:
                     sections.append((current_title, current_lines))
                 current_title = stripped
@@ -164,7 +165,7 @@ def _pack_sentences(
     return result
 
 
-def split_document(doc: Document, cfg: Config) -> List[Chunk]:
+def split_document(doc: Document, cfg: Config, tokenizer=None, max_tokens=None) -> List[Chunk]:
     """把一份文档切分为若干 Chunk。"""
     all_chunks: List[Chunk] = []
     sections = _extract_sections(doc)
@@ -183,7 +184,39 @@ def split_document(doc: Document, cfg: Config) -> List[Chunk]:
         all_chunks.extend(chunks)
         idx += len(chunks)
 
+    if tokenizer is not None:
+        all_chunks = bound_embedding_tokens(all_chunks,tokenizer,max_tokens or cfg.embedding_max_tokens)
     # 补齐 chunk_id（含源文档，保证全局唯一）
     for i, ch in enumerate(all_chunks):
         ch.chunk_id = f"{doc.source}#{i}"
     return all_chunks
+
+
+def bound_embedding_tokens(chunks,tokenizer,max_tokens):
+    """Split before embedding; include special tokens, preserve every character.
+
+    Character targets are only a layout preference. The actual encoder's
+    tokenizer is the authoritative input budget.
+    """
+    if max_tokens<8:raise ValueError('embedding token budget is too small')
+    result=[]
+    def length(text):return len(tokenizer.encode(text,add_special_tokens=True))
+    for chunk in chunks:
+        remaining=chunk.text
+        while remaining:
+            if length(remaining)<=max_tokens:
+                cut=len(remaining)
+            else:
+                low,high=1,len(remaining)
+                while low<high:
+                    mid=(low+high+1)//2
+                    if length(remaining[:mid])<=max_tokens:low=mid
+                    else:high=mid-1
+                cut=low
+                # Prefer a natural boundary, but never truncate or drop a tail.
+                boundaries=[m.end() for m in re.finditer(r'[。！？；\n]',remaining[:cut])]
+                if boundaries and boundaries[-1]>=cut*.65:cut=boundaries[-1]
+            text=remaining[:cut];remaining=remaining[cut:]
+            if text.strip():
+                result.append(dataclasses.replace(chunk,text=text,char_len=len(text),token_len=length(text)))
+    return result

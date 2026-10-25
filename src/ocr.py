@@ -64,7 +64,7 @@ def reading_order(records):
     def order(items,depth=0):
         if len(items)<3 or depth>14:return sorted(items,key=lambda b:(b[1],b[0]))
         h=statistics.median(b[3]-b[1] for b in items)
-        for axis,threshold in [(0,max(h*.9,(max(b[2] for b in items)-min(b[0] for b in items))*.025)),(1,h*.75)]:
+        for axis,threshold in [(0,max(h*.5,(max(b[2] for b in items)-min(b[0] for b in items))*.01)),(1,h*.75)]:
             intervals=sorted((b[axis],b[axis+2]) for b in items);right=intervals[0][1];gaps=[]
             for start,end in intervals[1:]:
                 if start-right>threshold:gaps.append((start-right,(start+right)/2))
@@ -75,15 +75,22 @@ def reading_order(records):
         return sorted(items,key=lambda b:(round(b[1]/max(h*.7,1)),b[0]))
     return order(boxes)
 
-def ocr_layout(img,engine):
+def ocr_layout(img,engine,include_boxes=False,panel=False):
     result,_=engine(img)
     boxes=reading_order(result or [])
     heights=[b[3]-b[1] for b in boxes if len(b[4])>8]
     body=statistics.median(heights) if heights else 20
+    all_boxes=boxes
+    if panel:
+        # A facing-page panel often places a phone screenshot beside prose.
+        # Printed instructions read top-to-bottom; tiny screenshot UI labels
+        # must not reorder those instructions or masquerade as paragraphs.
+        boxes=sorted([b for b in boxes if b[3]-b[1]>=body*.72],key=lambda b:(round(b[1]/max(body*.5,1)),b[0]))
     headings=[b[4] for b in boxes if 2<=len(b[4])<=35 and b[3]-b[1]>=body*1.18
               and not re.match(r'^\d',b[4]) and not re.search(r'[，。；]',b[4])]
     lines=[re.sub(r'^(\d{1,2})(?=[\u4e00-\u9fff])',r'\1 ',b[4]) for b in boxes]
-    return '\n'.join(lines),headings
+    value=('\n'.join(lines),headings)
+    return (*value,all_boxes) if include_boxes else value
 
 def ocr_image(img: "numpy.ndarray", engine) -> str:
     """对单张图像 OCR，返回按阅读顺序拼接的文本。"""
@@ -104,11 +111,13 @@ def ocr_document(doc: Document, dpi: int = 200, cache_dir: Optional[Path] = None
     try:
         for page in pdf:
             existing = doc.pages[page.number]
-            if len(existing.text.strip()) >= 10:
+            mixed=bool(existing.ocr_regions)
+            if len(existing.text.strip()) >= 10 and not mixed:
                 pages.append(existing)
                 continue
             stat = doc.path.stat()
-            layout_version=':xycut-v1' if page.rect.width>page.rect.height*1.2 else ''
+            layout_version=':xycut-v2' if page.rect.width>page.rect.height*1.2 else ':geometry-v1'
+            if mixed:layout_version+=':mixed-v2:'+repr(existing.ocr_regions)
             key = hashlib.sha256(f"{doc.source}:{stat.st_size}:{stat.st_mtime_ns}:{page.number}:{dpi}{layout_version}".encode()).hexdigest()
             cache = cache_dir / f"{key}.json" if cache_dir else None
             if cache and cache.exists():
@@ -117,15 +126,40 @@ def ocr_document(doc: Document, dpi: int = 200, cache_dir: Optional[Path] = None
                 continue
             if engine is None:
                 engine = _get_engine()
+            if mixed:
+                # Each panel is rendered independently; native text elsewhere
+                # remains authoritative. This never replaces a whole native
+                # page with a lower-quality OCR transcription.
+                parts=[existing.text];headings=list(existing.headings);geometry=[]
+                for rect in existing.ocr_regions:
+                    pix=page.get_pixmap(dpi=dpi,clip=fitz.Rect(rect))
+                    img=np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.width,pix.n)[:,:,:3]
+                    extra,titles,boxes=ocr_layout(img,engine,True,panel=True)
+                    scale=72/dpi
+                    geometry.extend([[x0*scale+rect[0],y0*scale+rect[1],x1*scale+rect[0],y1*scale+rect[1],text] for x0,y0,x1,y1,text in boxes])
+                    if extra.strip():parts.append(extra)
+                    headings.extend(titles)
+                text='\n'.join(parts)
+                if cache:
+                    cache.parent.mkdir(parents=True,exist_ok=True)
+                    cache.write_text(json.dumps({'text':text,'headings':headings,'mixed_regions':existing.ocr_regions,
+                        'boxes':geometry,'source':doc.source,'page_no':page.number+1,'size':stat.st_size,'mtime_ns':stat.st_mtime_ns},ensure_ascii=False),encoding='utf-8')
+                pages.append(PageText(page_no=page.number+1,text=text,num_images=existing.num_images,
+                    width=page.rect.width,height=page.rect.height,headings=headings))
+                logger.info('  OCR补充图形文字 第%d页，%d个区域',page.number+1,len(existing.ocr_regions))
+                continue
             pix = page.get_pixmap(dpi=dpi)
             # pix.samples -> bytes；转为 RGB numpy 数组
             img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
             if pix.n == 4:  # RGBA → RGB
                 img = img[:, :, :3]
-            text,headings = ocr_layout(img, engine)
+            text,headings,boxes = ocr_layout(img, engine,True)
             if cache:
                 cache.parent.mkdir(parents=True, exist_ok=True)
-                cache.write_text(json.dumps({"text":text,"headings":headings},ensure_ascii=False),encoding="utf-8")
+                scale=72/dpi
+                cache.write_text(json.dumps({'text':text,'headings':headings,
+                    'boxes':[[x0*scale,y0*scale,x1*scale,y1*scale,t] for x0,y0,x1,y1,t in boxes],
+                    'source':doc.source,'page_no':page.number+1,'size':stat.st_size,'mtime_ns':stat.st_mtime_ns},ensure_ascii=False),encoding='utf-8')
             pages.append(PageText(
                 page_no=page.number + 1,
                 text=text.strip(),

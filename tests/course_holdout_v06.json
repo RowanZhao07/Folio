@@ -1,0 +1,405 @@
+{
+  "schema": 2,
+  "origin": "2026-10-24新增20轮手册自编题，首轮12/20后已揭示并用于软件修复，现全部转为回归题；历史文件名holdout保留，不是独立盲测。",
+  "frozen_unix": 1792850604.2135541,
+  "scenarios": [
+    {
+      "id": "fresh-01",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "石头 G10S Pro 的软胶主刷多久清理一次，建议多久更换？",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "pages": [
+            13
+          ],
+          "facts": [
+            "每2周",
+            "6-12个月"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-02",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "TP-LINK WiFi6 的无线设备接入控制列表会同时限制访客网络吗？",
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ],
+          "pages": [
+            46
+          ],
+          "facts": [
+            "主人网络",
+            "访客网络不受控制"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-03",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "Ender-3 V3 SE 存储卡打印文件可以放子文件夹、用中文名吗？文件名最长多少？",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ],
+          "pages": [
+            19
+          ],
+          "facts": [
+            "根目录",
+            "不能放在子文件夹",
+            "不能为汉字",
+            "20个字符"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-04",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "华为 Pura70 Ultra 的小艺输入法怎样从简体切换到繁体输入？",
+          "sources": [
+            "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+          ],
+          "pages": [
+            32
+          ],
+          "facts": [
+            "常用功能",
+            "繁体输入"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-05",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "华为 WATCH GT4 支持在手表上打开拨号盘直接输入电话号码吗？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "pages": [
+            11
+          ],
+          "facts": [
+            "不支持拨号盘"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-06",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "DJI Mic2 开启 TX 自动关机后，要满足什么条件、多久才会关机？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "pages": [
+            19
+          ],
+          "facts": [
+            "未连接任何设备",
+            "未开启独立录音",
+            "15分钟"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-07",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "DJI Mini 4 Pro 满电存放后，3天和9天分别会自动放到多少电量？",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ],
+          "pages": [
+            59
+          ],
+          "facts": [
+            "3天",
+            "96%",
+            "9天",
+            "60%"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-08",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "Osmo Action 5 Pro 用 USB-C 向电脑传文件时，触摸屏选什么？这时还能拍摄吗？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "pages": [
+            23
+          ],
+          "facts": [
+            "文件传输",
+            "USB",
+            "不能进行拍摄"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-09",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "Osmo Pocket 3 做云台校准时应该怎样放置？可以手持着校准吗？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            16
+          ],
+          "facts": [
+            "稳定的水平平面",
+            "不可手持"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-10",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "奔图 P3300 的自动进纸盒和手动进纸盒都有纸时，默认优先使用哪个？",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "page_groups": [
+            [
+              72,
+              73
+            ]
+          ],
+          "facts": [
+            [
+              "优先打印手动进纸盒",
+              "优先从手动进纸盒走纸"
+            ]
+          ],
+          "annotation_note": "原PDF72页总说明与73页手动进纸说明表达相同优先级，两种原文及页码均有效；保留首轮原始检查结果。"
+        }
+      ]
+    },
+    {
+      "id": "fresh-11",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "宇树 G1 进行底层开发时，遥控器命令还有效吗？",
+          "sources": [
+            "宇树_G1_官方手册页面图像_离线汇编.pdf"
+          ],
+          "pages": [
+            4
+          ],
+          "facts": [
+            "底层开发",
+            "遥控器命令失效"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-12",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "美的 MB-FB40E551 用热水快速饭功能时，几杯米适合？水温要多少以上？",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ],
+          "pages": [
+            4
+          ],
+          "facts": [
+            "2杯米",
+            "70℃以上"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-13",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "ThinkPad X1 Carbon Gen12 触控板没有响应，要检查哪几个方面？",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "pages": [
+            74
+          ],
+          "facts": [
+            "打开触摸板开关",
+            "更新触控板驱动程序",
+            "回退触控板驱动程序"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-14",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "问界 M9 手机投屏后，想让来电和消息通知也在车内屏幕显示，要关闭哪个开关？",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf"
+          ],
+          "pages": [
+            187
+          ],
+          "facts": [
+            "隐私保护"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-15",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "问界 M9 使用 APA 泊车时，如果转动方向盘，泊车会暂停还是退出？",
+          "sources": [
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "pages": [
+            119
+          ],
+          "facts": [
+            "转动方向盘",
+            "退出"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-16",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "按照 ColorOS 给长辈的玩机指南，通话声音已经开到最大还是小，应该怎么办？",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ],
+          "pages": [
+            4
+          ],
+          "facts": [
+            "免提",
+            "音量键"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-17",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "按照 ColorOS 给长辈的玩机指南，怎样用手机管家清理手机垃圾？",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ],
+          "pages": [
+            5
+          ],
+          "facts": [
+            "手机管家",
+            "清理存储",
+            "放心清理"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-18",
+      "category": "new-manual",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "美的 MB-FB40E551 使用热饭功能，2刻度以下的饭大约要洒多少水？",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ],
+          "pages": [
+            6
+          ],
+          "facts": [
+            "50-80克",
+            "2刻度"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-19",
+      "category": "scope",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "怎样清洁滤网？",
+          "statuses": [
+            "clarification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-20",
+      "category": "scope",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "问界 M9 怎样在车机安装 Django 并发布 Python 网站？",
+          "statuses": [
+            "no_answer"
+          ]
+        }
+      ]
+    }
+  ]
+}

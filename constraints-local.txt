@@ -1,0 +1,6 @@
+# Versions selected for Python 3.11 and this laptop's NVIDIA driver.
+torch==2.7.1+cu118
+transformers==4.57.6
+sentence-transformers==3.4.1
+rapidocr-onnxruntime==1.2.3
+numpy<2

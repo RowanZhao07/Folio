@@ -70,6 +70,7 @@ class Config:
 
     # ---------- 稠密嵌入 / 向量库 ----------
     embedding_model: str = "BAAI/bge-small-zh-v1.5"
+    embedding_max_tokens: int = 512
     vector_store: str = "chroma"     # "chroma" | "numpy"
     enable_dense: bool = False       # 启动器检测到向量索引后自动启用
     dense_threshold: float = 0.55    # 稠密检索余弦相似度下限，低于视为不相关（仅用于语义“救援”）
@@ -98,9 +99,9 @@ class Config:
 def load_config() -> Config:
     """返回集中配置对象。所有可调参数都集中在本文件，便于报告说明与统一管理。"""
     cfg = Config()
-    for version in ("folio-v5", "folio-v3"):
+    for version in ("folio-v6", "folio-v5", "folio-v3"):
         current = REPO_ROOT / "index" / version
-        if (current / "manifest.json").exists():
+        if (current / "manifest.json").exists() and not (current / '.building').exists():
             cfg.index_dir = current
             break
     if os.getenv("FOLIO_INDEX_DIR"):
