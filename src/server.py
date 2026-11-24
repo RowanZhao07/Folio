@@ -5,10 +5,12 @@ import asyncio
 import hashlib
 import json
 import logging
-import queue
+import uuid
+from dataclasses import asdict
 import threading
 import time
 from contextlib import asynccontextmanager
+from dataclasses import replace
 from pathlib import Path
 from typing import Literal
 
@@ -23,8 +25,14 @@ from .indexer import BM25Index
 from .llm import build_llm
 from .loader import render_page_cached
 from .pipeline import auto_enable_dense, build_retriever
-from .store import ConversationStore
+from .runs import RunStore, RunConflict
+from .run_worker import RunWorker
+from . import workflow
+from .workspace import Workspace
+from .governance import ACTIONS, VERSION, authorize
+from .mcp_gateway import register_mcp
 from .maintenance import verify_index_sources,IndexRevisionError
+from .model_catalog import model_catalog, local_model_ready
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +41,16 @@ class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     source_id: str | None = None
     mode: Literal['answer', 'evidence'] = 'answer'
+    model_id: str | None = Field(default=None, max_length=80)
+    request_id: str | None = Field(default=None,min_length=1,max_length=100)
+
+
+class ModelPreference(BaseModel):
+    model_id: str = Field(min_length=1,max_length=80)
+
+
+class Decision(BaseModel):
+    approve: bool
 
 
 class RenameRequest(BaseModel):
@@ -45,12 +63,23 @@ class Runtime:
         self.code_revision = hashlib.sha256(b''.join(str(p.relative_to(REPO_ROOT)).encode()+p.read_bytes()
             for p in sorted((REPO_ROOT/'src').glob('*.py')))).hexdigest()
         self.agent = agent
-        self.store = ConversationStore(store_path or REPO_ROOT / 'runtime' / 'conversations.sqlite3')
+        self.store = RunStore(store_path or REPO_ROOT / 'runtime' / 'conversations.sqlite3')
+        self.workspace = Workspace(self.store)
         self.manuals = {}
         self.status = 'starting'
         self.error = ''
         self.active = {}
         self.lock = threading.Lock()
+        # Serialize model residency and requests; each conversation keeps its own state.
+        self.answer_lock = threading.Lock()
+        self.models = model_catalog(cfg)
+        self.active_model_id = 'default'
+        assets = [cfg.index_dir / 'manifest.json', cfg.index_dir / 'figures' / 'catalog.json']
+        index_revision = '|'.join(hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else 'empty'
+                                  for p in assets)
+        settings = json.dumps(asdict(cfg), default=str, sort_keys=True)
+        self.workflow_revision = hashlib.sha256((self.code_revision+index_revision+settings).encode()).hexdigest()
+        self.worker = RunWorker(self)
         self.started = time.perf_counter()
         self.startup_ms = None
 
@@ -95,10 +124,11 @@ class Runtime:
 
     def health(self):
         llm = self.agent.llm if self.agent else None
-        return {'product': 'Folio', 'version': '0.6.0', 'code_sha256':self.code_revision,'status': self.status, 'error': self.error,
+        return {'product': 'Folio', 'version': VERSION, 'code_sha256':self.code_revision,'status': self.status, 'error': self.error,
                 'manual_count': len(self.manuals), 'indexed_count': sum(m['indexed'] for m in self.manuals.values()),
                 'chunk_count': sum(m['chunks'] for m in self.manuals.values()),
-                'model': self.cfg.llm_model_path if self.cfg.llm_backend == 'transformers' else '手册原文模式',
+                'model': self.models[self.active_model_id].label,
+                'model_id': self.active_model_id,
                 'model_state': getattr(llm, 'state', 'evidence' if llm else 'cold'),
                 'device': getattr(llm, 'device', 'cpu'),
                 'retrieval': 'hybrid' if self.agent and self.agent.retriever.dense and not self.agent.retriever.dense_error else 'sparse',
@@ -109,6 +139,29 @@ class Runtime:
                 'index_version':self.cfg.index_dir.name,
                 'figure_catalog_state':(self.agent.figure_index.error or 'ready') if self.agent else 'starting'}
 
+    def model_options(self):
+        options = []
+        for spec in self.models.values():
+            # An injected/test backend or already loaded model is also usable.
+            loaded = spec.id == self.active_model_id and self.agent is not None and getattr(self.agent.llm, 'state', 'ready') == 'ready'
+            available = spec.backend == 'rule' or loaded or local_model_ready(spec.path)
+            options.append({'id': spec.id, 'label': spec.label, 'parameters': spec.parameters,
+                            'available': available, 'reason': '' if available else '本地权重尚未准备',
+                            'backend': spec.backend})
+        return {'models': options, 'selected_id': self.workspace.preferences().get('model_id','default'), 'active_id': self.active_model_id}
+
+    def select_model(self, model_id):
+        """Caller holds answer_lock; old weights are released before loading new ones."""
+        if self.active_model_id == model_id:
+            return
+        previous = self.agent.llm
+        if hasattr(previous, 'unload'):
+            previous.unload()
+        spec = self.models[model_id]
+        model_cfg = replace(self.cfg, llm_model_path=spec.path, llm_backend=spec.backend)
+        self.agent.llm = build_llm(model_cfg)
+        self.active_model_id = model_id
+
     def decorate(self, result):
         result = {k:v for k,v in result.items() if k != 'chunks'}
         by_name = {m['name']:mid for mid,m in self.manuals.items()}
@@ -116,7 +169,13 @@ class Runtime:
                               'figures':[{**f,'manual_id':by_name.get(s['source']),
                                           'url':f"/api/manuals/{by_name.get(s['source'])}/figures/{f['id']}"}
                                          for f in s.get('figures',[])]} for s in result.get('sources', [])]
+        result['trace'] = [self.decorate_trace(item) for item in result.get('trace', [])]
         return result
+
+    def decorate_trace(self, item):
+        by_name = {m['name']: mid for mid, m in self.manuals.items()}
+        return {**item, 'files': [{**f, 'manual_id': by_name.get(f.get('source'))}
+                                 for f in item.get('files', [])]}
 
 
 def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=True):
@@ -126,15 +185,16 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
     @asynccontextmanager
     async def lifespan(app):
         thread = threading.Thread(target=runtime.initialize, daemon=True)
+        runtime.worker.start()
         thread.start()
         if not warmup:
             await asyncio.to_thread(thread.join)
-        yield
-        with runtime.lock:
-            for event in runtime.active.values():
-                event.set()
+        try:
+            yield
+        finally:
+            await asyncio.to_thread(runtime.worker.close)
 
-    app = FastAPI(title='Folio', version='0.6.0', lifespan=lifespan)
+    app = FastAPI(title='Folio', version=VERSION, lifespan=lifespan)
     app.state.runtime = runtime
 
     @app.middleware('http')
@@ -144,20 +204,30 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
         if host not in {'127.0.0.1', 'localhost', '::1', 'testserver'}:
             from fastapi.responses import JSONResponse
             return JSONResponse({'detail':'此服务仅供本机使用'}, status_code=403)
+        peer = request.client.host if request.client else ''
+        if peer not in {'127.0.0.1','::1','testclient'} or (request.headers.get('authorization') and request.url.path!='/mcp'):
+            from fastapi.responses import JSONResponse
+            return JSONResponse({'detail':'当前调用方不能访问此接口'},status_code=403)
         origin = request.headers.get('origin')
-        if request.method not in {'GET','HEAD','OPTIONS'} and origin and origin != str(request.base_url).rstrip('/'):
+        if (request.url.path=='/mcp' or request.method not in {'GET','HEAD','OPTIONS'}) and origin and origin != str(request.base_url).rstrip('/'):
             from fastapi.responses import JSONResponse
             return JSONResponse({'detail':'不允许跨站请求'}, status_code=403)
         response = await call_next(request)
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['Referrer-Policy'] = 'same-origin'
-        if request.url.path in {'/static/app.js', '/static/style.css'}:
+        if request.url.path.startswith('/static/') and request.url.path.endswith(('.js', '.css')):
             response.headers['Cache-Control'] = 'no-cache'
         return response
+
+    register_mcp(app,runtime)
 
     @app.get('/api/health')
     def health():
         return runtime.health()
+
+    @app.get('/api/models')
+    def models():
+        return runtime.model_options()
 
     @app.get('/api/manuals')
     def manuals():
@@ -222,87 +292,164 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
 
     @app.delete('/api/sessions/{sid}')
     def delete(sid: str):
+        authorize('operator','session.delete')
         with runtime.lock:
             if sid in runtime.active:
                 raise HTTPException(409, '请先停止正在进行的回答')
-            if not runtime.store.delete(sid):
-                raise HTTPException(404, '对话不存在')
+            with runtime.store.connect() as db:
+                if not db.execute('DELETE FROM sessions WHERE id=?',(sid,)).rowcount:
+                    raise HTTPException(404, '对话不存在')
+                runtime.workspace.audit(db,'operator','session.delete',sid,'deleted')
         return {'ok':True}
 
     @app.post('/api/sessions/{sid}/cancel')
     def cancel(sid: str):
         session(sid)
-        with runtime.lock:
-            event = runtime.active.get(sid)
-            if event:
-                event.set()
-        return {'cancelled': event is not None}
+        return {'cancelled':runtime.worker.cancel(sid)}
 
-    @app.post('/api/sessions/{sid}/chat')
-    async def chat(sid: str, body: ChatRequest, request: Request):
-        current = session(sid)
+    def submit(sid,body):
+        session(sid)
         if runtime.status not in {'warming','ready'}:
             raise HTTPException(503, '知识库正在启动，请稍后重试')
         question = body.question.strip()
         if not question:
             raise HTTPException(422, '问题不能为空')
         selected = [manual(body.source_id)['name']] if body.source_id else None
-        stop = threading.Event()
-        with runtime.lock:
-            if sid in runtime.active:
-                raise HTTPException(409, '当前对话已有回答正在生成')
-            runtime.active[sid] = stop
-        events = queue.Queue()
-        runtime.store.append(sid, 'user', question)
+        model_id = body.model_id or runtime.workspace.preferences().get('model_id','default')
+        if model_id not in runtime.models:
+            raise HTTPException(422, '未知模型，请从模型菜单选择')
+        if body.mode != 'evidence' and not next(m['available'] for m in runtime.model_options()['models'] if m['id'] == model_id):
+            raise HTTPException(422, '该模型的本地权重尚未准备，请选择已就绪的模型')
+        payload={'question':question,'sources':selected,'mode':body.mode,'model_id':model_id}
+        try:
+            return runtime.worker.submit(sid,body.request_id or uuid.uuid4().hex,payload)
+        except RunConflict as exc:
+            raise HTTPException(409,str(exc)) from exc
+        except KeyError:
+            raise HTTPException(404,'对话不存在') from None
 
-        def emit(event):
-            if event['event'] == 'sources':
-                event = {**event, 'sources':runtime.decorate(event)['sources']}
-            events.put(event)
+    def find_run(rid):
+        try:
+            return runtime.store.get_run(rid)
+        except KeyError:
+            raise HTTPException(404,'任务不存在') from None
 
-        def run():
-            try:
-                history = [{'role':m['role'], 'content':m['content']} for m in current['messages']
-                           if m['role']=='user' or (m.get('result') or {}).get('status')=='generated']
-                result = runtime.agent.answer(question, history, sources=selected,
-                    active_sources=current['active_sources'], dialogue_context=current.get('dialogue_context',{}), emit=emit, cancel=stop, response_mode=body.mode)
-                result = runtime.decorate(result)
-                mid = runtime.store.append(sid, 'assistant', result['answer'], result)
-                events.put({'event':'done', 'message_id':mid, 'result':result})
-            except Exception:
-                logger.exception('回答失败')
-                result = {'status':'error','answer':'本次回答失败，请重试。','sources':[],'warnings':[],'backend':'none','trace':[]}
-                runtime.store.append(sid, 'assistant', result['answer'], result)
-                events.put({'event':'error', 'message':result['answer']})
-            finally:
-                with runtime.lock:
-                    runtime.active.pop(sid, None)
-                events.put(None)
-
-        threading.Thread(target=run, daemon=True).start()
-
+    def subscribe(rid, after, request):
+        job=find_run(rid)
         async def stream():
-            completed = False
-            try:
-                yield 'data: '+json.dumps({'event':'start','session_id':sid})+'\n\n'
-                while True:
-                    if await request.is_disconnected():
-                        stop.set()
-                        break
-                    try:
-                        event = events.get_nowait()
-                    except queue.Empty:
-                        await asyncio.sleep(.03)
-                        continue
-                    if event is None:
-                        completed = True
-                        break
-                    yield 'data: '+json.dumps(event, ensure_ascii=False)+'\n\n'
-            finally:
-                if not completed:
-                    stop.set()
-        return StreamingResponse(stream(), media_type='text/event-stream',
-                                 headers={'Cache-Control':'no-cache','X-Accel-Buffering':'no'})
+            cursor=after
+            while True:
+                if await request.is_disconnected():
+                    return
+                events=await asyncio.to_thread(runtime.store.events,rid,cursor,job['attempt'])
+                for event in events:
+                    cursor=event['seq']
+                    yield f'id: {cursor}\ndata: '+json.dumps(event,ensure_ascii=False)+'\n\n'
+                    if event['event'] in ('done','error'):
+                        return
+                if not events:
+                    fresh=await asyncio.to_thread(find_run,rid)
+                    if fresh['attempt']!=job['attempt'] or fresh['state'] not in ('queued','running'):
+                        if not await asyncio.to_thread(runtime.store.events,rid,cursor,job['attempt']):
+                            return
+                    await asyncio.sleep(.08)
+        return StreamingResponse(stream(),media_type='text/event-stream',headers={'Cache-Control':'no-cache','X-Accel-Buffering':'no'})
+
+    @app.post('/api/sessions/{sid}/chat')
+    def chat(sid:str,body:ChatRequest,request:Request):
+        return subscribe(submit(sid,body),0,request)
+
+    @app.post('/api/sessions/{sid}/runs',status_code=202)
+    def submit_run(sid:str,body:ChatRequest):
+        return {'id':submit(sid,body)}
+
+    @app.get('/api/runs')
+    def runs():
+        return runtime.store.recent()
+
+    @app.get('/api/runs/{rid}')
+    def run_detail(rid:str):
+        job=find_run(rid)
+        with runtime.store.connect() as db:
+            message=db.execute('SELECT result FROM messages WHERE id=?',(job['assistant_id'],)).fetchone()
+        result=json.loads(message['result']) if message else {}
+        return {k:job[k] for k in ('id','sid','state','attempt','node','payload','revision','created','updated')} | {
+            'question':job['payload']['question'],'model_id':job['payload']['model_id'],
+            'outcome':result.get('status'),'metrics':result.get('metrics',{}),
+            'events':runtime.store.timeline(rid),
+            'last_message':job['assistant_id'],'failure':result.get('failure'),
+            'sources':[{k:s.get(k) for k in ('source','page_no','manual_id','citation')} for s in result.get('sources',[])]}
+
+    @app.get('/api/runs/{rid}/events')
+    def run_events(rid:str, request:Request, after:int=0):
+        try:
+            cursor=max(after,int(request.headers.get('last-event-id','0')),0)
+        except ValueError:
+            raise HTTPException(422,'事件位置必须为整数') from None
+        return subscribe(rid,cursor,request)
+
+    @app.post('/api/runs/{rid}/retry',status_code=202)
+    def retry_run(rid:str):
+        find_run(rid)
+        try:
+            runtime.worker.retry(rid)
+        except RunConflict as exc:
+            raise HTTPException(409,str(exc)) from exc
+        return {'id':rid}
+
+    @app.get('/api/platform')
+    def platform():
+        return {'agent':{'id':'folio','version':VERSION,'workflow':runtime.workflow_revision,
+                        'nodes':workflow.LABELS,'max_retrieval_attempts':2},
+                'models':runtime.model_options()['models'],'mcp_enabled':runtime.mcp_enabled,
+                'tools':[{'id':name,'label':label,'scope':scope} for name,(label,scope) in ACTIONS.items()]}
+
+    @app.get('/api/preferences')
+    def preferences():
+        return runtime.workspace.preferences()
+
+    @app.put('/api/preferences/model')
+    def set_model(body:ModelPreference):
+        if not any(m['id']==body.model_id and m['available'] for m in runtime.model_options()['models']):
+            raise HTTPException(422,'请选择可用的本地模型')
+        runtime.workspace.set_model(body.model_id)
+        return preferences()
+
+    @app.get('/api/memory')
+    def memory():
+        ids={m['name']:m['id'] for m in runtime.manuals.values()}
+        return [{**m,'manual_id':ids.get(m['source'])} for m in runtime.workspace.saved()]
+
+    @app.post('/api/runs/{rid}/memory/{citation}',status_code=201)
+    def save_memory(rid:str,citation:int):
+        try:
+            return {'id':runtime.workspace.save(rid,citation)}
+        except KeyError:
+            raise HTTPException(404,'找不到可收藏的原文') from None
+
+    @app.post('/api/memory/{mid}/removal',status_code=202)
+    def request_removal(mid:str):
+        try:
+            return runtime.workspace.propose_forget(mid)
+        except KeyError:
+            raise HTTPException(404,'收藏不存在') from None
+
+    @app.get('/api/approvals')
+    def approvals():
+        return runtime.workspace.approvals()
+
+    @app.post('/api/approvals/{aid}')
+    def decide(aid:str,body:Decision):
+        try:
+            return {'status':runtime.workspace.decide(aid,body.approve)}
+        except KeyError:
+            raise HTTPException(404,'审批不存在') from None
+        except RunConflict as exc:
+            raise HTTPException(409,str(exc)) from exc
+
+    @app.get('/api/audit')
+    def audit():
+        return runtime.workspace.history()
 
     static = REPO_ROOT / 'web'
     if static.exists():
@@ -311,7 +458,9 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
     @app.get('/')
     def home():
         html = (static / 'index.html').read_text(encoding='utf-8')
-        for name in ('app.js', 'style.css'):
+        for name in ('app.js', 'style.css', 'effects.js', 'effects.css', 'theme.css', 'operations.js', 'operations.css'):
+            if not (static / name).is_file():
+                continue
             revision = hashlib.sha256((static / name).read_bytes()).hexdigest()[:16]
             html = html.replace(f'/static/{name}"', f'/static/{name}?v={revision}"')
         return HTMLResponse(html, headers={'Cache-Control':'no-store'})

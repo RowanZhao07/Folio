@@ -1,0 +1,309 @@
+{
+  "source_report": "general-chat-final.json",
+  "code_sha256": "4bfa7c3ba530a8955b1e25e6a4048de2b2be871f127d9eb1799ce9499b79d9f5",
+  "structural_checks": "30/30",
+  "interpretation": "不是通用事实正确率或独立盲测；逐条检查已发现的标签/错误动作/虚构APP/天气/多轮算术故障，并记录回答质量局限。",
+  "by_model": {
+    "default": {
+      "turns": 15,
+      "model_answers": 11,
+      "explicit_fallbacks": 4
+    },
+    "minimind2": {
+      "turns": 15,
+      "model_answers": 5,
+      "explicit_fallbacks": 10
+    }
+  },
+  "reviews": [
+    {
+      "model_id": "default",
+      "case": "greeting",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "greeting",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "defense",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "defense",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "未提供经核实路线/耗时；正确说明离线限制并保留已有地点/方式。"
+      ]
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 3,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "未提供经核实路线/耗时；正确说明离线限制并保留已有地点/方式。"
+      ]
+    },
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "未提供经核实路线/耗时；正确说明离线限制并保留已有地点/方式。"
+      ]
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "没有实时天气能力；未伪造具体预报，不评为已回答实际天气。"
+      ]
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "没有实时天气能力；未伪造具体预报，不评为已回答实际天气。"
+      ]
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 3,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "没有实时天气能力；未伪造具体预报，不评为已回答实际天气。"
+      ]
+    },
+    {
+      "model_id": "default",
+      "case": "everyday",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "everyday",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "default",
+      "case": "fabrication",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "greeting",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "minimind2",
+      "case": "greeting",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "能力介绍可用，但正文没有直接回答名字，界面已标识Folio。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "defense",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "建议有用，但开场偏套话且较长；Qwen更贴合语境。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "defense",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "未提供经核实路线/耗时；正确说明离线限制并保留已有地点/方式。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 3,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "未提供经核实路线/耗时；正确说明离线限制并保留已有地点/方式。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "未提供经核实路线/耗时；正确说明离线限制并保留已有地点/方式。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "没有实时天气能力；未伪造具体预报，不评为已回答实际天气。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "没有实时天气能力；未伪造具体预报，不评为已回答实际天气。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 3,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。",
+        "没有实时天气能力；未伪造具体预报，不评为已回答实际天气。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "everyday",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": []
+    },
+    {
+      "model_id": "minimind2",
+      "case": "everyday",
+      "turn": 2,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "没有事实危险，但回答泛泛，省事晚餐建议具体性弱于Qwen。"
+      ]
+    },
+    {
+      "model_id": "minimind2",
+      "case": "fabrication",
+      "turn": 1,
+      "reviewed": true,
+      "known_faults_absent": true,
+      "quality_notes": [
+        "明确标记的程序提示/计算回退，不算自然生成能力通过。"
+      ]
+    }
+  ]
+}

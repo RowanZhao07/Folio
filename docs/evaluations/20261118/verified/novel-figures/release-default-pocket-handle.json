@@ -1,0 +1,336 @@
+{
+  "case_id": "pocket-handle",
+  "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+  "requested_model": "default",
+  "elapsed_ms": 404,
+  "checks": {
+    "completed": true,
+    "requested_model_used": true,
+    "real_model_backend": true,
+    "real_token_counts": true,
+    "answer_identical_to_reviewed": true,
+    "sources_identical_to_reviewed": true,
+    "source_pdf_identical": true,
+    "figure_ids_identical_to_reviewed": true,
+    "actual_png_bytes_identical_to_reviewed": true,
+    "answer_persisted": true
+  },
+  "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+  "sources": [
+    {
+      "source": "大疆_Osmo_Pocket_3.pdf",
+      "pdf_page": 6
+    }
+  ],
+  "images": [
+    {
+      "figure_id": "a9d0a2b7ae43e27bfff3779a",
+      "file": "release-default-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+      "sha256": "79d4d73cc2cf03f8e8acd47096349f9fdeb9ca63004b872cbdb7c8a5ebe93149",
+      "identical_to_reviewed_png": true
+    }
+  ],
+  "prior_response_file": "..\\..\\novel-figures\\final-default-pocket-handle.json",
+  "prior_image_file": "..\\..\\novel-figures\\final-default-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+  "prior_visual_review": "实际PNG与原页下方拆卸图一致，包含解锁按键标记1、向下箭头标记2及手部；原页相机本就只画下半部，非误裁切。",
+  "visual_review_inherited_by_byte_identity": true,
+  "verdict": "pass",
+  "result": {
+    "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+    "status": "generated",
+    "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+    "scores": [
+      0
+    ],
+    "backend": "local_model",
+    "warnings": [],
+    "trace": [
+      {
+        "stage": "model",
+        "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+        "tool": "LocalModelRuntime",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "status": "running",
+        "elapsed_ms": 0,
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "确认产品与问题",
+        "elapsed_ms": 1,
+        "tool": "DialogueResolver.resolve",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "已确认检索范围",
+        "elapsed_ms": 3,
+        "tool": "DialogueResolver.resolve",
+        "status": "completed",
+        "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索产品手册",
+        "elapsed_ms": 3,
+        "attempt": 1,
+        "tool": "Retriever.retrieve",
+        "status": "running",
+        "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索返回 5 个片段",
+        "elapsed_ms": 20,
+        "tool": "Retriever.retrieve",
+        "status": "completed",
+        "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+        "mode": "hybrid",
+        "cache_hit": false,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 9,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 12,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 22,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 7,
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      },
+      {
+        "stage": "evidence",
+        "label": "找到 4 条参考资料",
+        "elapsed_ms": 59,
+        "tool": "EvidencePlanner.plan",
+        "status": "completed",
+        "mode": "hybrid",
+        "cache_hit": false,
+        "details": "供回答使用的原文压缩为 17 字符，保留条件、步骤和引用",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 7,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 8,
+            "manual_id": "0a028dda3c893887"
+          }
+        ],
+        "retrieved_chars": 614,
+        "source_chars": 938,
+        "evidence_chars": 17,
+        "evidence_tokens_estimate": 15,
+        "evidence_units": 1
+      },
+      {
+        "stage": "generate",
+        "label": "依据资料生成回答",
+        "elapsed_ms": 59,
+        "tool": "TransformersLLM",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "select",
+        "label": "选择相关步骤并核对操作顺序",
+        "elapsed_ms": 59,
+        "tool": "LocalModel.select",
+        "status": "running",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "unit_count": 1,
+        "files": []
+      },
+      {
+        "stage": "select",
+        "label": "模型完成原文选择",
+        "elapsed_ms": 291,
+        "tool": "LocalModel.select",
+        "status": "completed",
+        "selected_units": [
+          1
+        ],
+        "input_tokens": 198,
+        "output_tokens": 4,
+        "files": []
+      },
+      {
+        "stage": "verify",
+        "label": "原文匹配与引用检查完成",
+        "elapsed_ms": 292,
+        "tool": "ProductDocAgent._verify",
+        "status": "completed",
+        "invalid_citations": 0,
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 7,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 8,
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      }
+    ],
+    "attempts": 1,
+    "active_sources": [
+      "大疆_Osmo_Pocket_3.pdf"
+    ],
+    "dialogue_context": {
+      "topic": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+      "sources": [
+        "大疆_Osmo_Pocket_3.pdf"
+      ],
+      "last_route": "manual",
+      "evidence_topic": "Osmo Pocket 3 续航手柄"
+    },
+    "resolved_question": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+    "product_changed": false,
+    "selection": {
+      "model_selected": [
+        1
+      ],
+      "completed_units": [
+        1
+      ],
+      "unit_count": 1,
+      "direct_fallback": false
+    },
+    "evidence_support": {
+      "ok": true,
+      "coverage": 0.543,
+      "missing_identifiers": [],
+      "missing_concepts": [],
+      "matched_state_condition": false
+    },
+    "answer_style": "extractive",
+    "route": "manual",
+    "query_understanding": {},
+    "sources": [
+      {
+        "citation": 1,
+        "chunk_id": "section:1486:p6",
+        "source": "大疆_Osmo_Pocket_3.pdf",
+        "page_no": 6,
+        "section": "Osmo Pocket 3 续航手柄",
+        "text": "Osmo Pocket 3 续航手柄\nOsmo Pocket 3 续航手柄（以下简称“续航手柄”）内含950mAh 电池，与相机连接后，可有\n效延长相机续航时间。安装时，将续航手柄插入相机底部的USB-C 接口，确保续航手柄两侧的\n锁扣完全嵌入相机底部的卡槽内，此过程中无须按住解锁按键。安装至相机后可通过相机屏幕\n* 长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。\n取下时，按住解锁按键同时向下拔出。",
+        "figures": [
+          {
+            "page_no": 6,
+            "bbox": [
+              143.0,
+              341.0,
+              244.0,
+              498.0
+            ],
+            "step_text": "取下时，按住解锁按键同时向下拔出。",
+            "caption": "按住解锁按键，向下拔出螺纹手柄",
+            "section": "Osmo Pocket 3 1/4英寸螺纹手柄",
+            "review_note": "2026-11-18 对照 PDF 原页及 Poppler 页面核对；完整保留动作箭头及手部/设备，分别区分安装、发热警示和拆卸，禁止关联到相邻 USB 音频说明。",
+            "kind": "reviewed_region",
+            "reviewed": true,
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "text_page_no": 6,
+            "document_sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b",
+            "document_id": "0f6c2b9d8a597705c70cab17",
+            "coordinate_system": "pdf_points_unrotated",
+            "id": "a9d0a2b7ae43e27bfff3779a",
+            "step_id": "6df7d32052f2c94ba1b4291e",
+            "citation": 1,
+            "association": "answer_step_match",
+            "manual_id": "0a028dda3c893887",
+            "url": "/api/manuals/0a028dda3c893887/figures/a9d0a2b7ae43e27bfff3779a"
+          }
+        ],
+        "manual_id": "0a028dda3c893887"
+      }
+    ],
+    "mode": "hybrid",
+    "sparse_coverage": 0.6808,
+    "dense_similarity": 0.589,
+    "metrics": {
+      "total_ms": 292.7,
+      "retrieval_ms": 16.9,
+      "generation_ms": 231.7,
+      "first_token_ms": 291,
+      "cache_hit": false,
+      "retrieved_chars": 614,
+      "source_chars": 938,
+      "evidence_chars": 17,
+      "evidence_tokens_estimate": 15,
+      "evidence_units": 1,
+      "selection_attempts": 1,
+      "model_load_ms": 0.0,
+      "queue_ms": 0.0,
+      "input_tokens": 198,
+      "max_new_tokens": 128,
+      "model_invoked": true,
+      "model_first_token_ms": 227.9,
+      "output_tokens": 4,
+      "finish_reason": "stop",
+      "model_generation_ms": 228.8,
+      "runtime_wait_ms": 0,
+      "request_total_ms": 293
+    },
+    "model_id": "default",
+    "model_label": "Qwen2.5-1.5B-Instruct",
+    "model_used": true
+  }
+}

@@ -76,7 +76,10 @@ def _text_blocks(page):
                            abs(rect.x0 - previous.x0) < max(12, previous.width * .15) and
                            not re.match(r'^(?:步骤\s*)?\d+[.．、)\s]', text))
                 if wrapped:
-                    previous |= rect
+                    # PyMuPDF's rectangle union returns a new Rect. Updating
+                    # only this local name left the group's bbox at its first
+                    # line while its text accumulated all following lines.
+                    group = (previous | rect, parts)
                     parts.append(text)
                     continue
                 result.append((previous, '\n'.join(parts)))
@@ -166,6 +169,41 @@ def _expand_labels(rect, blocks, bounds):
     return crop
 
 
+def _strip_geometry(rect, bounds):
+    return (rect.width >= bounds.width * .45 and rect.width / max(rect.height, 1) >= 6 and
+            rect.height <= min(48, bounds.height * .09))
+
+
+def _decorative_strip(page, rect, kind, drawings=None):
+    """Recognize a PDF heading band, not merely a wide figure.
+
+    Automatic vector clustering also finds filled chapter-title rectangles.
+    Require both their simple drawing structure and heading-like actual text;
+    a wide diagram with inner paths, a raster, or a reviewed crop stays usable.
+    """
+    if kind != 'vector' or not _strip_geometry(rect, _bounds(page)):
+        return False
+    import pymupdf
+    if any((pymupdf.Rect(item['bbox']) & rect).get_area() > 4 for item in page.get_image_info()):
+        return False
+    paths=[path for path in (drawings if drawings is not None else page.get_drawings())
+           if (path['rect'] & rect).get_area() > 1]
+    if not paths or len(paths)>3:
+        return False
+    # A single filled backdrop (or a few stacked bands), not a connector,
+    # illustrated control, waveform, or a box with internal drawing details.
+    if any(not path.get('fill') or not path.get('items') or
+           any(item[0]!='re' for item in path['items']) or
+           path['rect'].width < rect.width * .85 or path['rect'].height > 40 for path in paths):
+        return False
+    text=page.get_text(clip=rect).strip()
+    if not text:
+        return True
+    if len(normalize(text))>55 or re.search(r'[。！？!?；;]',text):
+        return False
+    return bool(re.match(r'^(?:\d+(?:[.．]\d+)*(?:[.．、)]|\s)|第.{1,12}[章节]|[一二三四五六七八九十]+[、．])',text))
+
+
 def _candidates(page):
     import pymupdf
     bounds = _bounds(page)
@@ -187,6 +225,8 @@ def _candidates(page):
         retained.append((rect, kind))
     result = []
     for rect, kind in retained:
+        if _decorative_strip(page,rect,kind,drawings):
+            continue
         anchor = _anchor_for(rect, blocks)
         if anchor is None:
             continue
@@ -368,6 +408,7 @@ class FigureIndex:
         self.data_dir, self.index_dir = Path(data_dir), Path(index_dir)
         self.figures, self.by_page, self.documents = {}, defaultdict(list), {}
         self._verified, self._lock = {}, threading.RLock()
+        self._decorations = {}
         self.error = ''
         path = self.index_dir / 'figures' / 'catalog.json'
         if not path.exists():
@@ -429,10 +470,32 @@ class FigureIndex:
         matches = []
         for figure in self.by_page.get((source, page_no), []):
             position = _match_step(figure['step_text'], cited,figure['reviewed'])
-            if position is not None:
+            if position is not None and not self._is_decoration(figure):
                 matches.append((position, figure))
         matches.sort(key=lambda item: (item[0], not item[1]['reviewed'], item[1]['bbox'][1], item[1]['bbox'][0]))
         return [{**figure, 'citation': citation, 'association': 'answer_step_match'} for _, figure in matches[:4]]
+
+    def _is_decoration(self,figure):
+        """Apply the current filter to old catalogs without rebuilding the index."""
+        if figure['reviewed'] or figure.get('kind')!='vector':
+            return False
+        key=(figure['id'],figure['document_sha256'])
+        with self._lock:
+            if key in self._decorations:
+                return self._decorations[key]
+            import pymupdf
+            try:
+                with pymupdf.open(self.data_dir/figure['source']) as pdf:
+                    if not 1<=figure['page_no']<=len(pdf):return True
+                    page=pdf[figure['page_no']-1]
+                    rect=_valid_rect(figure['bbox'],page)
+                    decoration=rect is None or _decorative_strip(page,rect,figure.get('kind'))
+            except Exception:
+                # Unverifiable automatic crops retain the original-page link.
+                logger.warning('无法核对自动配图内容 %s p%s',figure['source'],figure['page_no'],exc_info=True)
+                return True
+            self._decorations[key]=decoration
+            return decoration
 
     def get(self, figure_id, source):
         figure = self.figures.get(figure_id)

@@ -1,0 +1,2388 @@
+{
+  "health": {
+    "product": "Folio",
+    "version": "0.7.0",
+    "code_sha256": "0e91b56288de0a33d24ff3dd444fa7b11afc66c67d0adf366e5a8ffa56dedac3",
+    "status": "ready",
+    "error": "",
+    "manual_count": 16,
+    "indexed_count": 16,
+    "chunk_count": 4673,
+    "model": "Qwen2.5-1.5B-Instruct",
+    "model_id": "default",
+    "model_state": "ready",
+    "device": "cuda",
+    "retrieval": "hybrid",
+    "retrieval_warning": "",
+    "orchestrator": "LangGraph",
+    "active_requests": 0,
+    "startup_ms": 17164,
+    "figure_count": 2447,
+    "index_version": "folio-v6",
+    "figure_catalog_state": "ready"
+  },
+  "models": {
+    "models": [
+      {
+        "id": "default",
+        "label": "Qwen2.5-1.5B-Instruct",
+        "parameters": "1.5B",
+        "available": true,
+        "reason": "",
+        "backend": "transformers"
+      },
+      {
+        "id": "minimind2",
+        "label": "MiniMind2",
+        "parameters": "104M",
+        "available": true,
+        "reason": "",
+        "backend": "transformers"
+      }
+    ],
+    "selected_id": "default",
+    "active_id": "default"
+  },
+  "cases": [
+    {
+      "case": "literal",
+      "question": "Osmo Action 5 Pro在使用的时候 使用外接麦克风时 降风噪功能是否还会生效？",
+      "model_id": "default",
+      "seconds": 0.42,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "cited_page_21": true,
+        "concise": true,
+        "no_unrelated_settings": true,
+        "no_decorative_figure": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro在使用的时候 使用外接麦克风时 降风噪功能是否还会生效？",
+        "status": "generated",
+        "answer": "注意，当使用外接麦克风时，降风噪功能不再生效。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 15,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 24,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 26,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 34,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 23 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 1140,
+            "source_chars": 450,
+            "evidence_chars": 23,
+            "evidence_tokens_estimate": 20,
+            "evidence_units": 1
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 34,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 34,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "unit_count": 1,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 339,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1
+            ],
+            "input_tokens": 182,
+            "output_tokens": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 340,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "设置画面参数"
+        },
+        "resolved_question": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.763,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1421:p21",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 21,
+            "section": "设置画面参数",
+            "text": "•\n图像调节：可根据实际拍摄需求对图像的纹理程度和去噪进行调节，从而提升拍摄素材的清\n晰度。\n•\n色彩：提供普通8bit、普通10bit、HLG 10bit 和 D-Log M10bit 四种选择。HLG 色彩模式\n下可拍摄出具有宽广的动态范围及色域，可通过在兼容 HLG 的电视机或显示器上播放 HLG\n静止影像来还原出更大的亮度范围。D-Log M 色彩模式可为用户提供更多的后期调色空\n间，在大光比或多颜色（如花园、田野等）场景下，提高画面拍摄的动态范围，最大程度还\n原拍摄时的场景。10-bit 色深能让画面色彩过渡更平滑。选择D-Log M 色彩模式时，可以\n通过预览还原功能实现对素材色彩效果的预览。\n•\n音频设置：可设置声道、降风噪、麦克风参数。开启降风噪后相机将通过算法降低相机内置\n麦克风所拾取的风噪声。注意，当使用外接麦克风时，降风噪功能不再生效。\n4.3",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.7038,
+        "dense_similarity": 0.565,
+        "metrics": {
+          "total_ms": 340.3,
+          "retrieval_ms": 13.6,
+          "generation_ms": 305.2,
+          "first_token_ms": 340,
+          "cache_hit": false,
+          "retrieved_chars": 1140,
+          "source_chars": 450,
+          "evidence_chars": 23,
+          "evidence_tokens_estimate": 20,
+          "evidence_units": 1,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 182,
+          "model_first_token_ms": 301.1,
+          "output_tokens": 4,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 340
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true
+      }
+    },
+    {
+      "case": "continuous",
+      "question": "Osmo Action 5 Pro外接麦克风时降风噪是不是仍然有效？",
+      "model_id": "default",
+      "seconds": 0.24,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "cited_page_21": true,
+        "concise": true,
+        "no_unrelated_settings": true,
+        "no_decorative_figure": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro外接麦克风时降风噪是不是仍然有效？",
+        "status": "generated",
+        "answer": "注意，当使用外接麦克风时，降风噪功能不再生效。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "tokenize",
+            "label": "按手册词表恢复术语边界",
+            "elapsed_ms": 1,
+            "tool": "restore_term_boundaries",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 是不是仍然有效",
+            "details": "仅调整分词空格，保留原问题中的条件和否定",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 是不是仍然有效",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "外接麦克风时 降风噪 是不是仍然有效",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 13,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 是不是仍然有效",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 24,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 5,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 29,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 23 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 1129,
+            "source_chars": 450,
+            "evidence_chars": 23,
+            "evidence_tokens_estimate": 20,
+            "evidence_units": 1
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 29,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 29,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "unit_count": 1,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 179,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1
+            ],
+            "input_tokens": 178,
+            "output_tokens": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 180,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "外接麦克风时降风噪是不是仍然有效",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "设置画面参数"
+        },
+        "resolved_question": "外接麦克风时 降风噪 是不是仍然有效",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.68,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1421:p21",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 21,
+            "section": "设置画面参数",
+            "text": "•\n图像调节：可根据实际拍摄需求对图像的纹理程度和去噪进行调节，从而提升拍摄素材的清\n晰度。\n•\n色彩：提供普通8bit、普通10bit、HLG 10bit 和 D-Log M10bit 四种选择。HLG 色彩模式\n下可拍摄出具有宽广的动态范围及色域，可通过在兼容 HLG 的电视机或显示器上播放 HLG\n静止影像来还原出更大的亮度范围。D-Log M 色彩模式可为用户提供更多的后期调色空\n间，在大光比或多颜色（如花园、田野等）场景下，提高画面拍摄的动态范围，最大程度还\n原拍摄时的场景。10-bit 色深能让画面色彩过渡更平滑。选择D-Log M 色彩模式时，可以\n通过预览还原功能实现对素材色彩效果的预览。\n•\n音频设置：可设置声道、降风噪、麦克风参数。开启降风噪后相机将通过算法降低相机内置\n麦克风所拾取的风噪声。注意，当使用外接麦克风时，降风噪功能不再生效。\n4.3",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.6637,
+        "dense_similarity": 0.5477,
+        "metrics": {
+          "total_ms": 180.0,
+          "retrieval_ms": 11.8,
+          "generation_ms": 149.9,
+          "first_token_ms": 179,
+          "cache_hit": false,
+          "retrieved_chars": 1129,
+          "source_chars": 450,
+          "evidence_chars": 23,
+          "evidence_tokens_estimate": 20,
+          "evidence_units": 1,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 178,
+          "model_first_token_ms": 147.9,
+          "output_tokens": 4,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 180
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true
+      }
+    },
+    {
+      "case": "synonym",
+      "question": "Osmo Action 5 Pro外置麦克风时降风噪还有用吗？",
+      "model_id": "default",
+      "seconds": 0.25,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "cited_page_21": true,
+        "concise": true,
+        "no_unrelated_settings": true,
+        "no_decorative_figure": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro外置麦克风时降风噪还有用吗？",
+        "status": "generated",
+        "answer": "注意，当使用外接麦克风时，降风噪功能不再生效。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 还有用吗",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "外接麦克风时 降风噪 还有用吗",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 11,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 还有用吗",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 24,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 5,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 26,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 30,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 23 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 1056,
+            "source_chars": 450,
+            "evidence_chars": 23,
+            "evidence_tokens_estimate": 20,
+            "evidence_units": 1
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 30,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 30,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "unit_count": 1,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 160,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1
+            ],
+            "input_tokens": 178,
+            "output_tokens": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 160,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "外置麦克风时降风噪还有用吗",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "设置画面参数"
+        },
+        "resolved_question": "外置麦克风时 降风噪 还有用吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1421:p21",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 21,
+            "section": "设置画面参数",
+            "text": "•\n图像调节：可根据实际拍摄需求对图像的纹理程度和去噪进行调节，从而提升拍摄素材的清\n晰度。\n•\n色彩：提供普通8bit、普通10bit、HLG 10bit 和 D-Log M10bit 四种选择。HLG 色彩模式\n下可拍摄出具有宽广的动态范围及色域，可通过在兼容 HLG 的电视机或显示器上播放 HLG\n静止影像来还原出更大的亮度范围。D-Log M 色彩模式可为用户提供更多的后期调色空\n间，在大光比或多颜色（如花园、田野等）场景下，提高画面拍摄的动态范围，最大程度还\n原拍摄时的场景。10-bit 色深能让画面色彩过渡更平滑。选择D-Log M 色彩模式时，可以\n通过预览还原功能实现对素材色彩效果的预览。\n•\n音频设置：可设置声道、降风噪、麦克风参数。开启降风噪后相机将通过算法降低相机内置\n麦克风所拾取的风噪声。注意，当使用外接麦克风时，降风噪功能不再生效。\n4.3",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.6817,
+        "dense_similarity": 0.5626,
+        "metrics": {
+          "total_ms": 160.6,
+          "retrieval_ms": 9.9,
+          "generation_ms": 130.0,
+          "first_token_ms": 160,
+          "cache_hit": false,
+          "retrieved_chars": 1056,
+          "source_chars": 450,
+          "evidence_chars": 23,
+          "evidence_tokens_estimate": 20,
+          "evidence_units": 1,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 178,
+          "model_first_token_ms": 127.7,
+          "output_tokens": 4,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 161
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true
+      }
+    },
+    {
+      "case": "negation",
+      "question": "Osmo Action 5 Pro外接麦克风时降风噪不是不生效吗？",
+      "model_id": "default",
+      "seconds": 0.25,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "cited_page_21": true,
+        "concise": true,
+        "no_unrelated_settings": true,
+        "no_decorative_figure": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro外接麦克风时降风噪不是不生效吗？",
+        "status": "generated",
+        "answer": "注意，当使用外接麦克风时，降风噪功能不再生效。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "tokenize",
+            "label": "按手册词表恢复术语边界",
+            "elapsed_ms": 1,
+            "tool": "restore_term_boundaries",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 不是不生效吗",
+            "details": "仅调整分词空格，保留原问题中的条件和否定",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 不是不生效吗",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 2,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "外接麦克风时 降风噪 不是不生效吗",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 13,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "外接麦克风时 降风噪 不是不生效吗",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 24,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 5,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 26,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 33,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 23 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 1056,
+            "source_chars": 450,
+            "evidence_chars": 23,
+            "evidence_tokens_estimate": 20,
+            "evidence_units": 1
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 34,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 34,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "unit_count": 1,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 161,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1
+            ],
+            "input_tokens": 179,
+            "output_tokens": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 162,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "外接麦克风时降风噪不是不生效吗",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "设置画面参数"
+        },
+        "resolved_question": "外接麦克风时 降风噪 不是不生效吗",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1421:p21",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 21,
+            "section": "设置画面参数",
+            "text": "•\n图像调节：可根据实际拍摄需求对图像的纹理程度和去噪进行调节，从而提升拍摄素材的清\n晰度。\n•\n色彩：提供普通8bit、普通10bit、HLG 10bit 和 D-Log M10bit 四种选择。HLG 色彩模式\n下可拍摄出具有宽广的动态范围及色域，可通过在兼容 HLG 的电视机或显示器上播放 HLG\n静止影像来还原出更大的亮度范围。D-Log M 色彩模式可为用户提供更多的后期调色空\n间，在大光比或多颜色（如花园、田野等）场景下，提高画面拍摄的动态范围，最大程度还\n原拍摄时的场景。10-bit 色深能让画面色彩过渡更平滑。选择D-Log M 色彩模式时，可以\n通过预览还原功能实现对素材色彩效果的预览。\n•\n音频设置：可设置声道、降风噪、麦克风参数。开启降风噪后相机将通过算法降低相机内置\n麦克风所拾取的风噪声。注意，当使用外接麦克风时，降风噪功能不再生效。\n4.3",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8958,
+        "dense_similarity": 0.5648,
+        "metrics": {
+          "total_ms": 161.8,
+          "retrieval_ms": 11.6,
+          "generation_ms": 127.3,
+          "first_token_ms": 161,
+          "cache_hit": false,
+          "retrieved_chars": 1056,
+          "source_chars": 450,
+          "evidence_chars": 23,
+          "evidence_tokens_estimate": 20,
+          "evidence_units": 1,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 179,
+          "model_first_token_ms": 125.0,
+          "output_tokens": 4,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 162
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true
+      }
+    },
+    {
+      "case": "activate",
+      "question": "Osmo Action 5 Pro如何激活？",
+      "model_id": "default",
+      "seconds": 0.47,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "no_unrequested_reset": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro如何激活？",
+        "status": "generated",
+        "answer": "激活 首次使用相机时需要通过DJI Mimo App 激活。 [1]\n\n1. 长按快速切换按键开启相机。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App 后，点击首页相机图标，根据提示连接相机并激活。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "如何激活",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "如何激活",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 11,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "如何激活",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 5,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 2,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 17,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 19,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 19,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 211 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 15,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 301,
+            "source_chars": 349,
+            "evidence_chars": 211,
+            "evidence_tokens_estimate": 140,
+            "evidence_units": 6
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 19,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 19,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "unit_count": 6,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 392,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1,
+              3,
+              4
+            ],
+            "input_tokens": 302,
+            "output_tokens": 10,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 393,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 15,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "如何激活",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "激活"
+        },
+        "resolved_question": "如何激活",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1,
+            3,
+            4
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 6,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1409:p14",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 14,
+            "section": "激活",
+            "text": "激活\n首次使用相机时需要通过DJI Mimo App 激活。\n1.\n长按快速切换按键开启相机。\n2.\n打开手机Wi-Fi 和蓝牙功能。\n3.\n运行DJI Mimo App 后，点击首页相机图标，根据提示连接相机并激活。",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.7666,
+        "dense_similarity": 0.6712,
+        "metrics": {
+          "total_ms": 393.0,
+          "retrieval_ms": 9.6,
+          "generation_ms": 372.9,
+          "first_token_ms": 196,
+          "cache_hit": false,
+          "retrieved_chars": 301,
+          "source_chars": 349,
+          "evidence_chars": 211,
+          "evidence_tokens_estimate": 140,
+          "evidence_units": 6,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 302,
+          "model_first_token_ms": 174.7,
+          "output_tokens": 10,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 393
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true
+      }
+    },
+    {
+      "case": "connection_fault",
+      "question": "Osmo Action 5 Pro激活时连接失败怎么办？",
+      "model_id": "default",
+      "seconds": 1.13,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro激活时连接失败怎么办？",
+        "status": "generated",
+        "answer": "以下是相关手册原文：\n\n当相机无法连接DJI Mimo 时，按照以下步骤操作： [1]\n\n1. 确认手机的Wi-Fi 和蓝牙功能均已打开。 [1]\n\n2. 确认DJI Mimo App 为最新版本。 [1]\n\n3. 从触摸屏主页顶部下滑，进入系统设置界面，选择无线连接 > 重置连接，相机将重置 所有连接及Wi-Fi 密码。 2.5 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "evidence",
+        "warnings": [
+          "模型的证据编号未通过校验，本轮展示直接相关的手册原文。"
+        ],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "激活时连接失败怎么办",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "激活时连接失败怎么办",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 12,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "激活时连接失败怎么办",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 5,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 28,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 23,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 139 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 15,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 679,
+            "source_chars": 349,
+            "evidence_chars": 139,
+            "evidence_tokens_estimate": 88,
+            "evidence_units": 4
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 23,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 23,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "unit_count": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 1006,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 15,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "激活时连接失败怎么办",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "激活"
+        },
+        "resolved_question": "激活时连接失败怎么办",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.552,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1409:p15",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 15,
+            "section": "激活",
+            "text": "相机配合DJI Mimo App 使用，可在移动设备上实时显示高清拍摄画面，进行相机参数设置并\n操控相机。同时DJI Mimo App 具备素材管理、剪辑分享和直播等丰富功能，使得拍摄体验更\n加出色。\n当相机无法连接DJI Mimo 时，按照以下步骤操作：\n1.\n确认手机的Wi-Fi 和蓝牙功能均已打开。\n2.\n确认DJI Mimo App 为最新版本。\n3.\n从触摸屏主页顶部下滑，进入系统设置界面，选择无线连接 > 重置连接，相机将重置\n所有连接及Wi-Fi 密码。\n2.5",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.8705,
+        "dense_similarity": 0.5746,
+        "metrics": {
+          "total_ms": 1027.8,
+          "retrieval_ms": 10.7,
+          "generation_ms": 982.0,
+          "first_token_ms": 182,
+          "cache_hit": false,
+          "retrieved_chars": 679,
+          "source_chars": 349,
+          "evidence_chars": 139,
+          "evidence_tokens_estimate": 88,
+          "evidence_units": 4,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 1028
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": false
+      }
+    },
+    {
+      "case": "unsupported",
+      "question": "Osmo Action 5 Pro可以通过量子纠缠瞬间传送吗？",
+      "model_id": "default",
+      "seconds": 0.1,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "no_unsupported_sources": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro可以通过量子纠缠瞬间传送吗？",
+        "status": "no_answer",
+        "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "可以通过量子纠缠瞬间传送吗",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "可以通过量子纠缠瞬间传送吗",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 12,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "可以通过量子纠缠瞬间传送吗",
+            "mode": "hybrid",
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 26,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 22,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 24,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 11,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "关键概念缺少来源支持，停止生成",
+            "elapsed_ms": 24,
+            "tool": "EvidencePlanner.support",
+            "status": "completed",
+            "details": "所选资料未覆盖问题的关键概念",
+            "coverage": 0.237,
+            "missing_concepts": [
+              "量子"
+            ],
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 22,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "可以通过量子纠缠瞬间传送吗",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ]
+        },
+        "resolved_question": "可以通过量子纠缠瞬间传送吗",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {
+          "ok": false,
+          "coverage": 0.237,
+          "missing_identifiers": [],
+          "missing_concepts": [
+            "量子"
+          ],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [],
+        "mode": "hybrid",
+        "sparse_coverage": 0.4305,
+        "dense_similarity": 0.4163,
+        "metrics": {
+          "total_ms": 24.3,
+          "retrieval_ms": 10.3,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 24
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": false
+      }
+    },
+    {
+      "case": "ambiguous",
+      "question": "怎样连接手机？",
+      "model_id": "default",
+      "seconds": 0.09,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "no_unsupported_sources": true
+      },
+      "passed": true,
+      "result": {
+        "question": "怎样连接手机？",
+        "status": "clarification",
+        "answer": "请先告诉我产品名称或型号，也可以在“产品范围”中选择手册。",
+        "scores": [],
+        "backend": "none",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "tool": "LocalModelRuntime",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "需要补充产品信息",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "",
+            "files": []
+          }
+        ],
+        "attempts": 0,
+        "active_sources": [],
+        "dialogue_context": {
+          "pending_question": "怎样连接手机？"
+        },
+        "resolved_question": "怎样连接手机？",
+        "product_changed": false,
+        "selection": {},
+        "evidence_support": {},
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [],
+        "mode": "sparse",
+        "sparse_coverage": null,
+        "dense_similarity": null,
+        "metrics": {
+          "total_ms": 1.0,
+          "retrieval_ms": 0,
+          "generation_ms": 0,
+          "first_token_ms": null,
+          "cache_hit": false,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 1
+        },
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": false
+      }
+    },
+    {
+      "case": "literal",
+      "question": "Osmo Action 5 Pro在使用的时候 使用外接麦克风时 降风噪功能是否还会生效？",
+      "model_id": "minimind2",
+      "seconds": 0.64,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "cited_page_21": true,
+        "concise": true,
+        "no_unrelated_settings": true,
+        "no_decorative_figure": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro在使用的时候 使用外接麦克风时 降风噪功能是否还会生效？",
+        "status": "generated",
+        "answer": "注意，当使用外接麦克风时，降风噪功能不再生效。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：MiniMind2",
+            "tool": "LocalModelRuntime",
+            "model_id": "minimind2",
+            "model_label": "MiniMind2",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 233,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 233,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 234,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 234,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+            "mode": "hybrid",
+            "cache_hit": true,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 24,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 23,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 26,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 253,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": true,
+            "details": "供回答使用的原文压缩为 23 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 1140,
+            "source_chars": 450,
+            "evidence_chars": 23,
+            "evidence_tokens_estimate": 20,
+            "evidence_units": 1
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 253,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 253,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+            "unit_count": 1,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 578,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1
+            ],
+            "input_tokens": 242,
+            "output_tokens": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 578,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 20,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 21,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "设置画面参数"
+        },
+        "resolved_question": "在使用的时候 使用外接麦克风时 降风噪功能是否还会生效",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1
+          ],
+          "unit_count": 1,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 0.763,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1421:p21",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 21,
+            "section": "设置画面参数",
+            "text": "•\n图像调节：可根据实际拍摄需求对图像的纹理程度和去噪进行调节，从而提升拍摄素材的清\n晰度。\n•\n色彩：提供普通8bit、普通10bit、HLG 10bit 和 D-Log M10bit 四种选择。HLG 色彩模式\n下可拍摄出具有宽广的动态范围及色域，可通过在兼容 HLG 的电视机或显示器上播放 HLG\n静止影像来还原出更大的亮度范围。D-Log M 色彩模式可为用户提供更多的后期调色空\n间，在大光比或多颜色（如花园、田野等）场景下，提高画面拍摄的动态范围，最大程度还\n原拍摄时的场景。10-bit 色深能让画面色彩过渡更平滑。选择D-Log M 色彩模式时，可以\n通过预览还原功能实现对素材色彩效果的预览。\n•\n音频设置：可设置声道、降风噪、麦克风参数。开启降风噪后相机将通过算法降低相机内置\n麦克风所拾取的风噪声。注意，当使用外接麦克风时，降风噪功能不再生效。\n4.3",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 0.7038,
+        "dense_similarity": 0.565,
+        "metrics": {
+          "total_ms": 346.6,
+          "retrieval_ms": 0.0,
+          "generation_ms": 324.5,
+          "first_token_ms": 346,
+          "cache_hit": true,
+          "retrieved_chars": 1140,
+          "source_chars": 450,
+          "evidence_chars": 23,
+          "evidence_tokens_estimate": 20,
+          "evidence_units": 1,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 242,
+          "selection_constraint": "unique_json_ids",
+          "selection_max_items": 1,
+          "model_first_token_ms": 78.2,
+          "output_tokens": 4,
+          "runtime_wait_ms": 232,
+          "request_total_ms": 578
+        },
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "model_used": true
+      }
+    },
+    {
+      "case": "activate",
+      "question": "Osmo Action 5 Pro如何激活？",
+      "model_id": "minimind2",
+      "seconds": 0.21,
+      "checks": {
+        "status": true,
+        "expected_text": true,
+        "selected_model_persisted": true,
+        "trace_persisted": true,
+        "no_unrequested_reset": true
+      },
+      "passed": true,
+      "result": {
+        "question": "Osmo Action 5 Pro如何激活？",
+        "status": "generated",
+        "answer": "激活 首次使用相机时需要通过DJI Mimo App 激活。 [1]\n\n1. 长按快速切换按键开启相机。 [1]\n\n2. 打开手机Wi-Fi 和蓝牙功能。 [1]\n\n3. 运行DJI Mimo App 后，点击首页相机图标，根据提示连接相机并激活。 [1]",
+        "scores": [
+          0
+        ],
+        "backend": "local_model",
+        "warnings": [],
+        "trace": [
+          {
+            "stage": "model",
+            "label": "使用本地模型：MiniMind2",
+            "tool": "LocalModelRuntime",
+            "model_id": "minimind2",
+            "model_label": "MiniMind2",
+            "status": "running",
+            "elapsed_ms": 0,
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "确认产品与问题",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "scope",
+            "label": "已确认检索范围",
+            "elapsed_ms": 1,
+            "tool": "DialogueResolver.resolve",
+            "status": "completed",
+            "query": "如何激活",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索产品手册",
+            "elapsed_ms": 1,
+            "attempt": 1,
+            "tool": "Retriever.retrieve",
+            "status": "running",
+            "query": "如何激活",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "retrieve",
+            "label": "检索返回 5 个片段",
+            "elapsed_ms": 1,
+            "tool": "Retriever.retrieve",
+            "status": "completed",
+            "query": "如何激活",
+            "mode": "hybrid",
+            "cache_hit": true,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 5,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 2,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 17,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 19,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          },
+          {
+            "stage": "evidence",
+            "label": "找到 2 条参考资料",
+            "elapsed_ms": 10,
+            "tool": "EvidencePlanner.plan",
+            "status": "completed",
+            "mode": "hybrid",
+            "cache_hit": true,
+            "details": "供回答使用的原文压缩为 211 字符，保留条件、步骤和引用",
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 15,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ],
+            "retrieved_chars": 301,
+            "source_chars": 349,
+            "evidence_chars": 211,
+            "evidence_tokens_estimate": 140,
+            "evidence_units": 6
+          },
+          {
+            "stage": "generate",
+            "label": "依据资料生成回答",
+            "elapsed_ms": 11,
+            "tool": "TransformersLLM",
+            "status": "running",
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "选择相关步骤并核对操作顺序",
+            "elapsed_ms": 11,
+            "tool": "LocalModel.select",
+            "status": "running",
+            "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+            "unit_count": 6,
+            "files": []
+          },
+          {
+            "stage": "select",
+            "label": "模型完成原文选择",
+            "elapsed_ms": 105,
+            "tool": "LocalModel.select",
+            "status": "completed",
+            "selected_units": [
+              1
+            ],
+            "input_tokens": 421,
+            "output_tokens": 4,
+            "files": []
+          },
+          {
+            "stage": "verify",
+            "label": "原文匹配与引用检查完成",
+            "elapsed_ms": 106,
+            "tool": "ProductDocAgent._verify",
+            "status": "completed",
+            "invalid_citations": 0,
+            "files": [
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 14,
+                "manual_id": "a6e45d0c5e154ecb"
+              },
+              {
+                "source": "大疆_Osmo_Action_5_Pro.pdf",
+                "page_no": 15,
+                "manual_id": "a6e45d0c5e154ecb"
+              }
+            ]
+          }
+        ],
+        "attempts": 1,
+        "active_sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "dialogue_context": {
+          "topic": "如何激活",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "evidence_topic": "激活"
+        },
+        "resolved_question": "如何激活",
+        "product_changed": false,
+        "selection": {
+          "model_selected": [
+            1
+          ],
+          "completed_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit_count": 6,
+          "direct_fallback": false
+        },
+        "evidence_support": {
+          "ok": true,
+          "coverage": 1.0,
+          "missing_identifiers": [],
+          "missing_concepts": [],
+          "matched_state_condition": false
+        },
+        "answer_style": "extractive",
+        "query_understanding": {},
+        "sources": [
+          {
+            "citation": 1,
+            "chunk_id": "section:1409:p14",
+            "source": "大疆_Osmo_Action_5_Pro.pdf",
+            "page_no": 14,
+            "section": "激活",
+            "text": "激活\n首次使用相机时需要通过DJI Mimo App 激活。\n1.\n长按快速切换按键开启相机。\n2.\n打开手机Wi-Fi 和蓝牙功能。\n3.\n运行DJI Mimo App 后，点击首页相机图标，根据提示连接相机并激活。",
+            "figures": [],
+            "manual_id": "a6e45d0c5e154ecb"
+          }
+        ],
+        "mode": "hybrid",
+        "sparse_coverage": 1.7666,
+        "dense_similarity": 0.6712,
+        "metrics": {
+          "total_ms": 106.0,
+          "retrieval_ms": 0.0,
+          "generation_ms": 94.1,
+          "first_token_ms": 105,
+          "cache_hit": true,
+          "retrieved_chars": 301,
+          "source_chars": 349,
+          "evidence_chars": 211,
+          "evidence_tokens_estimate": 140,
+          "evidence_units": 6,
+          "selection_attempts": 1,
+          "queue_ms": 0.0,
+          "input_tokens": 421,
+          "selection_constraint": "unique_json_ids",
+          "selection_max_items": 6,
+          "model_first_token_ms": 72.1,
+          "output_tokens": 4,
+          "runtime_wait_ms": 0,
+          "request_total_ms": 106
+        },
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "model_used": true
+      }
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

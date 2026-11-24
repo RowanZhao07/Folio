@@ -1,0 +1,324 @@
+{
+  "case_id": "mic-windscreen",
+  "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+  "requested_model": "minimind2",
+  "elapsed_ms": 981,
+  "checks": {
+    "completed": true,
+    "requested_model_used": true,
+    "real_model_backend": true,
+    "real_token_counts": true,
+    "answer_identical_to_reviewed": true,
+    "sources_identical_to_reviewed": true,
+    "source_pdf_identical": true,
+    "figure_ids_identical_to_reviewed": true,
+    "actual_png_bytes_identical_to_reviewed": true,
+    "answer_persisted": true
+  },
+  "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+  "sources": [
+    {
+      "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+      "pdf_page": 10
+    }
+  ],
+  "images": [
+    {
+      "figure_id": "dae5216999d37d2889498af5",
+      "file": "release-minimind2-mic-windscreen-dae5216999d37d2889498af5.png",
+      "sha256": "3731d67c33d6bdb7baed2fbc237353de8b40d9bd1236d6fcc9b45aa81f455c95",
+      "identical_to_reviewed_png": true
+    }
+  ],
+  "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-mic-windscreen.json",
+  "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-mic-windscreen-dae5216999d37d2889498af5.png",
+  "prior_visual_review": "实际PNG为毛套卡入发射器图，保留蓝色向下箭头及右侧安装完成状态；无衣领夹持或磁吸佩戴图。",
+  "visual_review_inherited_by_byte_identity": true,
+  "verdict": "pass",
+  "result": {
+    "active_sources": [
+      "大疆_DJI_Mic2_中文用户手册.pdf"
+    ],
+    "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+    "answer_style": "extractive",
+    "attempts": 1,
+    "backend": "local_model",
+    "dense_similarity": 0.7645,
+    "dialogue_context": {
+      "evidence_topic": "发射器固定方式",
+      "last_route": "manual",
+      "sources": [
+        "大疆_DJI_Mic2_中文用户手册.pdf"
+      ],
+      "topic": "防风毛套的卡口怎么装到发射器上？请配对应安装图"
+    },
+    "evidence_support": {
+      "coverage": 1.0,
+      "matched_state_condition": false,
+      "missing_concepts": [],
+      "missing_identifiers": [],
+      "ok": true
+    },
+    "metrics": {
+      "cache_hit": true,
+      "evidence_chars": 31,
+      "evidence_tokens_estimate": 28,
+      "evidence_units": 1,
+      "finish_reason": "stop",
+      "first_token_ms": 572,
+      "generation_ms": 477.0,
+      "input_tokens": 254,
+      "max_new_tokens": 5,
+      "model_first_token_ms": 148.1,
+      "model_generation_ms": 148.9,
+      "model_invoked": true,
+      "model_load_ms": 282.4,
+      "output_tokens": 4,
+      "queue_ms": 0.0,
+      "request_total_ms": 909,
+      "retrieval_ms": 8.2,
+      "retrieved_chars": 802,
+      "runtime_wait_ms": 12,
+      "selection_attempts": 1,
+      "selection_constraint": "unique_json_ids",
+      "selection_max_items": 1,
+      "source_chars": 107,
+      "total_ms": 593.6
+    },
+    "mode": "hybrid",
+    "model_id": "minimind2",
+    "model_label": "MiniMind2",
+    "model_used": true,
+    "product_changed": false,
+    "query_understanding": {},
+    "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+    "resolved_question": "防风毛套的卡口怎么装到发射器上？请配对应安装图",
+    "route": "manual",
+    "run_id": "477ab0b11e604b4ebeb15b99bec21695",
+    "scores": [
+      0
+    ],
+    "selection": {
+      "completed_units": [
+        1
+      ],
+      "direct_fallback": false,
+      "model_selected": [
+        1
+      ],
+      "unit_count": 1
+    },
+    "sources": [
+      {
+        "chunk_id": "section:1026:p10",
+        "citation": 1,
+        "figures": [
+          {
+            "anchor_bbox": [
+              28.35,
+              374.67,
+              366.83,
+              383.74
+            ],
+            "association": "answer_step_match",
+            "bbox": [
+              92.03,
+              421.15,
+              294.75,
+              541.07
+            ],
+            "caption": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。",
+            "citation": 1,
+            "context_text": "在户外或有风的环境中，推荐使用防风毛套。将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。",
+            "coordinate_system": "pdf_points_unrotated",
+            "document_id": "fcd0ac9e3051ab3fcf6b6644",
+            "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+            "id": "dae5216999d37d2889498af5",
+            "kind": "vector",
+            "manual_id": "d161627401d9752d",
+            "page_no": 10,
+            "reviewed": false,
+            "section": "",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "step_id": "e57f960a498b6616f571b724",
+            "step_text": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。",
+            "text_page_no": 10,
+            "url": "/api/manuals/d161627401d9752d/figures/dae5216999d37d2889498af5"
+          }
+        ],
+        "manual_id": "d161627401d9752d",
+        "page_no": 10,
+        "section": "发射器固定方式",
+        "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+        "text": "发射器固定方式\n发射器可直接夹于衣领上使用，也可通过标配背夹磁铁吸附于衣服内或立于平稳物体表面上。\n在户外或有风的环境中，推荐使用防风毛套。将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。\nA\nB\nC"
+      }
+    ],
+    "sparse_coverage": 1.5368,
+    "status": "generated",
+    "trace": [
+      {
+        "attempt": 1,
+        "elapsed_ms": 12,
+        "files": [],
+        "label": "使用本地模型：MiniMind2",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "stage": "model",
+        "status": "running",
+        "tool": "LocalModelRuntime"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 13,
+        "files": [],
+        "label": "确认产品与问题",
+        "stage": "scope",
+        "status": "running",
+        "tool": "DialogueResolver.resolve"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 26,
+        "files": [
+          {
+            "manual_id": "d161627401d9752d",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          }
+        ],
+        "label": "已确认检索范围",
+        "query": "防风毛套的卡口怎么装到发射器上？",
+        "stage": "scope",
+        "status": "completed",
+        "tool": "DialogueResolver.resolve"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 35,
+        "files": [
+          {
+            "manual_id": "d161627401d9752d",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          }
+        ],
+        "label": "检索产品手册",
+        "query": "防风毛套的卡口怎么装到发射器上？",
+        "stage": "retrieve",
+        "status": "running",
+        "tool": "Retriever.retrieve"
+      },
+      {
+        "attempt": 1,
+        "cache_hit": true,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "elapsed_ms": 45,
+        "files": [
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 10,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          },
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 26,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          },
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 11,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          },
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 17,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          },
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 12,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          }
+        ],
+        "label": "检索返回 5 个片段",
+        "mode": "hybrid",
+        "query": "防风毛套的卡口怎么装到发射器上？",
+        "stage": "retrieve",
+        "status": "completed",
+        "tool": "Retriever.retrieve"
+      },
+      {
+        "attempt": 1,
+        "cache_hit": true,
+        "details": "供回答使用的原文压缩为 31 字符，保留条件、步骤和引用",
+        "elapsed_ms": 89,
+        "evidence_chars": 31,
+        "evidence_tokens_estimate": 28,
+        "evidence_units": 1,
+        "files": [
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 10,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          }
+        ],
+        "label": "找到 1 条参考资料",
+        "mode": "hybrid",
+        "retrieved_chars": 802,
+        "source_chars": 107,
+        "stage": "evidence",
+        "status": "completed",
+        "tool": "EvidencePlanner.plan"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 107,
+        "files": [],
+        "label": "依据资料生成回答",
+        "stage": "generate",
+        "status": "running",
+        "tool": "TransformersLLM"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 111,
+        "files": [],
+        "label": "选择相关步骤并核对操作顺序",
+        "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+        "stage": "select",
+        "status": "running",
+        "tool": "LocalModel.select",
+        "unit_count": 1
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 580,
+        "files": [],
+        "input_tokens": 254,
+        "label": "模型完成原文选择",
+        "output_tokens": 4,
+        "selected_units": [
+          1
+        ],
+        "stage": "select",
+        "status": "completed",
+        "tool": "LocalModel.select"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 592,
+        "files": [
+          {
+            "manual_id": "d161627401d9752d",
+            "page_no": 10,
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+          }
+        ],
+        "invalid_citations": 0,
+        "label": "原文匹配与引用检查完成",
+        "stage": "verify",
+        "status": "completed",
+        "tool": "ProductDocAgent._verify"
+      }
+    ],
+    "warnings": []
+  }
+}

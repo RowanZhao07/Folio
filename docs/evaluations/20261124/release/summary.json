@@ -1,0 +1,108 @@
+{
+  "version": "0.8.0",
+  "code_sha256": "b935142d22b6f6008ce49739a679e30437707e261d6d482f0506827015e3eb36",
+  "service": "http://127.0.0.1:7861",
+  "fault_tests_passed": true,
+  "suites": {
+    "acceptance": {
+      "passed": 10,
+      "total": 10,
+      "backends": {
+        "local_model": 7,
+        "evidence": 1,
+        "none": 2
+      },
+      "tokens_reported": {
+        "input_tokens": 1682,
+        "output_tokens": 34
+      },
+      "failed_checks": {},
+      "wall_p50_ms": 495.0,
+      "wall_p95_ms": 1770.0,
+      "ok": true,
+      "exit_code": 0
+    },
+    "new-turns": {
+      "passed": 10,
+      "total": 10,
+      "backends": {
+        "local_model": 10
+      },
+      "tokens_reported": {
+        "input_tokens": 2191,
+        "output_tokens": 40
+      },
+      "failed_checks": {},
+      "wall_p50_ms": 426.8,
+      "wall_p95_ms": 5257.1,
+      "ok": true,
+      "exit_code": 0
+    },
+    "manuals": {
+      "passed": 50,
+      "total": 50,
+      "backends": {
+        "local_model": 50
+      },
+      "tokens_reported": {
+        "input_tokens": 12340,
+        "output_tokens": 254
+      },
+      "failed_checks": {},
+      "wall_p50_ms": 448.1,
+      "wall_p95_ms": 1369.9,
+      "ok": true,
+      "exit_code": 0
+    },
+    "chat": {
+      "passed": 30,
+      "total": 30,
+      "backends": {
+        "local_model": 15,
+        "general_fallback": 15
+      },
+      "tokens_reported": {
+        "input_tokens": 6129,
+        "output_tokens": 1255
+      },
+      "failed_checks": {},
+      "wall_p50_ms": 1615.0,
+      "wall_p95_ms": 4640.0,
+      "ok": true,
+      "exit_code": 0
+    },
+    "figures": {
+      "passed": 8,
+      "total": 8,
+      "backends": {
+        "local_model": 8
+      },
+      "tokens_reported": {
+        "input_tokens": 1829,
+        "output_tokens": 32
+      },
+      "failed_checks": {},
+      "wall_p50_ms": 463.5,
+      "wall_p95_ms": 4830,
+      "ok": true,
+      "exit_code": 0
+    },
+    "course40": {
+      "passed": 40,
+      "total": 40,
+      "backends": {
+        "local_model": 37,
+        "none": 3
+      },
+      "tokens_reported": {
+        "input_tokens": 11336,
+        "output_tokens": 267
+      },
+      "failed_checks": {},
+      "wall_p50_ms": 589.4,
+      "wall_p95_ms": 918.4,
+      "ok": true,
+      "exit_code": 0
+    }
+  }
+}

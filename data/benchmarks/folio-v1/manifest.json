@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "seed": 20261026,
+  "created": "2026-10-26",
+  "teammate_commit": "187dca3f97bf29cb680ac2239222a623c9904bab",
+  "candidate_count": 1234,
+  "total": 1234,
+  "split_counts": {
+    "train": 864,
+    "validation": 192,
+    "test": 178
+  },
+  "source_counts": {
+    "train": {
+      "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf": 163,
+      "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf": 180,
+      "华为_WATCH_GT4.pdf": 83,
+      "石头_G10S_Pro.pdf": 28,
+      "大疆_Mini_4_Pro.pdf": 77,
+      "大疆_Osmo_Action_5_Pro.pdf": 15,
+      "美的_MB-FB40E551_智能电饭煲.pdf": 20,
+      "TP-LINK_WiFi6_无线路由器.pdf": 39,
+      "联想_ThinkPad_X1_Carbon_Gen12.pdf": 97,
+      "OPPO_ColorOS_给长辈的玩机指南.pdf": 9,
+      "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf": 65,
+      "宇树_G1_官方手册页面图像_离线汇编.pdf": 11,
+      "奔图_P3300系列_中文用户指南.pdf": 17,
+      "大疆_DJI_Mic2_中文用户手册.pdf": 23,
+      "大疆_Osmo_Pocket_3.pdf": 35,
+      "创想三维_Ender3_V3_SE_中文用户手册.pdf": 2
+    },
+    "validation": {
+      "TP-LINK_WiFi6_无线路由器.pdf": 8,
+      "大疆_Osmo_Action_5_Pro.pdf": 7,
+      "大疆_DJI_Mic2_中文用户手册.pdf": 5,
+      "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf": 16,
+      "美的_MB-FB40E551_智能电饭煲.pdf": 5,
+      "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf": 37,
+      "石头_G10S_Pro.pdf": 7,
+      "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf": 36,
+      "OPPO_ColorOS_给长辈的玩机指南.pdf": 3,
+      "联想_ThinkPad_X1_Carbon_Gen12.pdf": 21,
+      "大疆_Mini_4_Pro.pdf": 17,
+      "大疆_Osmo_Pocket_3.pdf": 6,
+      "华为_WATCH_GT4.pdf": 17,
+      "奔图_P3300系列_中文用户指南.pdf": 4,
+      "宇树_G1_官方手册页面图像_离线汇编.pdf": 3
+    },
+    "test": {
+      "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf": 14,
+      "联想_ThinkPad_X1_Carbon_Gen12.pdf": 21,
+      "华为_WATCH_GT4.pdf": 17,
+      "石头_G10S_Pro.pdf": 6,
+      "TP-LINK_WiFi6_无线路由器.pdf": 8,
+      "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf": 37,
+      "大疆_Osmo_Action_5_Pro.pdf": 3,
+      "大疆_Osmo_Pocket_3.pdf": 5,
+      "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf": 35,
+      "美的_MB-FB40E551_智能电饭煲.pdf": 4,
+      "大疆_DJI_Mic2_中文用户手册.pdf": 6,
+      "大疆_Mini_4_Pro.pdf": 16,
+      "奔图_P3300系列_中文用户指南.pdf": 3,
+      "OPPO_ColorOS_给长辈的玩机指南.pdf": 1,
+      "宇树_G1_官方手册页面图像_离线汇编.pdf": 2
+    }
+  },
+  "categories": {
+    "train": {
+      "procedure": 409,
+      "feature": 410,
+      "constraint": 33,
+      "troubleshooting": 12
+    },
+    "validation": {
+      "procedure": 93,
+      "feature": 92,
+      "constraint": 6,
+      "troubleshooting": 1
+    },
+    "test": {
+      "feature": 78,
+      "troubleshooting": 9,
+      "procedure": 80,
+      "constraint": 11
+    }
+  },
+  "file_sha256": {
+    "train.jsonl": "d1ff187b8564b5dfcec95dd81f2467545d712d1d564f49b2f70fe7645fb7e0d0",
+    "validation.jsonl": "78802ce901037c8485b9fc2c29060939d196078151152ee8b8e83ee9a68675e4",
+    "test.jsonl": "ba1b66866ad48ea37453f7d0031a31b297b32f11088cd9bf974c57cc5add1f47"
+  },
+  "source_manifest": {
+    "schema_version": 6,
+    "built_at": 1793006075.554103,
+    "documents": 16,
+    "chunks": 4673,
+    "bm25_scoring": "positive_log1p",
+    "dense": true,
+    "chunk_size": 500,
+    "overlap": 80,
+    "ocr_failures": [],
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_max_tokens": 512,
+    "max_chunk_tokens": 512,
+    "reviewed_text_corrections": [
+      {
+        "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+        "page_no": 3,
+        "original": "基础设置与管理篇\n一键开启天字体大音量\n给长辈的玩机指南2025\n19:30\n100\n新手机拿到手里，\n字太小看不清、\n声音也不够响怎么办？\n软件商店\n设置\n主题商店\n①-找到「设置」，点进去。\n钱包\n手机管家\n便签\nQ搜素\n天气\n③-手指在屏幕上往下滑几下，\n要找到「辅助功能」这个选项。\n就是这里！\n19:30\n设置\nSOS\n密码与安全\n隐私\nSOS紧急联络\n数字健康与家人守护\n应用\n电池\n辅助功能\n云服务\n钱包与支付\n系统与更新\n关于本机\n用户与账号\n100\n给长辈的玩机指南2023\n基础设置与管理篇\n一键开启大字体大音量\n19:30\n辅助功能\nl100\n模式\n高能户外模式\n专属网络加速与定位优化，抢单更快，相\n关应用更稳定\n简易模式\n大字体大图标大音量，更简单的操作模式\n其他\n关机设置\n同时按住电源键和音量加键》\n定时开关机\n红包助手\n视频通话美颜\n登录信息自动填充服务\nOTG连接\n开启后可更好兼容耳机、U盘等外围设\n你可能想找：\n儿童模式\n③-看到这个「简易模式」了吗？\n点开，会跳出一个窗口。\n就是下面这个\n19:30\n辅助功能\n100\n模式\n高能户外模式\n专网络加速与定位优化，抢单更快，相\n关应用更稳定\n简易模式\n选择\n「进入简易模式」，\n手机的字号、\n图标和声音就一起变大了！\n忘记戴老花镜也不用怕！\n19:30\n19:30\n普通模式\n简易模式\n清晰显示\n放大图标和字体，显示更清晰\n进入简易模式\n03",
+        "replacement": "基础设置与管理篇\n一键开启大字体、大音量\n新手机拿到手里，字太小看不清、声音也不够响怎么办？\n1. 找到「设置」，点进去。\n2. 手指在屏幕上往下滑几下，要找到「辅助功能」这个选项。\n3. 看到这个「简易模式」了吗？点开，会跳出一个窗口。\n4. 选择「进入简易模式」，手机的字号、图标和声音就一起变大了！\n忘记戴老花镜也不用怕！",
+        "note": "2026-10-24逐字对照原PDF第3页左右两面的大字说明，核对①②③④与设置路径；剔除截图状态栏及其他无关设置项，保留全部该功能操作和结果。原PDF不修改，完整OCR原文保存在original以供追溯。"
+      },
+      {
+        "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+        "page_no": 11,
+        "original": "5VI2A",
+        "replacement": "5V/2A",
+        "note": "查看原PDF第11页遥控器充电第1项，确认电压/电流为5V/2A。"
+      }
+    ],
+    "figure_count": 2447,
+    "figure_review_pages": 55,
+    "files": [
+      {
+        "name": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+        "size": 39388408,
+        "mtime_ns": 1791790476000000000,
+        "sha256": "ec45a576fc1962d7671c513ddbe2ca45ff0cf32daf4ae910564b1cee3c472284"
+      },
+      {
+        "name": "TP-LINK_WiFi6_无线路由器.pdf",
+        "size": 15168189,
+        "mtime_ns": 1791790630000000000,
+        "sha256": "67f3e0a16d2cc4bcec947d3547db5a1cf467f0491070b8c7a080542646ed8bb2"
+      },
+      {
+        "name": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+        "size": 42648940,
+        "mtime_ns": 1791791154000000000,
+        "sha256": "ad775967dc8ac29c8e0fb7e4f0836e4d6458d21fe7048d863b8fcdcfc64cb86b"
+      },
+      {
+        "name": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+        "size": 10879387,
+        "mtime_ns": 1791791100000000000,
+        "sha256": "d9bc450728e18d669e962d07fa0bc0193e8fe1a15d1aa39ccd63c0340e975e00"
+      },
+      {
+        "name": "华为_WATCH_GT4.pdf",
+        "size": 2112497,
+        "mtime_ns": 1791790622000000000,
+        "sha256": "1bb67e6f8b305fbc046e00393d402fb370946d06cec32e50d8009a39cdc1a68a"
+      },
+      {
+        "name": "大疆_DJI_Mic2_中文用户手册.pdf",
+        "size": 3941917,
+        "mtime_ns": 1791791622000000000,
+        "sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902"
+      },
+      {
+        "name": "大疆_Mini_4_Pro.pdf",
+        "size": 29206476,
+        "mtime_ns": 1791790486000000000,
+        "sha256": "1514d91a3b618fff67c846414b54bd66e521098a56b01e02038d09e75110869e"
+      },
+      {
+        "name": "大疆_Osmo_Action_5_Pro.pdf",
+        "size": 2930935,
+        "mtime_ns": 1791790476000000000,
+        "sha256": "2458bb676daf6c32b40a581805ce8a9bd7e5e7caabed3f9775d9e4670dc831a0"
+      },
+      {
+        "name": "大疆_Osmo_Pocket_3.pdf",
+        "size": 6103476,
+        "mtime_ns": 1791790484000000000,
+        "sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b"
+      },
+      {
+        "name": "奔图_P3300系列_中文用户指南.pdf",
+        "size": 5227815,
+        "mtime_ns": 1791790634000000000,
+        "sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2"
+      },
+      {
+        "name": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+        "size": 11936668,
+        "mtime_ns": 1791791148000000000,
+        "sha256": "ee2f4275b9bcd97c3c658f8d88c3f7b8673d05660af14480696eae72d5572bd2"
+      },
+      {
+        "name": "石头_G10S_Pro.pdf",
+        "size": 4672558,
+        "mtime_ns": 1791790492000000000,
+        "sha256": "496e857889db56f56672ecf065dd98125ecb1c025f573a21cabcdd20c3cf3ffa"
+      },
+      {
+        "name": "美的_MB-FB40E551_智能电饭煲.pdf",
+        "size": 11968903,
+        "mtime_ns": 1791790634000000000,
+        "sha256": "c1c46bc405c29708ee87f583abdde193afc6aae25d5ab8c9e6da8bccb5bff23f"
+      },
+      {
+        "name": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+        "size": 9400963,
+        "mtime_ns": 1791790494000000000,
+        "sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353"
+      },
+      {
+        "name": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+        "size": 30915194,
+        "mtime_ns": 1791792026000000000,
+        "sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83"
+      },
+      {
+        "name": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+        "size": 11429983,
+        "mtime_ns": 1791792026000000000,
+        "sha256": "1faf78bcf87bc7e27a9ce6faf7e5dea3755b32ce95074148f908bcc863cbe9fe"
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic heading questions are not real user traffic or independently human-labelled gold.",
+    "Keyword coverage is a regression proxy, not semantic correctness.",
+    "Knowledge base contains all manuals at inference; only supervision is split.",
+    "Page blocks, repeated headings and exact long clauses are grouped; paraphrased cross-topic overlap may remain."
+  ]
+}

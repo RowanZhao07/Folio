@@ -1,0 +1,322 @@
+{
+  "case_id": "thinkpad-desktop",
+  "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+  "requested_model": "default",
+  "elapsed_ms": 453,
+  "checks": {
+    "completed": true,
+    "requested_model_used": true,
+    "real_model_backend": true,
+    "real_token_counts": true,
+    "answer_identical_to_reviewed": true,
+    "sources_identical_to_reviewed": true,
+    "source_pdf_identical": true,
+    "figure_ids_identical_to_reviewed": true,
+    "actual_png_bytes_identical_to_reviewed": true,
+    "answer_persisted": true
+  },
+  "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+  "sources": [
+    {
+      "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+      "pdf_page": 33
+    }
+  ],
+  "images": [
+    {
+      "figure_id": "68cc2fc15ecef58730896a8c",
+      "file": "release-default-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+      "sha256": "ba8f5db7b1a464f1e2c847fe47bb98c9a22f6086665aa0766252d8e68e20817b",
+      "identical_to_reviewed_png": true
+    }
+  ],
+  "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-default-thinkpad-desktop.json",
+  "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-default-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+  "prior_visual_review": "实际PNG为触摸屏上的四根手指和左右红箭头，不是触控板或三指手势。",
+  "visual_review_inherited_by_byte_identity": true,
+  "verdict": "pass",
+  "result": {
+    "active_sources": [
+      "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+    ],
+    "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+    "answer_style": "extractive",
+    "attempts": 1,
+    "backend": "local_model",
+    "dense_similarity": 0.7085,
+    "dialogue_context": {
+      "evidence_topic": "三指和四指触摸手势",
+      "last_route": "manual",
+      "sources": [
+        "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+      ],
+      "topic": "触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图"
+    },
+    "evidence_support": {
+      "coverage": 0.795,
+      "matched_state_condition": false,
+      "missing_concepts": [],
+      "missing_identifiers": [],
+      "ok": true
+    },
+    "metrics": {
+      "cache_hit": false,
+      "evidence_chars": 19,
+      "evidence_tokens_estimate": 16,
+      "evidence_units": 1,
+      "finish_reason": "stop",
+      "first_token_ms": 314,
+      "generation_ms": 213.1,
+      "input_tokens": 187,
+      "max_new_tokens": 128,
+      "model_first_token_ms": 186.5,
+      "model_generation_ms": 187.6,
+      "model_invoked": true,
+      "model_load_ms": 0.0,
+      "output_tokens": 4,
+      "queue_ms": 0.0,
+      "request_total_ms": 361,
+      "retrieval_ms": 21.0,
+      "retrieved_chars": 504,
+      "runtime_wait_ms": 11,
+      "selection_attempts": 1,
+      "source_chars": 100,
+      "total_ms": 340.9
+    },
+    "mode": "hybrid",
+    "model_id": "default",
+    "model_label": "Qwen2.5-1.5B-Instruct",
+    "model_used": true,
+    "product_changed": false,
+    "query_understanding": {},
+    "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+    "resolved_question": "触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图",
+    "route": "manual",
+    "run_id": "abf67712c890443ebeb9e07a2450e7c9",
+    "scores": [
+      0
+    ],
+    "selection": {
+      "completed_units": [
+        1
+      ],
+      "direct_fallback": false,
+      "model_selected": [
+        1
+      ],
+      "unit_count": 1
+    },
+    "sources": [
+      {
+        "chunk_id": "section:2090:p33",
+        "citation": 1,
+        "figures": [
+          {
+            "anchor_bbox": [
+              317.36,
+              429.03,
+              452.28,
+              438.99
+            ],
+            "association": "answer_step_match",
+            "bbox": [
+              311.91,
+              445.74,
+              416.47,
+              533.5
+            ],
+            "caption": "用四根手指向左或向右轻扫。",
+            "citation": 1,
+            "context_text": "用四根手指向左或向右轻扫。",
+            "coordinate_system": "pdf_points_unrotated",
+            "document_id": "a35d657ce4f15efa6f03d295",
+            "document_sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353",
+            "id": "68cc2fc15ecef58730896a8c",
+            "kind": "raster",
+            "manual_id": "9126f47cfa513648",
+            "page_no": 33,
+            "reviewed": false,
+            "section": "",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "step_id": "c1485de1b1837bc41096de8e",
+            "step_text": "用四根手指向左或向右轻扫。",
+            "text_page_no": 33,
+            "url": "/api/manuals/9126f47cfa513648/figures/68cc2fc15ecef58730896a8c"
+          }
+        ],
+        "manual_id": "9126f47cfa513648",
+        "page_no": 33,
+        "section": "三指和四指触摸手势",
+        "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+        "text": "三指和四指触摸手势\n要执行的操作\n手势\n显示所有打开的窗口。\n用三根手指向上轻扫。\n显示桌面。\n用三根手指向下轻扫。\n切换应用程序。\n用三根手指向左或向右轻扫。\n切换桌面。\n用四根手指向左或向右轻扫。"
+      }
+    ],
+    "sparse_coverage": 0.9991,
+    "status": "generated",
+    "trace": [
+      {
+        "attempt": 1,
+        "elapsed_ms": 11,
+        "files": [],
+        "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "stage": "model",
+        "status": "running",
+        "tool": "LocalModelRuntime"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 13,
+        "files": [],
+        "label": "确认产品与问题",
+        "stage": "scope",
+        "status": "running",
+        "tool": "DialogueResolver.resolve"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 20,
+        "files": [
+          {
+            "manual_id": "9126f47cfa513648",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          }
+        ],
+        "label": "已确认检索范围",
+        "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+        "stage": "scope",
+        "status": "completed",
+        "tool": "DialogueResolver.resolve"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 29,
+        "files": [
+          {
+            "manual_id": "9126f47cfa513648",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          }
+        ],
+        "label": "检索产品手册",
+        "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+        "stage": "retrieve",
+        "status": "running",
+        "tool": "Retriever.retrieve"
+      },
+      {
+        "attempt": 1,
+        "cache_hit": false,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "elapsed_ms": 49,
+        "files": [
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 33,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          },
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 31,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          },
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 31,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          },
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 31,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          },
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 30,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          }
+        ],
+        "label": "检索返回 5 个片段",
+        "mode": "hybrid",
+        "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+        "stage": "retrieve",
+        "status": "completed",
+        "tool": "Retriever.retrieve"
+      },
+      {
+        "attempt": 1,
+        "cache_hit": false,
+        "details": "供回答使用的原文压缩为 19 字符，保留条件、步骤和引用",
+        "elapsed_ms": 96,
+        "evidence_chars": 19,
+        "evidence_tokens_estimate": 16,
+        "evidence_units": 1,
+        "files": [
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 33,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          }
+        ],
+        "label": "找到 1 条参考资料",
+        "mode": "hybrid",
+        "retrieved_chars": 504,
+        "source_chars": 100,
+        "stage": "evidence",
+        "status": "completed",
+        "tool": "EvidencePlanner.plan"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 115,
+        "files": [],
+        "label": "依据资料生成回答",
+        "stage": "generate",
+        "status": "running",
+        "tool": "TransformersLLM"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 118,
+        "files": [],
+        "label": "选择相关步骤并核对操作顺序",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "stage": "select",
+        "status": "running",
+        "tool": "LocalModel.select",
+        "unit_count": 1
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 318,
+        "files": [],
+        "input_tokens": 187,
+        "label": "模型完成原文选择",
+        "output_tokens": 4,
+        "selected_units": [
+          1
+        ],
+        "stage": "select",
+        "status": "completed",
+        "tool": "LocalModel.select"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 338,
+        "files": [
+          {
+            "manual_id": "9126f47cfa513648",
+            "page_no": 33,
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          }
+        ],
+        "invalid_citations": 0,
+        "label": "原文匹配与引用检查完成",
+        "stage": "verify",
+        "status": "completed",
+        "tool": "ProductDocAgent._verify"
+      }
+    ],
+    "warnings": []
+  }
+}

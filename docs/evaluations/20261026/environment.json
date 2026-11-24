@@ -1,0 +1,18 @@
+{
+  "python": "3.13.9",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.20.2",
+    "peft": "0.21.0",
+    "accelerate": "1.15.0",
+    "langgraph": "1.2.16",
+    "chromadb": "1.5.9",
+    "sentence-transformers": "6.1.0",
+    "pymupdf": "2.0"
+  },
+  "base_model_snapshot": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "embedding_snapshot": "7999e1d3359715c523056ef9478215996d62a620",
+  "index_manifest_sha256": "d4111ed5913e53c640a18df1d667006c42a8e87dc937df6f752edd7f73eb897a",
+  "benchmarks_are_synthetic": true,
+  "readiness": "CUDA, hybrid retrieval, LangGraph, schema6, 16 manuals, 4673 chunks, 2447 figure entries; HTTP checked"
+}

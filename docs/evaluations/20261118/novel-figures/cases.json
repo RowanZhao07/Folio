@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mic-windscreen",
+    "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+    "page_no": 10,
+    "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。"
+  },
+  {
+    "id": "pocket-handle",
+    "source": "大疆_Osmo_Pocket_3.pdf",
+    "page_no": 6,
+    "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。"
+  },
+  {
+    "id": "thinkpad-desktop",
+    "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+    "page_no": 33,
+    "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。"
+  },
+  {
+    "id": "pantum-duplex",
+    "source": "奔图_P3300系列_中文用户指南.pdf",
+    "page_no": 109,
+    "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。"
+  }
+]

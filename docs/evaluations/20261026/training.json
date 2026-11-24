@@ -1,0 +1,54 @@
+{
+  "seed": 20261026,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "dtype": "torch.bfloat16",
+  "train_samples": 475,
+  "validation_samples": 98,
+  "skipped_overlength_train": 0,
+  "max_length": 1600,
+  "epochs": 2,
+  "lr": 0.0001,
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "gradient_accumulation": 8,
+  "train_sha256": "ab32ed3f73866e558cfd2f89c9b0b1cb462cdf1a011e967026d09b9c26fdb3fd",
+  "validation_sha256": "982e42d60c2e4d54ab29e9392e38cbbbdcfa40bacd757c630beb3d9e389978cd",
+  "trainable_parameters": 1089536,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.39208035275045977,
+      "validation_loss": 0.22293365323011988,
+      "steps": 60,
+      "elapsed_seconds": 133.56320059999962
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2512948412070737,
+      "validation_loss": 0.20014673634659186,
+      "steps": 120,
+      "elapsed_seconds": 258.70325259999936
+    }
+  ],
+  "status": "completed",
+  "base_validation_loss": 0.6069077227162978,
+  "best_epoch": 2,
+  "best_validation_loss": 0.20014673634659186,
+  "elapsed_seconds": 258.85979979999956,
+  "peak_cuda_allocated_bytes": 5817628160,
+  "deployed": false,
+  "promotion_decision": "rejected_after_frozen_test",
+  "promotion_reasons": [
+    "test lower CI bound equals zero",
+    "p95 2.22x baseline exceeds 1.5x gate",
+    "old holdout 20->19/20; challenge32->31/48",
+    "unresolved source applicability and weak labels"
+  ],
+  "skipped_overlength_validation": 2
+}

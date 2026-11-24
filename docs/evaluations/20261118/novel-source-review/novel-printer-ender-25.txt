@@ -1,0 +1,49 @@
+7.设备参数
+设备参数
+产品型号
+成型技术
+成型尺寸
+调平方式
+喷头数量
+喷头直径
+切片层厚
+打印精度
+加速度
+喷嘴温度
+热床温度
+工作环境
+耗材类型
+额定功率
+输入电压
+断电续打
+打印方式
+切片格式
+切片软件
+操作系统
+支持语言
+Ender-3 V3 SE
+FDM
+220*220*250mm
+CR Touch自动调平
+1个
+0.4mm标配
+0.1-0.35mm
+±0.1mm
+2500mm/s²
+最高260℃
+典型速度
+最高速度
+180mm/s
+250mm/s
+最高100℃
+温度5℃~35℃
+PLA/TPU(95A)/PETG
+350W
+100-120V~, 200-240V~, 50/60Hz
+支持
+存储卡打印
+STL/OBJ/3MF/AMF
+Creality print/Cura 5以上版本/Simplify3D
+Windows/Mac OS/Linux
+中文/ English/ Español/ Deutsche/ Français/ Pусский/ Português/ Italiano/ Türk/ 日本語
+21

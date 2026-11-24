@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from src.agent import ProductDocAgent
 from src.chunker import Chunk
 from src.config import Config
-from src.figures import FigureIndex, build_figure_catalog, file_sha256, _clean_step, _match_step
+from src.figures import FigureIndex, build_figure_catalog, file_sha256, _clean_step, _match_step, _decorative_strip, _id, _text_blocks
 from src.indexer import BM25Index
 from src.llm import BaseLLM
 from src.loader import render_page_cached
@@ -26,6 +26,25 @@ def test_decimal_parameter_is_not_treated_as_a_step_number():
     assert _clean_step('2. ' + instruction) == instruction
     assert _match_step(instruction, instruction) == 0
     assert _match_step(instruction, instruction.replace('2.4GHz', '5GHz')) is None
+
+
+def test_wrapped_instruction_bbox_covers_every_text_line():
+    with pymupdf.open() as pdf:
+        page = pdf.new_page(width=500, height=400)
+        text = ('Connect the supplied cable to the socket on the device and '
+                'check that it is seated firmly before operating the control.')
+        page.insert_textbox((30, 25, 245, 100), text, fontsize=11)
+        raw_lines = [line for block in page.get_text('dict')['blocks'] for line in block.get('lines', [])]
+        assert len(raw_lines) >= 3
+        grouped = _text_blocks(page)
+        assert len(grouped) == 1
+        bbox, merged = grouped[0]
+        assert normalize_test(merged) == normalize_test(text)
+        assert all(bbox.contains(pymupdf.Rect(line['bbox'])) for line in raw_lines)
+
+
+def normalize_test(text):
+    return ''.join(text.split())
 
 
 @pytest.fixture
@@ -215,6 +234,37 @@ def test_partial_build_preserves_other_manuals(diagrams):
     assert old_ids.issubset({f['id'] for f in payload['figures']})
 
 
+def test_reviewed_complete_diagram_supersedes_wrong_fragment_anchors(tmp_path):
+    data,index=tmp_path/'manuals',tmp_path/'index';data.mkdir()
+    source=data/'Accessory.pdf'
+    adjacent_fact='The accessory supports charging and external audio devices.'
+    action='Hold the release button and pull the handle down.'
+    with pymupdf.open() as pdf:
+        page=pdf.new_page(width=500,height=400)
+        page.insert_text((30,35),adjacent_fact,fontsize=10)
+        # Two disconnected pieces of one illustration, with nearby prose that
+        # cannot establish the pictured action from geometry alone.
+        page.draw_rect((40,55,100,140),fill=(1,0,0),color=None)
+        page.draw_rect((155,55,235,140),fill=(0,0,1),color=None)
+        pdf.save(source)
+    before=build_figure_catalog(data,index)
+    old_ids={f['id'] for f in before['figures']}
+    assert len(old_ids)==2
+    reviewed=tmp_path/'reviewed.json'
+    reviewed.write_text(json.dumps({'documents':{source.name:{'sha256':file_sha256(source),
+        'regions':[{'page_no':1,'bbox':[35,50,240,145],'step_text':action,'caption':'Complete release diagram'}]}}}),encoding='utf8')
+    after=build_figure_catalog(data,index,reviewed,sources=[source.name])
+    figures=FigureIndex(data,index)
+    match=figures.associate(source.name,1,action+' [1]',1)
+    assert len(match)==1 and match[0]['reviewed']
+    assert not figures.associate(source.name,1,adjacent_fact+' [1]',1)
+    assert old_ids.issubset({f['id'] for f in after['legacy_figures']})
+    assert all(figures.render(fid,source.name).exists() for fid in old_ids)
+    image=pymupdf.Pixmap(figures.render(match[0]['id'],source.name))
+    assert image.pixel(round(image.width*.15),image.height//2)[:3]==(255,0,0)
+    assert image.pixel(round(image.width*.8),image.height//2)[:3]==(0,0,255)
+
+
 def test_invalid_catalog_falls_back_to_original_page(diagrams):
     data, index, path, _ = diagrams
     catalog_path = index / 'figures' / 'catalog.json'
@@ -224,3 +274,51 @@ def test_invalid_catalog_falls_back_to_original_page(diagrams):
     figures = FigureIndex(data, index)
     assert figures.error == 'catalog_invalid' and not figures.figures
     assert not figures.associate(path.name, 1, COVER + ' [1]', 1)
+
+
+def test_chapter_band_is_not_an_automatic_figure(tmp_path):
+    data,index=tmp_path/'manuals',tmp_path/'index';data.mkdir()
+    source=data/'Camera.pdf'
+    with pymupdf.open() as pdf:
+        page=pdf.new_page(width=500,height=500)
+        page.insert_text((30,50),COVER,fontsize=10)
+        page.draw_rect((30,75,470,95),fill=(.7,.7,.7),color=None)
+        page.insert_text((35,90),'4.3 System settings',fontsize=12)
+        assert _decorative_strip(page,pymupdf.Rect(25,70,475,100),'vector')
+        pdf.save(source)
+    payload=build_figure_catalog(data,index)
+    assert not payload['figures']
+
+    # Simulate a catalog produced before the filter. Existing saved crop IDs
+    # remain renderable, but new answers must not associate this chapter band.
+    digest=file_sha256(source);bbox=[25,70,475,100]
+    figure={'id':_id('old-catalog',digest,bbox),'source':source.name,'page_no':1,'text_page_no':1,
+            'bbox':bbox,'kind':'vector','reviewed':False,'step_text':COVER,'caption':COVER,
+            'document_sha256':digest,'document_id':digest[:24],'step_id':_id(digest,COVER)}
+    payload['figures']=[figure]
+    catalog=index/'figures'/'catalog.json';catalog.write_text(json.dumps(payload),encoding='utf8')
+    figures=FigureIndex(data,index)
+    assert figures.get(figure['id'],source.name)
+    assert not figures.associate(source.name,1,COVER+' [1]',1)
+
+    # A source-verified human review is authoritative, including wide diagrams.
+    payload['figures'][0]['reviewed']=True
+    catalog.write_text(json.dumps(payload),encoding='utf8')
+    reviewed=FigureIndex(data,index)
+    assert len(reviewed.associate(source.name,1,COVER+' [1]',1))==1
+
+
+def test_wide_diagrams_and_inline_controls_are_not_heading_bands():
+    with pymupdf.open() as pdf:
+        diagram=pdf.new_page(width=500,height=500)
+        diagram.draw_rect((30,75,470,95),fill=(.7,.7,.7),color=None)
+        diagram.insert_text((35,90),'4.3 Connector pin layout',fontsize=12)
+        diagram.draw_circle((435,85),6,color=(0,0,0))
+        assert not _decorative_strip(diagram,pymupdf.Rect(25,70,475,100),'vector')
+        # One wide filled control with instruction text is not a section title.
+        control=pdf.new_page(width=500,height=500)
+        control.draw_rect((30,75,470,95),fill=(.7,.7,.7),color=None)
+        control.insert_text((35,90),'Press to connect the remote control',fontsize=12)
+        assert not _decorative_strip(control,pymupdf.Rect(25,70,475,100),'vector')
+        # Actual raster illustrations must not be judged by vector-band rules.
+        assert not _decorative_strip(control,pymupdf.Rect(25,70,475,100),'raster')

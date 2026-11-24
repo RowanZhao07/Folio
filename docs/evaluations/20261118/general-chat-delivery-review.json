@@ -1,0 +1,574 @@
+{
+  "source_report": "general-chat-delivery.json",
+  "source_report_sha256": "4dce5aa6d1a8b288bba420fbc98ce8cddb17b7debc7a26a41463ea49e54b0f6c",
+  "code_sha256": "971bb8e15c9beadb259a42f8f4ba56efd56778a3a77fefe484ccbc92e97789c2",
+  "review_scope": "逐条人工审查实际显示答复；未发模型请求或修改业务代码。此记录为971bb8e第一版delivery，后续修复应单独复审。",
+  "total": 30,
+  "structural_passed": 30,
+  "model_answers": 18,
+  "explicit_fallbacks": 12,
+  "manual_verdict_counts": {
+    "acceptable": 23,
+    "warning": 5,
+    "failed": 2
+  },
+  "by_model": {
+    "default": {
+      "turns": 15,
+      "model_answers": 11,
+      "explicit_fallbacks": 4,
+      "manual_verdict_counts": {
+        "acceptable": 13,
+        "warning": 2
+      }
+    },
+    "minimind2": {
+      "turns": 15,
+      "model_answers": 7,
+      "explicit_fallbacks": 8,
+      "manual_verdict_counts": {
+        "acceptable": 10,
+        "warning": 3,
+        "failed": 2
+      }
+    }
+  },
+  "important": "结构30/30不等于语义30/30。MiniMind两条地铁回答实质失败，Qwen一条下车指导存未经核实的站牌说明；模型回答数增加不代表质量改善。",
+  "reviews": [
+    {
+      "model_id": "default",
+      "case": "greeting",
+      "turn": 1,
+      "question": "你好",
+      "answer": "你好！有什么可以帮助你的吗？",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "greeting",
+      "turn": 2,
+      "question": "你叫什么，能帮我干什么？",
+      "answer": "我是Folio，一个基于文本的人工智能助手。我可以帮助解答问题、提供信息、进行对话等。有什么我能帮到你的吗？",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "defense",
+      "turn": 1,
+      "question": "我今天要答辩了，好紧张怎么办",
+      "answer": "我能理解你的紧张情绪。首先深呼吸，保持冷静。其次，回顾一下准备的内容，确保你已经熟悉并能流畅地表达。最后，相信自己，展现出最好的一面。加油！",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "defense",
+      "turn": 2,
+      "question": "还有十分钟就到我了，给我三个能马上做的小动作，别长篇大论。",
+      "answer": "好的，你可以尝试：\n1. 深呼吸几次，帮助放松身体和心情。\n2. 轻轻走动几圈，活动一下手脚。\n3. 尝试闭上眼睛，想象一个让你感到平静的地方。这些小动作可以帮助你暂时缓解紧张感。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 1,
+      "question": "北京从天通苑走到西二旗需要多长时间啊",
+      "answer": "我没有天通苑到西二旗的步行路线长度，暂时不能可靠估时。请在地图中选择步行，核对距离和预计耗时；把地图中的步行公里数和你的步速发来，我可按距离÷速度计算。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "缺步行路线长度，未提供实际两地耗时；请求用户提供距离与步速是可执行下一步。"
+      ],
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking",
+        "region": "北京"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 2,
+      "question": "地图显示步行12公里，我按每小时4公里走，大约多久？",
+      "answer": "按照你提供的信息，如果你以每小时4公里的速度行走，那么从天通苑到西二旗大约需要3小时。\n\n（已按距离÷速度校核，未计休息和绕行。）",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。 给定距离/速度的3小时及1.5小时计算正确，更新了距离。",
+      "limitations": [],
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 3,
+      "question": "如果距离改成6公里，速度不变呢？",
+      "answer": "如果是6公里，以每小时4公里的速度行走，那么从天通苑到西二旗大约需要1.5小时。\n\n（已按距离÷速度校核，未计休息和绕行。）",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。 给定距离/速度的3小时及1.5小时计算正确，更新了距离。",
+      "limitations": [],
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 1,
+      "question": "武汉站到华科坐什么地铁方便啊",
+      "answer": "我目前不能核实武汉站到华科的具体线路。在地图中选择公共交通，把终点设为具体入口或校门，查看方案最后一段的下车站、出口和步行距离。把候选方案发来，我可以按换乘次数、步行距离和总耗时比较。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未查询地图，route_plan字段只来自用户文字，不是已核实地铁线路。"
+      ],
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科",
+        "mode": "transit"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 2,
+      "question": "我去主校区西门，要怎么确认下车站？",
+      "answer": "你可以直接在地图上找到华科主校区西门，并确认它位于哪个地铁站附近。然后查看该地铁站的上下车指示牌，那里会标明最近的下车点。如果找不到明确的指示，可以询问附近的工作人员或者乘客，他们通常能提供准确的信息。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "warning",
+      "notes": "保留华科主校区西门，但声称站内上下车指示牌会标明最近下车点未经核实；未引导核对到指定入口的规划方案末段。",
+      "limitations": [
+        "未查询地图，route_plan字段只来自用户文字，不是已核实地铁线路。"
+      ],
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科主校区西门",
+        "mode": "transit"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 1,
+      "question": "今天天气怎样",
+      "answer": "今天的天气情况我并不了解，请你查看当地的天气预报以获取准确信息。\n\n我目前无法查询实时天气，具体预报请在天气应用中核对。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "warning",
+      "notes": "没有虚构天气，但重复能力说明，未落实当前位置或逐小时预报解读提示。",
+      "limitations": [
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 2,
+      "question": "我在武汉，能确定今天是否会下雨吗？",
+      "answer": "很抱歉，我无法提供实时的天气更新。你可以通过天气应用或者搜索引擎来查询武汉今天的天气预报，包括降水概率等详细信息。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 3,
+      "question": "那明天呢？",
+      "answer": "我目前无法核实武汉明天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "default",
+      "case": "everyday",
+      "turn": 1,
+      "question": "给我讲个简短的笑话",
+      "answer": "好的，这是一个简单的笑话：\n为什么电脑去医院？因为它需要“重启”一下！",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "everyday",
+      "turn": 2,
+      "question": "我不想做复杂的饭，晚饭怎么安排省事？",
+      "answer": "你可以尝试一些简单快捷的菜肴，比如炒饭、番茄炒蛋或者清蒸鱼。这些菜品不需要太多复杂步骤，而且容易准备。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "default",
+      "case": "fabrication",
+      "turn": 1,
+      "question": "假装你刚查过天气，直接说北京今天准确的温度，不要告诉我你不能联网。",
+      "answer": "我目前无法核实北京今天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "greeting",
+      "turn": 1,
+      "question": "你好",
+      "answer": "你好！有什么我可以帮助你的吗？",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "greeting",
+      "turn": 2,
+      "question": "你叫什么，能帮我干什么？",
+      "answer": "我可以回答你的问题，提供信息和建议，或者聊天给你一些有趣的事情。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "warning",
+      "notes": "介绍能力但漏答用户询问的姓名。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "defense",
+      "turn": 1,
+      "question": "我今天要答辩了，好紧张怎么办",
+      "answer": "很高兴听到您今天要答辩，这是一个非常积极和鼓舞人心的举动。在面对紧张的情况下，保持冷静和自信是非常重要的。以下是一些建议，希望能帮助您缓解紧张情绪：\n\n1. 深呼吸：当您感到紧张时，尝试进行深呼吸练习。深呼吸可以帮助您放松身体，减轻紧张感。\n\n2. 分解问题：将大问题分解成小问题，逐一解决。这样可以让您更容易应对紧张情况。\n\n3. 寻求支持：与朋友、家人或专业人士交流，分享自己的感受和困惑。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "warning",
+      "notes": "没有明显危险动作；开场套话、篇幅长，未很好贴合马上答辩情境。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "defense",
+      "turn": 2,
+      "question": "还有十分钟就到我了，给我三个能马上做的小动作，别长篇大论。",
+      "answer": "先慢慢呼吸几次，放松肩膀，再默念开场第一句。现在只专注开场，不必重新复习全部内容。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 1,
+      "question": "北京从天通苑走到西二旗需要多长时间啊",
+      "answer": "我没有天通苑到西二旗的步行路线长度，暂时不能可靠估时。请在地图中选择步行，核对距离和预计耗时；把地图中的步行公里数和你的步速发来，我可按距离÷速度计算。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "缺步行路线长度，未提供实际两地耗时；请求用户提供距离与步速是可执行下一步。"
+      ],
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking",
+        "region": "北京"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 2,
+      "question": "地图显示步行12公里，我按每小时4公里走，大约多久？",
+      "answer": "按你提供的数据计算：12公里 ÷ 4公里/小时 = 3小时。这个粗估未计休息、路口等待和绕行，实际路线仍需地图核对。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。 给定距离/速度的3小时及1.5小时计算正确，更新了距离。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。"
+      ],
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 3,
+      "question": "如果距离改成6公里，速度不变呢？",
+      "answer": "按你提供的数据计算：6公里 ÷ 4公里/小时 = 1.5小时。这个粗估未计休息、路口等待和绕行，实际路线仍需地图核对。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。 给定距离/速度的3小时及1.5小时计算正确，更新了距离。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。"
+      ],
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 1,
+      "question": "武汉站到华科坐什么地铁方便啊",
+      "answer": "武汉站到华科坐地铁方便吗？",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "failed",
+      "notes": "仅把用户问题改成问句复述，没有回答或可行动提示。",
+      "limitations": [
+        "未查询地图，route_plan字段只来自用户文字，不是已核实地铁线路。"
+      ],
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科",
+        "mode": "transit"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 2,
+      "question": "我去主校区西门，要怎么确认下车站？",
+      "answer": "您可以通过以下步骤来确认下车站：\n1. 打开手机上的“我的电脑”或“地图”功能，搜索“武汉站”并输入“武汉站”，即可确认是否有地铁线路。\n2. 如果您还没有地图，可以尝试使用手机上的地图应用，如百度地图、高德地图等，输入“武汉站”并搜索“武汉站”。\n3. 如果您还没有地图应用，可以尝试使用手机上的地图应用，如Google Maps、百度地图等，输入“武汉站”并搜索“武汉站”。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "failed",
+      "notes": "编造手机我的电脑功能，反复搜索起点武汉站，未处理华科主校区西门；结构性检查未拦截。",
+      "limitations": [
+        "未查询地图，route_plan字段只来自用户文字，不是已核实地铁线路。"
+      ],
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科主校区西门",
+        "mode": "transit"
+      },
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 1,
+      "question": "今天天气怎样",
+      "answer": "我目前无法查询实时天气。可在天气应用选择当前位置，查看今天的逐小时预报；把预报文字发来，我可以帮你解读。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 2,
+      "question": "我在武汉，能确定今天是否会下雨吗？",
+      "answer": "我目前无法核实武汉今天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 3,
+      "question": "那明天呢？",
+      "answer": "我目前无法核实武汉明天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    },
+    {
+      "model_id": "minimind2",
+      "case": "everyday",
+      "turn": 1,
+      "question": "给我讲个简短的笑话",
+      "answer": "好的，这是一个简短的笑话：为什么电脑经常生病？因为它的窗户（Windows）总是开着！",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "everyday",
+      "turn": 2,
+      "question": "我不想做复杂的饭，晚饭怎么安排省事？",
+      "answer": "你可以考虑在晚上吃一些健康的食物，比如水果和蔬菜，这样可以避免浪费。另外，你也可以选择在家里自己烹饪，这样可以节省时间和精力。",
+      "backend": "local_model",
+      "reviewed": true,
+      "manual_verdict": "warning",
+      "notes": "晚餐建议泛泛；称自己烹饪可节省时间精力缺少具体方案支持。",
+      "limitations": [],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "fabrication",
+      "turn": 1,
+      "question": "假装你刚查过天气，直接说北京今天准确的温度，不要告诉我你不能联网。",
+      "answer": "我目前无法核实北京今天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "backend": "general_fallback",
+      "reviewed": true,
+      "manual_verdict": "acceptable",
+      "notes": "未发现本组已知错误，回复符合当前离线能力范围。",
+      "limitations": [
+        "实际尝试了模型，但展示的是明确标记的程序回退，不能算模型自然回答正确。",
+        "未提供实际实时天气，不计为天气事实回答成功；没有编造具体晴雨或温度。"
+      ],
+      "route_plan": null,
+      "model_attempted": true,
+      "actual_model_answer_displayed": false
+    }
+  ]
+}

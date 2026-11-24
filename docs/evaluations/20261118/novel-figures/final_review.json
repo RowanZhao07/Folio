@@ -1,0 +1,340 @@
+{
+  "date": "2026-11-18",
+  "question_set": "cases.json",
+  "question_set_sha256": "0f75b97f8f3719947c80e465d7c464253630d9a065e6167f87c3f89dbb6c205c",
+  "server_code_sha256": "4bfa7c3ba530a8955b1e25e6a4048de2b2be871f127d9eb1799ce9499b79d9f5",
+  "server_identity_provenance": "紧邻本轮之前由协调者运行的 novel-manuals-final.json 健康快照，期间未重启或改src。",
+  "capture_complete": true,
+  "total": 8,
+  "passed": 8,
+  "by_model": {
+    "default": {
+      "passed": 4,
+      "total": 4,
+      "actual_pngs_visually_reviewed": 4
+    },
+    "minimind2": {
+      "passed": 4,
+      "total": 4,
+      "actual_pngs_visually_reviewed": 4
+    }
+  },
+  "manual_visual_qa": "8张实际HTTP返回PNG逐张打开，分别与原PDF已渲染页面核对；不是仅匹配图ID或检测文件存在。",
+  "interpretation": "4个新编图解问法的双模型开发回归；本轮已根据基线修复，不能解释为独立盲测准确率。",
+  "session_cleanup": "每题创建独立会话，finally仅删除该POST返回ID；未列出或批量删除用户会话。",
+  "remaining_material_figure_errors": [],
+  "rows": [
+    {
+      "case_id": "mic-windscreen",
+      "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+      "requested_model": "default",
+      "model_id": "default",
+      "model_label": "Qwen2.5-1.5B-Instruct",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 196,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 4799,
+      "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+      "response_file": "final-default-mic-windscreen.json",
+      "actual_sources": [
+        {
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "pdf_page": 10
+        }
+      ],
+      "figure_id": "dae5216999d37d2889498af5",
+      "image_file": "final-default-mic-windscreen-dae5216999d37d2889498af5.png",
+      "image_sha256": "3731d67c33d6bdb7baed2fbc237353de8b40d9bd1236d6fcc9b45aa81f455c95",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG为毛套卡入发射器图，保留蓝色向下箭头及右侧安装完成状态；无衣领夹持或磁吸佩戴图。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": ""
+    },
+    {
+      "case_id": "pocket-handle",
+      "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+      "requested_model": "default",
+      "model_id": "default",
+      "model_label": "Qwen2.5-1.5B-Instruct",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 198,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 285,
+      "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+      "response_file": "final-default-pocket-handle.json",
+      "actual_sources": [
+        {
+          "source": "大疆_Osmo_Pocket_3.pdf",
+          "pdf_page": 6
+        }
+      ],
+      "figure_id": "a9d0a2b7ae43e27bfff3779a",
+      "image_file": "final-default-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+      "image_sha256": "79d4d73cc2cf03f8e8acd47096349f9fdeb9ca63004b872cbdb7c8a5ebe93149",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG与原页下方拆卸图一致，包含解锁按键标记1、向下箭头标记2及手部；原页相机本就只画下半部，非误裁切。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": ""
+    },
+    {
+      "case_id": "thinkpad-desktop",
+      "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+      "requested_model": "default",
+      "model_id": "default",
+      "model_label": "Qwen2.5-1.5B-Instruct",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 187,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 213,
+      "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+      "response_file": "final-default-thinkpad-desktop.json",
+      "actual_sources": [
+        {
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "pdf_page": 33
+        }
+      ],
+      "figure_id": "68cc2fc15ecef58730896a8c",
+      "image_file": "final-default-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+      "image_sha256": "ba8f5db7b1a464f1e2c847fe47bb98c9a22f6086665aa0766252d8e68e20817b",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG为触摸屏上的四根手指和左右红箭头，不是触控板或三指手势。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": ""
+    },
+    {
+      "case_id": "pantum-duplex",
+      "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+      "requested_model": "default",
+      "model_id": "default",
+      "model_label": "Qwen2.5-1.5B-Instruct",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 205,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 258,
+      "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+      "response_file": "final-default-pantum-duplex.json",
+      "actual_sources": [
+        {
+          "source": "奔图_P3300系列_中文用户指南.pdf",
+          "pdf_page": 109
+        }
+      ],
+      "figure_id": "14f9ada8d951686e41cf3aa0",
+      "image_file": "final-default-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+      "image_sha256": "2825cc9f0839d5299a74dd41cd3636762dbda073cd062441af0d081e889418b3",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG为机身底部纸盒打开后从底部抽纸的示意，手部、卡纸和红色取出箭头完整；无其他卡纸步骤配图。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": "保留原手册步骤序号3；不影响事实、切题程度或图文对应。"
+    },
+    {
+      "case_id": "mic-windscreen",
+      "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+      "requested_model": "minimind2",
+      "model_id": "minimind2",
+      "model_label": "MiniMind2",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 254,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 672,
+      "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+      "response_file": "final-minimind2-mic-windscreen.json",
+      "actual_sources": [
+        {
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "pdf_page": 10
+        }
+      ],
+      "figure_id": "dae5216999d37d2889498af5",
+      "image_file": "final-minimind2-mic-windscreen-dae5216999d37d2889498af5.png",
+      "image_sha256": "3731d67c33d6bdb7baed2fbc237353de8b40d9bd1236d6fcc9b45aa81f455c95",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG为毛套卡入发射器图，保留蓝色向下箭头及右侧安装完成状态；无衣领夹持或磁吸佩戴图。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": ""
+    },
+    {
+      "case_id": "pocket-handle",
+      "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+      "requested_model": "minimind2",
+      "model_id": "minimind2",
+      "model_label": "MiniMind2",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 265,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 166,
+      "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+      "response_file": "final-minimind2-pocket-handle.json",
+      "actual_sources": [
+        {
+          "source": "大疆_Osmo_Pocket_3.pdf",
+          "pdf_page": 6
+        }
+      ],
+      "figure_id": "a9d0a2b7ae43e27bfff3779a",
+      "image_file": "final-minimind2-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+      "image_sha256": "79d4d73cc2cf03f8e8acd47096349f9fdeb9ca63004b872cbdb7c8a5ebe93149",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG与原页下方拆卸图一致，包含解锁按键标记1、向下箭头标记2及手部；原页相机本就只画下半部，非误裁切。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": ""
+    },
+    {
+      "case_id": "thinkpad-desktop",
+      "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+      "requested_model": "minimind2",
+      "model_id": "minimind2",
+      "model_label": "MiniMind2",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 253,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 207,
+      "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+      "response_file": "final-minimind2-thinkpad-desktop.json",
+      "actual_sources": [
+        {
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "pdf_page": 33
+        }
+      ],
+      "figure_id": "68cc2fc15ecef58730896a8c",
+      "image_file": "final-minimind2-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+      "image_sha256": "ba8f5db7b1a464f1e2c847fe47bb98c9a22f6086665aa0766252d8e68e20817b",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG为触摸屏上的四根手指和左右红箭头，不是触控板或三指手势。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": ""
+    },
+    {
+      "case_id": "pantum-duplex",
+      "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+      "requested_model": "minimind2",
+      "model_id": "minimind2",
+      "model_label": "MiniMind2",
+      "model_used": true,
+      "backend": "local_model",
+      "model_role": "本地模型执行候选证据选择；回答由已核验原文构成。",
+      "token_events": [
+        {
+          "tool": "LocalModel.select",
+          "input_tokens": 271,
+          "output_tokens": 4
+        }
+      ],
+      "elapsed_ms": 203,
+      "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+      "response_file": "final-minimind2-pantum-duplex.json",
+      "actual_sources": [
+        {
+          "source": "奔图_P3300系列_中文用户指南.pdf",
+          "pdf_page": 109
+        }
+      ],
+      "figure_id": "14f9ada8d951686e41cf3aa0",
+      "image_file": "final-minimind2-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+      "image_sha256": "2825cc9f0839d5299a74dd41cd3636762dbda073cd062441af0d081e889418b3",
+      "actual_png_opened_and_visually_reviewed": true,
+      "visual_review": "实际PNG为机身底部纸盒打开后从底部抽纸的示意，手部、卡纸和红色取出箭头完整；无其他卡纸步骤配图。",
+      "answer_on_topic": true,
+      "facts_supported": true,
+      "pdf_page_correct": true,
+      "figure_on_topic": true,
+      "arrows_and_operating_parts_complete": true,
+      "unrelated_figures": 0,
+      "verdict": "pass",
+      "cosmetic_note": "保留原手册步骤序号3；不影响事实、切题程度或图文对应。"
+    }
+  ]
+}

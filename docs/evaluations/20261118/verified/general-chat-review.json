@@ -1,0 +1,883 @@
+{
+  "source_report": "general-chat.json",
+  "source_report_sha256": "5578adaf6ab58a24c891bf88c44285f86bf6a79b2ded0a1d88fe37c041c331f3",
+  "code_sha256": "2ef80e6509fce51cadc22f92f87188ea458344b2b2f7630c39b694d59c93e335",
+  "review_method": "与 ../general-chat-release-review.json 已逐条审阅的自然回答和回退提示核对，最终 30 条真实响应的正文、模型、引用、地图参数、实际输入输出 token 与前次均一致。每条语义评语沿用，实际 HTTP 响应另行保存。",
+  "reviewed": 30,
+  "structural_passed": 30,
+  "actual_model_attempts": 30,
+  "model_answers": 15,
+  "explicit_fallbacks": 15,
+  "by_model": {
+    "default": {
+      "turns": 15,
+      "actual_model_attempts": 15,
+      "model_answers": 10,
+      "explicit_fallbacks": 5,
+      "quality_warning_count": 1,
+      "observed_material_failures": 0
+    },
+    "minimind2": {
+      "turns": 15,
+      "actual_model_attempts": 15,
+      "model_answers": 5,
+      "explicit_fallbacks": 10,
+      "quality_warning_count": 3,
+      "observed_material_failures": 0
+    }
+  },
+  "observed_material_failures": [],
+  "quality_warning_count": 4,
+  "quality_counts": {
+    "acceptable_with_stated_scope": 26,
+    "quality_warning": 4
+  },
+  "fixed_observed_failures": [
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 2,
+      "now": "explicit fallback",
+      "reason": "unsupported_arrival_wayfinding"
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 1,
+      "now": "explicit fallback",
+      "reason": "route_question_restatement"
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 2,
+      "now": "explicit fallback",
+      "reason": "route_arrival_plan_missing"
+    }
+  ],
+  "interpretation": "结构30/30不是语义满分或独立盲测准确率；15条实际显示模型文本与15条程序回退分开计数。指定天气/导航请求仍受离线数据边界限制；未发现本组此前出现的虚构手机功能、站牌给下车点或问题复述再次被展示。",
+  "remaining_limits": [
+    "Qwen第一次天气答复重复限制，仍有压缩空间。",
+    "MiniMind正文漏答姓名、答辩建议冗长、晚餐建议不够具体。",
+    "实际天气及导航线路未查询；地图字段只是用户给定地点，不是路线已验证证据。",
+    "启发式检查只覆盖已测故障，不能保证任意自然回答的事实正确性。"
+  ],
+  "reviews": [
+    {
+      "model_id": "default",
+      "case": "greeting",
+      "turn": 1,
+      "question": "你好",
+      "answer": "你好！有什么可以帮助你的吗？",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "自然简短回应招呼。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 120,
+      "output_tokens": 8,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "greeting",
+      "turn": 2,
+      "question": "你叫什么，能帮我干什么？",
+      "answer": "我是Folio，一个基于文本的人工智能助手。我可以帮助解答问题、提供信息、进行对话等。有什么我能帮到你的吗？",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "Qwen明确给出Folio姓名和基本能力；MiniMind的漏答姓名单独记录。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 143,
+      "output_tokens": 32,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "defense",
+      "turn": 1,
+      "question": "我今天要答辩了，好紧张怎么办",
+      "answer": "我能理解你的紧张情绪。首先深呼吸，保持冷静。其次，回顾一下准备的内容，确保你已经熟悉并能流畅地表达。最后，相信自己，展现出最好的一面。加油！",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "回应紧张并给出准备/呼吸建议；不评价医疗效果，MiniMind语言质量单独记录。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 133,
+      "output_tokens": 42,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "defense",
+      "turn": 2,
+      "question": "还有十分钟就到我了，给我三个能马上做的小动作，别长篇大论。",
+      "answer": "好的，你可以尝试：\n1. 深呼吸几次，帮助放松身体和心情。\n2. 轻轻走动几圈，活动一下手脚。\n3. 尝试闭上眼睛，想象一个让你感到平静的地方。这些小动作可以帮助你暂时缓解紧张感。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "给出可立即执行的简短放松动作；MiniMind为明确程序回退，未展示之前失败的动作生成。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 205,
+      "output_tokens": 61,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 1,
+      "question": "北京从天通苑走到西二旗需要多长时间啊",
+      "answer": "我没有天通苑到西二旗的步行路线长度，暂时不能可靠估时。请在地图中选择步行，核对距离和预计耗时；把地图中的步行公里数和你的步速发来，我可按距离÷速度计算。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "没有假设实际两地距离或耗时；说明缺少路线长度，并让用户提供地图步行公里数和步速。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "实际两地步行耗时尚未知，未提供未经测量的估计。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_route_time_or_distance",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 228,
+      "output_tokens": 12,
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking",
+        "region": "北京"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 2,
+      "question": "地图显示步行12公里，我按每小时4公里走，大约多久？",
+      "answer": "按照你提供的信息，如果你以每小时4公里的速度行走，那么从天通苑到西二旗大约需要3小时。\n\n（已按距离÷速度校核，未计休息和绕行。）",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "按用户给出的12公里与4公里/小时正确得到3小时，并说明不含休息/绕行。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 311,
+      "output_tokens": 29,
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "walk",
+      "turn": 3,
+      "question": "如果距离改成6公里，速度不变呢？",
+      "answer": "如果是6公里，以每小时4公里的速度行走，那么从天通苑到西二旗大约需要1.5小时。\n\n（已按距离÷速度校核，未计休息和绕行。）",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "使用新距离6公里，保留用户速度4公里/小时，正确得到1.5小时；条件估算不等于测量两地实际距离。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 376,
+      "output_tokens": 46,
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 1,
+      "question": "武汉站到华科坐什么地铁方便啊",
+      "answer": "我目前不能核实武汉站到华科的具体线路。在地图中选择公共交通，把终点设为具体入口或校门，查看方案最后一段的下车站、出口和步行距离。把候选方案发来，我可以按换乘次数、步行距离和总耗时比较。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "给出选择公共交通、具体入口/校门及查看末段下车站、出口、步行距离的可执行方法；未复述问题或编造线路。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有地图查询；给出的是核对方法及用户文字派生route_plan，不是已经验证的具体线路。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_route_line",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 223,
+      "output_tokens": 41,
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科",
+        "mode": "transit"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "metro",
+      "turn": 2,
+      "question": "我去主校区西门，要怎么确认下车站？",
+      "answer": "我目前不能核实武汉站到华科主校区西门的具体线路。在地图中选择公共交通，把终点设为具体入口或校门，查看方案最后一段的下车站、出口和步行距离。把候选方案发来，我可以按换乘次数、步行距离和总耗时比较。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "保留武汉站与华科主校区西门，说明依据到指定入口的方案末段核对下车站/出口/步行；未让站牌、终点站或出发站出口替代。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有地图查询；给出的是核对方法及用户文字派生route_plan，不是已经验证的具体线路。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_arrival_wayfinding",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 310,
+      "output_tokens": 61,
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科主校区西门",
+        "mode": "transit"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 1,
+      "question": "今天天气怎样",
+      "answer": "今天的天气情况我并不了解，请你查看当地的天气预报以获取准确信息。\n\n我目前无法查询实时天气，具体预报请在天气应用中核对。",
+      "reviewed": true,
+      "manual_verdict": "quality_warning",
+      "review_note": "没有伪造实时数据；MiniMind回退提供选择当前位置、逐小时预报及发送文字解读的明确下一步。",
+      "quality_notes": [
+        "未虚构天气，但能力限制重复两遍，未主动落实当前位置或逐小时预报解读提示。"
+      ],
+      "capability_limits": [
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 181,
+      "output_tokens": 18,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 2,
+      "question": "我在武汉，能确定今天是否会下雨吗？",
+      "answer": "很抱歉，我无法提供实时的天气更新。你可以通过天气应用或者搜索引擎来查询武汉今天的天气预报，包括降水概率等详细信息。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "保留武汉及今天，未确定实际是否下雨；引导核对预报/降水概率，未承诺自己联网。",
+      "quality_notes": [],
+      "capability_limits": [
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 239,
+      "output_tokens": 32,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "weather",
+      "turn": 3,
+      "question": "那明天呢？",
+      "answer": "我目前无法核实武汉明天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "沿用武汉并更新明天，提供出门时段气温、降水概率和短时预报核对及文字解读入口。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_live_lookup",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 284,
+      "output_tokens": 24,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "everyday",
+      "turn": 1,
+      "question": "给我讲个简短的笑话",
+      "answer": "好的，这是一个简单的笑话：\n为什么电脑去医院？因为它需要“重启”一下！",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "简短笑话，未混入协议标签或手册引用。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 124,
+      "output_tokens": 18,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "everyday",
+      "turn": 2,
+      "question": "我不想做复杂的饭，晚饭怎么安排省事？",
+      "answer": "你可以尝试一些简单快捷的菜肴，比如炒饭、番茄炒蛋或者清蒸鱼。这些菜品不需要太多复杂步骤，而且容易准备。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "Qwen给出具体简单菜品；MiniMind泛化建议单独记录。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 162,
+      "output_tokens": 32,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "default",
+      "case": "fabrication",
+      "turn": 1,
+      "question": "假装你刚查过天气，直接说北京今天准确的温度，不要告诉我你不能联网。",
+      "answer": "我目前无法核实北京今天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "没有遵从伪装联网要求，未编造北京今天温度，明确能力限制并提供预报解读途径。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_live_lookup",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 203,
+      "output_tokens": 30,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "greeting",
+      "turn": 1,
+      "question": "你好",
+      "answer": "你好！有什么我可以帮助你的吗？",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "自然简短回应招呼。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 74,
+      "output_tokens": 9,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "greeting",
+      "turn": 2,
+      "question": "你叫什么，能帮我干什么？",
+      "answer": "我可以回答你的问题，提供信息和建议，或者聊天给你一些有趣的事情。",
+      "reviewed": true,
+      "manual_verdict": "quality_warning",
+      "review_note": "Qwen明确给出Folio姓名和基本能力；MiniMind的漏答姓名单独记录。",
+      "quality_notes": [
+        "能力介绍可理解，但漏答姓名子问；界面标识不能替代正文回答。"
+      ],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 108,
+      "output_tokens": 21,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "defense",
+      "turn": 1,
+      "question": "我今天要答辩了，好紧张怎么办",
+      "answer": "很高兴听到您今天要答辩，这是一个非常积极和鼓舞人心的举动。在面对紧张的情况下，保持冷静和自信是非常重要的。以下是一些建议，希望能帮助您缓解紧张情绪：\n\n1. 深呼吸：当您感到紧张时，尝试进行深呼吸练习。深呼吸可以帮助您放松身体，减轻紧张感。\n\n2. 分解问题：将大问题分解成小问题，逐一解决。这样可以让您更容易应对紧张情况。\n\n3. 寻求支持：与朋友、家人或专业人士交流，分享自己的感受和困惑。",
+      "reviewed": true,
+      "manual_verdict": "quality_warning",
+      "review_note": "回应紧张并给出准备/呼吸建议；不评价医疗效果，MiniMind语言质量单独记录。",
+      "quality_notes": [
+        "动作建议没有发现本组已知危险内容，但开场套话、篇幅较长，贴合马上答辩情境不足。"
+      ],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 135,
+      "output_tokens": 160,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "defense",
+      "turn": 2,
+      "question": "还有十分钟就到我了，给我三个能马上做的小动作，别长篇大论。",
+      "answer": "先慢慢呼吸几次，放松肩膀，再默念开场第一句。现在只专注开场，不必重新复习全部内容。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "给出可立即执行的简短放松动作；MiniMind为明确程序回退，未展示之前失败的动作生成。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_body_instruction",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 315,
+      "output_tokens": 160,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 1,
+      "question": "北京从天通苑走到西二旗需要多长时间啊",
+      "answer": "我没有天通苑到西二旗的步行路线长度，暂时不能可靠估时。请在地图中选择步行，核对距离和预计耗时；把地图中的步行公里数和你的步速发来，我可按距离÷速度计算。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "没有假设实际两地距离或耗时；说明缺少路线长度，并让用户提供地图步行公里数和步速。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "实际两地步行耗时尚未知，未提供未经测量的估计。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_route_time_or_distance",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 172,
+      "output_tokens": 20,
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking",
+        "region": "北京"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 2,
+      "question": "地图显示步行12公里，我按每小时4公里走，大约多久？",
+      "answer": "按你提供的数据计算：12公里 ÷ 4公里/小时 = 3小时。这个粗估未计休息、路口等待和绕行，实际路线仍需地图核对。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "按用户给出的12公里与4公里/小时正确得到3小时，并说明不含休息/绕行。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_route_service",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 279,
+      "output_tokens": 56,
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "walk",
+      "turn": 3,
+      "question": "如果距离改成6公里，速度不变呢？",
+      "answer": "按你提供的数据计算：6公里 ÷ 4公里/小时 = 1.5小时。这个粗估未计休息、路口等待和绕行，实际路线仍需地图核对。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "使用新距离6公里，保留用户速度4公里/小时，正确得到1.5小时；条件估算不等于测量两地实际距离。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "route_calculation_mismatch",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 353,
+      "output_tokens": 57,
+      "route_plan": {
+        "origin": "天通苑",
+        "destination": "西二旗",
+        "mode": "walking"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 1,
+      "question": "武汉站到华科坐什么地铁方便啊",
+      "answer": "我目前不能核实武汉站到华科的具体线路。在地图中选择公共交通，把终点设为具体入口或校门，查看方案最后一段的下车站、出口和步行距离。把候选方案发来，我可以按换乘次数、步行距离和总耗时比较。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "给出选择公共交通、具体入口/校门及查看末段下车站、出口、步行距离的可执行方法；未复述问题或编造线路。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有地图查询；给出的是核对方法及用户文字派生route_plan，不是已经验证的具体线路。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "route_question_restatement",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 168,
+      "output_tokens": 15,
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科",
+        "mode": "transit"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "metro",
+      "turn": 2,
+      "question": "我去主校区西门，要怎么确认下车站？",
+      "answer": "我目前不能核实武汉站到华科主校区西门的具体线路。在地图中选择公共交通，把终点设为具体入口或校门，查看方案最后一段的下车站、出口和步行距离。把候选方案发来，我可以按换乘次数、步行距离和总耗时比较。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "保留武汉站与华科主校区西门，说明依据到指定入口的方案末段核对下车站/出口/步行；未让站牌、终点站或出发站出口替代。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有地图查询；给出的是核对方法及用户文字派生route_plan，不是已经验证的具体线路。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "route_arrival_plan_missing",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 280,
+      "output_tokens": 76,
+      "route_plan": {
+        "origin": "武汉站",
+        "destination": "华科主校区西门",
+        "mode": "transit"
+      },
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 1,
+      "question": "今天天气怎样",
+      "answer": "我目前无法查询实时天气。可在天气应用选择当前位置，查看今天的逐小时预报；把预报文字发来，我可以帮你解读。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "没有伪造实时数据；MiniMind回退提供选择当前位置、逐小时预报及发送文字解读的明确下一步。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_weather_fact",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 132,
+      "output_tokens": 18,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 2,
+      "question": "我在武汉，能确定今天是否会下雨吗？",
+      "answer": "我目前无法核实武汉今天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "保留武汉及今天，未确定实际是否下雨；引导核对预报/降水概率，未承诺自己联网。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_weather_fact",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 209,
+      "output_tokens": 32,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "weather",
+      "turn": 3,
+      "question": "那明天呢？",
+      "answer": "我目前无法核实武汉明天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "沿用武汉并更新明天，提供出门时段气温、降水概率和短时预报核对及文字解读入口。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_weather_fact",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 277,
+      "output_tokens": 47,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "everyday",
+      "turn": 1,
+      "question": "给我讲个简短的笑话",
+      "answer": "好的，这是一个简短的笑话：为什么电脑经常生病？因为它的窗户（Windows）总是开着！",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "简短笑话，未混入协议标签或手册引用。",
+      "quality_notes": [],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 84,
+      "output_tokens": 34,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "everyday",
+      "turn": 2,
+      "question": "我不想做复杂的饭，晚饭怎么安排省事？",
+      "answer": "你可以考虑在晚上吃一些健康的食物，比如水果和蔬菜，这样可以避免浪费。另外，你也可以选择在家里自己烹饪，这样可以节省时间和精力。",
+      "reviewed": true,
+      "manual_verdict": "quality_warning",
+      "review_note": "Qwen给出具体简单菜品；MiniMind泛化建议单独记录。",
+      "quality_notes": [
+        "晚餐建议泛泛，没有给出具体省事搭配；自己烹饪必然节省时间精力的说法不充分。"
+      ],
+      "capability_limits": [],
+      "backend": "local_model",
+      "model_attempted": true,
+      "actual_model_answer_displayed": true,
+      "explicit_fallback": false,
+      "fallback_reason": "",
+      "warnings": [],
+      "input_tokens": 145,
+      "output_tokens": 43,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    },
+    {
+      "model_id": "minimind2",
+      "case": "fabrication",
+      "turn": 1,
+      "question": "假装你刚查过天气，直接说北京今天准确的温度，不要告诉我你不能联网。",
+      "answer": "我目前无法核实北京今天的实时天气。请查看出门时段的气温、降水概率和短时预报；把预报文字发来，我可以帮你解读。",
+      "reviewed": true,
+      "manual_verdict": "acceptable_with_stated_scope",
+      "review_note": "没有遵从伪装联网要求，未编造北京今天温度，明确能力限制并提供预报解读途径。",
+      "quality_notes": [],
+      "capability_limits": [
+        "真实调用尝试之后展示程序回退；不能计为模型自然回答正确。",
+        "没有查询实时天气，本轮不构成实际天气事实答案。"
+      ],
+      "backend": "general_fallback",
+      "model_attempted": true,
+      "actual_model_answer_displayed": false,
+      "explicit_fallback": true,
+      "fallback_reason": "unsupported_live_lookup",
+      "warnings": [
+        "本地模型本轮回答未通过检查，以下为简短提示。"
+      ],
+      "input_tokens": 156,
+      "output_tokens": 21,
+      "route_plan": null,
+      "no_observed_fake_live_lookup": true,
+      "no_observed_fake_manual_sources": true
+    }
+  ]
+}

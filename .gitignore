@@ -20,6 +20,7 @@ Thumbs.db
 _book.txt
 tmp/
 .superdesign/
+/.taste-skill/
 runtime/
 
 # Local reference book and machine secrets; source manuals/course inputs stay tracked.

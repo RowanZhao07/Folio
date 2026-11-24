@@ -1,0 +1,194 @@
+{
+  "cases": [
+    {
+      "id": "mic-windscreen",
+      "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+      "page_no": 10,
+      "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+      "reference_answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入，然后卡紧即可。",
+      "printed_page": 10,
+      "source_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+      "visual_expectation": "一个完整毛套装配图，含对准卡口的下箭头及完成状态。不得附衣领/磁铁佩戴图。",
+      "expected_figure_ids": [
+        "dae5216999d37d2889498af5"
+      ],
+      "expected_bboxes": [
+        [
+          92.03,
+          421.15,
+          294.75,
+          541.07
+        ]
+      ],
+      "novelty": {
+        "exact_question_seen": false,
+        "nearest_existing_questions": [
+          {
+            "path": "tests\\figure_cases.json",
+            "question": "DJI Mic2 发射器如何开始和停止独立录音？"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "DJI Mic2的“发射器与接收器配对”有什么作用或使用规则？"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "DJI Mic2的“发射器独立录音”有什么作用或使用规则？"
+          }
+        ],
+        "scope": "新编具体图解问法；相同手册及部分章节已用于训练/回归，非独立盲测。"
+      },
+      "visual_review": {
+        "page_opened": true,
+        "crop_opened": true,
+        "page_number_matches": true,
+        "instruction_and_arrow_match": true,
+        "no_unrelated_operation_in_expected_crop": true
+      }
+    },
+    {
+      "id": "pocket-handle",
+      "source": "大疆_Osmo_Pocket_3.pdf",
+      "page_no": 6,
+      "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+      "reference_answer": "取下时，按住解锁按键同时向下拔出。",
+      "printed_page": 6,
+      "source_sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b",
+      "visual_expectation": "一个完整拆卸图，包含蓝色1标记的释放键和2标记向下箭头及手部。不得附安装或发热图。",
+      "expected_figure_ids": [
+        "a9d0a2b7ae43e27bfff3779a"
+      ],
+      "expected_bboxes": [
+        [
+          143.0,
+          341.0,
+          244.0,
+          498.0
+        ]
+      ],
+      "novelty": {
+        "exact_question_seen": false,
+        "nearest_existing_questions": [
+          {
+            "path": "data\\benchmarks\\folio-v1\\validation.jsonl",
+            "question": "Osmo Pocket 3的“Osmo Pocket 3 1/4\" 螺纹手柄”有什么作用或使用规则？"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "Osmo Pocket 3的“俯仰锁定”有什么作用或使用规则？"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "Osmo Pocket 3的“格式化”有什么作用或使用规则？"
+          }
+        ],
+        "scope": "新编具体图解问法；相同手册及部分章节已用于训练/回归，非独立盲测。"
+      },
+      "visual_review": {
+        "page_opened": true,
+        "crop_opened": true,
+        "page_number_matches": true,
+        "instruction_and_arrow_match": true,
+        "no_unrelated_operation_in_expected_crop": true
+      }
+    },
+    {
+      "id": "thinkpad-desktop",
+      "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+      "page_no": 33,
+      "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+      "reference_answer": "用四根手指向左或向右轻扫。",
+      "printed_page": 23,
+      "source_sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353",
+      "visual_expectation": "触摸屏四指左右滑动图。不得用触控板三指/四指图替代。PDF页33、印刷页23。",
+      "expected_figure_ids": [
+        "68cc2fc15ecef58730896a8c"
+      ],
+      "expected_bboxes": [
+        [
+          311.91,
+          445.74,
+          416.47,
+          533.5
+        ]
+      ],
+      "novelty": {
+        "exact_question_seen": false,
+        "nearest_existing_questions": [
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "ThinkPad X1 Carbon Gen12怎样使用触摸手势？请说明手册中的操作和必要条件。"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\test.jsonl",
+            "question": "ThinkPad X1 Carbon Gen12怎样屏幕闪烁？请说明手册中的操作和必要条件。"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\test.jsonl",
+            "question": "ThinkPad X1 Carbon Gen12怎样使用触摸屏（适用于特定型号）？请说明手册中的操作和必要条件。"
+          }
+        ],
+        "scope": "新编具体图解问法；相同手册及部分章节已用于训练/回归，非独立盲测。"
+      },
+      "visual_review": {
+        "page_opened": true,
+        "crop_opened": true,
+        "page_number_matches": true,
+        "instruction_and_arrow_match": true,
+        "no_unrelated_operation_in_expected_crop": true
+      }
+    },
+    {
+      "id": "pantum-duplex",
+      "source": "奔图_P3300系列_中文用户指南.pdf",
+      "page_no": 109,
+      "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+      "reference_answer": "如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+      "printed_page": 97,
+      "source_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+      "visual_expectation": "下方纸盒已打开，从机身底部抽出卡纸的示意图。PDF页109、印刷页97。",
+      "expected_figure_ids": [
+        "14f9ada8d951686e41cf3aa0"
+      ],
+      "expected_bboxes": [
+        [
+          150.9,
+          521.49,
+          443.7,
+          699.28
+        ]
+      ],
+      "novelty": {
+        "exact_question_seen": false,
+        "nearest_existing_questions": [
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "奔图 P3300怎样II. 搜索局域网中的打印机？请说明手册中的操作和必要条件。"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "奔图 P3300怎样III. 通过直连方式添加打印机？请说明手册中的操作和必要条件。"
+          },
+          {
+            "path": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "question": "奔图 P3300怎样I. USB 连接方式添加打印机？请说明手册中的操作和必要条件。"
+          }
+        ],
+        "scope": "新编具体图解问法；相同手册及部分章节已用于训练/回归，非独立盲测。"
+      },
+      "visual_review": {
+        "page_opened": true,
+        "crop_opened": true,
+        "page_number_matches": true,
+        "instruction_and_arrow_match": true,
+        "no_unrelated_operation_in_expected_crop": true
+      }
+    }
+  ],
+  "existing_question_count": 1248,
+  "renderers": [
+    "PyMuPDF 120 dpi page + source-crop rendering",
+    "Poppler page cross-check"
+  ],
+  "date": "2026-11-18"
+}

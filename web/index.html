@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#f3f4f3">
   <title>Folio · 产品手册助手</title>
   <link rel="icon" type="image/png" href="/static/assets/folio-logo.png">
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/effects.css">
+  <script defer src="/static/effects.js"></script>
+  <link rel="stylesheet" href="/static/operations.css">
   <script defer src="/static/app.js"></script>
+  <script defer src="/static/operations.js"></script>
 </head>
 <body>
+  <div class="stipple-gradient" aria-hidden="true"><div class="stipple-fold"></div><canvas id="stipple-noise"></canvas></div>
   <a class="skip-link" href="#question">跳到问题输入</a>
   <div id="scrim" class="scrim" hidden></div>
   <aside class="sidebar" id="sidebar" aria-label="主导航">
@@ -18,6 +24,7 @@
     <nav>
       <button id="nav-chat" class="nav-item active"><span data-icon="chat"></span>对话</button>
       <button id="nav-library" class="nav-item"><span data-icon="library"></span>知识库<span id="manual-count" class="count">—</span></button>
+      <button id="nav-runs" class="nav-item"><span data-icon="activity"></span>工作台</button>
     </nav>
     <div class="recents-heading">最近对话<span>保存在本机</span></div>
     <div id="sessions" class="sessions"><p class="sidebar-empty">开始一次提问，对话会自动保存在这里。</p></div>
@@ -34,13 +41,13 @@
     <section id="chat-view" class="chat-view" aria-label="手册问答">
       <div id="conversation-scroll" class="conversation-scroll">
         <div id="welcome" class="welcome">
-          <div class="eyebrow"><span class="tiny-line"></span> KNOW YOUR PRODUCTS</div>
-          <h1>让每一次操作，<br><span>都有据可依。</span></h1>
-          <p>从产品手册里，找到清楚的答案。<br class="small-break">安装、连接、设置与排障，都可以从这里开始。</p>
+          <img class="welcome-mark" src="/static/assets/folio-logo.png" alt="" width="62" height="62">
+          <h1>有什么产品问题，<br><span>一起查查手册。</span></h1>
+          <p>清楚的回答，附上可核对的出处。</p>
           <div class="suggestions">
-            <button class="suggestion" data-question="怎样连接石头 APP？"><span data-icon="link"></span><strong>连接与设置</strong><span>怎样连接石头 APP？</span><i data-icon="arrow-up-right"></i></button>
-            <button class="suggestion" data-question="华为 WATCH GT4 如何测量心率？"><span data-icon="activity"></span><strong>了解产品功能</strong><span>WATCH GT4 如何测量心率？</span><i data-icon="arrow-up-right"></i></button>
-            <button class="suggestion" data-question="DJI Mini 4 Pro 怎么导出照片？"><span data-icon="image"></span><strong>查找操作步骤</strong><span>Mini 4 Pro 怎么导出照片？</span><i data-icon="arrow-up-right"></i></button>
+            <button class="suggestion border-glow-card" data-question="Osmo Action 5 Pro 使用外接麦克风时，降风噪功能是否还会生效？"><span data-icon="activity"></span><strong>使用条件</strong><span>外接麦克风时，降风噪还有效吗？</span><i data-icon="arrow-up-right"></i></button>
+            <button class="suggestion border-glow-card" data-question="华为 WATCH GT4 如何测量心率？"><span data-icon="activity"></span><strong>了解产品功能</strong><span>WATCH GT4 如何测量心率？</span><i data-icon="arrow-up-right"></i></button>
+            <button class="suggestion border-glow-card" data-question="DJI Mini 4 Pro 怎么导出照片？"><span data-icon="image"></span><strong>查找操作步骤</strong><span>Mini 4 Pro 怎么导出照片？</span><i data-icon="arrow-up-right"></i></button>
           </div>
           <div id="welcome-note" class="welcome-note"><span data-icon="book"></span>正在读取产品手册</div>
         </div>
@@ -48,24 +55,34 @@
       </div>
       <div class="composer-wrap">
         <div id="connection-banner" class="connection-banner" hidden></div>
-        <form id="composer" class="composer">
+        <form id="composer" class="composer border-glow-card">
           <div class="composer-controls">
             <label class="select-wrap"><span data-icon="box"></span><span class="sr-only">产品范围</span><select id="product-select"><option value="">自动识别产品</option></select></label>
               <label class="select-wrap"><span data-icon="spark"></span><span class="sr-only">回答模式</span><select id="mode-select"><option value="answer">智能回答</option><option value="evidence">只查手册</option></select></label>
-            <span class="local-pill"><span class="status-dot"></span>本地</span>
+            <span class="local-pill"><span class="status-dot"></span>本地运行</span>
           </div>
           <label for="question" class="sr-only">输入产品问题</label>
           <textarea id="question" rows="2" maxlength="2000" placeholder="描述你的问题，或继续追问…"></textarea>
-          <div class="composer-footer"><span id="composer-hint">Enter 发送 · Shift + Enter 换行</span><button id="send-button" class="send-button" type="submit" aria-label="发送问题" disabled><span data-icon="arrow-up"></span></button></div>
+          <div class="composer-footer"><label class="model-picker"><span data-icon="spark"></span><span class="sr-only">生成模型</span><select id="model-select" aria-describedby="model-help"><option value="">正在读取模型…</option></select></label><button id="send-button" class="send-button" type="submit" aria-label="发送问题" disabled><span data-icon="arrow-up"></span></button></div>
         </form>
-        <p class="disclaimer">答案依据手册生成。关键操作请核对原文与适用型号。</p>
+        <div class="composer-caption"><span id="model-help">模型只在本机运行</span><span id="composer-hint">Enter 发送 · Shift + Enter 换行</span></div>
+        <p class="disclaimer">产品问题附手册依据，也可以聊日常。天气、路线等实时信息请另行核实。</p>
       </div>
     </section>
     <section id="library-view" class="library-view" hidden>
-      <div class="library-heading"><div class="eyebrow">YOUR KNOWLEDGE, CONNECTED</div><h1>产品知识库</h1><p id="library-summary">正在读取手册…</p></div>
+      <div class="library-heading"><h1>产品知识库</h1><p id="library-summary">正在读取手册…</p></div>
       <label class="library-search"><span data-icon="search"></span><input id="library-search" type="search" placeholder="搜索产品、型号或品牌" aria-label="搜索手册"></label>
       <div id="manual-list" class="manual-list"></div>
       <p class="library-footnote">知识来源：本地产品手册。页码按 PDF 文件页序显示，可能与印刷页码不同。</p>
+    </section>
+    <section id="runs-view" class="ops-view" aria-label="运行工作台" hidden>
+      <div class="ops-shell">
+        <div class="ops-title"><div><h1>运行工作台</h1><p id="ops-summary">正在读取本机记录…</p></div><button id="ops-refresh" class="quiet-button">刷新</button></div>
+        <nav class="ops-tabs" aria-label="工作台视图">
+          <button data-tab="runs" aria-current="page">任务记录</button><button data-tab="memory">收藏依据</button><button data-tab="audit">权限与审计</button>
+        </nav>
+        <div id="ops-content" aria-live="off"></div>
+      </div>
     </section>
   </main>
   <aside id="evidence-panel" class="evidence-panel" aria-label="回答依据" hidden>

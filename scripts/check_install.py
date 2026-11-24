@@ -5,6 +5,8 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import os
+from local_models import model_environment, cached_model_files
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
@@ -13,6 +15,7 @@ from src.maintenance import verify_index_sources,IndexRevisionError
 
 
 def main():
+    os.environ.update(model_environment())
     parser=argparse.ArgumentParser(description='检查Folio本机环境、手册、索引和模型文件')
     parser.add_argument('--json',action='store_true')
     args=parser.parse_args();cfg=load_config();checks=[]
@@ -39,10 +42,11 @@ def main():
     add('embedding token budget',0<manifest.get('max_chunk_tokens',0)<=manifest.get('embedding_max_tokens',512),
         {'max_chunk_tokens':manifest.get('max_chunk_tokens'),'limit':manifest.get('embedding_max_tokens')})
     add('figure catalog',(cfg.index_dir/'figures/catalog.json').is_file(),'figures/catalog.json')
-    model=ROOT/'models/Qwen2.5-1.5B-Instruct'
-    add('generation weights',all((model/name).is_file() for name in ('config.json','model.safetensors','tokenizer.json')),str(model))
-    bge=ROOT/'models/huggingface/hub/models--BAAI--bge-small-zh-v1.5/snapshots'
-    add('embedding weights',bge.is_dir() and any(bge.glob('*/model.safetensors')),str(bge))
+    for name,model in [('generation weights',cfg.llm_model_path),('embedding weights',cfg.embedding_model)]:
+        try:
+            ok,detail=cached_model_files(model)
+            add(name,ok,detail)
+        except (OSError,ValueError) as exc:add(name,False,f'{model}: {type(exc).__name__}')
     result={'ok':all(c['ok'] for c in checks),'checks':checks}
     if args.json:print(json.dumps(result,ensure_ascii=False,indent=2))
     else:

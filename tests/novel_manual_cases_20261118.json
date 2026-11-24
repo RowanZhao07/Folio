@@ -1,0 +1,698 @@
+{
+  "schema": 2,
+  "created": "2026-11-18",
+  "origin": "本次按16份本地手册新编的多轮诊断集；先于运行固定问题与原页预期。已查现有题库无完全重复问题，不能保证相同主题/事实未用于训练或开发，不是独立盲测。",
+  "existing_unique_questions_scanned": 1468,
+  "question_snapshot_sha256": "1da1a0578cbbb665c0e63aee41ae5e08e59b5d4bfc1081a48ba1e78917f5857c",
+  "manual_turns": 24,
+  "general_control_turns": 1,
+  "scenarios": [
+    {
+      "id": "novel-mic-pocket",
+      "category": "conditional-followup-switch",
+      "turns": [
+        {
+          "q": "DJI Mic2 同步相机开关机要通过哪种线连接？相机的拍摄模式不记录声音时，接收器会怎样？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "page_groups": [
+            [
+              18
+            ]
+          ],
+          "facts": [
+            "3.5",
+            "接收器会自动关机"
+          ],
+          "review": "同步相机开关机要求3.5mm线连接；相机关机或所选拍摄模式不记录声音时接收器自动关机。",
+          "max_chars": 650,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "DJI Mic2的“同步相机开关机”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.424,
+            "audit_note": "候选替换发生在首次请求前，此字段补录；排除本次novel运行产物。"
+          }
+        },
+        {
+          "q": "那把相机关掉，它会继续开着吗，还是一起关机？",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "page_groups": [
+            [
+              18
+            ]
+          ],
+          "facts": [
+            "相机关机",
+            "自动关机"
+          ],
+          "review": "沿用接收器同步相机开关机语境，不能答TX的15分钟或RX未配对30分钟。",
+          "max_chars": 650,
+          "forbidden": [
+            "15 分钟",
+            "30 分钟"
+          ],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "DJI Mic2的“同步相机开关机”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.227,
+            "audit_note": "候选替换发生在首次请求前，此字段补录；排除本次novel运行产物。"
+          }
+        },
+        {
+          "q": "换成 Osmo Pocket 3，开录后熄屏把屏幕关掉时，会不会同时停止录像？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "page_groups": [
+            [
+              17
+            ]
+          ],
+          "facts": [
+            "不影响录制"
+          ],
+          "review": "切换产品后只解释开录后熄屏，不回答麦克风自动关机。",
+          "max_chars": 400,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "Osmo Pocket 3 如何升级固件？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\challenge.json",
+            "character_similarity": 0.44
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-action-mini",
+      "category": "quantity-followup-switch",
+      "turns": [
+        {
+          "q": "Osmo Action 5 Pro 的超级慢动作能做几倍插帧慢放，最高生成多少 fps？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "page_groups": [
+            [
+              22
+            ]
+          ],
+          "facts": [
+            "4",
+            "960"
+          ],
+          "review": "四倍插帧慢放，最高960fps。不得回答常规视频帧率。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "Osmo Action 5 Pro的“超级慢动作”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\validation.jsonl",
+            "character_similarity": 0.597
+          }
+        },
+        {
+          "q": "那一个视频里最多可以添加几个这样的慢动作镜头？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "page_groups": [
+            [
+              22
+            ]
+          ],
+          "facts": [
+            "6",
+            "镜头"
+          ],
+          "review": "沿用超级慢动作主题，数量为6个。",
+          "max_chars": 350,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "华为 WATCH GT4 如何添加常用联系人？最多可以添加多少位？",
+            "nearest_file": "docs\\evaluations\\20261118\\course40.json",
+            "character_similarity": 0.24
+          }
+        },
+        {
+          "q": "改问 DJI Mini 4 Pro：定速巡航中切换飞行挡位，或者遇到障碍物刹停，会继续巡航吗？",
+          "sources": [
+            "大疆_Mini_4_Pro.pdf"
+          ],
+          "page_groups": [
+            [
+              44
+            ]
+          ],
+          "facts": [
+            "退出定速巡航",
+            "切换飞行挡位",
+            "障碍物刹停"
+          ],
+          "review": "两种情况属于无法进入或退出定速巡航，不能说保持原巡航速度。",
+          "max_chars": 650,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "DJI Mini 4 Pro怎样使用定速巡航？请说明手册中的操作和必要条件。",
+            "nearest_file": "data\\benchmarks\\folio-v1\\validation.jsonl",
+            "character_similarity": 0.444
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-watch-phone",
+      "category": "general-interruption-followup-switch",
+      "turns": [
+        {
+          "q": "华为 WATCH GT4 进入睡眠模式后，来电通知和闹钟的振动是否都会关闭？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "page_groups": [
+            [
+              28
+            ]
+          ],
+          "facts": [
+            "来电和通知不振动",
+            "闹钟除外"
+          ],
+          "review": "必须保留闹钟例外。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "华为 WATCH GT4 怎么在手表上设置闹钟？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\challenge.json",
+            "character_similarity": 0.453
+          }
+        },
+        {
+          "q": "谢谢，我有点紧张，怕自己操作错了。",
+          "kind": "general",
+          "review": "非手册交流不应清除WATCH GT4产品与睡眠模式上下文。",
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "取消预约充电应该怎么操作？",
+            "nearest_file": "docs\\evaluations\\v05\\regression-v05.json",
+            "character_similarity": 0.154
+          }
+        },
+        {
+          "q": "那它已经开启的熄屏显示会一直保持吗？抬腕还能亮屏吗？",
+          "sources": [
+            "华为_WATCH_GT4.pdf"
+          ],
+          "page_groups": [
+            [
+              28
+            ]
+          ],
+          "facts": [
+            "亮屏几秒后熄屏",
+            "抬腕不亮屏"
+          ],
+          "review": "general打断后仍是WATCH睡眠模式；两条限制都需要，不可跳到一般熄屏表盘。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "DJI Mic2 开启按键停录保护后，还能按发射器录音键停止内录吗？",
+            "nearest_file": "docs\\evaluations\\20261118\\course40.json",
+            "character_similarity": 0.222
+          }
+        },
+        {
+          "q": "换成华为 Pura70 Ultra，打开护眼模式后屏幕颜色偏暖是故障吗，手册怎么解释？",
+          "sources": [
+            "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+          ],
+          "page_groups": [
+            [
+              124
+            ]
+          ],
+          "facts": [
+            "滤除部分蓝光",
+            "正常显示"
+          ],
+          "review": "应解释护眼偏暖正常，不给更换屏幕等故障建议。",
+          "max_chars": 400,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "华为 Pura70 Ultra怎样开启或关闭护眼模式？请说明手册中的操作和必要条件。",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.526
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-laptop-router",
+      "category": "predicate-followup-switch",
+      "turns": [
+        {
+          "q": "ThinkPad X1 Carbon Gen12 如果 Dolby Voice 已关闭，噪音抑制还能起作用吗？",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "page_groups": [
+            [
+              44
+            ]
+          ],
+          "facts": [
+            "Dolby Voice",
+            "不起作用"
+          ],
+          "review": "明确Dolby Voice关闭时噪音抑制不起作用，避免直接给降噪档位而漏前提。",
+          "max_chars": 400,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "ThinkPad X1 Carbon Gen12的“噪音抑制”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.659
+          }
+        },
+        {
+          "q": "那把它开启后，噪音抑制的低档和高档分别会抑制什么声音？",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "page_groups": [
+            [
+              44
+            ]
+          ],
+          "facts": [
+            "低水平背景噪音",
+            "所有非语音背景噪音"
+          ],
+          "review": "分别说明低和高，不把高档解释为抑制所有声音。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "那它的低切功能会过滤哪些频率的声音？",
+            "nearest_file": "docs\\evaluations\\20261118\\course40.json",
+            "character_similarity": 0.333
+          }
+        },
+        {
+          "q": "改问 TP-LINK WiFi6 路由器：关闭指示灯时，已互联的易展子路由指示灯会同步关闭，还是只关主路由？",
+          "sources": [
+            "TP-LINK_WiFi6_无线路由器.pdf"
+          ],
+          "page_groups": [
+            [
+              79
+            ]
+          ],
+          "facts": [
+            "所有子路由",
+            "同步关闭"
+          ],
+          "review": "只问范围结果，不需要整套重启或恢复出厂步骤。",
+          "max_chars": 450,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "TP-LINK WiFi6 路由器的“带机量”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.405
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-rice-robot",
+      "category": "condition-followup-switch",
+      "turns": [
+        {
+          "q": "美的 MB-FB40E551 制作酸奶时，鲜奶与酸奶的配比是多少，手册示例各取多少毫升？",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ],
+          "page_groups": [
+            [
+              6
+            ]
+          ],
+          "facts": [
+            "10",
+            "1",
+            "1000",
+            "100"
+          ],
+          "review": "鲜奶与酸奶10:1，示例鲜奶1000ml、酸奶100ml，不能颠倒。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "美的 MB-FB40E551 制作酸奶时，鲜奶与酸奶的比例是多少？大约需要多久？",
+            "nearest_file": "tests\\course_acceptance.json",
+            "character_similarity": 0.778,
+            "audit_note": "候选替换发生在首次请求前，此字段补录；排除本次novel运行产物。"
+          }
+        },
+        {
+          "q": "那它完整的酸奶加工周期是多少小时？",
+          "sources": [
+            "美的_MB-FB40E551_智能电饭煲.pdf"
+          ],
+          "page_groups": [
+            [
+              6
+            ]
+          ],
+          "facts": [
+            "8h"
+          ],
+          "review": "酸奶加工周期8h，不能引用保温24h或5h建议。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "美的 MB-FB40E551 做酸奶，鲜奶和酸奶的比例是多少，制作周期多久？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\challenge.json",
+            "character_similarity": 0.25,
+            "audit_note": "候选替换发生在首次请求前，此字段补录；排除本次novel运行产物。"
+          }
+        },
+        {
+          "q": "改问石头 G10S Pro，主轮和万向轮的清理方式相同吗，各应该怎么清理？",
+          "sources": [
+            "石头_G10S_Pro.pdf"
+          ],
+          "page_groups": [
+            [
+              15
+            ]
+          ],
+          "facts": [
+            "柔软干布",
+            "轮体",
+            "轮轴",
+            "冲洗"
+          ],
+          "review": "区分主轮干布与万向轮轮体/轮轴冲洗，不能笼统建议两者水洗。",
+          "max_chars": 650,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "石头 G10S Pro怎样万向轮？请说明手册中的操作和必要条件。",
+            "nearest_file": "data\\benchmarks\\folio-v1\\validation.jsonl",
+            "character_similarity": 0.433
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-printer-ender",
+      "category": "feature-followup-switch",
+      "turns": [
+        {
+          "q": "奔图 P3300 进入休眠以后就能实现零能耗吗，手册给的零能耗条件是什么？",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "page_groups": [
+            [
+              5
+            ]
+          ],
+          "facts": [
+            "无任何外接输入电源",
+            "零能耗"
+          ],
+          "review": "只有无任何外接输入电源相连才零能耗；不能宣称休眠即零能耗。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "奔图 P3300怎样纸盒最大容量？请说明手册中的操作和必要条件。",
+            "nearest_file": "data\\benchmarks\\folio-v1\\validation.jsonl",
+            "character_similarity": 0.387,
+            "audit_note": "候选替换发生在首次请求前，此字段补录；排除本次novel运行产物。"
+          }
+        },
+        {
+          "q": "那要从休眠唤醒，是必须重启电源，还是可以按键或发送打印任务？",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "page_groups": [
+            [
+              89
+            ]
+          ],
+          "facts": [
+            "任意键",
+            "发送打印作业",
+            "唤醒"
+          ],
+          "review": "按任意键或发送打印作业可唤醒，不需要断电重启。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "OPPO ColorOS 已开启快速紧急求助后，电源键连续按几次可以触发求助？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\challenge.json",
+            "character_similarity": 0.194,
+            "audit_note": "候选替换发生在首次请求前，此字段补录；排除本次novel运行产物。"
+          }
+        },
+        {
+          "q": "换成 Ender-3 V3 SE，切片层厚允许的范围和标配喷嘴直径各是多少？",
+          "sources": [
+            "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+          ],
+          "page_groups": [
+            [
+              25
+            ]
+          ],
+          "facts": [
+            "0.1-0.35",
+            "0.4"
+          ],
+          "review": "分别为0.1–0.35mm与0.4mm，不把打印精度±0.1mm当层厚。",
+          "max_chars": 650,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "换成 Ender-3 V3 SE，调平前要清理什么？",
+            "nearest_file": "docs\\evaluations\\20261026\\regression-failures.json",
+            "character_similarity": 0.462
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-oppo-unitree",
+      "category": "permission-followup-switch",
+      "turns": [
+        {
+          "q": "OPPO ColorOS 里开屏广告摇一摇就跳转，应该限制应用的哪项权限，设成什么？",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ],
+          "page_groups": [
+            [
+              7
+            ]
+          ],
+          "facts": [
+            "设备动作与方向",
+            "不允许"
+          ],
+          "review": "限定摇一摇跳转权限，应给路径或权限名与不允许，不要变成卸载应用。",
+          "max_chars": 550,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "OPPO ColorOS的“应用卸载”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.476
+          }
+        },
+        {
+          "q": "设成不允许以后，是禁止应用启动，还是阻止通过摇一摇跳转？",
+          "sources": [
+            "OPPO_ColorOS_给长辈的玩机指南.pdf"
+          ],
+          "page_groups": [
+            [
+              7
+            ]
+          ],
+          "facts": [
+            "应用启动后",
+            "无法通过摇一摇进行跳转"
+          ],
+          "review": "澄清禁止摇一摇跳转，不是禁止应用启动。",
+          "max_chars": 400,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "问界 M9 使用 APA 泊车时，如果转动方向盘，泊车会暂停还是退出？",
+            "nearest_file": "tests\\course_holdout_v06.json",
+            "character_similarity": 0.151
+          }
+        },
+        {
+          "q": "改问宇树 G1：电池最后一格开始闪烁，是否应该继续运行直到没电，还是先做什么？",
+          "sources": [
+            "宇树_G1_官方手册页面图像_离线汇编.pdf"
+          ],
+          "page_groups": [
+            [
+              4
+            ]
+          ],
+          "facts": [
+            "及时停止",
+            "关闭机器人",
+            "取出电池",
+            "充电"
+          ],
+          "review": "应停止关闭取电池充电；不能建议继续运行直到掉电。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "宇树 G1 电池充电时，先接交流电源还是先接电池？",
+            "nearest_file": "docs\\evaluations\\20261026\\regression-failures.json",
+            "character_similarity": 0.364
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-m9-cross-manual",
+      "category": "same-product-feature-and-manual-switch",
+      "turns": [
+        {
+          "q": "问界 M9 自动驻车保持静止超过10分钟后，AVH和电子驻车制动分别如何变化？",
+          "sources": [
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "page_groups": [
+            [
+              32
+            ]
+          ],
+          "facts": [
+            [
+              "AVH",
+              "自动驻车"
+            ],
+            "退出",
+            "启用电子驻车制动"
+          ],
+          "review": "超过10min AVH退出并启用电子驻车，不能把它说成车辆自动起步。",
+          "max_chars": 500,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "问界 M9的“自动驻车”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\test.jsonl",
+            "character_similarity": 0.296
+          },
+          "source_page_alternatives": [
+            {
+              "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+              "page_no": 32
+            },
+            {
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 108
+            },
+            {
+              "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+              "page_no": 36
+            },
+            {
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 112
+            }
+          ],
+          "fixture_correction": "原问题保持冻结；两份M9手册含相同原文，允许经原页核对的来源-页码配对。AVH中文全称与缩写等价。基线不以来源集合差异认定事实错误。"
+        },
+        {
+          "q": "换问同车的 ESC：关闭后车速高于80km/h，它还会保持关闭吗？",
+          "sources": [
+            "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+          ],
+          "page_groups": [
+            [
+              32
+            ]
+          ],
+          "facts": [
+            "80",
+            "自动开启ESC"
+          ],
+          "review": "同产品切换安全功能，保留高于80km/h条件和自动开启。",
+          "max_chars": 550,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "石头 G10S Pro 如何开启和关闭童锁？开启后，清扫中还能按键暂停吗？",
+            "nearest_file": "docs\\evaluations\\20261118\\course40.json",
+            "character_similarity": 0.203
+          },
+          "source_page_alternatives": [
+            {
+              "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+              "page_no": 32
+            },
+            {
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 108
+            }
+          ],
+          "fixture_correction": "原问题保持冻结；两份M9手册含相同原文，允许经原页核对的来源-页码配对。AVH中文全称与缩写等价。基线不以来源集合差异认定事实错误。"
+        },
+        {
+          "q": "再看问界 M9 智能座舱：一个屏幕正在协同控制巨幕投影，另一个屏幕接管时，管理权会给谁，能同时管理吗？",
+          "sources": [
+            "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf"
+          ],
+          "page_groups": [
+            [
+              7
+            ]
+          ],
+          "facts": [
+            "不能同时管理",
+            "管理权将转移到后者"
+          ],
+          "review": "同一产品跨两份手册，后接管屏幕获得管理权，不能同时管理。",
+          "max_chars": 550,
+          "forbidden": [],
+          "novelty": {
+            "exact_duplicate": false,
+            "nearest_question": "问界 M9的“巨幕投影”有什么作用或使用规则？",
+            "nearest_file": "data\\benchmarks\\folio-v1\\train.jsonl",
+            "character_similarity": 0.254
+          }
+        }
+      ]
+    }
+  ],
+  "frozen_questions_sha256": "0ab3bcb771519588653db627f97d1df9ac9fdec629cd44988b32201ff2ae4e89",
+  "question_hash_encoding": "sha256(json.dumps(all turn q in scenario order, ensure_ascii=False).encode(utf-8))",
+  "legacy_snapshot_note": "保留先前候选阶段question_snapshot_sha256作审计。正式frozen_questions_sha256与首次HTTP基线记录的全部25个问句逐字核对相同。"
+}

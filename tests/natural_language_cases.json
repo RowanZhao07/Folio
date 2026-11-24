@@ -1,0 +1,582 @@
+{
+  "origin": "2026-10-26 user screenshot plus authored paraphrase and boundary regressions; not a general NLP accuracy benchmark",
+  "scenarios": [
+    {
+      "id": "nlp-01",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "没有使用大于10天了咋整",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-02",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "若超过10天不使用怎么办",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-03",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "这玩意儿我十来天没碰了咋办",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-04",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "搁了半个月没用咋整",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-05",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "超过十五天未使用，该如何处理",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-06",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "已经放了20天没用了怎么办",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-07",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "不是问怎么拆，我想知道搁十几天不用该咋办",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-08",
+      "category": "colloquial-storage",
+      "split": "regression",
+      "turns": [
+        {
+          "q": "超过10天不使用手柄和相机要怎么保养？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-09",
+      "category": "colloquial-storage",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "这东西闲置了三周，要怎么存放？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-10",
+      "category": "colloquial-storage",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "有两个星期没动它了，咋处理",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-11",
+      "category": "colloquial-storage",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "搁着一个月不碰要怎么保存",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-12",
+      "category": "colloquial-storage",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "准备有二十天不用，怎么保养",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-13",
+      "category": "colloquial-storage",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "这手柄我半个月没用了，应该怎么处理？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-14",
+      "category": "colloquial-storage",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "没有使用超过十二天，该做什么？",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190,
+          "selected": "大疆_Osmo_Pocket_3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nlp-no-product",
+      "category": "scope",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "没有使用大于10天了咋整",
+          "statuses": [
+            "clarification"
+          ],
+          "facts": [
+            "型号"
+          ],
+          "max_chars": 200
+        }
+      ]
+    },
+    {
+      "id": "nlp-unknown-model",
+      "category": "scope",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "Pocket 99 十天没用了咋整",
+          "statuses": [
+            "clarification"
+          ],
+          "max_chars": 200
+        }
+      ]
+    },
+    {
+      "id": "nlp-not-storage",
+      "category": "negative-control",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "放十天以后拍摄会糊吗",
+          "selected": "大疆_Osmo_Pocket_3.pdf",
+          "statuses": [
+            "no_answer"
+          ],
+          "forbidden": [
+            "50%"
+          ],
+          "max_chars": 250
+        }
+      ]
+    },
+    {
+      "id": "nlp-fault",
+      "category": "negative-control",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "放了半个月没用，现在开机没反应咋整",
+          "selected": "大疆_Osmo_Pocket_3.pdf",
+          "statuses": [
+            "no_answer"
+          ],
+          "forbidden": [
+            "50%"
+          ],
+          "max_chars": 250
+        }
+      ]
+    },
+    {
+      "id": "nlp-dialogue",
+      "category": "followup",
+      "split": "holdout",
+      "turns": [
+        {
+          "q": "Pocket 3 续航手柄超过10天不使用怎么办",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190
+        },
+        {
+          "q": "那我搁了半个月没用了咋整",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190
+        },
+        {
+          "q": "改成20天没用要怎么处理",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "pages": [
+            8
+          ],
+          "facts": [
+            "续航手柄",
+            "10天",
+            "50%",
+            "存放"
+          ],
+          "forbidden": [
+            "950",
+            "解锁按键",
+            "65W",
+            "固件升级",
+            "慢动作"
+          ],
+          "max_chars": 190
+        }
+      ]
+    }
+  ]
+}

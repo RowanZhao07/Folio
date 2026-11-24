@@ -1,0 +1,19 @@
+/* User-requested BorderGlow, adapted from the supplied React Bits component.
+   Blur reveal and stipple background are original CSS/Canvas equivalents, not
+   licensed React Bits Pro components. All effects honor reduced motion. */
+.stipple-gradient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#f4f5f3}
+.stipple-fold{position:absolute;inset:-20%;background:radial-gradient(ellipse at 24% 60%,#d9e8e2 0%,transparent 49%),radial-gradient(ellipse at 90% 8%,#e2e6ed 0%,transparent 45%),radial-gradient(ellipse at 74% 92%,#eddfc7 0%,transparent 42%);opacity:.78;transform-origin:center;animation:stipple-drift 36s ease-in-out infinite alternate;will-change:transform}
+.stipple-gradient canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35;mix-blend-mode:multiply}
+@keyframes stipple-drift{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(8deg) scale(1.14) translate(2%,-2%)}}
+.border-glow-card{--edge-proximity:0;--cursor-angle:45deg;--edge-sensitivity:34;--cone-spread:24;position:relative;isolation:isolate}
+.border-glow-card:before,.border-glow-card:after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:1;transition:opacity .25s ease-out}
+.border-glow-card:before{padding:1px;background:conic-gradient(from var(--cursor-angle),#a1bcae,#c6ad72,#9aaed0,#a1bcae);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:clamp(0,calc((var(--edge-proximity) - 50) / 50),.95)}
+.border-glow-card:after{inset:-2px;border:1px solid transparent;box-shadow:0 0 13px #b2c9bd55,inset 0 0 12px #d4b87e40;mask-image:conic-gradient(from var(--cursor-angle),#000 2.5%,transparent 16%,transparent 84%,#000 97.5%);opacity:clamp(0,calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity))),.8)}
+.border-glow-card:not(:hover):before,.border-glow-card:not(:hover):after{opacity:0;transition:opacity .65s ease-out}
+.border-glow-card:focus-within:before{opacity:.5}
+.answer-highlight{background:#f5df80b5;color:inherit;padding:.08em .15em;border-radius:4px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.answer-highlight strong{font-weight:700}
+.answer-reveal{animation:answer-reveal .4s ease-out both}
+@keyframes answer-reveal{from{opacity:.15;filter:blur(3px);transform:translateY(3px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.stipple-fold,.answer-reveal{animation:none;will-change:auto}.border-glow-card:before,.border-glow-card:after{transition:none}}
+.reduce-effects .stipple-fold,.reduce-effects .answer-reveal{animation:none;will-change:auto}

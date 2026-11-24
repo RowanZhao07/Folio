@@ -1,0 +1,2748 @@
+{
+  "started": 1795531183.8817396,
+  "health_before": {
+    "product": "Folio",
+    "version": "0.8.0",
+    "code_sha256": "b935142d22b6f6008ce49739a679e30437707e261d6d482f0506827015e3eb36",
+    "status": "ready",
+    "error": "",
+    "manual_count": 16,
+    "indexed_count": 16,
+    "chunk_count": 4673,
+    "model": "MiniMind2",
+    "model_id": "minimind2",
+    "model_state": "ready",
+    "device": "cuda",
+    "retrieval": "hybrid",
+    "retrieval_warning": "",
+    "orchestrator": "LangGraph",
+    "active_requests": 0,
+    "startup_ms": 30983,
+    "figure_count": 2421,
+    "index_version": "folio-v6",
+    "figure_catalog_state": "ready"
+  },
+  "local_code_sha256": "b935142d22b6f6008ce49739a679e30437707e261d6d482f0506827015e3eb36",
+  "server_code_sha256": "b935142d22b6f6008ce49739a679e30437707e261d6d482f0506827015e3eb36",
+  "prior_visual_review": "..\\..\\..\\20261118\\novel-figures\\final_review.json",
+  "prior_visual_review_sha256": "93bfdde0f9818d1674f908b33e9e30585104b7d4dae80bd04ebd2d9f00bd59a5",
+  "question_set": "..\\..\\..\\20261118\\novel-figures\\cases.json",
+  "question_set_sha256": "0f75b97f8f3719947c80e465d7c464253630d9a065e6167f87c3f89dbb6c205c",
+  "rows": [
+    {
+      "case_id": "mic-windscreen",
+      "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+      "requested_model": "default",
+      "elapsed_ms": 4830,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+      "sources": [
+        {
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "pdf_page": 10
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "dae5216999d37d2889498af5",
+          "file": "release-default-mic-windscreen-dae5216999d37d2889498af5.png",
+          "sha256": "3731d67c33d6bdb7baed2fbc237353de8b40d9bd1236d6fcc9b45aa81f455c95",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-default-mic-windscreen.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-default-mic-windscreen-dae5216999d37d2889498af5.png",
+      "prior_visual_review": "实际PNG为毛套卡入发射器图，保留蓝色向下箭头及右侧安装完成状态；无衣领夹持或磁吸佩戴图。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.7645,
+        "dialogue_context": {
+          "evidence_topic": "发射器固定方式",
+          "last_route": "manual",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "topic": "防风毛套的卡口怎么装到发射器上？请配对应安装图"
+        },
+        "evidence_support": {
+          "coverage": 1.0,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": false,
+          "evidence_chars": 31,
+          "evidence_tokens_estimate": 28,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 4399,
+          "generation_ms": 4283.1,
+          "input_tokens": 196,
+          "max_new_tokens": 128,
+          "model_first_token_ms": 189.6,
+          "model_generation_ms": 208.3,
+          "model_invoked": true,
+          "model_load_ms": 4055.5,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 4676,
+          "retrieval_ms": 23.0,
+          "retrieved_chars": 802,
+          "runtime_wait_ms": 10,
+          "selection_attempts": 1,
+          "source_chars": 107,
+          "total_ms": 4424.4
+        },
+        "mode": "hybrid",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+        "resolved_question": "防风毛套的卡口怎么装到发射器上？请配对应安装图",
+        "route": "manual",
+        "run_id": "20da74838f504b17b5493f4b55eeb9cc",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:1026:p10",
+            "citation": 1,
+            "figures": [
+              {
+                "anchor_bbox": [
+                  28.35,
+                  374.67,
+                  366.83,
+                  383.74
+                ],
+                "association": "answer_step_match",
+                "bbox": [
+                  92.03,
+                  421.15,
+                  294.75,
+                  541.07
+                ],
+                "caption": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。",
+                "citation": 1,
+                "context_text": "在户外或有风的环境中，推荐使用防风毛套。将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。",
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "fcd0ac9e3051ab3fcf6b6644",
+                "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+                "id": "dae5216999d37d2889498af5",
+                "kind": "vector",
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "reviewed": false,
+                "section": "",
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+                "step_id": "e57f960a498b6616f571b724",
+                "step_text": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。",
+                "text_page_no": 10,
+                "url": "/api/manuals/d161627401d9752d/figures/dae5216999d37d2889498af5"
+              }
+            ],
+            "manual_id": "d161627401d9752d",
+            "page_no": 10,
+            "section": "发射器固定方式",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "text": "发射器固定方式\n发射器可直接夹于衣领上使用，也可通过标配背夹磁铁吸附于衣服内或立于平稳物体表面上。\n在户外或有风的环境中，推荐使用防风毛套。将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。\nA\nB\nC"
+          }
+        ],
+        "sparse_coverage": 1.5368,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 10,
+            "files": [],
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 11,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 21,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "防风毛套的卡口怎么装到发射器上？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 29,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "防风毛套的卡口怎么装到发射器上？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 53,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 26,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 11,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 17,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 12,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "防风毛套的卡口怎么装到发射器上？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 31 字符，保留条件、步骤和引用",
+            "elapsed_ms": 109,
+            "evidence_chars": 31,
+            "evidence_tokens_estimate": 28,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "找到 1 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 802,
+            "source_chars": 107,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 126,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 130,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 4402,
+            "files": [],
+            "input_tokens": 196,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 4418,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "pocket-handle",
+      "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+      "requested_model": "default",
+      "elapsed_ms": 474,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+      "sources": [
+        {
+          "source": "大疆_Osmo_Pocket_3.pdf",
+          "pdf_page": 6
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "a9d0a2b7ae43e27bfff3779a",
+          "file": "release-default-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+          "sha256": "79d4d73cc2cf03f8e8acd47096349f9fdeb9ca63004b872cbdb7c8a5ebe93149",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-default-pocket-handle.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-default-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+      "prior_visual_review": "实际PNG与原页下方拆卸图一致，包含解锁按键标记1、向下箭头标记2及手部；原页相机本就只画下半部，非误裁切。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.589,
+        "dialogue_context": {
+          "evidence_topic": "Osmo Pocket 3 续航手柄",
+          "last_route": "manual",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "topic": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图"
+        },
+        "evidence_support": {
+          "coverage": 0.543,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": false,
+          "evidence_chars": 17,
+          "evidence_tokens_estimate": 15,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 311,
+          "generation_ms": 202.5,
+          "input_tokens": 198,
+          "max_new_tokens": 128,
+          "model_first_token_ms": 183.2,
+          "model_generation_ms": 184.7,
+          "model_invoked": true,
+          "model_load_ms": 0.0,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 354,
+          "retrieval_ms": 20.9,
+          "retrieved_chars": 614,
+          "runtime_wait_ms": 13,
+          "selection_attempts": 1,
+          "source_chars": 938,
+          "total_ms": 334.5
+        },
+        "mode": "hybrid",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+        "resolved_question": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+        "route": "manual",
+        "run_id": "f2af7cc57ae0499a9d33005aef19c829",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:1486:p6",
+            "citation": 1,
+            "figures": [
+              {
+                "association": "answer_step_match",
+                "bbox": [
+                  143.0,
+                  341.0,
+                  244.0,
+                  498.0
+                ],
+                "caption": "按住解锁按键，向下拔出螺纹手柄",
+                "citation": 1,
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "0f6c2b9d8a597705c70cab17",
+                "document_sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b",
+                "id": "a9d0a2b7ae43e27bfff3779a",
+                "kind": "reviewed_region",
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "review_note": "2026-11-18 对照 PDF 原页及 Poppler 页面核对；完整保留动作箭头及手部/设备，分别区分安装、发热警示和拆卸，禁止关联到相邻 USB 音频说明。",
+                "reviewed": true,
+                "section": "Osmo Pocket 3 1/4英寸螺纹手柄",
+                "source": "大疆_Osmo_Pocket_3.pdf",
+                "step_id": "6df7d32052f2c94ba1b4291e",
+                "step_text": "取下时，按住解锁按键同时向下拔出。",
+                "text_page_no": 6,
+                "url": "/api/manuals/0a028dda3c893887/figures/a9d0a2b7ae43e27bfff3779a"
+              }
+            ],
+            "manual_id": "0a028dda3c893887",
+            "page_no": 6,
+            "section": "Osmo Pocket 3 续航手柄",
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "text": "Osmo Pocket 3 续航手柄\nOsmo Pocket 3 续航手柄（以下简称“续航手柄”）内含950mAh 电池，与相机连接后，可有\n效延长相机续航时间。安装时，将续航手柄插入相机底部的USB-C 接口，确保续航手柄两侧的\n锁扣完全嵌入相机底部的卡槽内，此过程中无须按住解锁按键。安装至相机后可通过相机屏幕\n* 长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。\n取下时，按住解锁按键同时向下拔出。"
+          }
+        ],
+        "sparse_coverage": 0.6808,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 13,
+            "files": [],
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 16,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 22,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 31,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 52,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 9,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 12,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 22,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 7,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 17 字符，保留条件、步骤和引用",
+            "elapsed_ms": 95,
+            "evidence_chars": 17,
+            "evidence_tokens_estimate": 15,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 7,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 8,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "找到 4 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 614,
+            "source_chars": 938,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 122,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 125,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 319,
+            "files": [],
+            "input_tokens": 198,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 334,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 7,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 8,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "thinkpad-desktop",
+      "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+      "requested_model": "default",
+      "elapsed_ms": 453,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+      "sources": [
+        {
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "pdf_page": 33
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "68cc2fc15ecef58730896a8c",
+          "file": "release-default-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+          "sha256": "ba8f5db7b1a464f1e2c847fe47bb98c9a22f6086665aa0766252d8e68e20817b",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-default-thinkpad-desktop.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-default-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+      "prior_visual_review": "实际PNG为触摸屏上的四根手指和左右红箭头，不是触控板或三指手势。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.7085,
+        "dialogue_context": {
+          "evidence_topic": "三指和四指触摸手势",
+          "last_route": "manual",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "topic": "触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图"
+        },
+        "evidence_support": {
+          "coverage": 0.795,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": false,
+          "evidence_chars": 19,
+          "evidence_tokens_estimate": 16,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 314,
+          "generation_ms": 213.1,
+          "input_tokens": 187,
+          "max_new_tokens": 128,
+          "model_first_token_ms": 186.5,
+          "model_generation_ms": 187.6,
+          "model_invoked": true,
+          "model_load_ms": 0.0,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 361,
+          "retrieval_ms": 21.0,
+          "retrieved_chars": 504,
+          "runtime_wait_ms": 11,
+          "selection_attempts": 1,
+          "source_chars": 100,
+          "total_ms": 340.9
+        },
+        "mode": "hybrid",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+        "resolved_question": "触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图",
+        "route": "manual",
+        "run_id": "abf67712c890443ebeb9e07a2450e7c9",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:2090:p33",
+            "citation": 1,
+            "figures": [
+              {
+                "anchor_bbox": [
+                  317.36,
+                  429.03,
+                  452.28,
+                  438.99
+                ],
+                "association": "answer_step_match",
+                "bbox": [
+                  311.91,
+                  445.74,
+                  416.47,
+                  533.5
+                ],
+                "caption": "用四根手指向左或向右轻扫。",
+                "citation": 1,
+                "context_text": "用四根手指向左或向右轻扫。",
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "a35d657ce4f15efa6f03d295",
+                "document_sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353",
+                "id": "68cc2fc15ecef58730896a8c",
+                "kind": "raster",
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "reviewed": false,
+                "section": "",
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+                "step_id": "c1485de1b1837bc41096de8e",
+                "step_text": "用四根手指向左或向右轻扫。",
+                "text_page_no": 33,
+                "url": "/api/manuals/9126f47cfa513648/figures/68cc2fc15ecef58730896a8c"
+              }
+            ],
+            "manual_id": "9126f47cfa513648",
+            "page_no": 33,
+            "section": "三指和四指触摸手势",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "text": "三指和四指触摸手势\n要执行的操作\n手势\n显示所有打开的窗口。\n用三根手指向上轻扫。\n显示桌面。\n用三根手指向下轻扫。\n切换应用程序。\n用三根手指向左或向右轻扫。\n切换桌面。\n用四根手指向左或向右轻扫。"
+          }
+        ],
+        "sparse_coverage": 0.9991,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 11,
+            "files": [],
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 13,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 20,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 29,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 49,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 31,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 31,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 31,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 30,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 19 字符，保留条件、步骤和引用",
+            "elapsed_ms": 96,
+            "evidence_chars": 19,
+            "evidence_tokens_estimate": 16,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "找到 1 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 504,
+            "source_chars": 100,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 115,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 118,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 318,
+            "files": [],
+            "input_tokens": 187,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 338,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "pantum-duplex",
+      "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+      "requested_model": "default",
+      "elapsed_ms": 582,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+      "sources": [
+        {
+          "source": "奔图_P3300系列_中文用户指南.pdf",
+          "pdf_page": 109
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "14f9ada8d951686e41cf3aa0",
+          "file": "release-default-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+          "sha256": "2825cc9f0839d5299a74dd41cd3636762dbda073cd062441af0d081e889418b3",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-default-pantum-duplex.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-default-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+      "prior_visual_review": "实际PNG为机身底部纸盒打开后从底部抽纸的示意，手部、卡纸和红色取出箭头完整；无其他卡纸步骤配图。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.7887,
+        "dialogue_context": {
+          "evidence_topic": "11.1.5. 双面打印单元卡纸",
+          "last_route": "manual",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "topic": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图"
+        },
+        "evidence_support": {
+          "coverage": 0.652,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": false,
+          "evidence_chars": 35,
+          "evidence_tokens_estimate": 31,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 367,
+          "generation_ms": 243.2,
+          "input_tokens": 205,
+          "max_new_tokens": 128,
+          "model_first_token_ms": 202.8,
+          "model_generation_ms": 205.2,
+          "model_invoked": true,
+          "model_load_ms": 0.0,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 405,
+          "retrieval_ms": 21.6,
+          "retrieved_chars": 596,
+          "runtime_wait_ms": 11,
+          "selection_attempts": 1,
+          "source_chars": 291,
+          "total_ms": 388.2
+        },
+        "mode": "hybrid",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+        "resolved_question": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+        "route": "manual",
+        "run_id": "2504220d2ed64bbdaa36c623c3995932",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:1772:p109",
+            "citation": 1,
+            "figures": [
+              {
+                "anchor_bbox": [
+                  56.7,
+                  489.48,
+                  426.59,
+                  501.73
+                ],
+                "association": "answer_step_match",
+                "bbox": [
+                  150.9,
+                  521.49,
+                  443.7,
+                  699.28
+                ],
+                "caption": "如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+                "citation": 1,
+                "context_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "5d3a4c7d540a17e0f1499df1",
+                "document_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+                "id": "14f9ada8d951686e41cf3aa0",
+                "kind": "raster",
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "reviewed": false,
+                "section": "",
+                "source": "奔图_P3300系列_中文用户指南.pdf",
+                "step_id": "65e84d6336944f3a03f2d4a2",
+                "step_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+                "text_page_no": 109,
+                "url": "/api/manuals/5759dd9f6c7b9454/figures/14f9ada8d951686e41cf3aa0"
+              }
+            ],
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 109,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。"
+          }
+        ],
+        "sparse_coverage": 1.3609,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 11,
+            "files": [],
+            "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+            "model_id": "default",
+            "model_label": "Qwen2.5-1.5B-Instruct",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 13,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 18,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 26,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 48,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 108,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 110,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 104,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 25,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": false,
+            "details": "供回答使用的原文压缩为 35 字符，保留条件、步骤和引用",
+            "elapsed_ms": 107,
+            "evidence_chars": 35,
+            "evidence_tokens_estimate": 31,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 110,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "找到 2 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 596,
+            "source_chars": 291,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 134,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 139,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 373,
+            "files": [],
+            "input_tokens": 205,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 386,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 110,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "mic-windscreen",
+      "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+      "requested_model": "minimind2",
+      "elapsed_ms": 981,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+      "sources": [
+        {
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "pdf_page": 10
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "dae5216999d37d2889498af5",
+          "file": "release-minimind2-mic-windscreen-dae5216999d37d2889498af5.png",
+          "sha256": "3731d67c33d6bdb7baed2fbc237353de8b40d9bd1236d6fcc9b45aa81f455c95",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-mic-windscreen.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-mic-windscreen-dae5216999d37d2889498af5.png",
+      "prior_visual_review": "实际PNG为毛套卡入发射器图，保留蓝色向下箭头及右侧安装完成状态；无衣领夹持或磁吸佩戴图。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "answer": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.7645,
+        "dialogue_context": {
+          "evidence_topic": "发射器固定方式",
+          "last_route": "manual",
+          "sources": [
+            "大疆_DJI_Mic2_中文用户手册.pdf"
+          ],
+          "topic": "防风毛套的卡口怎么装到发射器上？请配对应安装图"
+        },
+        "evidence_support": {
+          "coverage": 1.0,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": true,
+          "evidence_chars": 31,
+          "evidence_tokens_estimate": 28,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 572,
+          "generation_ms": 477.0,
+          "input_tokens": 254,
+          "max_new_tokens": 5,
+          "model_first_token_ms": 148.1,
+          "model_generation_ms": 148.9,
+          "model_invoked": true,
+          "model_load_ms": 282.4,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 909,
+          "retrieval_ms": 8.2,
+          "retrieved_chars": 802,
+          "runtime_wait_ms": 12,
+          "selection_attempts": 1,
+          "selection_constraint": "unique_json_ids",
+          "selection_max_items": 1,
+          "source_chars": 107,
+          "total_ms": 593.6
+        },
+        "mode": "hybrid",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "DJI Mic2 防风毛套的卡口怎么装到发射器上？请配对应安装图。",
+        "resolved_question": "防风毛套的卡口怎么装到发射器上？请配对应安装图",
+        "route": "manual",
+        "run_id": "477ab0b11e604b4ebeb15b99bec21695",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:1026:p10",
+            "citation": 1,
+            "figures": [
+              {
+                "anchor_bbox": [
+                  28.35,
+                  374.67,
+                  366.83,
+                  383.74
+                ],
+                "association": "answer_step_match",
+                "bbox": [
+                  92.03,
+                  421.15,
+                  294.75,
+                  541.07
+                ],
+                "caption": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入， 然后卡紧即可。",
+                "citation": 1,
+                "context_text": "在户外或有风的环境中，推荐使用防风毛套。将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。",
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "fcd0ac9e3051ab3fcf6b6644",
+                "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+                "id": "dae5216999d37d2889498af5",
+                "kind": "vector",
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "reviewed": false,
+                "section": "",
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+                "step_id": "e57f960a498b6616f571b724",
+                "step_text": "将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。",
+                "text_page_no": 10,
+                "url": "/api/manuals/d161627401d9752d/figures/dae5216999d37d2889498af5"
+              }
+            ],
+            "manual_id": "d161627401d9752d",
+            "page_no": 10,
+            "section": "发射器固定方式",
+            "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+            "text": "发射器固定方式\n发射器可直接夹于衣领上使用，也可通过标配背夹磁铁吸附于衣服内或立于平稳物体表面上。\n在户外或有风的环境中，推荐使用防风毛套。将防风毛套卡口对准发射器内置麦克风卡口后嵌入，\n然后卡紧即可。\nA\nB\nC"
+          }
+        ],
+        "sparse_coverage": 1.5368,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 12,
+            "files": [],
+            "label": "使用本地模型：MiniMind2",
+            "model_id": "minimind2",
+            "model_label": "MiniMind2",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 13,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 26,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "防风毛套的卡口怎么装到发射器上？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 35,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "防风毛套的卡口怎么装到发射器上？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 45,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 26,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 11,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 17,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              },
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 12,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "防风毛套的卡口怎么装到发射器上？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "供回答使用的原文压缩为 31 字符，保留条件、步骤和引用",
+            "elapsed_ms": 89,
+            "evidence_chars": 31,
+            "evidence_tokens_estimate": 28,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "label": "找到 1 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 802,
+            "source_chars": 107,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 107,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 111,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 580,
+            "files": [],
+            "input_tokens": 254,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 592,
+            "files": [
+              {
+                "manual_id": "d161627401d9752d",
+                "page_no": 10,
+                "source": "大疆_DJI_Mic2_中文用户手册.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "pocket-handle",
+      "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+      "requested_model": "minimind2",
+      "elapsed_ms": 415,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+      "sources": [
+        {
+          "source": "大疆_Osmo_Pocket_3.pdf",
+          "pdf_page": 6
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "a9d0a2b7ae43e27bfff3779a",
+          "file": "release-minimind2-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+          "sha256": "79d4d73cc2cf03f8e8acd47096349f9fdeb9ca63004b872cbdb7c8a5ebe93149",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-pocket-handle.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-pocket-handle-a9d0a2b7ae43e27bfff3779a.png",
+      "prior_visual_review": "实际PNG与原页下方拆卸图一致，包含解锁按键标记1、向下箭头标记2及手部；原页相机本就只画下半部，非误裁切。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "answer": "取下时，按住解锁按键同时向下拔出。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.589,
+        "dialogue_context": {
+          "evidence_topic": "Osmo Pocket 3 续航手柄",
+          "last_route": "manual",
+          "sources": [
+            "大疆_Osmo_Pocket_3.pdf"
+          ],
+          "topic": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图"
+        },
+        "evidence_support": {
+          "coverage": 0.543,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": true,
+          "evidence_chars": 17,
+          "evidence_tokens_estimate": 15,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 264,
+          "generation_ms": 160.9,
+          "input_tokens": 265,
+          "max_new_tokens": 5,
+          "model_first_token_ms": 111.1,
+          "model_generation_ms": 113.6,
+          "model_invoked": true,
+          "model_load_ms": 0.0,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 300,
+          "retrieval_ms": 9.1,
+          "retrieved_chars": 614,
+          "runtime_wait_ms": 10,
+          "selection_attempts": 1,
+          "selection_constraint": "unique_json_ids",
+          "selection_max_items": 1,
+          "source_chars": 938,
+          "total_ms": 283.9
+        },
+        "mode": "hybrid",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+        "resolved_question": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+        "route": "manual",
+        "run_id": "62eb8ad9a1194cf89cad89b947b114e6",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:1486:p6",
+            "citation": 1,
+            "figures": [
+              {
+                "association": "answer_step_match",
+                "bbox": [
+                  143.0,
+                  341.0,
+                  244.0,
+                  498.0
+                ],
+                "caption": "按住解锁按键，向下拔出螺纹手柄",
+                "citation": 1,
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "0f6c2b9d8a597705c70cab17",
+                "document_sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b",
+                "id": "a9d0a2b7ae43e27bfff3779a",
+                "kind": "reviewed_region",
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "review_note": "2026-11-18 对照 PDF 原页及 Poppler 页面核对；完整保留动作箭头及手部/设备，分别区分安装、发热警示和拆卸，禁止关联到相邻 USB 音频说明。",
+                "reviewed": true,
+                "section": "Osmo Pocket 3 1/4英寸螺纹手柄",
+                "source": "大疆_Osmo_Pocket_3.pdf",
+                "step_id": "6df7d32052f2c94ba1b4291e",
+                "step_text": "取下时，按住解锁按键同时向下拔出。",
+                "text_page_no": 6,
+                "url": "/api/manuals/0a028dda3c893887/figures/a9d0a2b7ae43e27bfff3779a"
+              }
+            ],
+            "manual_id": "0a028dda3c893887",
+            "page_no": 6,
+            "section": "Osmo Pocket 3 续航手柄",
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "text": "Osmo Pocket 3 续航手柄\nOsmo Pocket 3 续航手柄（以下简称“续航手柄”）内含950mAh 电池，与相机连接后，可有\n效延长相机续航时间。安装时，将续航手柄插入相机底部的USB-C 接口，确保续航手柄两侧的\n锁扣完全嵌入相机底部的卡槽内，此过程中无须按住解锁按键。安装至相机后可通过相机屏幕\n* 长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。\n取下时，按住解锁按键同时向下拔出。"
+          }
+        ],
+        "sparse_coverage": 0.6808,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 10,
+            "files": [],
+            "label": "使用本地模型：MiniMind2",
+            "model_id": "minimind2",
+            "model_label": "MiniMind2",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 11,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 16,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 26,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 33,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 9,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 12,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 22,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 7,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "的 1/4 英寸螺纹手柄怎么拆下，解锁键和拆下的方向是什么？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "供回答使用的原文压缩为 17 字符，保留条件、步骤和引用",
+            "elapsed_ms": 75,
+            "evidence_chars": 17,
+            "evidence_tokens_estimate": 15,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 7,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 8,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "label": "找到 4 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 614,
+            "source_chars": 938,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 111,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 117,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 269,
+            "files": [],
+            "input_tokens": 265,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 283,
+            "files": [
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 6,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 7,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              },
+              {
+                "manual_id": "0a028dda3c893887",
+                "page_no": 8,
+                "source": "大疆_Osmo_Pocket_3.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "thinkpad-desktop",
+      "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+      "requested_model": "minimind2",
+      "elapsed_ms": 425,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+      "sources": [
+        {
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "pdf_page": 33
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "68cc2fc15ecef58730896a8c",
+          "file": "release-minimind2-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+          "sha256": "ba8f5db7b1a464f1e2c847fe47bb98c9a22f6086665aa0766252d8e68e20817b",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-thinkpad-desktop.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-thinkpad-desktop-68cc2fc15ecef58730896a8c.png",
+      "prior_visual_review": "实际PNG为触摸屏上的四根手指和左右红箭头，不是触控板或三指手势。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "answer": "切换桌面。 用四根手指向左或向右轻扫。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.7085,
+        "dialogue_context": {
+          "evidence_topic": "三指和四指触摸手势",
+          "last_route": "manual",
+          "sources": [
+            "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+          ],
+          "topic": "触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图"
+        },
+        "evidence_support": {
+          "coverage": 0.795,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": true,
+          "evidence_chars": 19,
+          "evidence_tokens_estimate": 16,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 236,
+          "generation_ms": 161.9,
+          "input_tokens": 253,
+          "max_new_tokens": 5,
+          "model_first_token_ms": 114.1,
+          "model_generation_ms": 114.9,
+          "model_invoked": true,
+          "model_load_ms": 0.0,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 276,
+          "retrieval_ms": 7.0,
+          "retrieved_chars": 504,
+          "runtime_wait_ms": 12,
+          "selection_attempts": 1,
+          "selection_constraint": "unique_json_ids",
+          "selection_max_items": 1,
+          "source_chars": 100,
+          "total_ms": 256.8
+        },
+        "mode": "hybrid",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "ThinkPad X1 Carbon Gen12 触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图。",
+        "resolved_question": "触摸屏要切换桌面，四根手指向哪个方向滑？请配对应手势图",
+        "route": "manual",
+        "run_id": "804148304a4b480bb58734db699a2de0",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:2090:p33",
+            "citation": 1,
+            "figures": [
+              {
+                "anchor_bbox": [
+                  317.36,
+                  429.03,
+                  452.28,
+                  438.99
+                ],
+                "association": "answer_step_match",
+                "bbox": [
+                  311.91,
+                  445.74,
+                  416.47,
+                  533.5
+                ],
+                "caption": "用四根手指向左或向右轻扫。",
+                "citation": 1,
+                "context_text": "用四根手指向左或向右轻扫。",
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "a35d657ce4f15efa6f03d295",
+                "document_sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353",
+                "id": "68cc2fc15ecef58730896a8c",
+                "kind": "raster",
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "reviewed": false,
+                "section": "",
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+                "step_id": "c1485de1b1837bc41096de8e",
+                "step_text": "用四根手指向左或向右轻扫。",
+                "text_page_no": 33,
+                "url": "/api/manuals/9126f47cfa513648/figures/68cc2fc15ecef58730896a8c"
+              }
+            ],
+            "manual_id": "9126f47cfa513648",
+            "page_no": 33,
+            "section": "三指和四指触摸手势",
+            "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+            "text": "三指和四指触摸手势\n要执行的操作\n手势\n显示所有打开的窗口。\n用三根手指向上轻扫。\n显示桌面。\n用三根手指向下轻扫。\n切换应用程序。\n用三根手指向左或向右轻扫。\n切换桌面。\n用四根手指向左或向右轻扫。"
+          }
+        ],
+        "sparse_coverage": 0.9991,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 12,
+            "files": [],
+            "label": "使用本地模型：MiniMind2",
+            "model_id": "minimind2",
+            "model_label": "MiniMind2",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 13,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 18,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 27,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 34,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 31,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 31,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 31,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              },
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 30,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "触摸屏要切换桌面，四根手指向哪个方向滑？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "供回答使用的原文压缩为 19 字符，保留条件、步骤和引用",
+            "elapsed_ms": 70,
+            "evidence_chars": 19,
+            "evidence_tokens_estimate": 16,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "label": "找到 1 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 504,
+            "source_chars": 100,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 87,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 91,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 244,
+            "files": [],
+            "input_tokens": 253,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 258,
+            "files": [
+              {
+                "manual_id": "9126f47cfa513648",
+                "page_no": 33,
+                "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "pantum-duplex",
+      "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+      "requested_model": "minimind2",
+      "elapsed_ms": 342,
+      "checks": {
+        "completed": true,
+        "requested_model_used": true,
+        "real_model_backend": true,
+        "real_token_counts": true,
+        "answer_identical_to_reviewed": true,
+        "sources_identical_to_reviewed": true,
+        "source_pdf_identical": true,
+        "figure_ids_identical_to_reviewed": true,
+        "actual_png_bytes_identical_to_reviewed": true,
+        "answer_persisted": true
+      },
+      "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+      "sources": [
+        {
+          "source": "奔图_P3300系列_中文用户指南.pdf",
+          "pdf_page": 109
+        }
+      ],
+      "images": [
+        {
+          "figure_id": "14f9ada8d951686e41cf3aa0",
+          "file": "release-minimind2-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+          "sha256": "2825cc9f0839d5299a74dd41cd3636762dbda073cd062441af0d081e889418b3",
+          "identical_to_reviewed_png": true
+        }
+      ],
+      "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-pantum-duplex.json",
+      "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+      "prior_visual_review": "实际PNG为机身底部纸盒打开后从底部抽纸的示意，手部、卡纸和红色取出箭头完整；无其他卡纸步骤配图。",
+      "visual_review_inherited_by_byte_identity": true,
+      "verdict": "pass",
+      "result": {
+        "active_sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+        "answer_style": "extractive",
+        "attempts": 1,
+        "backend": "local_model",
+        "dense_similarity": 0.7887,
+        "dialogue_context": {
+          "evidence_topic": "11.1.5. 双面打印单元卡纸",
+          "last_route": "manual",
+          "sources": [
+            "奔图_P3300系列_中文用户指南.pdf"
+          ],
+          "topic": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图"
+        },
+        "evidence_support": {
+          "coverage": 0.652,
+          "matched_state_condition": false,
+          "missing_concepts": [],
+          "missing_identifiers": [],
+          "ok": true
+        },
+        "metrics": {
+          "cache_hit": true,
+          "evidence_chars": 35,
+          "evidence_tokens_estimate": 31,
+          "evidence_units": 1,
+          "finish_reason": "stop",
+          "first_token_ms": 240,
+          "generation_ms": 153.2,
+          "input_tokens": 271,
+          "max_new_tokens": 5,
+          "model_first_token_ms": 105.7,
+          "model_generation_ms": 106.4,
+          "model_invoked": true,
+          "model_load_ms": 0.0,
+          "output_tokens": 4,
+          "queue_ms": 0.0,
+          "request_total_ms": 280,
+          "retrieval_ms": 6.9,
+          "retrieved_chars": 596,
+          "runtime_wait_ms": 10,
+          "selection_attempts": 1,
+          "selection_constraint": "unique_json_ids",
+          "selection_max_items": 1,
+          "source_chars": 291,
+          "total_ms": 262.6
+        },
+        "mode": "hybrid",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "model_used": true,
+        "product_changed": false,
+        "query_understanding": {},
+        "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+        "resolved_question": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+        "route": "manual",
+        "run_id": "83bc97f8f0e240f7aa72d5de7f559a9b",
+        "scores": [
+          0
+        ],
+        "selection": {
+          "completed_units": [
+            1
+          ],
+          "direct_fallback": false,
+          "model_selected": [
+            1
+          ],
+          "unit_count": 1
+        },
+        "sources": [
+          {
+            "chunk_id": "section:1772:p109",
+            "citation": 1,
+            "figures": [
+              {
+                "anchor_bbox": [
+                  56.7,
+                  489.48,
+                  426.59,
+                  501.73
+                ],
+                "association": "answer_step_match",
+                "bbox": [
+                  150.9,
+                  521.49,
+                  443.7,
+                  699.28
+                ],
+                "caption": "如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+                "citation": 1,
+                "context_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+                "coordinate_system": "pdf_points_unrotated",
+                "document_id": "5d3a4c7d540a17e0f1499df1",
+                "document_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+                "id": "14f9ada8d951686e41cf3aa0",
+                "kind": "raster",
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "reviewed": false,
+                "section": "",
+                "source": "奔图_P3300系列_中文用户指南.pdf",
+                "step_id": "65e84d6336944f3a03f2d4a2",
+                "step_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+                "text_page_no": 109,
+                "url": "/api/manuals/5759dd9f6c7b9454/figures/14f9ada8d951686e41cf3aa0"
+              }
+            ],
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 109,
+            "section": "11.1.5. 双面打印单元卡纸",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。"
+          }
+        ],
+        "sparse_coverage": 1.3609,
+        "status": "generated",
+        "trace": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 10,
+            "files": [],
+            "label": "使用本地模型：MiniMind2",
+            "model_id": "minimind2",
+            "model_label": "MiniMind2",
+            "stage": "model",
+            "status": "running",
+            "tool": "LocalModelRuntime"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 11,
+            "files": [],
+            "label": "确认产品与问题",
+            "stage": "scope",
+            "status": "running",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 16,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "已确认检索范围",
+            "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+            "stage": "scope",
+            "status": "completed",
+            "tool": "DialogueResolver.resolve"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 23,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "检索产品手册",
+            "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+            "stage": "retrieve",
+            "status": "running",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "BM25 + BGE 语义检索，RRF 合并",
+            "elapsed_ms": 29,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 108,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 110,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 104,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 25,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "检索返回 5 个片段",
+            "mode": "hybrid",
+            "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+            "stage": "retrieve",
+            "status": "completed",
+            "tool": "Retriever.retrieve"
+          },
+          {
+            "attempt": 1,
+            "cache_hit": true,
+            "details": "供回答使用的原文压缩为 35 字符，保留条件、步骤和引用",
+            "elapsed_ms": 78,
+            "evidence_chars": 35,
+            "evidence_tokens_estimate": 31,
+            "evidence_units": 1,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 110,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "label": "找到 2 条参考资料",
+            "mode": "hybrid",
+            "retrieved_chars": 596,
+            "source_chars": 291,
+            "stage": "evidence",
+            "status": "completed",
+            "tool": "EvidencePlanner.plan"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 96,
+            "files": [],
+            "label": "依据资料生成回答",
+            "stage": "generate",
+            "status": "running",
+            "tool": "TransformersLLM"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 101,
+            "files": [],
+            "label": "选择相关步骤并核对操作顺序",
+            "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+            "stage": "select",
+            "status": "running",
+            "tool": "LocalModel.select",
+            "unit_count": 1
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 244,
+            "files": [],
+            "input_tokens": 271,
+            "label": "模型完成原文选择",
+            "output_tokens": 4,
+            "selected_units": [
+              1
+            ],
+            "stage": "select",
+            "status": "completed",
+            "tool": "LocalModel.select"
+          },
+          {
+            "attempt": 1,
+            "elapsed_ms": 260,
+            "files": [
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 109,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              },
+              {
+                "manual_id": "5759dd9f6c7b9454",
+                "page_no": 110,
+                "source": "奔图_P3300系列_中文用户指南.pdf"
+              }
+            ],
+            "invalid_citations": 0,
+            "label": "原文匹配与引用检查完成",
+            "stage": "verify",
+            "status": "completed",
+            "tool": "ProductDocAgent._verify"
+          }
+        ],
+        "warnings": []
+      }
+    }
+  ],
+  "prefix": "release",
+  "url": "http://127.0.0.1:7861",
+  "cleanup": {
+    "created": [
+      "e21df900dd73412984540462878b00c0",
+      "3a67cbd5566641abbd8df9d16fd3cbf0",
+      "9ec57e51810c4ccfa8737bb86ee66dd7",
+      "e91c6eb5f71e4eab873aa96ecd266f44",
+      "0365b439b94447498e7010184facdaad",
+      "923d40d261564072b08b176334d4cfee",
+      "7a73b989b27d4969b8df52e5ec4cab78",
+      "ba185bd0652b4075a878055887c6a63a"
+    ],
+    "deleted": [
+      "e21df900dd73412984540462878b00c0",
+      "3a67cbd5566641abbd8df9d16fd3cbf0",
+      "9ec57e51810c4ccfa8737bb86ee66dd7",
+      "e91c6eb5f71e4eab873aa96ecd266f44",
+      "0365b439b94447498e7010184facdaad",
+      "923d40d261564072b08b176334d4cfee",
+      "7a73b989b27d4969b8df52e5ec4cab78",
+      "ba185bd0652b4075a878055887c6a63a"
+    ],
+    "errors": []
+  },
+  "interpretation": "Four already-developed figure questions, rerun with two local models; not blind accuracy.",
+  "review_policy": "Only identical answer, source, PDF bytes and actual HTTP PNG bytes inherit prior human review.",
+  "health_after": {
+    "product": "Folio",
+    "version": "0.8.0",
+    "code_sha256": "b935142d22b6f6008ce49739a679e30437707e261d6d482f0506827015e3eb36",
+    "status": "ready",
+    "error": "",
+    "manual_count": 16,
+    "indexed_count": 16,
+    "chunk_count": 4673,
+    "model": "MiniMind2",
+    "model_id": "minimind2",
+    "model_state": "ready",
+    "device": "cuda",
+    "retrieval": "hybrid",
+    "retrieval_warning": "",
+    "orchestrator": "LangGraph",
+    "active_requests": 0,
+    "startup_ms": 30983,
+    "figure_count": 2421,
+    "index_version": "folio-v6",
+    "figure_catalog_state": "ready"
+  },
+  "service_identity_unchanged": true,
+  "completed": 1795531192.8302243,
+  "total": 8,
+  "passed": 8,
+  "by_model": {
+    "default": {
+      "passed": 4,
+      "total": 4
+    },
+    "minimind2": {
+      "passed": 4,
+      "total": 4
+    }
+  }
+}

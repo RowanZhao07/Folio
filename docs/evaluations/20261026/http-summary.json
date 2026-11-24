@@ -1,0 +1,38 @@
+{
+  "health": {
+    "product": "Folio",
+    "version": "0.6.0",
+    "code_sha256": "ef1f7f4492df92499d7e327a017d9948a6123a8a788b031747739d0dfec8801c",
+    "status": "ready",
+    "error": "",
+    "manual_count": 16,
+    "indexed_count": 16,
+    "chunk_count": 4673,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_state": "ready",
+    "device": "cuda",
+    "retrieval": "hybrid",
+    "retrieval_warning": "",
+    "orchestrator": "LangGraph",
+    "active_requests": 0,
+    "startup_ms": 15990,
+    "figure_count": 2447,
+    "index_version": "folio-v6",
+    "figure_catalog_state": "ready"
+  },
+  "twenty": {
+    "total_turns": 24,
+    "total_groups": 20,
+    "automatic_pass_turns": 24,
+    "automatic_pass_groups": 20,
+    "model_answers": 22,
+    "evidence_fallbacks": 0,
+    "median_answer_ms": 192.95,
+    "max_answer_ms": 1361.2
+  },
+  "figures": {
+    "passed": 6,
+    "total": 6,
+    "scope": "Operation-specific figures, source identity, rendering and persistence. This is not a general answer-accuracy score."
+  }
+}

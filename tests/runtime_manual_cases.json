@@ -1,0 +1,107 @@
+{
+  "origin": "2026-11-24 按本机 Osmo Action 5 Pro 手册第22、23页新编的开发诊断。",
+  "scenarios": [
+    {
+      "id": "action-slow-motion",
+      "turns": [
+        {
+          "q": "Osmo Action 5 Pro 的超级慢动作能做多少倍插帧，最高能到多少 fps？",
+          "page_groups": [
+            [
+              22
+            ]
+          ],
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "facts": [
+            "4倍",
+            "960fps"
+          ],
+          "review": "直接给出插帧倍率和最高帧率。",
+          "max_chars": 320,
+          "figure_count": 0
+        },
+        {
+          "q": "同一个视频里最多允许加几个这样的超级慢动作镜头？",
+          "page_groups": [
+            [
+              22
+            ]
+          ],
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "facts": [
+            "6个"
+          ],
+          "review": "上限为6个镜头。",
+          "max_chars": 320,
+          "figure_count": 0
+        }
+      ]
+    },
+    {
+      "id": "action-file-transfer",
+      "turns": [
+        {
+          "q": "Osmo Action 5 Pro 连电脑选了文件传输：USB，相机这时还可以拍摄吗？",
+          "page_groups": [
+            [
+              23
+            ]
+          ],
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "facts": [
+            "不能进行拍摄"
+          ],
+          "review": "USB 文件传输时不能拍摄。",
+          "max_chars": 320,
+          "figure_count": 0
+        },
+        {
+          "q": "那传到一半异常中断了，手册让我怎么做？",
+          "page_groups": [
+            [
+              23
+            ]
+          ],
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "facts": [
+            "重新连接电脑"
+          ],
+          "review": "重新连接相机与电脑。",
+          "max_chars": 320,
+          "figure_count": 0
+        }
+      ]
+    },
+    {
+      "id": "action-usb-diagram",
+      "turns": [
+        {
+          "q": "Osmo Action 5 Pro 如何通过 USB-C 线把相机内的文件下载至电脑？",
+          "sources": [
+            "大疆_Osmo_Action_5_Pro.pdf"
+          ],
+          "page_groups": [
+            [
+              23
+            ]
+          ],
+          "facts": [
+            "USB-C",
+            "文件传输",
+            "下载至电脑"
+          ],
+          "figure_count": 1,
+          "review": "连接相机与电脑并选择文件传输。配图应同时显示相机、连接线与电脑。"
+        }
+      ]
+    }
+  ]
+}

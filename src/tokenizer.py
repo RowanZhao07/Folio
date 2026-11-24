@@ -85,6 +85,40 @@ def count_tokens(text: str) -> int:
     return cjk_chars + ascii_tokens
 
 
+def restore_term_boundaries(text: str, vocabulary) -> str:
+    """Recover corpus-known multi-character terms swallowed by query segmentation.
+
+    Only whitespace changes: negations, numbers and conditions remain intact.
+    The vocabulary comes from the existing index, so no new tokenizer model or
+    incompatible document embeddings are needed. Unknown words are not invented.
+    """
+    known=set(tokenize(text))
+    # PDF line wraps can leave fragments such as "外接麦" in the vocabulary.
+    # Such a fragment must not cut an already recognised term like "麦克风".
+    protected=[(m.start(),m.end()) for term in known if len(term)>=3 and _CJK_RE.fullmatch(term)
+               for m in re.finditer(re.escape(term),text)]
+    candidates=[]
+    for run in _CJK_RE.finditer(text):
+        value=run.group()
+        for start in range(len(value)):
+            for size in range(min(12,len(value)-start),2,-1):
+                term=value[start:start+size]
+                left=run.start()+start;right=left+size
+                cuts_word=any(left<b and right>a and not (left<=a and right>=b) for a,b in protected)
+                if term not in known and term in vocabulary and not cuts_word:
+                    candidates.append((size,left,right))
+                    break
+    spans=[]
+    for _,start,end in sorted(candidates,key=lambda item:(-item[0],item[1])):
+        if not any(start<b and end>a for a,b in spans):spans.append((start,end))
+    if not spans:return text
+    result=[];cursor=0
+    for start,end in sorted(spans):
+        result.extend((text[cursor:start],' ',text[start:end],' '));cursor=end
+    result.append(text[cursor:])
+    return re.sub(r'\s+',' ',''.join(result)).strip()
+
+
 def split_sentences(text: str) -> List[str]:
     """按中英文句末标点切句，用于结构感知切分的最小单元。"""
     if not text:

@@ -1,0 +1,152 @@
+{
+  "dataset_sha256": "224a001ec04a145a78e8420c010cd2ac3cc6b3b6a17db74950e1fc3bb42e1108",
+  "server_code_sha256": "1e3530d6774d7af283adbd1fb748f8aa5c1f5d1b62836a552f05105a9009f1aa",
+  "passed": 3,
+  "total": 8,
+  "cases": [
+    {
+      "question": "Osmo Action 5 Pro 的超级慢动作能做多少倍插帧，最高能到多少 fps？",
+      "model_id": "default",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "• 超级慢动作可进行4 倍插帧慢放，最高可以生成960fps 慢速的视频。 [1]\n\n• 超级慢动作仅支持帧率不低于100fps 的4K/2.7K/1080P 16:9 视频素材，生成的超级 慢动作视频均为1080p 格式。 [1]"
+    },
+    {
+      "question": "同一个视频里最多允许加几个这样的超级慢动作镜头？",
+      "model_id": "default",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "如果后续需要删除某个超级 慢动作镜头，在播放状态下，点击右上角的 图标，即可删除。 [1]\n\n• 一个视频素材中最多可以添加6 个超级慢动作镜头。 [1]"
+    },
+    {
+      "question": "Osmo Action 5 Pro 连电脑选了文件传输：USB，相机这时还可以拍摄吗？",
+      "model_id": "default",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "传输媒体文件到电脑 相机通过USB-C 线连接电脑，连接成功后，点击相机触摸屏，选择文件传输：USB，可将相机 内的文件下载至电脑。 [1]"
+    },
+    {
+      "question": "那传到一半异常中断了，手册让我怎么做？",
+      "model_id": "default",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "传输媒体文件到电脑 相机通过USB-C 线连接电脑，连接成功后，点击相机触摸屏，选择文件传输：USB，可将相机 内的文件下载至电脑。 [1]"
+    },
+    {
+      "question": "Osmo Action 5 Pro 的超级慢动作能做多少倍插帧，最高能到多少 fps？",
+      "model_id": "minimind2",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": true,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "• 超级慢动作可进行4 倍插帧慢放，最高可以生成960fps 慢速的视频。 [1]\n\n• 超级慢动作仅支持帧率不低于100fps 的4K/2.7K/1080P 16:9 视频素材，生成的超级 慢动作视频均为1080p 格式。 [1]"
+    },
+    {
+      "question": "同一个视频里最多允许加几个这样的超级慢动作镜头？",
+      "model_id": "minimind2",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "如果后续需要删除某个超级 慢动作镜头，在播放状态下，点击右上角的 图标，即可删除。 [1]"
+    },
+    {
+      "question": "Osmo Action 5 Pro 连电脑选了文件传输：USB，相机这时还可以拍摄吗？",
+      "model_id": "minimind2",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "传输媒体文件到电脑 相机通过USB-C 线连接电脑，连接成功后，点击相机触摸屏，选择文件传输：USB，可将相机 内的文件下载至电脑。 [1]"
+    },
+    {
+      "question": "那传到一半异常中断了，手册让我怎么做？",
+      "model_id": "minimind2",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "product_scope": true,
+        "evidence_pages": true,
+        "required_facts": false,
+        "no_contradictions": true,
+        "step_order": true,
+        "focused_answer": true,
+        "valid_citations": true,
+        "model_choice": true,
+        "persisted": true
+      },
+      "answer": "传输媒体文件到电脑 相机通过USB-C 线连接电脑，连接成功后，点击相机触摸屏，选择文件传输：USB，可将相机 内的文件下载至电脑。 [1]"
+    }
+  ]
+}

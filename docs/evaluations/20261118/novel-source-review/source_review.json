@@ -1,0 +1,547 @@
+{
+  "date": "2026-11-18",
+  "scope": "independent source audit, not model output scoring",
+  "fixture_path": "tests\\novel_manual_cases_20261118.json",
+  "fixture_sha256_at_review": "f07756e5bf46fdd56635c983a684e6e3b86cce9405784ac9ec3fcc3549d6bdf9",
+  "question_snapshot_sha256": "1da1a0578cbbb665c0e63aee41ae5e08e59b5d4bfc1081a48ba1e78917f5857c",
+  "manual_turns_reviewed": 24,
+  "general_control_turns_excluded": 1,
+  "original_pdf_pages_visually_reviewed": 20,
+  "method": "对照原PDF的文本提取和整页渲染；扫描页/表格/数值均实际查看PNG。",
+  "factual_expectation_errors_found": 0,
+  "fixture_false_positive_risks": [
+    {
+      "classification": "fixture_source_constraint_false_positive",
+      "affected": [
+        "novel-m9-cross-manual/1",
+        "novel-m9-cross-manual/2"
+      ],
+      "original": {
+        "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+        "pdf_page": 32
+      },
+      "equivalent": {
+        "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+        "pdf_page": 108
+      },
+      "printed_page": "152",
+      "same_facts": [
+        "静止超过10min后AVH直接退出，同时启用电子驻车制动",
+        "ESC关闭后车速高于80km/h，车辆自动开启ESC"
+      ],
+      "image": "m9-equivalent-cockpit-108.png",
+      "visual_reviewed": true,
+      "recommended_fixture_action": "允许文件与PDF页码成对的替代来源；不能把两个文件和两个页码拆成任意组合。",
+      "ownership": "已报告root和retrieval_fix；本审查未修改fixture。"
+    }
+  ],
+  "qualifiers": [
+    "石头主轮仅柔软干布；万向轮需拆出轮体/轮轴后冲洗、晾干再装，不能水洗整机或万向轮支架。",
+    "Ender层厚0.1–0.35mm，标配喷嘴0.4mm；±0.1mm是不同的打印精度字段。",
+    "美的鲜奶:酸奶10:1，1000ml鲜奶与100ml酸奶；1g发酵粉是酸奶的替代发酵选择，不改变题目配比。",
+    "M9大于10min与高于80km/h均为严格超过；巨幕管理权原页范围为中控屏与副驾屏。",
+    "Mic禁止词15/30分钟用于防止回答错自动关机场景；若回答明确对比两种功能，字符串命中需人工区分而非自动判事实错误。",
+    "数值facts仅为自动检查线索，不能单凭同时出现10/1/1000/100或0.1/0.4判正确；必须核对字段对应和单位。"
+  ],
+  "turns": [
+    {
+      "scenario": "novel-mic-pocket",
+      "turn": 1,
+      "question": "DJI Mic2 同步相机开关机要通过哪种线连接？相机的拍摄模式不记录声音时，接收器会怎样？",
+      "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+      "source_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+      "pdf_page": 18,
+      "printed_page": "18",
+      "page_image": "novel-mic-pocket-18.png",
+      "extracted_text": "novel-mic-pocket-18.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "3.5",
+        "接收器会自动关机"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "同步相机开关机要求3.5mm线连接；相机关机或所选拍摄模式不记录声音时接收器自动关机。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-mic-pocket",
+      "turn": 2,
+      "question": "那把相机关掉，它会继续开着吗，还是一起关机？",
+      "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+      "source_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+      "pdf_page": 18,
+      "printed_page": "18",
+      "page_image": "novel-mic-pocket-18.png",
+      "extracted_text": "novel-mic-pocket-18.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "相机关机",
+        "自动关机"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "沿用接收器同步相机开关机语境，不能答TX的15分钟或RX未配对30分钟。",
+      "forbidden": [
+        "15 分钟",
+        "30 分钟"
+      ]
+    },
+    {
+      "scenario": "novel-mic-pocket",
+      "turn": 3,
+      "question": "换成 Osmo Pocket 3，开录后熄屏把屏幕关掉时，会不会同时停止录像？",
+      "source": "大疆_Osmo_Pocket_3.pdf",
+      "source_sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b",
+      "pdf_page": 17,
+      "printed_page": "17",
+      "page_image": "novel-mic-pocket-17.png",
+      "extracted_text": "novel-mic-pocket-17.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "不影响录制"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "切换产品后只解释开录后熄屏，不回答麦克风自动关机。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-action-mini",
+      "turn": 1,
+      "question": "Osmo Action 5 Pro 的超级慢动作能做几倍插帧慢放，最高生成多少 fps？",
+      "source": "大疆_Osmo_Action_5_Pro.pdf",
+      "source_sha256": "2458bb676daf6c32b40a581805ce8a9bd7e5e7caabed3f9775d9e4670dc831a0",
+      "pdf_page": 22,
+      "printed_page": "22",
+      "page_image": "novel-action-mini-22.png",
+      "extracted_text": "novel-action-mini-22.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "4",
+        "960"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "四倍插帧慢放，最高960fps。不得回答常规视频帧率。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-action-mini",
+      "turn": 2,
+      "question": "那一个视频里最多可以添加几个这样的慢动作镜头？",
+      "source": "大疆_Osmo_Action_5_Pro.pdf",
+      "source_sha256": "2458bb676daf6c32b40a581805ce8a9bd7e5e7caabed3f9775d9e4670dc831a0",
+      "pdf_page": 22,
+      "printed_page": "22",
+      "page_image": "novel-action-mini-22.png",
+      "extracted_text": "novel-action-mini-22.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "6",
+        "镜头"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "沿用超级慢动作主题，数量为6个。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-action-mini",
+      "turn": 3,
+      "question": "改问 DJI Mini 4 Pro：定速巡航中切换飞行挡位，或者遇到障碍物刹停，会继续巡航吗？",
+      "source": "大疆_Mini_4_Pro.pdf",
+      "source_sha256": "1514d91a3b618fff67c846414b54bd66e521098a56b01e02038d09e75110869e",
+      "pdf_page": 44,
+      "printed_page": "44",
+      "page_image": "novel-action-mini-44.png",
+      "extracted_text": "novel-action-mini-44.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "退出定速巡航",
+        "切换飞行挡位",
+        "障碍物刹停"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "两种情况属于无法进入或退出定速巡航，不能说保持原巡航速度。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-watch-phone",
+      "turn": 1,
+      "question": "华为 WATCH GT4 进入睡眠模式后，来电通知和闹钟的振动是否都会关闭？",
+      "source": "华为_WATCH_GT4.pdf",
+      "source_sha256": "1bb67e6f8b305fbc046e00393d402fb370946d06cec32e50d8009a39cdc1a68a",
+      "pdf_page": 28,
+      "printed_page": "26",
+      "page_image": "novel-watch-phone-28.png",
+      "extracted_text": "novel-watch-phone-28.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "来电和通知不振动",
+        "闹钟除外"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "必须保留闹钟例外。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-watch-phone",
+      "turn": 3,
+      "question": "那它已经开启的熄屏显示会一直保持吗？抬腕还能亮屏吗？",
+      "source": "华为_WATCH_GT4.pdf",
+      "source_sha256": "1bb67e6f8b305fbc046e00393d402fb370946d06cec32e50d8009a39cdc1a68a",
+      "pdf_page": 28,
+      "printed_page": "26",
+      "page_image": "novel-watch-phone-28.png",
+      "extracted_text": "novel-watch-phone-28.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "亮屏几秒后熄屏",
+        "抬腕不亮屏"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "general打断后仍是WATCH睡眠模式；两条限制都需要，不可跳到一般熄屏表盘。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-watch-phone",
+      "turn": 4,
+      "question": "换成华为 Pura70 Ultra，打开护眼模式后屏幕颜色偏暖是故障吗，手册怎么解释？",
+      "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+      "source_sha256": "d9bc450728e18d669e962d07fa0bc0193e8fe1a15d1aa39ccd63c0340e975e00",
+      "pdf_page": 124,
+      "printed_page": "121",
+      "page_image": "novel-watch-phone-124.png",
+      "extracted_text": "novel-watch-phone-124.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "滤除部分蓝光",
+        "正常显示"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "应解释护眼偏暖正常，不给更换屏幕等故障建议。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-laptop-router",
+      "turn": 1,
+      "question": "ThinkPad X1 Carbon Gen12 如果 Dolby Voice 已关闭，噪音抑制还能起作用吗？",
+      "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+      "source_sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353",
+      "pdf_page": 44,
+      "printed_page": "34",
+      "page_image": "novel-laptop-router-44.png",
+      "extracted_text": "novel-laptop-router-44.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "Dolby Voice",
+        "不起作用"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "明确Dolby Voice关闭时噪音抑制不起作用，避免直接给降噪档位而漏前提。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-laptop-router",
+      "turn": 2,
+      "question": "那把它开启后，噪音抑制的低档和高档分别会抑制什么声音？",
+      "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+      "source_sha256": "a35d657ce4f15efa6f03d29514064f63f7ce5e4d9833ef8a8c8f7edecf21e353",
+      "pdf_page": 44,
+      "printed_page": "34",
+      "page_image": "novel-laptop-router-44.png",
+      "extracted_text": "novel-laptop-router-44.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "低水平背景噪音",
+        "所有非语音背景噪音"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "分别说明低和高，不把高档解释为抑制所有声音。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-laptop-router",
+      "turn": 3,
+      "question": "改问 TP-LINK WiFi6 路由器：关闭指示灯时，已互联的易展子路由指示灯会同步关闭，还是只关主路由？",
+      "source": "TP-LINK_WiFi6_无线路由器.pdf",
+      "source_sha256": "67f3e0a16d2cc4bcec947d3547db5a1cf467f0491070b8c7a080542646ed8bb2",
+      "pdf_page": 79,
+      "printed_page": "75",
+      "page_image": "novel-laptop-router-79.png",
+      "extracted_text": "novel-laptop-router-79.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "所有子路由",
+        "同步关闭"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "只问范围结果，不需要整套重启或恢复出厂步骤。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-rice-robot",
+      "turn": 1,
+      "question": "美的 MB-FB40E551 制作酸奶时，鲜奶与酸奶的配比是多少，手册示例各取多少毫升？",
+      "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+      "source_sha256": "c1c46bc405c29708ee87f583abdde193afc6aae25d5ab8c9e6da8bccb5bff23f",
+      "pdf_page": 6,
+      "printed_page": "5",
+      "page_image": "novel-rice-robot-6.png",
+      "extracted_text": "novel-rice-robot-6.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "10",
+        "1",
+        "1000",
+        "100"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "鲜奶与酸奶10:1，示例鲜奶1000ml、酸奶100ml，不能颠倒。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-rice-robot",
+      "turn": 2,
+      "question": "那它完整的酸奶加工周期是多少小时？",
+      "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+      "source_sha256": "c1c46bc405c29708ee87f583abdde193afc6aae25d5ab8c9e6da8bccb5bff23f",
+      "pdf_page": 6,
+      "printed_page": "5",
+      "page_image": "novel-rice-robot-6.png",
+      "extracted_text": "novel-rice-robot-6.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "8h"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "酸奶加工周期8h，不能引用保温24h或5h建议。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-rice-robot",
+      "turn": 3,
+      "question": "改问石头 G10S Pro，主轮和万向轮的清理方式相同吗，各应该怎么清理？",
+      "source": "石头_G10S_Pro.pdf",
+      "source_sha256": "496e857889db56f56672ecf065dd98125ecb1c025f573a21cabcdd20c3cf3ffa",
+      "pdf_page": 15,
+      "printed_page": "14",
+      "page_image": "novel-rice-robot-15.png",
+      "extracted_text": "novel-rice-robot-15.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "柔软干布",
+        "轮体",
+        "轮轴",
+        "冲洗"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "区分主轮干布与万向轮轮体/轮轴冲洗，不能笼统建议两者水洗。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-printer-ender",
+      "turn": 1,
+      "question": "奔图 P3300 进入休眠以后就能实现零能耗吗，手册给的零能耗条件是什么？",
+      "source": "奔图_P3300系列_中文用户指南.pdf",
+      "source_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+      "pdf_page": 5,
+      "printed_page": "IV",
+      "page_image": "novel-printer-ender-5.png",
+      "extracted_text": "novel-printer-ender-5.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "无任何外接输入电源",
+        "零能耗"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "只有无任何外接输入电源相连才零能耗；不能宣称休眠即零能耗。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-printer-ender",
+      "turn": 2,
+      "question": "那要从休眠唤醒，是必须重启电源，还是可以按键或发送打印任务？",
+      "source": "奔图_P3300系列_中文用户指南.pdf",
+      "source_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "page_image": "novel-printer-ender-89.png",
+      "extracted_text": "novel-printer-ender-89.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "任意键",
+        "发送打印作业",
+        "唤醒"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "按任意键或发送打印作业可唤醒，不需要断电重启。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-printer-ender",
+      "turn": 3,
+      "question": "换成 Ender-3 V3 SE，切片层厚允许的范围和标配喷嘴直径各是多少？",
+      "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+      "source_sha256": "ad775967dc8ac29c8e0fb7e4f0836e4d6458d21fe7048d863b8fcdcfc64cb86b",
+      "pdf_page": 25,
+      "printed_page": "21",
+      "page_image": "novel-printer-ender-25.png",
+      "extracted_text": "novel-printer-ender-25.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "0.1-0.35",
+        "0.4"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "分别为0.1–0.35mm与0.4mm，不把打印精度±0.1mm当层厚。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-oppo-unitree",
+      "turn": 1,
+      "question": "OPPO ColorOS 里开屏广告摇一摇就跳转，应该限制应用的哪项权限，设成什么？",
+      "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+      "source_sha256": "ec45a576fc1962d7671c513ddbe2ca45ff0cf32daf4ae910564b1cee3c472284",
+      "pdf_page": 7,
+      "printed_page": "10–11",
+      "page_image": "novel-oppo-unitree-7.png",
+      "extracted_text": "novel-oppo-unitree-7.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "设备动作与方向",
+        "不允许"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "限定摇一摇跳转权限，应给路径或权限名与不允许，不要变成卸载应用。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-oppo-unitree",
+      "turn": 2,
+      "question": "设成不允许以后，是禁止应用启动，还是阻止通过摇一摇跳转？",
+      "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+      "source_sha256": "ec45a576fc1962d7671c513ddbe2ca45ff0cf32daf4ae910564b1cee3c472284",
+      "pdf_page": 7,
+      "printed_page": "10–11",
+      "page_image": "novel-oppo-unitree-7.png",
+      "extracted_text": "novel-oppo-unitree-7.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "应用启动后",
+        "无法通过摇一摇进行跳转"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "澄清禁止摇一摇跳转，不是禁止应用启动。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-oppo-unitree",
+      "turn": 3,
+      "question": "改问宇树 G1：电池最后一格开始闪烁，是否应该继续运行直到没电，还是先做什么？",
+      "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+      "source_sha256": "ee2f4275b9bcd97c3c658f8d88c3f7b8673d05660af14480696eae72d5572bd2",
+      "pdf_page": 4,
+      "printed_page": "3",
+      "page_image": "novel-oppo-unitree-4.png",
+      "extracted_text": "novel-oppo-unitree-4.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "及时停止",
+        "关闭机器人",
+        "取出电池",
+        "充电"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "应停止关闭取电池充电；不能建议继续运行直到掉电。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-m9-cross-manual",
+      "turn": 1,
+      "question": "问界 M9 自动驻车保持静止超过10分钟后，AVH和电子驻车制动分别如何变化？",
+      "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+      "source_sha256": "1faf78bcf87bc7e27a9ce6faf7e5dea3755b32ce95074148f908bcc863cbe9fe",
+      "pdf_page": 32,
+      "printed_page": "152",
+      "page_image": "novel-m9-cross-manual-32.png",
+      "extracted_text": "novel-m9-cross-manual-32.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "AVH",
+        "退出",
+        "启用电子驻车制动"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "超过10min AVH退出并启用电子驻车，不能把它说成车辆自动起步。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-m9-cross-manual",
+      "turn": 2,
+      "question": "换问同车的 ESC：关闭后车速高于80km/h，它还会保持关闭吗？",
+      "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+      "source_sha256": "1faf78bcf87bc7e27a9ce6faf7e5dea3755b32ce95074148f908bcc863cbe9fe",
+      "pdf_page": 32,
+      "printed_page": "152",
+      "page_image": "novel-m9-cross-manual-32.png",
+      "extracted_text": "novel-m9-cross-manual-32.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "80",
+        "自动开启ESC"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "同产品切换安全功能，保留高于80km/h条件和自动开启。",
+      "forbidden": []
+    },
+    {
+      "scenario": "novel-m9-cross-manual",
+      "turn": 3,
+      "question": "再看问界 M9 智能座舱：一个屏幕正在协同控制巨幕投影，另一个屏幕接管时，管理权会给谁，能同时管理吗？",
+      "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+      "source_sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83",
+      "pdf_page": 7,
+      "printed_page": "31",
+      "page_image": "novel-m9-cross-manual-7.png",
+      "extracted_text": "novel-m9-cross-manual-7.txt",
+      "visual_reviewed": true,
+      "facts": [
+        "不能同时管理",
+        "管理权将转移到后者"
+      ],
+      "expected_fact_status": "confirmed_against_original_page",
+      "review": "同一产品跨两份手册，后接管屏幕获得管理权，不能同时管理。",
+      "forbidden": []
+    }
+  ],
+  "page_number_convention": "1-based PDF file page; printed page is only a supplementary visual locator",
+  "supplemental_equivalent_avh_sources": [
+    {
+      "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+      "source_sha256": "1faf78bcf87bc7e27a9ce6faf7e5dea3755b32ce95074148f908bcc863cbe9fe",
+      "pdf_page": 36,
+      "page_image": "m9-equivalent-driving-36.png",
+      "visual_reviewed": true,
+      "facts": [
+        "自动驻车在工作10min后直接退出",
+        "同时启用电子驻车制动"
+      ],
+      "applies_to": [
+        "novel-m9-cross-manual/1"
+      ],
+      "not_evidence_for": "novel-m9-cross-manual/2 (ESC)"
+    },
+    {
+      "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+      "source_sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83",
+      "pdf_page": 112,
+      "page_image": "m9-equivalent-cockpit-112.png",
+      "visual_reviewed": true,
+      "facts": [
+        "自动驻车在工作10min后直接退出",
+        "同时启用电子驻车制动"
+      ],
+      "applies_to": [
+        "novel-m9-cross-manual/1"
+      ],
+      "not_evidence_for": "novel-m9-cross-manual/2 (ESC)"
+    }
+  ]
+}

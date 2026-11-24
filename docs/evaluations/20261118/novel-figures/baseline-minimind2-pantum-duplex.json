@@ -1,0 +1,176 @@
+{
+  "phase": "baseline",
+  "model": "minimind2",
+  "case": {
+    "id": "pantum-duplex",
+    "source": "奔图_P3300系列_中文用户指南.pdf",
+    "page_no": 109,
+    "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。"
+  },
+  "elapsed_ms": 94,
+  "result": {
+    "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+    "status": "no_answer",
+    "answer": "当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。",
+    "scores": [],
+    "backend": "none",
+    "warnings": [],
+    "trace": [
+      {
+        "stage": "model",
+        "label": "使用本地模型：MiniMind2",
+        "tool": "LocalModelRuntime",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "status": "running",
+        "elapsed_ms": 0,
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "确认产品与问题",
+        "elapsed_ms": 1,
+        "tool": "DialogueResolver.resolve",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "已确认检索范围",
+        "elapsed_ms": 1,
+        "tool": "DialogueResolver.resolve",
+        "status": "completed",
+        "query": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索产品手册",
+        "elapsed_ms": 2,
+        "attempt": 1,
+        "tool": "Retriever.retrieve",
+        "status": "running",
+        "query": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索返回 5 个片段",
+        "elapsed_ms": 2,
+        "tool": "Retriever.retrieve",
+        "status": "completed",
+        "query": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+        "mode": "hybrid",
+        "cache_hit": true,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 108,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 25,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 74,
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      },
+      {
+        "stage": "evidence",
+        "label": "关键概念缺少来源支持，停止生成",
+        "elapsed_ms": 25,
+        "tool": "EvidencePlanner.support",
+        "status": "completed",
+        "details": "所选资料未覆盖问题的关键概念",
+        "coverage": 0.57,
+        "missing_concepts": [
+          "后纸"
+        ],
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 16,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      }
+    ],
+    "attempts": 1,
+    "active_sources": [
+      "奔图_P3300系列_中文用户指南.pdf"
+    ],
+    "dialogue_context": {
+      "topic": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+      "sources": [
+        "奔图_P3300系列_中文用户指南.pdf"
+      ]
+    },
+    "resolved_question": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+    "product_changed": false,
+    "selection": {},
+    "evidence_support": {
+      "ok": false,
+      "coverage": 0.57,
+      "missing_identifiers": [],
+      "missing_concepts": [
+        "后纸"
+      ],
+      "matched_state_condition": false
+    },
+    "answer_style": "extractive",
+    "query_understanding": {},
+    "sources": [],
+    "mode": "hybrid",
+    "sparse_coverage": 1.082,
+    "dense_similarity": 0.8022,
+    "metrics": {
+      "total_ms": 25.5,
+      "retrieval_ms": 0.0,
+      "generation_ms": 0,
+      "first_token_ms": null,
+      "cache_hit": true,
+      "runtime_wait_ms": 0,
+      "request_total_ms": 26
+    },
+    "model_id": "minimind2",
+    "model_label": "MiniMind2",
+    "model_used": false
+  },
+  "figure_ids": []
+}

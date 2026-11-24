@@ -1,0 +1,133 @@
+{
+  "code_sha256": "df51567152fece7e806a35be93b8fd891e418c7474039ca726b0e1d38afe7d2c",
+  "pytest": {
+    "passed": 127,
+    "optional_integration_deselected": 2
+  },
+  "nlp_http": {
+    "passed": 21,
+    "total": 21,
+    "dataset_sha256": "8a4c0f889543cc8be0ae1ca863d32d42f458577824d6f9ed13aa810c5cc45f12",
+    "answer_p50_ms": 267.5,
+    "answer_p95_ms": 1695.3
+  },
+  "regressions": {
+    "regression_cases.json": {
+      "passed": 47,
+      "total": 47
+    },
+    "holdout_v05.json": {
+      "passed": 20,
+      "total": 20
+    },
+    "course_acceptance.json": {
+      "passed": 40,
+      "total": 40
+    },
+    "course_holdout_v06.json": {
+      "passed": 20,
+      "total": 20
+    },
+    "twenty_cases.json": {
+      "passed": 24,
+      "total": 24
+    },
+    "challenge.json": {
+      "passed": 32,
+      "total": 48
+    }
+  },
+  "twenty_http": {
+    "passed": 24,
+    "total": 24
+  },
+  "figures_http": {
+    "passed": 6,
+    "total": 6
+  },
+  "examples": [
+    {
+      "question": "没有使用大于10天了咋整",
+      "before_status": "no_answer",
+      "before_chars": 36,
+      "before_figures": 0,
+      "before_selection": {},
+      "after_status": "generated",
+      "after_answer": "**适用章节：Osmo Pocket 3 续航手柄**\n\n• 若超过10 天不使用，请将手柄放电或充电至50% 电量存放，这样可延长电池的使用 寿命。 [1]",
+      "after_chars": 79,
+      "after_figures": 0,
+      "after_pages": [
+        8
+      ],
+      "after_selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "understanding": {
+        "original": "没有使用大于10天了咋整",
+        "rewritten": "超过10天未使用，应如何处理？",
+        "metrics": {
+          "queue_ms": 0.0,
+          "input_tokens": 117,
+          "model_first_token_ms": 263.1,
+          "output_tokens": 11,
+          "accepted": true
+        }
+      },
+      "wall_ms": 1249.4
+    },
+    {
+      "question": "若超过10天不使用怎么办",
+      "before_status": "generated",
+      "before_chars": 736,
+      "before_figures": 6,
+      "before_selection": {
+        "model_selected": [
+          1,
+          13
+        ],
+        "completed_units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "unit_count": 13
+      },
+      "after_status": "generated",
+      "after_answer": "**适用章节：Osmo Pocket 3 续航手柄**\n\n• 若超过10 天不使用，请将手柄放电或充电至50% 电量存放，这样可延长电池的使用 寿命。 [1]",
+      "after_chars": 79,
+      "after_figures": 0,
+      "after_pages": [
+        8
+      ],
+      "after_selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "understanding": {},
+      "wall_ms": 242.3
+    }
+  ],
+  "limitations": "Authored regression cases, not general NLP accuracy. Known diagnostic set remains32/48, including documented grading artifacts and unrelated pre-existing defects. Base Qwen; no adapter deployed.",
+  "raw_results": "runtime/nlp-fix/"
+}

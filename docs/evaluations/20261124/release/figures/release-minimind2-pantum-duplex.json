@@ -1,0 +1,334 @@
+{
+  "case_id": "pantum-duplex",
+  "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+  "requested_model": "minimind2",
+  "elapsed_ms": 342,
+  "checks": {
+    "completed": true,
+    "requested_model_used": true,
+    "real_model_backend": true,
+    "real_token_counts": true,
+    "answer_identical_to_reviewed": true,
+    "sources_identical_to_reviewed": true,
+    "source_pdf_identical": true,
+    "figure_ids_identical_to_reviewed": true,
+    "actual_png_bytes_identical_to_reviewed": true,
+    "answer_persisted": true
+  },
+  "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+  "sources": [
+    {
+      "source": "奔图_P3300系列_中文用户指南.pdf",
+      "pdf_page": 109
+    }
+  ],
+  "images": [
+    {
+      "figure_id": "14f9ada8d951686e41cf3aa0",
+      "file": "release-minimind2-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+      "sha256": "2825cc9f0839d5299a74dd41cd3636762dbda073cd062441af0d081e889418b3",
+      "identical_to_reviewed_png": true
+    }
+  ],
+  "prior_response_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-pantum-duplex.json",
+  "prior_image_file": "..\\..\\..\\20261118\\novel-figures\\final-minimind2-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+  "prior_visual_review": "实际PNG为机身底部纸盒打开后从底部抽纸的示意，手部、卡纸和红色取出箭头完整；无其他卡纸步骤配图。",
+  "visual_review_inherited_by_byte_identity": true,
+  "verdict": "pass",
+  "result": {
+    "active_sources": [
+      "奔图_P3300系列_中文用户指南.pdf"
+    ],
+    "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+    "answer_style": "extractive",
+    "attempts": 1,
+    "backend": "local_model",
+    "dense_similarity": 0.7887,
+    "dialogue_context": {
+      "evidence_topic": "11.1.5. 双面打印单元卡纸",
+      "last_route": "manual",
+      "sources": [
+        "奔图_P3300系列_中文用户指南.pdf"
+      ],
+      "topic": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图"
+    },
+    "evidence_support": {
+      "coverage": 0.652,
+      "matched_state_condition": false,
+      "missing_concepts": [],
+      "missing_identifiers": [],
+      "ok": true
+    },
+    "metrics": {
+      "cache_hit": true,
+      "evidence_chars": 35,
+      "evidence_tokens_estimate": 31,
+      "evidence_units": 1,
+      "finish_reason": "stop",
+      "first_token_ms": 240,
+      "generation_ms": 153.2,
+      "input_tokens": 271,
+      "max_new_tokens": 5,
+      "model_first_token_ms": 105.7,
+      "model_generation_ms": 106.4,
+      "model_invoked": true,
+      "model_load_ms": 0.0,
+      "output_tokens": 4,
+      "queue_ms": 0.0,
+      "request_total_ms": 280,
+      "retrieval_ms": 6.9,
+      "retrieved_chars": 596,
+      "runtime_wait_ms": 10,
+      "selection_attempts": 1,
+      "selection_constraint": "unique_json_ids",
+      "selection_max_items": 1,
+      "source_chars": 291,
+      "total_ms": 262.6
+    },
+    "mode": "hybrid",
+    "model_id": "minimind2",
+    "model_label": "MiniMind2",
+    "model_used": true,
+    "product_changed": false,
+    "query_understanding": {},
+    "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+    "resolved_question": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+    "route": "manual",
+    "run_id": "83bc97f8f0e240f7aa72d5de7f559a9b",
+    "scores": [
+      0
+    ],
+    "selection": {
+      "completed_units": [
+        1
+      ],
+      "direct_fallback": false,
+      "model_selected": [
+        1
+      ],
+      "unit_count": 1
+    },
+    "sources": [
+      {
+        "chunk_id": "section:1772:p109",
+        "citation": 1,
+        "figures": [
+          {
+            "anchor_bbox": [
+              56.7,
+              489.48,
+              426.59,
+              501.73
+            ],
+            "association": "answer_step_match",
+            "bbox": [
+              150.9,
+              521.49,
+              443.7,
+              699.28
+            ],
+            "caption": "如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "citation": 1,
+            "context_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "coordinate_system": "pdf_points_unrotated",
+            "document_id": "5d3a4c7d540a17e0f1499df1",
+            "document_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+            "id": "14f9ada8d951686e41cf3aa0",
+            "kind": "raster",
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 109,
+            "reviewed": false,
+            "section": "",
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "step_id": "65e84d6336944f3a03f2d4a2",
+            "step_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "text_page_no": 109,
+            "url": "/api/manuals/5759dd9f6c7b9454/figures/14f9ada8d951686e41cf3aa0"
+          }
+        ],
+        "manual_id": "5759dd9f6c7b9454",
+        "page_no": 109,
+        "section": "11.1.5. 双面打印单元卡纸",
+        "source": "奔图_P3300系列_中文用户指南.pdf",
+        "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。"
+      }
+    ],
+    "sparse_coverage": 1.3609,
+    "status": "generated",
+    "trace": [
+      {
+        "attempt": 1,
+        "elapsed_ms": 10,
+        "files": [],
+        "label": "使用本地模型：MiniMind2",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "stage": "model",
+        "status": "running",
+        "tool": "LocalModelRuntime"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 11,
+        "files": [],
+        "label": "确认产品与问题",
+        "stage": "scope",
+        "status": "running",
+        "tool": "DialogueResolver.resolve"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 16,
+        "files": [
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          }
+        ],
+        "label": "已确认检索范围",
+        "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+        "stage": "scope",
+        "status": "completed",
+        "tool": "DialogueResolver.resolve"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 23,
+        "files": [
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          }
+        ],
+        "label": "检索产品手册",
+        "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+        "stage": "retrieve",
+        "status": "running",
+        "tool": "Retriever.retrieve"
+      },
+      {
+        "attempt": 1,
+        "cache_hit": true,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "elapsed_ms": 29,
+        "files": [
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 109,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          },
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 108,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          },
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 110,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          },
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 104,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          },
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 25,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          }
+        ],
+        "label": "检索返回 5 个片段",
+        "mode": "hybrid",
+        "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+        "stage": "retrieve",
+        "status": "completed",
+        "tool": "Retriever.retrieve"
+      },
+      {
+        "attempt": 1,
+        "cache_hit": true,
+        "details": "供回答使用的原文压缩为 35 字符，保留条件、步骤和引用",
+        "elapsed_ms": 78,
+        "evidence_chars": 35,
+        "evidence_tokens_estimate": 31,
+        "evidence_units": 1,
+        "files": [
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 109,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          },
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 110,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          }
+        ],
+        "label": "找到 2 条参考资料",
+        "mode": "hybrid",
+        "retrieved_chars": 596,
+        "source_chars": 291,
+        "stage": "evidence",
+        "status": "completed",
+        "tool": "EvidencePlanner.plan"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 96,
+        "files": [],
+        "label": "依据资料生成回答",
+        "stage": "generate",
+        "status": "running",
+        "tool": "TransformersLLM"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 101,
+        "files": [],
+        "label": "选择相关步骤并核对操作顺序",
+        "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+        "stage": "select",
+        "status": "running",
+        "tool": "LocalModel.select",
+        "unit_count": 1
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 244,
+        "files": [],
+        "input_tokens": 271,
+        "label": "模型完成原文选择",
+        "output_tokens": 4,
+        "selected_units": [
+          1
+        ],
+        "stage": "select",
+        "status": "completed",
+        "tool": "LocalModel.select"
+      },
+      {
+        "attempt": 1,
+        "elapsed_ms": 260,
+        "files": [
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 109,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          },
+          {
+            "manual_id": "5759dd9f6c7b9454",
+            "page_no": 110,
+            "source": "奔图_P3300系列_中文用户指南.pdf"
+          }
+        ],
+        "invalid_citations": 0,
+        "label": "原文匹配与引用检查完成",
+        "stage": "verify",
+        "status": "completed",
+        "tool": "ProductDocAgent._verify"
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "pytest_passed": 107,
+  "pytest_deselected_integration": 2,
+  "dataset_validated": 1234,
+  "source_quotes_verified_after_deletion_only_transform": 1234,
+  "install_checks": "all passed",
+  "git_diff_check": "passed",
+  "live_service": "ready",
+  "http_turns": "24/24",
+  "http_figures": "6/6"
+}

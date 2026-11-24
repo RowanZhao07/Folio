@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import re
 from .tokenizer import tokenize
+from .query_understanding import conditional_advice, DURATION, unused_state
 
 CONCEPTS={
     'factory':r'出厂(?:默认值|设置)?|factory\s*(?:defaults?|reset)',
@@ -17,6 +18,8 @@ SYNONYMS=[(r'首次|初次','第一次'),(r'卡住|卡着|夹纸|堵纸','卡纸
           (r'电话号码','号码'),(r'存成联系人|储存联系人','添加联系人'),
           (r'机内','机身内置'),(r'飞机','飞行器'),(r'内录','独立录音'),(r'外置麦克风','外接麦克风'),
           (r'用按键(?=.{0,12}录屏)','使用组合键'),(r'速度等级','Speed Grade')]
+SYNONYMS.extend([(r'喷头直径','喷嘴直径'),(r'\b(\d+(?:\.\d+)?)\s*min\b',r'\1分钟'),
+                 (r'拿出来|拿出','取出'),(r'没有跟着出来','未取出'),(r'取下|拔出','拆下')])
 
 def search_aliases(text):
     """Normalize wording for matching only; never modify quoted source text."""
@@ -46,15 +49,27 @@ def parse_intent(question):
     excluded=[]
     def remove(match):
         value=match[1].strip(' ，。；、 ')
+        # "是不是…" and "不是…吗" ask about truth; they do not exclude
+        # the feature. Keep the negation for retrieval and answer grounding.
+        if (match.start()>0 and question[match.start()-1]=='是') or value.endswith(('吗','么')):
+            return match[0]
         if value:excluded.append(value)
         return ' '
-    positive=re.sub(r'(?:不是|不要|不想|无需|不用)([^，。；？！,;?]+?)(?=而是|只要|我要|[，。；？！,;?]|$)',remove,question)
+    positive=re.sub(r'(?:不是|不要|不想)([^，。；？！,;?]+?)(?=而是|只要|我要|[，。；？！,;?]|$)',remove,question)
+    # "十天不用" is a state; "不用无线，而是用数据线" excludes a method.
+    positive=re.sub(r'(?:无需|不用)([^，。；？！,;?]+?)(?=[，,]?\s*(?:而是|改用|只用|想用))',remove,positive)
     positive=re.sub(r'^(?:而是|只要|我要)','',positive).strip()
     query=positive
     for pattern,replacement in SYNONYMS:
         # Keep compound phases intact; only ambiguous segmenter boundaries need spaces.
         value=' '+replacement+' ' if replacement in {'卡纸','第一次'} else replacement
         query=re.sub(pattern,value,query,flags=re.I)
+    query=re.sub(r'(取出|拆下|安装|放入|打开|关闭)后(?=\S)',r'\1后 ',query)
+    query=re.sub(r'(?:请|并请)配(?:对应|相关)?(?:安装|拆卸|手势|示意)?图[。！]?','',query)
+    # A duration plus non-use describes storage, even if the user says "没碰".
+    # Add retrieval concepts only; never alter the user's duration or source text.
+    if conditional_advice(query) and unused_state(query):
+        query=query.replace('保存','存放')+' 不使用 存放'
     # "saved before" describes an object, not a new save operation.
     if re.search(r'恢复|还原|加载',query) and re.search(r'保存过|保存的|存过|备份',query):
         query=re.sub(r'恢复|还原','加载',query)
@@ -70,7 +85,7 @@ def parse_intent(question):
 def content_terms(query):
     low={'这台','这个','那个','进行','应该','可以','需要','运行','使用','支持','操作','具体','地方','还有','多少','现在','以后','能够','一直',
          '根据','按照','手册','产品','说明书','资料','告诉','请问','帮我','教我','介绍','回答','问题','提供','一下','这种','第一次','首次',
-         '指南','长辈','玩机','本机','开启','关闭','怎样','如何','完整','流程','结果','推荐','规格','大约','直接','分别','检查','应先','建议','一键','设置','持续'}
+         '指南','长辈','玩机','本机','开启','关闭','怎样','如何','完整','流程','结果','推荐','规格','大约','直接','分别','检查','处理','解决','应先','建议','一键','设置','持续'}
     return {t for t in tokenize(query) if len(t)>1 and t not in low and not t.isdigit()}
 
 def topic_terms(query):
@@ -81,6 +96,9 @@ def topic_terms(query):
 
 def procedural_question(question):
     current=question.split('；追问：')[-1]
+    if conditional_advice(current):return False
+    if re.search(r'(?:完整.{0,8}(?:周期|时长)|(?:怎么|如何|怎样)(?:变化|解释))',current):return False
+    if re.search(r'各(?:自|应该)?(?:怎么|如何|怎样)',current):return True
     if re.search(r'完整|步骤|流程|依次|顺序|前.*后|怎么操作|怎样操作|一键设置',current):
         return True
     if re.search(r'仍|还是|全部.{0,8}后',current) and not re.search(r'怎么|如何|怎样',current):
@@ -102,7 +120,7 @@ def question_parts(question):
     pieces=[p.strip(' ，。') for p in re.split(r'[？?；;]',current) if p.strip(' ，。')]
     result=[]
     for piece in pieces:
-        result.extend(p.strip() for p in re.split(r'[，,](?=(?:还|再|能|要|需|建议|应该|最多|最少|多久|多少|什么|哪|会|有|密码))',piece) if p.strip())
+        result.extend(p.strip() for p in re.split(r'[，,]?(?:或者|或是)|[，,](?=(?:还|再|能|要|需|建议|应该|最多|最少|多久|多少|什么|哪|会|有|密码))',piece) if p.strip())
     return result or [current]
 
 

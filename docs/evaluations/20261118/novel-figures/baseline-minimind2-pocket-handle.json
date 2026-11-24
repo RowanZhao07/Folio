@@ -1,0 +1,312 @@
+{
+  "phase": "baseline",
+  "model": "minimind2",
+  "case": {
+    "id": "pocket-handle",
+    "source": "大疆_Osmo_Pocket_3.pdf",
+    "page_no": 6,
+    "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。"
+  },
+  "elapsed_ms": 205,
+  "result": {
+    "question": "Osmo Pocket3 的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图。",
+    "status": "generated",
+    "answer": "安装时，直接将螺纹手柄插入相机底部的USB-C 接口，无须按住解锁按键。 [1]\n\n取下时，按住解锁按键同时向下拔出。 [2]\n\n收纳时可不 必拆卸螺纹手柄。 [3]",
+    "scores": [
+      0,
+      0,
+      0
+    ],
+    "backend": "local_model",
+    "warnings": [],
+    "trace": [
+      {
+        "stage": "model",
+        "label": "使用本地模型：MiniMind2",
+        "tool": "LocalModelRuntime",
+        "model_id": "minimind2",
+        "model_label": "MiniMind2",
+        "status": "running",
+        "elapsed_ms": 0,
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "确认产品与问题",
+        "elapsed_ms": 1,
+        "tool": "DialogueResolver.resolve",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "已确认检索范围",
+        "elapsed_ms": 3,
+        "tool": "DialogueResolver.resolve",
+        "status": "completed",
+        "query": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索产品手册",
+        "elapsed_ms": 3,
+        "attempt": 1,
+        "tool": "Retriever.retrieve",
+        "status": "running",
+        "query": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索返回 5 个片段",
+        "elapsed_ms": 3,
+        "tool": "Retriever.retrieve",
+        "status": "completed",
+        "query": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+        "mode": "hybrid",
+        "cache_hit": true,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 9,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 12,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 7,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      },
+      {
+        "stage": "evidence",
+        "label": "找到 5 条参考资料",
+        "elapsed_ms": 29,
+        "tool": "EvidencePlanner.plan",
+        "status": "completed",
+        "mode": "hybrid",
+        "cache_hit": true,
+        "details": "供回答使用的原文压缩为 69 字符，保留条件、步骤和引用",
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 7,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 8,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 34,
+            "manual_id": "0a028dda3c893887"
+          }
+        ],
+        "retrieved_chars": 764,
+        "source_chars": 1138,
+        "evidence_chars": 69,
+        "evidence_tokens_estimate": 55,
+        "evidence_units": 3
+      },
+      {
+        "stage": "generate",
+        "label": "依据资料生成回答",
+        "elapsed_ms": 30,
+        "tool": "TransformersLLM",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "select",
+        "label": "选择相关步骤并核对操作顺序",
+        "elapsed_ms": 30,
+        "tool": "LocalModel.select",
+        "status": "running",
+        "model": "D:\\brat\\Agent4Data\\models\\MiniMind2",
+        "unit_count": 3,
+        "files": []
+      },
+      {
+        "stage": "select",
+        "label": "模型完成原文选择",
+        "elapsed_ms": 115,
+        "tool": "LocalModel.select",
+        "status": "completed",
+        "selected_units": [
+          1
+        ],
+        "input_tokens": 376,
+        "output_tokens": 4,
+        "files": []
+      },
+      {
+        "stage": "verify",
+        "label": "原文匹配与引用检查完成",
+        "elapsed_ms": 116,
+        "tool": "ProductDocAgent._verify",
+        "status": "completed",
+        "invalid_citations": 0,
+        "files": [
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 6,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 7,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 8,
+            "manual_id": "0a028dda3c893887"
+          },
+          {
+            "source": "大疆_Osmo_Pocket_3.pdf",
+            "page_no": 34,
+            "manual_id": "0a028dda3c893887"
+          }
+        ]
+      }
+    ],
+    "attempts": 1,
+    "active_sources": [
+      "大疆_Osmo_Pocket_3.pdf"
+    ],
+    "dialogue_context": {
+      "topic": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+      "sources": [
+        "大疆_Osmo_Pocket_3.pdf"
+      ],
+      "evidence_topic": "Osmo Pocket 3 1/4\" 螺纹手柄 / Osmo Pocket 3 续航手柄 / 收纳至Osmo Pocket 3 保护壳"
+    },
+    "resolved_question": "的 1/4 英寸螺纹手柄怎么取下，解锁键和拔出的方向是什么？请配拆卸图",
+    "product_changed": false,
+    "selection": {
+      "model_selected": [
+        1
+      ],
+      "completed_units": [
+        1,
+        2,
+        3
+      ],
+      "unit_count": 3,
+      "direct_fallback": false
+    },
+    "evidence_support": {
+      "ok": true,
+      "coverage": 0.625,
+      "missing_identifiers": [],
+      "missing_concepts": [],
+      "matched_state_condition": false
+    },
+    "answer_style": "extractive",
+    "query_understanding": {},
+    "sources": [
+      {
+        "citation": 1,
+        "chunk_id": "section:1464:p6",
+        "source": "大疆_Osmo_Pocket_3.pdf",
+        "page_no": 6,
+        "section": "Osmo Pocket 3 1/4\" 螺纹手柄",
+        "text": "Osmo Pocket 3 1/4\" 螺纹手柄\nOsmo Pocket 3 1/4\" 螺纹手柄（以下简称“螺纹手柄”）与相机连接后可在拍摄过程中获得更\n加舒适的握持感\n*。安装时，直接将螺纹手柄插入相机底部的USB-C 接口，无须按住解锁按键。\n螺纹手柄背部的USB-C 接口支持充电和连接外部音频设备，包括数字类型的有线耳机、有线麦\n克风或无线麦克风接收端。",
+        "figures": [],
+        "manual_id": "0a028dda3c893887"
+      },
+      {
+        "citation": 2,
+        "chunk_id": "section:1465:p6",
+        "source": "大疆_Osmo_Pocket_3.pdf",
+        "page_no": 6,
+        "section": "Osmo Pocket 3 续航手柄",
+        "text": "Osmo Pocket 3 续航手柄\nOsmo Pocket 3 续航手柄（以下简称“续航手柄”）内含950mAh 电池，与相机连接后，可有\n效延长相机续航时间。安装时，将续航手柄插入相机底部的USB-C 接口，确保续航手柄两侧的\n锁扣完全嵌入相机底部的卡槽内，此过程中无须按住解锁按键。安装至相机后可通过相机屏幕\n* 长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。\n取下时，按住解锁按键同时向下拔出。",
+        "figures": [],
+        "manual_id": "0a028dda3c893887"
+      },
+      {
+        "citation": 3,
+        "chunk_id": "section:1554:p34",
+        "source": "大疆_Osmo_Pocket_3.pdf",
+        "page_no": 34,
+        "section": "收纳至Osmo Pocket 3 保护壳",
+        "text": "收纳至Osmo Pocket 3 保护壳\n如图所示，将机身屏幕朝下，在关机状态下将Osmo Pocket 3 放置于保护壳内。收纳时可不\n必拆卸螺纹手柄。保护壳含有配件收纳槽位，可以收纳Osmo Pocket 3 美颜柔光镜（A），\nOsmo Pocket 3 增广镜（B）及DJI Mic 2 发射器（C）。\n• 请正确收纳Osmo Pocket 3，不正确的放置可能导致云台损坏、机身或屏幕划伤。",
+        "figures": [],
+        "manual_id": "0a028dda3c893887"
+      }
+    ],
+    "mode": "hybrid",
+    "sparse_coverage": 0.5855,
+    "dense_similarity": 0.6186,
+    "metrics": {
+      "total_ms": 116.9,
+      "retrieval_ms": 0.0,
+      "generation_ms": 86.0,
+      "first_token_ms": 116,
+      "cache_hit": true,
+      "retrieved_chars": 764,
+      "source_chars": 1138,
+      "evidence_chars": 69,
+      "evidence_tokens_estimate": 55,
+      "evidence_units": 3,
+      "selection_attempts": 1,
+      "queue_ms": 0.0,
+      "input_tokens": 376,
+      "selection_constraint": "unique_json_ids",
+      "selection_max_items": 3,
+      "model_first_token_ms": 65.9,
+      "output_tokens": 4,
+      "runtime_wait_ms": 0,
+      "request_total_ms": 117
+    },
+    "model_id": "minimind2",
+    "model_label": "MiniMind2",
+    "model_used": true
+  },
+  "figure_ids": []
+}

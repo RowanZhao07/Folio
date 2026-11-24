@@ -1,5 +1,6 @@
 """Product and turn resolution without carrying previous assistant claims forward."""
 import re
+from .query_understanding import conditional_advice
 
 def compact(text):
     return re.sub(r'[^a-z0-9\u4e00-\u9fff]','',text.lower())
@@ -75,6 +76,11 @@ class DialogueResolver:
         # A named but unavailable model must not inherit the available sibling's manual.
         for source in mentioned:
             model_tokens=re.findall(r'[a-z]+\d+[a-z\d]*',compact(source))
+            parts=source.removesuffix('.pdf').split('_')
+            for i,part in enumerate(parts):
+                model_tokens.extend(re.findall(r'[a-z]+\d+[a-z\d]*',compact(part)))
+                if i+1<len(parts) and re.fullmatch(r'\d+',parts[i+1]) and re.fullmatch(r'[a-zA-Z]+',part):
+                    model_tokens.append(compact(part+parts[i+1]))
             for prefix in {re.match(r'[a-z]+',t)[0] for t in model_tokens}:
                 for token in re.findall(r'(?<![a-z])'+re.escape(prefix)+r'\s*\d+[a-z\d]*',question.lower()):
                     token=compact(token)
@@ -84,11 +90,11 @@ class DialogueResolver:
         if len({self.groups.get(s,s) for s in scope})>1:
             return {'status':'clarification','answer':'找到多个产品，请选择具体型号后再提问：\n\n'+'\n'.join('- '+s.removesuffix('.pdf').replace('_',' ') for s in scope),
                     'active_sources':[], 'dialogue_context':{'pending_question':question}}
-        if not scope and re.search(r'连接|配网|开机|充电|重置|恢复出厂|没声音|怎么用|上网|清洁|清理|安装|设置|配对|调节|导出|测量',question):
+        if not scope and (conditional_advice(question) or re.search(r'连接|配网|开机|充电|重置|恢复出厂|没声音|怎么用|上网|清洁|清理|安装|设置|配对|调节|导出|测量',question)):
             return {'status':'clarification','answer':'请先告诉我产品名称或型号，也可以在“产品范围”中选择手册。','active_sources':[],
                     'dialogue_context':{'pending_question':question}}
         changed=bool(scope and active and set(scope)!=set(active))
-        task=re.sub(r'^(?:换个设备|再换回|换成|换到|换回|改问|回到)[，, ]*','',question).strip()
+        task=re.sub(r'^(?:换个设备|再换回|换成|换到|换回|改问|换问(?:同车的)?|回到)[，, ]*','',question).strip()
         task=self.strip_products(task,scope)
         prior=context.get('topic','') if not changed else ''
         if not prior and history and not changed:

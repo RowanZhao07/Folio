@@ -1,0 +1,3544 @@
+{
+  "counts": {
+    "train": {
+      "accepted": 475,
+      "reasons": {
+        "missing_icon": 10,
+        "no_candidates": 35,
+        "no_high_confidence_positive": 170,
+        "incomplete_alignment": 166,
+        "long_mixed_excerpt": 21,
+        "general_rating_not_gt4_applicability": 2,
+        "diagram_or_table_requires_visual_review": 2,
+        "different_watch_variant": 1
+      },
+      "sha256": "ab32ed3f73866e558cfd2f89c9b0b1cb462cdf1a011e967026d09b9c26fdb3fd"
+    },
+    "validation": {
+      "accepted": 100,
+      "reasons": {
+        "incomplete_alignment": 42,
+        "diagram_or_table_requires_visual_review": 2,
+        "no_high_confidence_positive": 36,
+        "no_candidates": 7,
+        "long_mixed_excerpt": 2,
+        "different_watch_variant": 2,
+        "general_rating_not_gt4_applicability": 3,
+        "missing_icon": 2
+      },
+      "sha256": "982e42d60c2e4d54ab29e9392e38cbbbdcfa40bacd757c630beb3d9e389978cd"
+    }
+  },
+  "excluded": [
+    {
+      "id": "syn-0000b6957239a0fd",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-008cd689b94162f4",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-00f19e27a95e302c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-01748edb63d8658a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0187d24ba477c732",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0349b57c9d4df858",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0522729ab341b33b",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-06f6e50bddfb3d00",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0702cfcedac9deec",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-077b9f5d6897bcca",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-0784c0b4d8a27ced",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-07e2fee01b6747db",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-07e89f330416f899",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-08e73ee3bb2c3f5a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0908e18219a5158d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-09282ff8280aedc2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0aeb7eba55b0c547",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-0b8af6974f4595b1",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0ba442446239778e",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-0c63382100a44282",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0d88a3ee00b74cf2",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-0dabccec5583ac7e",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-0f042c6ea79305ad",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-0f3a6bef6ca1486a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-0fc015f1aa3a6085",
+      "split": "train",
+      "reasons": [
+        "general_rating_not_gt4_applicability"
+      ]
+    },
+    {
+      "id": "syn-1036de4190e16aca",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-10ecd0c6b610e161",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-10f239c43dac3262",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1108afab1abcaf1a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-119717536b906d21",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-11db0773dfe15402",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1211c3f36b7d2c58",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-12af5ea893959b1b",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-13467c0852e1eb6e",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-140546428f4945df",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-14cc152475e6cedb",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-151d638f9889dbc0",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-15d08856d93cbcfe",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-1662f28c16bd1709",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-180d531fb8c7acef",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-18dbf1c1653ef10f",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-190c77d79abf05a4",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-1958dac581c122bd",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-1a4ff1a5e10951d0",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-1a5b4f1a634a05ce",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1acbf1b8180e695d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-1b52a2c50f37628d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1c6f9f50e0e2b63e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1c952f8228576934",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-1cb3c0085ff2843c",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-1d0f293f5a1effe7",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-1ee2201fc7609e41",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1f60fe680afeeec7",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-200b18eeb55d1b7a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-24bbce9420e43e9f",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-24bfb2455ff78102",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-25030d0684021bde",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-25342329dfc112d6",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-26893e06b9688269",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-27a82a2b3132515b",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-280ce0ef20a0b3cd",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2817189d5155df35",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-2a1e5527ae719361",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2a25990f5d2e9ed7",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2a6a808c3ca5a8bc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2ac5905c51a208b7",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2afaed41b2b28864",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-2b288d165dce6c52",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-2bf6fac10392d3ea",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-2c842ad7ae50f8d6",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2e06187155a5056c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2ea46512bd93cbac",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-2ee37086c37bc657",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-2f5f8a7b6f349e81",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-305b924a3128d614",
+      "split": "train",
+      "reasons": [
+        "general_rating_not_gt4_applicability"
+      ]
+    },
+    {
+      "id": "syn-30eeb4343eaae962",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-30f050b321d9de8d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-315709a681104192",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-316a0439223d7fa9",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-31dbf274a54a8909",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-32463348234a294f",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-32ffef29c7d85add",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-343b960ba71e014f",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-34a1174be0eab37c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-35a59a864e4c7fd6",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-35b9873806549f1d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-363d9873509743f1",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-36ebdd7de1bc85ca",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-36ee99e9b6c56a5a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-370ba759ebefa844",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-376bf7dfb1e8b24d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-385c209fe7e36630",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-395eac98be04f8fc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-396c5a5f87159679",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-397f17729708fcf2",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-39a13abc808350c2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-3c448f26d2eb1f61",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-3f6727a3e5262ed4",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-3f8842263bdf59fe",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-40c77dade70722d7",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-41ee8d4d2f85b851",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-42661dfaac483bff",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-42c9b6a6f355f2ac",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-43ae28f5a78578df",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-445105029c0b95a1",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-4516c276ab4262f5",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-45f76ddcb2d21c12",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-46a9d96bef7a45f4",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-475f863620712ed2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-477f61daa042682a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-4926479d40072b59",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-49c02db7e190d6c7",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-4bd515610c860e97",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-4c6a4edb5c383dbc",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-4cd79312d6e0e66c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-4d12f7e405205e8e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-4de572be43f6aac2",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-4e9f391e2a9f13bd",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-4ebfaa110bd049c3",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-4f68411c4b281834",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-500aaac228d15bfe",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-507b718d688de3e1",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-50a3b7446e1913e9",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-51259b693f291775",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-517efac4c7c5db2c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-51e782f01d9dd5d6",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-52598eb89d00d3c7",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-5275fe8a249d85c5",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-528914f7af448fd5",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-54c0f7369f817099",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-57315b2ee481af14",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-574dc23188dacf39",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5775c6c51f4a61ee",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-587e01155a013d88",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-59902a170625674b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-5a3c20336dfb2358",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5a47ea345bc54224",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5a911e24ec41517c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5cf5a9b581b5439a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5d7a22014dd4b166",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-5e050e0c7bd27b25",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5f0c7ca9a6c74aa2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-5fcd4904b41bcc46",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-60141f7ccade6983",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-60841d7128d9bb0c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-616e0c50b3c15572",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-61704d6d7e618801",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-61c07862df207356",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-6216c25b19d247b6",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-62b16d1d341ef784",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-64e86f131db1a444",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-65acc85358a3c8a6",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-65c7cdc7f49a4d17",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-6688d8d7677e437b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-67128861dde35e9a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-674529af6b311035",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-676d100a25b7aa83",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-68461bd6fd42691d",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-6a0dc6baafd70d98",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-6b373e694a504a54",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-6c5c51451e4ab75d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-6ca14000d59eb394",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-6d82e5d09d90d145",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-6f2468864e95101c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-6fe11b34d4e0af0f",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-7148d9e35c9ead9c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-7165d55f32658227",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7259948240c8f76d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-733bcf3bcb90a36e",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-73600e6055a8cb82",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-746311809594f628",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-74cfa02c70248ad2",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-762fdc1462f24c33",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-76e806b71814eda0",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7792950555648744",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-77a89559a3a8333e",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-7871059d7407ce12",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-78c2eaeef0b89ac5",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-799e380e4e9bee38",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-7a3e8e4f473eb2da",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7a5bc2f7ed86db3b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-7b5eeb1b7a60947e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7c3a64657386bd05",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7d20d75c235e48e6",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-7d7090c4be0fb156",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7d8c18143a1034be",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7f63a8a6044ccb63",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-7fcb28c1b249a70c",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-7fe631eff18093f4",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-80c2ecc58c66f0cf",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-820855eaaa92b2bc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-831c8fa98dca8919",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8404b15f0e5212ca",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-86357561b0538a37",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-86466a260e0495be",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-86c4297c7e63f2f9",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-879ddc9173c31ce0",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-87efd7e6a982e49e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-87fad6643bc1917f",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-887c2a458da4881c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8899cec086c18d6a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8905cae47150e3ef",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-89560ee305305102",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-895de30e118a694d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-89c3d7f08fd79be5",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8a034c0bca660761",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-8b20016baf10b0b8",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8b8c3fbb39e427df",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-8bb91cb0a54444c0",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-8cebc1107d9ad453",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-8d29aa0d0746dbe3",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-8ed21a8f1b62ad80",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-901b10ba37fa2412",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9064647b66a217ab",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-90b2e02cb2e01969",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-90b59d0e9da70bd4",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-91a354cb53cf89ff",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-91e437b79839880e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-921e85a9c8135f5d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-92a2fd924914ca28",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-939a6aab71d59c9b",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-957ce3834074604c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-95abbae736df5f14",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-96a67a154c30941f",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-971131659430570b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-98687ca8cf153d3a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-98fb85c69fcb5817",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-9aa2dd23566e2b51",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-9b2623f75ac3b98e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9b507b450e83638e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-9b9b8abbe1f87b45",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9bf708c979e58cf8",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-9ca827ad2280b83e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9cbd6167e4a882dd",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-9ccf33be4273032b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-9e9d0a655cfdd0b4",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a030577a742b2bca",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a123f56e39c57ecb",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a14e3ace174b4f02",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-a2a3c987c4ccc3b9",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a2c1685e6c8fd466",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-a36cbd41530ac81c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a4bb73f452aca1cb",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a5440638e32b345e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a552333bbf431eaf",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a6195ce20880667e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a6722b24c74b7729",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a6b240ed9691bcda",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a6fc44bda698ca0c",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-a7a9b63d09fe93e6",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-a7eea7c528251469",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-a9ab13cccd8640f6",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ab04ee4450c1c203",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ab51b20624ffc410",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ab8028902b41f69a",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-abb06aaf37aa9c98",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ac7ff84be2b59ea6",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ac93da044a3fc5c5",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-acfb76e70ff74a27",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ad64f37f9fe71fe7",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ae34c62c6f1cf197",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-aee63e4a3cb55c5b",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-b0163b980982df75",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-b01e1fe4fb625c8d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b0732511abd7cd4d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b1afdd1ffd07d719",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-b1b5b62352b87137",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-b3569b5ff54ef3ec",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b3ee9d3af42e745c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-b433b36d9b5edc30",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b88b5c25d012fbfd",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b898b31bb64309c0",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b930852d7866c59e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-b98fb6c63e9a015e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-b9d2a2a7aec2c37b",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-ba10a56541990f28",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-ba77ace5f6de0fb4",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-bb37f8c1cf968cb2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-bb5e2764d867310a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-bbd9487909670871",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-bbda7cf2056921bc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-bbe32820d176e63e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-bc630c4d2bda90cf",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-beba1d0c53f9dedb",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-bf1436f5fdc1bf0d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-bf68f60ddb2080d2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c1ccd17fc05eacac",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c213419eb5984dbf",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c2b0c2e7aa2f6f30",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c3079e66a51314cc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c3185a7714d16d38",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c348059006222408",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c3633c2bac35cf99",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c363c2c0da6b68df",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c498d50c0f1c79a2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c49eff8c62e45325",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-c65f11495ef7c5d4",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c6a590e9b11c8ed0",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-c6c0c60c5cda9728",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-c74fe173d83130c2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c77018ee9e5d68cd",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-c85ab8c3d18caf2b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c8d0e8328cab359e",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c8ec9b04fba4feec",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c9de35c8789ab7ee",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c9df4d1df4f743df",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c9f41c63f0a130e6",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ca9aa5fadb703bd1",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-caa77b60869b4b5c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-cb8029e48898a6b1",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-cbaf615951b72f2d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-cccc3fd03c50b295",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-cd17152992915fb9",
+      "split": "train",
+      "reasons": [
+        "diagram_or_table_requires_visual_review"
+      ]
+    },
+    {
+      "id": "syn-cda50f9b6caba769",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-cdaea9fa995a1a4f",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-cdfa9682d94eafb1",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ce175b1893cf6e8b",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ce3e1c79002767f8",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-ce490ec5facbfef1",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-cec9259857c9bfe6",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-cf7695a678a53764",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d0163b3845c537e8",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d248ac0c73f7134e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d3626c2fba86db6c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d39bfa45a3ce54bc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d4214445634f3878",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d44981c6fff51db8",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d4b2ee5ed81e5fbd",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d571e7ff399d45ac",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-d5a5034fd7e7c2ff",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d6c6e3bb730cabea",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d7ece5ab1d56378e",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-d81cf63cc6abd68d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d830f2c1d8b34d7f",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d88936c036fcc161",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d8915dbfb2fd0c8b",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d91d4a60e14345bc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d974486eac1f877d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d9ae1f9c235ac098",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d9c72c15396956d6",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-d9c80c7288b4a443",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-da1890c4c297da5d",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-daeab76a42facb74",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-dc00150fae110512",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-dcb9faec47ded6f9",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-dccae495a9eaa9a4",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-dd254550a91a61a8",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-de30abeb9e2aa364",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-de749d95ba266d9c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-dee34b7d8075dba7",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-df78f7c23b18e657",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e0cd7fce42f63993",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e0d29dd056746d2c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e19fe7005dedc425",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e273cfc142458386",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e2b305aec0293dbf",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e4841a95b93b235c",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e5349f71bd21a481",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e5ad71ddbcfbaea6",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e69ceadc948ae2e9",
+      "split": "train",
+      "reasons": [
+        "different_watch_variant"
+      ]
+    },
+    {
+      "id": "syn-e8be2fb66d6c6dea",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e90f550b8d8ee34a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-eaacb0d370e8b093",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-eb2acd9a90b260ee",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-eb2d2d272efd9ff4",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-eb53f32d43843112",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-eb71057493faea31",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-eb90c0fc5381bdeb",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-eb9c2ffdd243e5fc",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ebc823e42be8ba70",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-ebe72edd62c28a55",
+      "split": "train",
+      "reasons": [
+        "diagram_or_table_requires_visual_review"
+      ]
+    },
+    {
+      "id": "syn-ec4127b8e78b7cd1",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-ec41b4a6d6712b7c",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ed6a202d3e8cb119",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ed6f295291d301f3",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ed7e981a6ff7222a",
+      "split": "train",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-ede22e121555287d",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ee904cf3b5eebd08",
+      "split": "train",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-ef90f156c64b361e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-efb51080480a5fb5",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f019bd2763227403",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f08ffc2ad3e6f82e",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f0d36eefce85eacd",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f204e7b5d13544df",
+      "split": "train",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-f2fe68568fe21795",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f39883c469d5373b",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f3b1f80b4391399a",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f45a0e3685f526ce",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f5253269b95fbd1d",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f590c0df49b9fb11",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f5fdf3c80f6934e2",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f6496c86bfc91185",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f64fc283f8769be8",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f6f7e680dc4e9ddb",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f7011116f22cc345",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f73381aa41b3fd65",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f7a4350559f3101b",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f84695f7e95efb21",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f894413074a992e9",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f8a256a5d3531ec8",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-fa41de15577e4daa",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-facb4f33c3f70c89",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-fc629747d8ccba92",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-fc6b54aab36ae0e7",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-fd6e3ba2da8763a1",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-fe6324cb50195c81",
+      "split": "train",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-fe7bc3deb08fd4cb",
+      "split": "train",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0558cc6ee842150c",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-05c3b0f05c9fea11",
+      "split": "validation",
+      "reasons": [
+        "diagram_or_table_requires_visual_review"
+      ]
+    },
+    {
+      "id": "syn-064ed11abcabc8ba",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-0e1afaec75e85ff8",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-0e71bf0a835340e9",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-10f15e1d4b4bd6b0",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1204e07f9eb89d2a",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-133a35b17e73a503",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-1713d76809ea83ef",
+      "split": "validation",
+      "reasons": [
+        "diagram_or_table_requires_visual_review"
+      ]
+    },
+    {
+      "id": "syn-18d797c7e9d307b5",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-1a1e78d8a076fd8b",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1b7f74c51151f46a",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1cd32b38613e9173",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-1e146d12e101ea95",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-20a628e665401de1",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-235066d959da4867",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-27ebe300f3e0f265",
+      "split": "validation",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-2c68d6af63a98e28",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-2cce7c8a39074854",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-39fd2d982a288257",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-3a65ad5ce81a1002",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-3d01298dd356f0f1",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-3d910df9b67e80b9",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-3e7a85ba0af632a5",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-40ff5b150da4f717",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-431c74c5a4aa8094",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-51e674ba18a3e29b",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-5328762e89b5c10d",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-54d3050ae2ace793",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-54dde48a221baac0",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-564a4f832cc66e01",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-58a369b6cc6c5494",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-591a620ed987b013",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-5c7797e74deafd6f",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-61ae9c13c3bc09aa",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-61c94bde08f743a8",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-67aeff276a9946b4",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-713a34a657149197",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-71f82d11725033f4",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7441dfbaf90fec8a",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-763d6dae6bef9e2c",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-775c833646fb3b7c",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-77a098f54b299c1d",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-7945c9cfca755846",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-7d119cf77a4c1270",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8158dd616506fe60",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-877522b8a4d4f9f3",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-8ab65352fa6a9951",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-91c44874e6a1c49b",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-98333351be9dbf8a",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9a43ca81b320b117",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9aaa5b1f4bb4bf7a",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-9ed020caf328abda",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-9fc45497d41db791",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a22d635b720d5f34",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a6f3f34c20a2dbb1",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-a75f9e5d2b181366",
+      "split": "validation",
+      "reasons": [
+        "long_mixed_excerpt"
+      ]
+    },
+    {
+      "id": "syn-a8b2426e85b4b61b",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ac7c46b848b81c5d",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-af1e9758a06c4420",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b12c4c5d627cb4ea",
+      "split": "validation",
+      "reasons": [
+        "different_watch_variant",
+        "general_rating_not_gt4_applicability"
+      ]
+    },
+    {
+      "id": "syn-b2ebd40781e6ed50",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-b5a8ae362ea054ee",
+      "split": "validation",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-b7d188ef10603b9d",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b891e625a20ac5cc",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-b8c2d03eba8883d5",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-bcd98d682871dc77",
+      "split": "validation",
+      "reasons": [
+        "different_watch_variant",
+        "general_rating_not_gt4_applicability"
+      ]
+    },
+    {
+      "id": "syn-bd5ca559e7c73597",
+      "split": "validation",
+      "reasons": [
+        "general_rating_not_gt4_applicability"
+      ]
+    },
+    {
+      "id": "syn-c348c69d889d0e64",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c4df2b8b023c5b84",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-c5a4075df5911974",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-c6b5b7214c205b9c",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-c6ea9e0de306118e",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d0b761369012167a",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d23464dece5ae087",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d38d9e9d7623eb9e",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d38f85e4f5f0504e",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-d54433dbd8877102",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-d5a510afc2880423",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-d8198acbb1abc2de",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-da5387aa80b17754",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e3e776656015d329",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-e5b28aef034d6bd7",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e7a1457f6dec8bc6",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-e9def78182973a3c",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-ea696d78d6d3932d",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f1236834e0093bd6",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f1da8d4a2af73c0e",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f1e0f83fc3f2c3f8",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-f33bb83f65ee42f0",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    },
+    {
+      "id": "syn-f802643ae5c7b3c6",
+      "split": "validation",
+      "reasons": [
+        "no_candidates"
+      ]
+    },
+    {
+      "id": "syn-fc7d6021f1717cd3",
+      "split": "validation",
+      "reasons": [
+        "missing_icon"
+      ]
+    },
+    {
+      "id": "syn-ff122468c15924ba",
+      "split": "validation",
+      "reasons": [
+        "no_high_confidence_positive"
+      ]
+    },
+    {
+      "id": "syn-ffa848028c1b4207",
+      "split": "validation",
+      "reasons": [
+        "incomplete_alignment"
+      ]
+    }
+  ],
+  "policy": "Test labels never read. Source-aligned weak supervision; no independent human approval implied."
+}

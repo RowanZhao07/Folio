@@ -1,0 +1,4808 @@
+[
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-09",
+    "turn": 1,
+    "question": "华为 WATCH GT4 在手表设置闹钟时，如果不设重复周期，默认是什么闹钟？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "华为 WATCH GT4 在手表设置闹钟时，如果不设重复周期，默认是什么闹钟？",
+      "status": "generated",
+      "answer": "设置闹钟 可通过设备和手机华为运动健康设置闹钟，闹钟将根据设置的时间，准点提醒。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 0
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 30,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 31
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 31
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 175,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "华为_WATCH_GT4.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "在 设置闹钟时，如果不设重复周期，默认是什么闹钟",
+        "sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "evidence_topic": "设置闹钟"
+      },
+      "resolved_question": "在 设置闹钟时，如果不设重复周期，默认是什么闹钟",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.22,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:821:p13",
+          "source": "华为_WATCH_GT4.pdf",
+          "page_no": 13,
+          "section": "设置闹钟",
+          "text": "设置闹钟\n可通过设备和手机华为运动健康设置闹钟，闹钟将根据设置的时间，准点提醒。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.7026,
+      "dense_similarity": 0.5741,
+      "metrics": {
+        "total_ms": 174.9,
+        "retrieval_ms": 7.6,
+        "generation_ms": 143.7,
+        "first_token_ms": 174,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 189,
+        "model_first_token_ms": 141.3,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-10",
+    "turn": 1,
+    "question": "华为 WATCH GT4 连接 iOS 手机时，手表微信能用哪些功能？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "华为 WATCH GT4 连接 iOS 手机时，手表微信能用哪些功能？",
+      "status": "generated",
+      "answer": "1 安装华为运动健康 。 如已安装，请升级至最新版本。 如未安装，请到手机 App Store 搜索华为运动健康，下载并安装。 支持iOS 13.0 及以上版本手机。 [1]\n\n4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果 中找到您的设备，点击连接。也可以点击扫一扫，直接扫描设备界面展示的二维码。 [1]\n\n6 等待几秒钟，华为运动健康提示与穿戴设备配对成功。如配对失败，请在手机上打开设置 > 蓝 牙，连接对应设备后再进行配对操作。 [1]\n\n7 请不要手动上滑关闭华为运动健康，以防穿戴设备与华为运动健康断连，无法接收手机消息和 来电。 为了确保穿戴设备能及时收到通知信息，请在手机上确认消息通知设置是否正常，详情参考连 接iOS手机时消息通知设置。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 27,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 28
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 28
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 464,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "华为_WATCH_GT4.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "连接 iOS 手机时， 微信能用哪些功能",
+        "sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "evidence_topic": "与 iOS 手机配对连接"
+      },
+      "resolved_question": "连接 iOS 手机时， 微信能用哪些功能",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.634,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:794:p6",
+          "source": "华为_WATCH_GT4.pdf",
+          "page_no": 6,
+          "section": "与 iOS 手机配对连接",
+          "text": "与 iOS 手机配对连接\n1 安装华为运动健康\n。\n如已安装，请升级至最新版本。\n如未安装，请到手机 App Store 搜索华为运动健康，下载并安装。\n支持iOS 13.0 及以上版本手机。\n2 进入华为运动健康，点击我的 > 登录华为帐号。如没有华为帐号，请进行注册并登录。\n为保证您的穿戴设备与手机配对连接成功，建议您使用成人华为帐号登录。\n3 穿戴设备开机，选择语言后准备配对。\n4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击\n> 添加设备，在扫描结果\n中找到您的设备，点击连接。也可以点击扫一扫，直接扫描设备界面展示的二维码。\n5 当穿戴设备屏幕出现配对请求时，点击\n。手机上华为运动健康界面出现蓝牙配对请求提示\n框，点击配对。手机出现是否允许设备显示手机通知的提示框，请点击允许，实际请按界面指\n引进行操作。\n6 等待几秒钟，华为运动健康提示与穿戴设备配对成功。如配对失败，请在手机上打开设置 > 蓝\n牙，连接对应设备后再进行配对操作。\n7 请不要手动上滑关闭华为运动健康，以防穿戴设备与华为运动健康断连，无法接收手机消息和\n来电。\n为了确保穿戴设备能及时收到通知信息，请在手机上确认消息通知设置是否正常，详情参考连\n接iOS手机时消息通知设置。",
+          "figures": [
+            {
+              "bbox": [
+                43.02,
+                323.86,
+                560.43,
+                352.78
+              ],
+              "kind": "raster",
+              "step_text": "4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果",
+              "context_text": "4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果",
+              "anchor_bbox": [
+                45.02,
+                328.86,
+                558.43,
+                350.78
+              ],
+              "caption": "将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果",
+              "section": "",
+              "reviewed": false,
+              "source": "华为_WATCH_GT4.pdf",
+              "page_no": 6,
+              "text_page_no": 6,
+              "document_sha256": "1bb67e6f8b305fbc046e00393d402fb370946d06cec32e50d8009a39cdc1a68a",
+              "document_id": "1bb67e6f8b305fbc046e0039",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "caa5d71e288a869142ea439b",
+              "step_id": "a57212153fd84964dc8a96cf",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.2427,
+      "dense_similarity": 0.6751,
+      "metrics": {
+        "total_ms": 464.3,
+        "retrieval_ms": 7.2,
+        "generation_ms": 435.5,
+        "first_token_ms": 188,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 410,
+        "model_first_token_ms": 158.6,
+        "output_tokens": 12
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-11",
+    "turn": 1,
+    "question": "DJI Mic2 外接麦克风可以使用 24V 或 48V 供电的麦克风吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "DJI Mic2 外接麦克风可以使用 24V 或 48V 供电的麦克风吗？",
+      "status": "generated",
+      "answer": "第三行显示实时音量条 发射器内置麦克风音量 发射器已被静音 发射器外接麦克风的音量 发射器外接麦克风已被静音 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 21,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 153,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_DJI_Mic2_中文用户手册.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "外接麦克风可以使用 24V 或 48V 供电的麦克风吗",
+        "sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "evidence_topic": "第三行显示实时音量条"
+      },
+      "resolved_question": "外接麦克风可以使用 24V 或 48V 供电的麦克风吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.328,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1021:p17",
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "page_no": 17,
+          "section": "第三行显示实时音量条",
+          "text": "第三行显示实时音量条\n发射器内置麦克风音量\n发射器已被静音\n发射器外接麦克风的音量\n发射器外接麦克风已被静音",
+          "figures": [
+            {
+              "bbox": [
+                19.27,
+                245.66,
+                50.46,
+                277.25
+              ],
+              "kind": "vector",
+              "step_text": "第三行显示实时音量条",
+              "context_text": "第三行显示实时音量条",
+              "anchor_bbox": [
+                28.35,
+                207.63,
+                115.26,
+                217.36
+              ],
+              "caption": "第三行显示实时音量条",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 17,
+              "text_page_no": 17,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "173b66755f1464e073b70e05",
+              "step_id": "fb655d6e49f0d159143cdd8e",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                20.83,
+                297.74,
+                50.04,
+                327.38
+              ],
+              "kind": "vector",
+              "step_text": "第三行显示实时音量条",
+              "context_text": "第三行显示实时音量条",
+              "anchor_bbox": [
+                28.35,
+                207.63,
+                115.26,
+                217.36
+              ],
+              "caption": "第三行显示实时音量条",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 17,
+              "text_page_no": 17,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "20b966ac535b85216d1a1135",
+              "step_id": "fb655d6e49f0d159143cdd8e",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                20.09,
+                218.64,
+                367.83,
+                251.74
+              ],
+              "kind": "vector",
+              "step_text": "发射器内置麦克风音量",
+              "context_text": "发射器内置麦克风音量",
+              "anchor_bbox": [
+                62.36,
+                232.19,
+                142.36,
+                241.25
+              ],
+              "caption": "发射器内置麦克风音量",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 17,
+              "text_page_no": 17,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "ee7d9465538551baf5eb2002",
+              "step_id": "26787f016bf95d1212a2bba0",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.9783,
+      "dense_similarity": 0.6283,
+      "metrics": {
+        "total_ms": 153.0,
+        "retrieval_ms": 7.9,
+        "generation_ms": 131.0,
+        "first_token_ms": 152,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 215,
+        "model_first_token_ms": 129.0,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-12",
+    "turn": 1,
+    "question": "DJI Mic2 的录音按键长按三秒与短按，分别做什么？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "DJI Mic2 的录音按键长按三秒与短按，分别做什么？",
+      "status": "generated",
+      "answer": "发射器独立录音 发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。 [1]\n\n开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。 [1]\n\n录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分 割文件，存储空间满后发射器自动停录。 [1]\n\n录制32-bit 浮点格式音频文件时，发射器总录制时长 约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 19,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 429,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_DJI_Mic2_中文用户手册.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "的录音按键长按三秒与短按，分别做什么",
+        "sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "evidence_topic": "发射器独立录音"
+      },
+      "resolved_question": "的录音按键长按三秒与短按，分别做什么",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unit_count": 6
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.609,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1053:p23",
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "page_no": 23,
+          "section": "发射器独立录音",
+          "text": "发射器独立录音\n发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。\n开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。\n录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分\n割文件，存储空间满后发射器自动停录。录制32-bit 浮点格式音频文件时，发射器总录制时长\n约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连\n接至电脑导出或删除，可通过接收器格式化。\n1s\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。",
+          "figures": [
+            {
+              "bbox": [
+                141.97,
+                103.44,
+                229.28,
+                203.37
+              ],
+              "kind": "vector",
+              "step_text": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。",
+              "context_text": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。",
+              "anchor_bbox": [
+                28.35,
+                84.74,
+                292.35,
+                93.8
+              ],
+              "caption": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 23,
+              "text_page_no": 23,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "6729e8488e761140e1c1808c",
+              "step_id": "34ca006d6748c58df263947c",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.7385,
+      "dense_similarity": 0.5303,
+      "metrics": {
+        "total_ms": 429.3,
+        "retrieval_ms": 6.9,
+        "generation_ms": 409.1,
+        "first_token_ms": 174,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 408,
+        "model_first_token_ms": 153.5,
+        "output_tokens": 12
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-16",
+    "turn": 1,
+    "question": "Osmo Action 5 Pro 录视频时，短按快速切换键有什么用途？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "Osmo Action 5 Pro 录视频时，短按快速切换键有什么用途？",
+      "status": "generated",
+      "answer": "快速切换 点击图标设置提示语音及快速切换按键的切换模式。 [1]\n\n当相机安装于头盔或狭窄空间时，可以帮助用户准确选择所 需的模式。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 24,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 25
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 25
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 256,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_Osmo_Action_5_Pro.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "录视频时，短按快速切换键有什么用途",
+        "sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "evidence_topic": "快速切换"
+      },
+      "resolved_question": "录视频时，短按快速切换键有什么用途",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          3
+        ],
+        "completed_units": [
+          1,
+          3
+        ],
+        "unit_count": 7
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.293,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1424:p21",
+          "source": "大疆_Osmo_Action_5_Pro.pdf",
+          "page_no": 21,
+          "section": "快速切换",
+          "text": "快速切换\n点击图标设置提示语音及快速切换按键的切换模式。开启提示语音后，短按快速切换按键，\n相机将语音播报当前拍摄模式。当相机安装于头盔或狭窄空间时，可以帮助用户准确选择所\n需的模式。\n3.\n亮度调节\n4.\n系统设置\n5.\n屏幕方向锁定\n6.\n锁屏\n7.\n语音控制开关\n8.",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.607,
+      "dense_similarity": 0.7394,
+      "metrics": {
+        "total_ms": 255.9,
+        "retrieval_ms": 7.7,
+        "generation_ms": 230.3,
+        "first_token_ms": 169,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 285,
+        "model_first_token_ms": 142.7,
+        "output_tokens": 6
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-18",
+    "turn": 1,
+    "question": "Osmo Pocket 3 收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "Osmo Pocket 3 收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗？",
+      "status": "generated",
+      "answer": "收纳时可不 必拆卸螺纹手柄。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 28,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 28
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 28
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 166,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_Osmo_Pocket_3.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗",
+        "sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "evidence_topic": "收纳至Osmo Pocket 3 保护壳"
+      },
+      "resolved_question": "收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.475,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1554:p34",
+          "source": "大疆_Osmo_Pocket_3.pdf",
+          "page_no": 34,
+          "section": "收纳至Osmo Pocket 3 保护壳",
+          "text": "收纳至Osmo Pocket 3 保护壳\n如图所示，将机身屏幕朝下，在关机状态下将Osmo Pocket 3 放置于保护壳内。收纳时可不\n必拆卸螺纹手柄。保护壳含有配件收纳槽位，可以收纳Osmo Pocket 3 美颜柔光镜（A），\nOsmo Pocket 3 增广镜（B）及DJI Mic 2 发射器（C）。\n• 请正确收纳Osmo Pocket 3，不正确的放置可能导致云台损坏、机身或屏幕划伤。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.5312,
+      "dense_similarity": 0.7028,
+      "metrics": {
+        "total_ms": 166.1,
+        "retrieval_ms": 7.2,
+        "generation_ms": 136.9,
+        "first_token_ms": 165,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 191,
+        "model_first_token_ms": 134.8,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-21",
+    "turn": 1,
+    "question": "宇树 G1 电池充电时，先接交流电源还是先接电池？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "宇树 G1 电池充电时，先接交流电源还是先接电池？",
+      "status": "generated",
+      "answer": "①将电池从G1机身中取出 (双手按住电池包两个卡扣) Jnitre 充电器先插入输入交流电源 (100-240V,50/60Hz) [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 151,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "宇树_G1_官方手册页面图像_离线汇编.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "电池充电时，先接交流电源还是先接电池",
+        "sources": [
+          "宇树_G1_官方手册页面图像_离线汇编.pdf"
+        ],
+        "evidence_topic": "电池充电"
+      },
+      "resolved_question": "电池充电时，先接交流电源还是先接电池",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.646,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1776:p10",
+          "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+          "page_no": 10,
+          "section": "电池充电",
+          "text": "电池充电\nUniti\n①将电池从G1机身中取出\n(双手按住电池包两个卡扣)\nJnitre\n充电器先插入输入交流电源\n(100-240V,50/60Hz)\n④充满电后手动断电",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.6409,
+      "dense_similarity": 0.6662,
+      "metrics": {
+        "total_ms": 151.6,
+        "retrieval_ms": 7.1,
+        "generation_ms": 130.0,
+        "first_token_ms": 151,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 207,
+        "model_first_token_ms": 127.9,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-22",
+    "turn": 1,
+    "question": "宇树 G1 出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "宇树 G1 出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态？",
+      "status": "generated",
+      "answer": "以下是相关手册原文：\n\nobotics Jnitree ·急停：当G1出现意外状态时，长按5秒以上L2+B，G1进入阻尼状态，将缓慢倒地。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "evidence",
+      "warnings": [
+        "模型的证据编号未通过校验，本轮展示直接相关的手册原文。"
+      ],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 4 条参考资料",
+          "elapsed_ms": 33,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 34
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 34
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 545,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "宇树_G1_官方手册页面图像_离线汇编.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态",
+        "sources": [
+          "宇树_G1_官方手册页面图像_离线汇编.pdf"
+        ],
+        "evidence_topic": "(4）开机启动"
+      },
+      "resolved_question": "出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态",
+      "product_changed": false,
+      "selection": {},
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.623,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1785:p17",
+          "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+          "page_no": 17,
+          "section": "(4）开机启动",
+          "text": "tic\n(5）启动成功\n开机全过程大概持续1分钟左右，电池启动后请耐心等待。当所有关节都是零力矩状态下，表示初始化成\n功。按下遥控器 L2+B键进入阻尼以解锁控制，再按L2+UP进入预备状态。此时 G1姿态如下图所示。\nobotics\nUnitree\n(6）下降悬挂绳\n机器人进入预备状态后，下降悬挂绳，使G1双足触地。按下遥控器的R2+A，\n此时控制程序启动，G1从预备状态进入运动状态，开始原地踏步。\n(7）解开悬挂绳\n待G1运动稳定后，可以完全释放保护架挂钩，此时可以使用遥控器左右摇杆控制G1移动，双击START\n按键可以控制G1在站立和行走状态之间的切换。\nobotics\nJnitree\n·急停：当G1出现意外状态时，长按5秒以上L2+B，G1进入阻尼状态，将缓慢倒地。\n@ 2024",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.7906,
+      "dense_similarity": 0.7272,
+      "metrics": {
+        "total_ms": 545.3,
+        "retrieval_ms": 7.7,
+        "generation_ms": 511.1,
+        "first_token_ms": 201,
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-23",
+    "turn": 1,
+    "question": "石头 G10S Pro 滤网洗完没干透能装回使用吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "石头 G10S Pro 滤网洗完没干透能装回使用吗？",
+      "status": "generated",
+      "answer": "3. 晾晒滤网到干透，并装回使用。 提示： [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 2 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 136,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "石头_G10S_Pro.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "滤网洗完没干透能装回使用吗",
+        "sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "evidence_topic": "上置可水洗滤网"
+      },
+      "resolved_question": "滤网洗完没干透能装回使用吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.501,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1873:p16",
+          "source": "石头_G10S_Pro.pdf",
+          "page_no": 16,
+          "section": "上置可水洗滤网",
+          "text": "日常维护\n2. 反复冲洗并将污垢轻敲出来，直至干净为止。\n提示：禁止用手、刷子或者尖锐物触碰滤网表面，以免损伤滤网。\n3. 晾晒滤网到干透，并装回使用。\n提示：\n• 请务必晒干后再使用。\n• 建议两个滤网轮换使用。",
+          "figures": [
+            {
+              "bbox": [
+                102.75,
+                156.57,
+                136.77,
+                192.23
+              ],
+              "kind": "vector",
+              "step_text": "3. 晾晒滤网到干透，并装回使用。",
+              "context_text": "3. 晾晒滤网到干透，并装回使用。",
+              "anchor_bbox": [
+                30.94,
+                136.17,
+                132.77,
+                156.18
+              ],
+              "caption": "晾晒滤网到干透，并装回使用。",
+              "section": "",
+              "reviewed": false,
+              "source": "石头_G10S_Pro.pdf",
+              "page_no": 16,
+              "text_page_no": 16,
+              "document_sha256": "496e857889db56f56672ecf065dd98125ecb1c025f573a21cabcdd20c3cf3ffa",
+              "document_id": "496e857889db56f56672ecf0",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "e5df35f6d68e0e4d40392f42",
+              "step_id": "d524d00dec6951db11e27948",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                53.96,
+                189.72,
+                147.72,
+                222.93
+              ],
+              "kind": "vector",
+              "step_text": "3. 晾晒滤网到干透，并装回使用。",
+              "context_text": "3. 晾晒滤网到干透，并装回使用。",
+              "anchor_bbox": [
+                30.94,
+                136.17,
+                132.77,
+                156.18
+              ],
+              "caption": "晾晒滤网到干透，并装回使用。",
+              "section": "",
+              "reviewed": false,
+              "source": "石头_G10S_Pro.pdf",
+              "page_no": 16,
+              "text_page_no": 16,
+              "document_sha256": "496e857889db56f56672ecf065dd98125ecb1c025f573a21cabcdd20c3cf3ffa",
+              "document_id": "496e857889db56f56672ecf0",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "51ae2c69e0ac657cab9c2d7a",
+              "step_id": "d524d00dec6951db11e27948",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.7824,
+      "dense_similarity": 0.7508,
+      "metrics": {
+        "total_ms": 136.4,
+        "retrieval_ms": 6.9,
+        "generation_ms": 115.1,
+        "first_token_ms": 136,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 183,
+        "model_first_token_ms": 113.3,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-26",
+    "turn": 1,
+    "question": "美的 MB-FB40E551 能保温二十四小时，是否建议米饭一直保温这么久？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "美的 MB-FB40E551 能保温二十四小时，是否建议米饭一直保温这么久？",
+      "status": "generated",
+      "answer": "4、建议保温时间以在5小时内为佳，避免米饭变色或变味。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 23,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 24
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 24
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 154,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "美的_MB-FB40E551_智能电饭煲.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "能保温二十四小时，是否建议米饭一直保温这么久",
+        "sources": [
+          "美的_MB-FB40E551_智能电饭煲.pdf"
+        ],
+        "evidence_topic": "保温"
+      },
+      "resolved_question": "能保温二十四小时，是否建议米饭一直保温这么久",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.584,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1918:p6",
+          "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+          "page_no": 6,
+          "section": "保温",
+          "text": "保温\n1 按下“保温/取消”键进\n入保温功能。\n保温/取消\n2 建议保温状态30分钟内\n将米饭翻松，口感更佳。\n温馨提示：\n1、所有功能烹饪结束后，会自动进入保温功能；\n2、保温过程中产品会加热，使温度维持在65摄氏度以上；\n3、产品可实现24小时保温；\n4、建议保温时间以在5小时内为佳，避免米饭变色或变味。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.2717,
+      "dense_similarity": 0.645,
+      "metrics": {
+        "total_ms": 154.4,
+        "retrieval_ms": 8.8,
+        "generation_ms": 130.2,
+        "first_token_ms": 154,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 177,
+        "model_first_token_ms": 128.4,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-32",
+    "turn": 1,
+    "question": "问界 M9 后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "问界 M9 后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗？",
+      "status": "generated",
+      "answer": "后向横穿碰撞预警（RCTA） 低速倒车时，在检测到可能与后方横向穿行的 车辆碰撞时发出预警。 [1]\n\n功能介绍 自车以约 0 ~ 15 km/h 的速度倒车时，后向横 穿碰撞预警（RCTA）系统实时检测车辆后方 行驶环境，当识别到自车可能与后方横向穿行 的车辆碰撞时发出预警。 [1]\n\n预警时，中控屏上会通过黄色或红色元素向驾 驶员提示风险，红色元素时的碰撞风险更高。 [1]\n\n●动态红色弧线 + 红色高亮的风险目标，且伴 有告警音。 *画面仅供参考，请以产品实际为准 警告 RCTA 是一项辅助功能，其预警时机会受到 如自车行驶车速、障碍物类型、与障碍物的 距离、行车环境、系统反应延迟等诸多因素 的影响，可能无法及时发出预警、漏发预警 或误预警。RCTA 不能代替驾驶员的驾驶和 判断。 功能设置 方法 在中控屏进入 ADS APP，点击 ＞ 辅助驾驶 ＞ 主动安全，设置防撞预警参数。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 86,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 87
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 87
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 511,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+        "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗",
+        "sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "evidence_topic": "后向横穿碰撞预警（RCTA）"
+      },
+      "resolved_question": "后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.791,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:3354:p173",
+          "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+          "page_no": 173,
+          "section": "后向横穿碰撞预警（RCTA）",
+          "text": "后向横穿碰撞预警（RCTA）\n低速倒车时，在检测到可能与后方横向穿行的\n车辆碰撞时发出预警。使用本功能前请务必完\n整阅读本章节的全部内容，特别是局限性等涉\n及车辆及人身财产安全的内容。\n功能介绍\n自车以约 0 ~ 15 km/h 的速度倒车时，后向横\n穿碰撞预警（RCTA）系统实时检测车辆后方\n行驶环境，当识别到自车可能与后方横向穿行\n的车辆碰撞时发出预警。\n预警时，中控屏上会通过黄色或红色元素向驾\n驶员提示风险，红色元素时的碰撞风险更高。\n●动态黄色弧线 + 黄色高亮的风险目标。\n*画面仅供参考，请以产品实际为准\n●动态红色弧线 + 红色高亮的风险目标，且伴\n有告警音。\n*画面仅供参考，请以产品实际为准\n警告\nRCTA 是一项辅助功能，其预警时机会受到\n如自车行驶车速、障碍物类型、与障碍物的\n距离、行车环境、系统反应延迟等诸多因素\n的影响，可能无法及时发出预警、漏发预警\n或误预警。RCTA 不能代替驾驶员的驾驶和\n判断。\n功能设置\n方法\n在中控屏进入 ADS APP，点击\n＞ 辅助驾驶\n＞ 主动安全，设置防撞预警参数。",
+          "figures": [
+            {
+              "bbox": [
+                224.21,
+                132.01,
+                402.25,
+                228.83
+              ],
+              "kind": "vector",
+              "step_text": "*画面仅供参考，请以产品实际为准",
+              "context_text": "*画面仅供参考，请以产品实际为准",
+              "anchor_bbox": [
+                229.61,
+                124.54,
+                322.37,
+                131.51
+              ],
+              "caption": "画面仅供参考，请以产品实际为准",
+              "section": "",
+              "reviewed": false,
+              "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+              "page_no": 173,
+              "text_page_no": 173,
+              "document_sha256": "1faf78bcf87bc7e27a9ce6faf7e5dea3755b32ce95074148f908bcc863cbe9fe",
+              "document_id": "1faf78bcf87bc7e27a9ce6fa",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "4e50985732b3f64024137d96",
+              "step_id": "5e51b5b9e4d0b9dce1ea5fd3",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.8247,
+      "dense_similarity": 0.7702,
+      "metrics": {
+        "total_ms": 511.4,
+        "retrieval_ms": 10.2,
+        "generation_ms": 423.9,
+        "first_token_ms": 248,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 482,
+        "model_first_token_ms": 158.8,
+        "output_tokens": 12
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-34",
+    "turn": 1,
+    "question": "石头 G10S Pro 我的这台机器上周具体清扫了几平方米？",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "石头 G10S Pro 我的这台机器上周具体清扫了几平方米？",
+      "status": "generated",
+      "answer": "局部清扫 短按  键启动局部清扫。 [1]\n\n清扫范围：机器人为中心 1.5 米 ×1.5 米的方形 区域。 [1]\n\n提示：清扫结束后机器人会自动返回起点位置，进入待命状态。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 231,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "石头_G10S_Pro.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "我的这台机器上周具体清扫了几平方米",
+        "sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "evidence_topic": "局部清扫"
+      },
+      "resolved_question": "我的这台机器上周具体清扫了几平方米",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2
+        ],
+        "completed_units": [
+          1,
+          2,
+          3
+        ],
+        "unit_count": 3
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.31,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1842:p12",
+          "source": "石头_G10S_Pro.pdf",
+          "page_no": 12,
+          "section": "局部清扫",
+          "text": "局部清扫\n短按  键启动局部清扫。\n清扫范围：机器人为中心 1.5 米 ×1.5 米的方形\n区域。\n提示：清扫结束后机器人会自动返回起点位置，进入待命状态。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.4559,
+      "dense_similarity": 0.6171,
+      "metrics": {
+        "total_ms": 231.7,
+        "retrieval_ms": 7.1,
+        "generation_ms": 210.2,
+        "first_token_ms": 145,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 224,
+        "model_first_token_ms": 123.5,
+        "output_tokens": 6
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-35",
+    "turn": 1,
+    "question": "ThinkPad X1 Carbon Gen12 我现在这台电脑的管理员密码是什么？",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "ThinkPad X1 Carbon Gen12 我现在这台电脑的管理员密码是什么？",
+      "status": "generated",
+      "answer": "管理员密码 管理员密码可保护存储在UEFI BIOS 中的系统信息。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 2 条参考资料",
+          "elapsed_ms": 26,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 155,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "我现在这台电脑的管理员密码是什么",
+        "sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "evidence_topic": "管理员密码"
+      },
+      "resolved_question": "我现在这台电脑的管理员密码是什么",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.675,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:2147:p55",
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "page_no": 55,
+          "section": "管理员密码",
+          "text": "管理员密码\n管理员密码可保护存储在UEFI BIOS 中的系统信息。进入UEFI BIOS 菜单时，在弹出窗口输入\n正确的管理员密码。也可按Enter 键跳过密码提示。但是，此时您无法更改UEFI BIOS 中的多数\n系统配置选项。\n第4 章. 保护计算机和信息安全",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.6698,
+      "dense_similarity": 0.7074,
+      "metrics": {
+        "total_ms": 155.1,
+        "retrieval_ms": 8.5,
+        "generation_ms": 127.8,
+        "first_token_ms": 154,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 245,
+        "model_first_token_ms": 125.9,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-36",
+    "turn": 1,
+    "question": "华为 Pura70 Ultra 请预测明年会升级到哪个系统版本。",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "华为 Pura70 Ultra 请预测明年会升级到哪个系统版本。",
+      "status": "generated",
+      "answer": "在线升级手机系统版本 当您的手机有新的软件版本发布时，手机会提示您下载并安装更新。 [1]\n\n• 在线升级前，请确认手机未安装过非官方版本，否则存在升级失败的风险，且可能引入未知 问题。 [1]\n\n• 升级过程中，请勿进行手动关机或重启手机等操作。 设置 [1]\n\n2 当系统检测到新版本时，您可以手动下载升级包更新版本，或通过夜间自动更新版本。 [2]",
+      "scores": [
+        0,
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 2 条参考资料",
+          "elapsed_ms": 36,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 37
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 37
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 452,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "请预测明年会升级到哪个系统版本",
+        "sources": [
+          "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+        ],
+        "evidence_topic": "在线升级手机系统版本"
+      },
+      "resolved_question": "请预测明年会升级到哪个系统版本",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.361,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:735:p132",
+          "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+          "page_no": 132,
+          "section": "在线升级手机系统版本",
+          "text": "在线升级手机系统版本\n当您的手机有新的软件版本发布时，手机会提示您下载并安装更新。\n•\n在线升级前，请确认手机未安装过非官方版本，否则存在升级失败的风险，且可能引入未知\n问题。\n•\n请在升级前备份个人信息。\n•\n升级后，部分第三方应用程序可能对新系统不兼容而导致不可用。\n•\n升级过程中，请勿进行手动关机或重启手机等操作。\n设置",
+          "figures": []
+        },
+        {
+          "citation": 2,
+          "chunk_id": "section:735:p133",
+          "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+          "page_no": 133,
+          "section": "在线升级手机系统版本",
+          "text": "配图仅供参考，请以产品实际为准。\n1 进入设置，点击您的设备名称，点击图片上的检查更新。\n2 当系统检测到新版本时，您可以手动下载升级包更新版本，或通过夜间自动更新版本。\n3 如需关闭夜间系统自动更新，请在软件更新界面点击\n> 更新选项，关闭 WLAN 下自动下\n载和夜间安装开关。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.9601,
+      "dense_similarity": 0.5127,
+      "metrics": {
+        "total_ms": 452.3,
+        "retrieval_ms": 10.5,
+        "generation_ms": 414.7,
+        "first_token_ms": 187,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 284,
+        "model_first_token_ms": 148.3,
+        "output_tokens": 12
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-39",
+    "turn": 1,
+    "question": "把打印机连上网络。",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "把打印机连上网络。",
+      "status": "generated",
+      "answer": "9.3. 网络信息 您可以通过网络信息，查看网络状态。 [1]\n\n1. 按“菜单”键进入菜单设置界面。 [1]\n\n2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi 直连信息”相应的信息。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 25,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 26
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 26
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 355,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "奔图_P3300系列_中文用户指南.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "把 连上网络",
+        "sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "evidence_topic": "9.3. 网络信息"
+      },
+      "resolved_question": "把 连上网络",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2,
+          3
+        ],
+        "completed_units": [
+          1,
+          2,
+          3
+        ],
+        "unit_count": 3
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 1.0,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1720:p93",
+          "source": "奔图_P3300系列_中文用户指南.pdf",
+          "page_no": 93,
+          "section": "9.3. 网络信息",
+          "text": "9.3. 网络信息\n您可以通过网络信息，查看网络状态。\n1. 按“菜单”键进入菜单设置界面。\n2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi\n直连信息”相应的信息。",
+          "figures": [
+            {
+              "bbox": [
+                240.85,
+                572.59,
+                354.45,
+                780.96
+              ],
+              "kind": "raster",
+              "step_text": "2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi",
+              "context_text": "2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi",
+              "anchor_bbox": [
+                56.7,
+                540.18,
+                541.76,
+                552.43
+              ],
+              "caption": "按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi",
+              "section": "",
+              "reviewed": false,
+              "source": "奔图_P3300系列_中文用户指南.pdf",
+              "page_no": 93,
+              "text_page_no": 93,
+              "document_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+              "document_id": "5d3a4c7d540a17e0f1499df1",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "05820db1176b9261f5c276db",
+              "step_id": "6ed52e9f7cd29d3b34af52a6",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 2.1225,
+      "dense_similarity": 0.5336,
+      "metrics": {
+        "total_ms": 354.8,
+        "retrieval_ms": 8.8,
+        "generation_ms": 328.4,
+        "first_token_ms": 174,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 272,
+        "model_first_token_ms": 146.9,
+        "output_tokens": 9
+      }
+    }
+  },
+  {
+    "arm": "base",
+    "dataset": "challenge.json",
+    "id": "probe-44",
+    "turn": 2,
+    "question": "换成 Ender-3 V3 SE，调平前要清理什么？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "换成 Ender-3 V3 SE，调平前要清理什么？",
+      "status": "generated",
+      "answer": "8. 在打印完毕后及时利用喷头的余温借助工具将喷头上的耗材清理干净，清理时请勿直接用手触摸喷头，以防出现烫伤； [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "scope",
+          "label": "已切换产品，清除上一产品的问题上下文",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 158,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "调平前要清理什么",
+        "sources": [
+          "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+        ],
+        "evidence_topic": "使用须知"
+      },
+      "resolved_question": "调平前要清理什么",
+      "product_changed": true,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.349,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:216:p3",
+          "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+          "page_no": 3,
+          "section": "使用须知",
+          "text": "使用须知\n1. 请勿尝试任何使用说明中没有描述的方法来使用本机避免造成意外的人身伤害和财产损失;\n2. 请勿将本机放置在易燃易爆物中或高热源附近,请将本机放置在通风、阴凉、少尘的环境内;\n3. 请勿将打印机放置在振动较大或者其他不稳定的环境内，机器晃动会影响打印机打印质量;\n4. 建议使用厂家推荐耗材，以免造成挤出头堵塞和机器损坏；\n5. 请勿在安装过程中使用其他产品电源线代替，请使用本机附带的电源线，电源插头需接插在带有地线的三孔插座;\n6. 请勿在打印机工作时接触喷嘴以及热床，以防止出现高温烫伤，造成人身伤害；\n7. 请勿在操作机器时佩带手套或缠绕物，以防可动部件对人身部件造成卷入挤压和切割伤害；\n8. 在打印完毕后及时利用喷头的余温借助工具将喷头上的耗材清理干净，清理时请勿直接用手触摸喷头，以防出现烫伤；\n9. 常做产品维护，定期在断电的情况下，用干布对打印机做机身清洁，拭去灰尘和粘结的打印材料、导轨上的异物；\n10. 年龄在10岁以下的儿童，请勿在没有人员监督的情况下使用本机，以免造成人身伤害;\n11. 本机设有安全保护机制，请勿在开机状态下手动快速移动喷头或打印平台机构，否则设备会自动断电关机保护;\n12. 使用者应遵守设备所在地（使用地）相应国家、地区法律法规，恪守职业道德，注意安全义务，严禁将我司的产品或设备使用在任何非法\n用途上。如有违反者所应承担的相关法律责任我司概不负责。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.6881,
+      "dense_similarity": 0.7131,
+      "metrics": {
+        "total_ms": 158.7,
+        "retrieval_ms": 7.0,
+        "generation_ms": 138.1,
+        "first_token_ms": 158,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 193,
+        "model_first_token_ms": 135.9,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-09",
+    "turn": 1,
+    "question": "华为 WATCH GT4 在手表设置闹钟时，如果不设重复周期，默认是什么闹钟？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "华为 WATCH GT4 在手表设置闹钟时，如果不设重复周期，默认是什么闹钟？",
+      "status": "generated",
+      "answer": "设置闹钟 可通过设备和手机华为运动健康设置闹钟，闹钟将根据设置的时间，准点提醒。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 24,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 24
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 24
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 182,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "华为_WATCH_GT4.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "在 设置闹钟时，如果不设重复周期，默认是什么闹钟",
+        "sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "evidence_topic": "设置闹钟"
+      },
+      "resolved_question": "在 设置闹钟时，如果不设重复周期，默认是什么闹钟",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.22,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:821:p13",
+          "source": "华为_WATCH_GT4.pdf",
+          "page_no": 13,
+          "section": "设置闹钟",
+          "text": "设置闹钟\n可通过设备和手机华为运动健康设置闹钟，闹钟将根据设置的时间，准点提醒。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.7026,
+      "dense_similarity": 0.5741,
+      "metrics": {
+        "total_ms": 181.8,
+        "retrieval_ms": 6.8,
+        "generation_ms": 156.8,
+        "first_token_ms": 181,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 189,
+        "model_first_token_ms": 154.7,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-10",
+    "turn": 1,
+    "question": "华为 WATCH GT4 连接 iOS 手机时，手表微信能用哪些功能？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "华为 WATCH GT4 连接 iOS 手机时，手表微信能用哪些功能？",
+      "status": "generated",
+      "answer": "1 安装华为运动健康 。 如已安装，请升级至最新版本。 如未安装，请到手机 App Store 搜索华为运动健康，下载并安装。 支持iOS 13.0 及以上版本手机。 [1]\n\n4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果 中找到您的设备，点击连接。也可以点击扫一扫，直接扫描设备界面展示的二维码。 [1]\n\n6 等待几秒钟，华为运动健康提示与穿戴设备配对成功。如配对失败，请在手机上打开设置 > 蓝 牙，连接对应设备后再进行配对操作。 [1]\n\n7 请不要手动上滑关闭华为运动健康，以防穿戴设备与华为运动健康断连，无法接收手机消息和 来电。 为了确保穿戴设备能及时收到通知信息，请在手机上确认消息通知设置是否正常，详情参考连 接iOS手机时消息通知设置。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 0
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 26,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 565,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "华为_WATCH_GT4.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "连接 iOS 手机时， 微信能用哪些功能",
+        "sources": [
+          "华为_WATCH_GT4.pdf"
+        ],
+        "evidence_topic": "与 iOS 手机配对连接"
+      },
+      "resolved_question": "连接 iOS 手机时， 微信能用哪些功能",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.634,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:794:p6",
+          "source": "华为_WATCH_GT4.pdf",
+          "page_no": 6,
+          "section": "与 iOS 手机配对连接",
+          "text": "与 iOS 手机配对连接\n1 安装华为运动健康\n。\n如已安装，请升级至最新版本。\n如未安装，请到手机 App Store 搜索华为运动健康，下载并安装。\n支持iOS 13.0 及以上版本手机。\n2 进入华为运动健康，点击我的 > 登录华为帐号。如没有华为帐号，请进行注册并登录。\n为保证您的穿戴设备与手机配对连接成功，建议您使用成人华为帐号登录。\n3 穿戴设备开机，选择语言后准备配对。\n4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击\n> 添加设备，在扫描结果\n中找到您的设备，点击连接。也可以点击扫一扫，直接扫描设备界面展示的二维码。\n5 当穿戴设备屏幕出现配对请求时，点击\n。手机上华为运动健康界面出现蓝牙配对请求提示\n框，点击配对。手机出现是否允许设备显示手机通知的提示框，请点击允许，实际请按界面指\n引进行操作。\n6 等待几秒钟，华为运动健康提示与穿戴设备配对成功。如配对失败，请在手机上打开设置 > 蓝\n牙，连接对应设备后再进行配对操作。\n7 请不要手动上滑关闭华为运动健康，以防穿戴设备与华为运动健康断连，无法接收手机消息和\n来电。\n为了确保穿戴设备能及时收到通知信息，请在手机上确认消息通知设置是否正常，详情参考连\n接iOS手机时消息通知设置。",
+          "figures": [
+            {
+              "bbox": [
+                43.02,
+                323.86,
+                560.43,
+                352.78
+              ],
+              "kind": "raster",
+              "step_text": "4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果",
+              "context_text": "4 将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果",
+              "anchor_bbox": [
+                45.02,
+                328.86,
+                558.43,
+                350.78
+              ],
+              "caption": "将设备靠近手机，在手机上打开华为运动健康，在界面右上角点击 > 添加设备，在扫描结果",
+              "section": "",
+              "reviewed": false,
+              "source": "华为_WATCH_GT4.pdf",
+              "page_no": 6,
+              "text_page_no": 6,
+              "document_sha256": "1bb67e6f8b305fbc046e00393d402fb370946d06cec32e50d8009a39cdc1a68a",
+              "document_id": "1bb67e6f8b305fbc046e0039",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "caa5d71e288a869142ea439b",
+              "step_id": "a57212153fd84964dc8a96cf",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.2427,
+      "dense_similarity": 0.6751,
+      "metrics": {
+        "total_ms": 565.2,
+        "retrieval_ms": 6.8,
+        "generation_ms": 537.6,
+        "first_token_ms": 209,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 410,
+        "model_first_token_ms": 180.2,
+        "output_tokens": 12
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-11",
+    "turn": 1,
+    "question": "DJI Mic2 外接麦克风可以使用 24V 或 48V 供电的麦克风吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "DJI Mic2 外接麦克风可以使用 24V 或 48V 供电的麦克风吗？",
+      "status": "generated",
+      "answer": "第三行显示实时音量条 发射器内置麦克风音量 发射器已被静音 发射器外接麦克风的音量 发射器外接麦克风已被静音 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 26,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 275,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_DJI_Mic2_中文用户手册.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "外接麦克风可以使用 24V 或 48V 供电的麦克风吗",
+        "sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "evidence_topic": "第三行显示实时音量条"
+      },
+      "resolved_question": "外接麦克风可以使用 24V 或 48V 供电的麦克风吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.328,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1021:p17",
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "page_no": 17,
+          "section": "第三行显示实时音量条",
+          "text": "第三行显示实时音量条\n发射器内置麦克风音量\n发射器已被静音\n发射器外接麦克风的音量\n发射器外接麦克风已被静音",
+          "figures": [
+            {
+              "bbox": [
+                19.27,
+                245.66,
+                50.46,
+                277.25
+              ],
+              "kind": "vector",
+              "step_text": "第三行显示实时音量条",
+              "context_text": "第三行显示实时音量条",
+              "anchor_bbox": [
+                28.35,
+                207.63,
+                115.26,
+                217.36
+              ],
+              "caption": "第三行显示实时音量条",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 17,
+              "text_page_no": 17,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "173b66755f1464e073b70e05",
+              "step_id": "fb655d6e49f0d159143cdd8e",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                20.83,
+                297.74,
+                50.04,
+                327.38
+              ],
+              "kind": "vector",
+              "step_text": "第三行显示实时音量条",
+              "context_text": "第三行显示实时音量条",
+              "anchor_bbox": [
+                28.35,
+                207.63,
+                115.26,
+                217.36
+              ],
+              "caption": "第三行显示实时音量条",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 17,
+              "text_page_no": 17,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "20b966ac535b85216d1a1135",
+              "step_id": "fb655d6e49f0d159143cdd8e",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                20.09,
+                218.64,
+                367.83,
+                251.74
+              ],
+              "kind": "vector",
+              "step_text": "发射器内置麦克风音量",
+              "context_text": "发射器内置麦克风音量",
+              "anchor_bbox": [
+                62.36,
+                232.19,
+                142.36,
+                241.25
+              ],
+              "caption": "发射器内置麦克风音量",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 17,
+              "text_page_no": 17,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "ee7d9465538551baf5eb2002",
+              "step_id": "26787f016bf95d1212a2bba0",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.9783,
+      "dense_similarity": 0.6283,
+      "metrics": {
+        "total_ms": 275.4,
+        "retrieval_ms": 7.1,
+        "generation_ms": 247.8,
+        "first_token_ms": 275,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 215,
+        "model_first_token_ms": 244.9,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-12",
+    "turn": 1,
+    "question": "DJI Mic2 的录音按键长按三秒与短按，分别做什么？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "DJI Mic2 的录音按键长按三秒与短按，分别做什么？",
+      "status": "generated",
+      "answer": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。 [1]\n\n录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分 割文件，存储空间满后发射器自动停录。 [1]\n\n录制32-bit 浮点格式音频文件时，发射器总录制时长 约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。 [1]\n\n发射器音频文件可连 接至电脑导出或删除，可通过接收器格式化。 [1]\n\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 19,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 684,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_DJI_Mic2_中文用户手册.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "的录音按键长按三秒与短按，分别做什么",
+        "sources": [
+          "大疆_DJI_Mic2_中文用户手册.pdf"
+        ],
+        "evidence_topic": "发射器独立录音"
+      },
+      "resolved_question": "的录音按键长按三秒与短按，分别做什么",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "completed_units": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "unit_count": 6
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.609,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1053:p23",
+          "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+          "page_no": 23,
+          "section": "发射器独立录音",
+          "text": "发射器独立录音\n发射器具备独立录音功能，机身自带8GB内存，可存储长达14小时的48 kHz 24-bit 无压缩音频。\n开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。\n录制24-bit 无损单声道WAV 格式音频时，发射器总录制时长约为14 小时，每31 分钟自动分\n割文件，存储空间满后发射器自动停录。录制32-bit 浮点格式音频文件时，发射器总录制时长\n约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连\n接至电脑导出或删除，可通过接收器格式化。\n1s\n• 发射器的文件系统仅支持FAT32 且分配单元大小不能超过16KB。",
+          "figures": [
+            {
+              "bbox": [
+                141.97,
+                103.44,
+                229.28,
+                203.37
+              ],
+              "kind": "vector",
+              "step_text": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。",
+              "context_text": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。",
+              "anchor_bbox": [
+                28.35,
+                84.74,
+                292.35,
+                93.8
+              ],
+              "caption": "开启发射器后，短按发射器录音按键即开始独立录音，再次短按停止录音。",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 23,
+              "text_page_no": 23,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "6729e8488e761140e1c1808c",
+              "step_id": "34ca006d6748c58df263947c",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                56.44,
+                263.64,
+                343.8,
+                380.14
+              ],
+              "kind": "vector",
+              "step_text": "发射器音频文件可连\n接至电脑导出或删除，可通过接收器格式化。",
+              "context_text": "约为11 小时，每23 分钟自动分割文件，存储空间满后发射器自动停录。发射器音频文件可连\n接至电脑导出或删除，可通过接收器格式化。",
+              "anchor_bbox": [
+                28.35,
+                228.9,
+                362.87,
+                239.45
+              ],
+              "caption": "发射器音频文件可连 接至电脑导出或删除，可通过接收器格式化。",
+              "section": "",
+              "reviewed": false,
+              "source": "大疆_DJI_Mic2_中文用户手册.pdf",
+              "page_no": 23,
+              "text_page_no": 23,
+              "document_sha256": "fcd0ac9e3051ab3fcf6b664485107480720a944843fb0a91b33c69ab5ae15902",
+              "document_id": "fcd0ac9e3051ab3fcf6b6644",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "461d41f77b4c7b006de62cdb",
+              "step_id": "fa858cad871166776c0a6633",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.7385,
+      "dense_similarity": 0.5303,
+      "metrics": {
+        "total_ms": 684.4,
+        "retrieval_ms": 6.8,
+        "generation_ms": 664.0,
+        "first_token_ms": 209,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 408,
+        "model_first_token_ms": 187.9,
+        "output_tokens": 15
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-16",
+    "turn": 1,
+    "question": "Osmo Action 5 Pro 录视频时，短按快速切换键有什么用途？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "Osmo Action 5 Pro 录视频时，短按快速切换键有什么用途？",
+      "status": "generated",
+      "answer": "开启提示语音后，短按快速切换按键， 相机将语音播报当前拍摄模式。 [1]\n\n当相机安装于头盔或狭窄空间时，可以帮助用户准确选择所 需的模式。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 23,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 23
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 23
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 303,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_Osmo_Action_5_Pro.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "录视频时，短按快速切换键有什么用途",
+        "sources": [
+          "大疆_Osmo_Action_5_Pro.pdf"
+        ],
+        "evidence_topic": "快速切换"
+      },
+      "resolved_question": "录视频时，短按快速切换键有什么用途",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3
+        ],
+        "completed_units": [
+          2,
+          3
+        ],
+        "unit_count": 7
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.293,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1424:p21",
+          "source": "大疆_Osmo_Action_5_Pro.pdf",
+          "page_no": 21,
+          "section": "快速切换",
+          "text": "快速切换\n点击图标设置提示语音及快速切换按键的切换模式。开启提示语音后，短按快速切换按键，\n相机将语音播报当前拍摄模式。当相机安装于头盔或狭窄空间时，可以帮助用户准确选择所\n需的模式。\n3.\n亮度调节\n4.\n系统设置\n5.\n屏幕方向锁定\n6.\n锁屏\n7.\n语音控制开关\n8.",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.607,
+      "dense_similarity": 0.7394,
+      "metrics": {
+        "total_ms": 303.1,
+        "retrieval_ms": 8.8,
+        "generation_ms": 279.4,
+        "first_token_ms": 200,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 285,
+        "model_first_token_ms": 176.1,
+        "output_tokens": 6
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-18",
+    "turn": 1,
+    "question": "Osmo Pocket 3 收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "Osmo Pocket 3 收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗？",
+      "status": "generated",
+      "answer": "收纳时可不 必拆卸螺纹手柄。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 27,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 27
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 190,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "大疆_Osmo_Pocket_3.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗",
+        "sources": [
+          "大疆_Osmo_Pocket_3.pdf"
+        ],
+        "evidence_topic": "收纳至Osmo Pocket 3 保护壳"
+      },
+      "resolved_question": "收进保护壳时要关机吗，屏幕朝哪里，螺纹手柄必须拆下吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.475,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1554:p34",
+          "source": "大疆_Osmo_Pocket_3.pdf",
+          "page_no": 34,
+          "section": "收纳至Osmo Pocket 3 保护壳",
+          "text": "收纳至Osmo Pocket 3 保护壳\n如图所示，将机身屏幕朝下，在关机状态下将Osmo Pocket 3 放置于保护壳内。收纳时可不\n必拆卸螺纹手柄。保护壳含有配件收纳槽位，可以收纳Osmo Pocket 3 美颜柔光镜（A），\nOsmo Pocket 3 增广镜（B）及DJI Mic 2 发射器（C）。\n• 请正确收纳Osmo Pocket 3，不正确的放置可能导致云台损坏、机身或屏幕划伤。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.5312,
+      "dense_similarity": 0.7028,
+      "metrics": {
+        "total_ms": 190.0,
+        "retrieval_ms": 7.0,
+        "generation_ms": 162.2,
+        "first_token_ms": 189,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 191,
+        "model_first_token_ms": 160.1,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-21",
+    "turn": 1,
+    "question": "宇树 G1 电池充电时，先接交流电源还是先接电池？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "宇树 G1 电池充电时，先接交流电源还是先接电池？",
+      "status": "generated",
+      "answer": "①将电池从G1机身中取出 (双手按住电池包两个卡扣) Jnitre 充电器先插入输入交流电源 (100-240V,50/60Hz) [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 21
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 179,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "宇树_G1_官方手册页面图像_离线汇编.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "电池充电时，先接交流电源还是先接电池",
+        "sources": [
+          "宇树_G1_官方手册页面图像_离线汇编.pdf"
+        ],
+        "evidence_topic": "电池充电"
+      },
+      "resolved_question": "电池充电时，先接交流电源还是先接电池",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.646,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1776:p10",
+          "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+          "page_no": 10,
+          "section": "电池充电",
+          "text": "电池充电\nUniti\n①将电池从G1机身中取出\n(双手按住电池包两个卡扣)\nJnitre\n充电器先插入输入交流电源\n(100-240V,50/60Hz)\n④充满电后手动断电",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.6409,
+      "dense_similarity": 0.6662,
+      "metrics": {
+        "total_ms": 179.7,
+        "retrieval_ms": 7.1,
+        "generation_ms": 158.1,
+        "first_token_ms": 179,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 207,
+        "model_first_token_ms": 156.0,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-22",
+    "turn": 1,
+    "question": "宇树 G1 出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "宇树 G1 出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态？",
+      "status": "generated",
+      "answer": "以下是相关手册原文：\n\nobotics Jnitree ·急停：当G1出现意外状态时，长按5秒以上L2+B，G1进入阻尼状态，将缓慢倒地。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "evidence",
+      "warnings": [
+        "模型的证据编号未通过校验，本轮展示直接相关的手册原文。"
+      ],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 4 条参考资料",
+          "elapsed_ms": 31,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 31
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 31
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 632,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "宇树_G1_官方手册页面图像_离线汇编.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态",
+        "sources": [
+          "宇树_G1_官方手册页面图像_离线汇编.pdf"
+        ],
+        "evidence_topic": "(4）开机启动"
+      },
+      "resolved_question": "出现意外时按 L2+B 急停，要按多久，机器人随后处于什么状态",
+      "product_changed": false,
+      "selection": {},
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.623,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1785:p17",
+          "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+          "page_no": 17,
+          "section": "(4）开机启动",
+          "text": "tic\n(5）启动成功\n开机全过程大概持续1分钟左右，电池启动后请耐心等待。当所有关节都是零力矩状态下，表示初始化成\n功。按下遥控器 L2+B键进入阻尼以解锁控制，再按L2+UP进入预备状态。此时 G1姿态如下图所示。\nobotics\nUnitree\n(6）下降悬挂绳\n机器人进入预备状态后，下降悬挂绳，使G1双足触地。按下遥控器的R2+A，\n此时控制程序启动，G1从预备状态进入运动状态，开始原地踏步。\n(7）解开悬挂绳\n待G1运动稳定后，可以完全释放保护架挂钩，此时可以使用遥控器左右摇杆控制G1移动，双击START\n按键可以控制G1在站立和行走状态之间的切换。\nobotics\nJnitree\n·急停：当G1出现意外状态时，长按5秒以上L2+B，G1进入阻尼状态，将缓慢倒地。\n@ 2024",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.7906,
+      "dense_similarity": 0.7272,
+      "metrics": {
+        "total_ms": 632.6,
+        "retrieval_ms": 7.0,
+        "generation_ms": 600.6,
+        "first_token_ms": 233,
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-23",
+    "turn": 1,
+    "question": "石头 G10S Pro 滤网洗完没干透能装回使用吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "石头 G10S Pro 滤网洗完没干透能装回使用吗？",
+      "status": "generated",
+      "answer": "3. 晾晒滤网到干透，并装回使用。 提示： [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 2 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 186,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "石头_G10S_Pro.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "滤网洗完没干透能装回使用吗",
+        "sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "evidence_topic": "上置可水洗滤网"
+      },
+      "resolved_question": "滤网洗完没干透能装回使用吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.501,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1873:p16",
+          "source": "石头_G10S_Pro.pdf",
+          "page_no": 16,
+          "section": "上置可水洗滤网",
+          "text": "日常维护\n2. 反复冲洗并将污垢轻敲出来，直至干净为止。\n提示：禁止用手、刷子或者尖锐物触碰滤网表面，以免损伤滤网。\n3. 晾晒滤网到干透，并装回使用。\n提示：\n• 请务必晒干后再使用。\n• 建议两个滤网轮换使用。",
+          "figures": [
+            {
+              "bbox": [
+                102.75,
+                156.57,
+                136.77,
+                192.23
+              ],
+              "kind": "vector",
+              "step_text": "3. 晾晒滤网到干透，并装回使用。",
+              "context_text": "3. 晾晒滤网到干透，并装回使用。",
+              "anchor_bbox": [
+                30.94,
+                136.17,
+                132.77,
+                156.18
+              ],
+              "caption": "晾晒滤网到干透，并装回使用。",
+              "section": "",
+              "reviewed": false,
+              "source": "石头_G10S_Pro.pdf",
+              "page_no": 16,
+              "text_page_no": 16,
+              "document_sha256": "496e857889db56f56672ecf065dd98125ecb1c025f573a21cabcdd20c3cf3ffa",
+              "document_id": "496e857889db56f56672ecf0",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "e5df35f6d68e0e4d40392f42",
+              "step_id": "d524d00dec6951db11e27948",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                53.96,
+                189.72,
+                147.72,
+                222.93
+              ],
+              "kind": "vector",
+              "step_text": "3. 晾晒滤网到干透，并装回使用。",
+              "context_text": "3. 晾晒滤网到干透，并装回使用。",
+              "anchor_bbox": [
+                30.94,
+                136.17,
+                132.77,
+                156.18
+              ],
+              "caption": "晾晒滤网到干透，并装回使用。",
+              "section": "",
+              "reviewed": false,
+              "source": "石头_G10S_Pro.pdf",
+              "page_no": 16,
+              "text_page_no": 16,
+              "document_sha256": "496e857889db56f56672ecf065dd98125ecb1c025f573a21cabcdd20c3cf3ffa",
+              "document_id": "496e857889db56f56672ecf0",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "51ae2c69e0ac657cab9c2d7a",
+              "step_id": "d524d00dec6951db11e27948",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.7824,
+      "dense_similarity": 0.7508,
+      "metrics": {
+        "total_ms": 186.1,
+        "retrieval_ms": 6.8,
+        "generation_ms": 165.1,
+        "first_token_ms": 185,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 183,
+        "model_first_token_ms": 162.9,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-26",
+    "turn": 1,
+    "question": "美的 MB-FB40E551 能保温二十四小时，是否建议米饭一直保温这么久？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "美的 MB-FB40E551 能保温二十四小时，是否建议米饭一直保温这么久？",
+      "status": "generated",
+      "answer": "4、建议保温时间以在5小时内为佳，避免米饭变色或变味。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 20,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 20
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 166,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "美的_MB-FB40E551_智能电饭煲.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "能保温二十四小时，是否建议米饭一直保温这么久",
+        "sources": [
+          "美的_MB-FB40E551_智能电饭煲.pdf"
+        ],
+        "evidence_topic": "保温"
+      },
+      "resolved_question": "能保温二十四小时，是否建议米饭一直保温这么久",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.584,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1918:p6",
+          "source": "美的_MB-FB40E551_智能电饭煲.pdf",
+          "page_no": 6,
+          "section": "保温",
+          "text": "保温\n1 按下“保温/取消”键进\n入保温功能。\n保温/取消\n2 建议保温状态30分钟内\n将米饭翻松，口感更佳。\n温馨提示：\n1、所有功能烹饪结束后，会自动进入保温功能；\n2、保温过程中产品会加热，使温度维持在65摄氏度以上；\n3、产品可实现24小时保温；\n4、建议保温时间以在5小时内为佳，避免米饭变色或变味。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.2717,
+      "dense_similarity": 0.645,
+      "metrics": {
+        "total_ms": 166.6,
+        "retrieval_ms": 6.5,
+        "generation_ms": 145.7,
+        "first_token_ms": 166,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 177,
+        "model_first_token_ms": 143.5,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-29",
+    "turn": 1,
+    "question": "问界 M9 第三排 Type-C 接口最大输出功率是多少？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": true,
+      "no_contradictions": false,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "问界 M9 第三排 Type-C 接口最大输出功率是多少？",
+      "status": "generated",
+      "answer": "第二排座椅 Type-C 接口（五座版） *画面仅供参考，请以产品实际为准 第二排座椅中央扶手内配备有 Type-C 接口， 最大输出功率为 66W。 [1]\n\n第二排座椅 Type-C 接口（六座版） *画面仅供参考，请以产品实际为准 座椅扶手下方配备有两个 Type-C 接口，向后 拨动盖板露出 Type-C 接口，最大输出功率为 66W。 [1]\n\n第三排的 Type-C 接口 *画面仅供参考，请以产品实际为准 第三排两侧配备有两个 Type-C 接口，最大输 出功率为 18W。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 4 条参考资料",
+          "elapsed_ms": 60,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 62
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 62
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 573,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+        "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "第三排 Type-C 接口最大输出功率是多少",
+        "sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "evidence_topic": "手机无线充电"
+      },
+      "resolved_question": "第三排 Type-C 接口最大输出功率是多少",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 1.0,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:2681:p87",
+          "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "page_no": 87,
+          "section": "手机无线充电",
+          "text": "第二排座椅 Type-C 接口（五座版）\n*画面仅供参考，请以产品实际为准\n第二排座椅中央扶手内配备有 Type-C 接口，\n最大输出功率为 66W。\n提示\n支持华为快充协议的移动设备最大输出功率\n为 66W，支持 PD3.0 快充协议的移动设备\n最大输出功率为 60W。\n第二排座椅 Type-C 接口（六座版）\n*画面仅供参考，请以产品实际为准\n座椅扶手下方配备有两个 Type-C 接口，向后\n拨动盖板露出 Type-C 接口，最大输出功率为\n66W。\n注意\n充电完成后请将盖板关闭，避免液体或异物\n等落入 Type-C 接口导致车辆损坏。\n提示\n支持华为快充协议的移动设备最大输出功率\n为 66W，支持 PD3.0 快充协议的移动设备\n最大输出功率为 60W。\n第三排的 Type-C 接口\n*画面仅供参考，请以产品实际为准\n第三排两侧配备有两个 Type-C 接口，最大输\n出功率为 18W。\n12V 电源\n通过车载 12V 电源，可以给电子设备（如车载\n小型吸尘器、车载充气泵等）供电。\n前排扶手箱内的 12V 电源\n*画面仅供参考，请以产品实际为准\n扶手箱内部前端配备有 12V 电源接口，最大输\n出功率为 120W。\n后备箱内的 12V 电源\n*画面仅供参考，请以产品实际为准\n后备箱右侧配备有 12V 电源接口，最大输出功\n率为 120W。\n车辆控制",
+          "figures": [
+            {
+              "bbox": [
+                37.52,
+                61.15,
+                214.76,
+                163.26
+              ],
+              "kind": "raster",
+              "step_text": "第二排座椅 Type-C 接口（五座版）",
+              "context_text": "第二排座椅 Type-C 接口（五座版）",
+              "anchor_bbox": [
+                42.52,
+                50.91,
+                183.4,
+                60.8
+              ],
+              "caption": "第二排座椅 Type-C 接口（五座版）",
+              "section": "",
+              "reviewed": false,
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 87,
+              "text_page_no": 87,
+              "document_sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83",
+              "document_id": "81ee34cfe4d6d2f14c775f17",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "2ab3eb611e69842c131e8562",
+              "step_id": "36fc1c4d58516fd5d582c86f",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                37.12,
+                192.9,
+                331.93,
+                261.5
+              ],
+              "kind": "vector",
+              "step_text": "第二排座椅中央扶手内配备有 Type-C 接口，\n最大输出功率为 66W。",
+              "context_text": "第二排座椅中央扶手内配备有 Type-C 接口，\n最大输出功率为 66W。",
+              "anchor_bbox": [
+                42.52,
+                175.0,
+                207.11,
+                184.3
+              ],
+              "caption": "第二排座椅中央扶手内配备有 Type-C 接口， 最大输出功率为 66W。",
+              "section": "",
+              "reviewed": false,
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 87,
+              "text_page_no": 87,
+              "document_sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83",
+              "document_id": "81ee34cfe4d6d2f14c775f17",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "e0e602cf8655dc508fb099aa",
+              "step_id": "24150f68168abe9ca6086833",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                37.52,
+                271.9,
+                214.76,
+                374.01
+              ],
+              "kind": "raster",
+              "step_text": "第二排座椅 Type-C 接口（六座版）",
+              "context_text": "第二排座椅 Type-C 接口（六座版）",
+              "anchor_bbox": [
+                42.52,
+                261.66,
+                183.4,
+                271.55
+              ],
+              "caption": "第二排座椅 Type-C 接口（六座版）",
+              "section": "",
+              "reviewed": false,
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 87,
+              "text_page_no": 87,
+              "document_sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83",
+              "document_id": "81ee34cfe4d6d2f14c775f17",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "5612146a5e8205c3f9ccaa98",
+              "step_id": "198265825ad4b54435980eef",
+              "citation": 1,
+              "association": "answer_step_match"
+            },
+            {
+              "bbox": [
+                37.12,
+                413.25,
+                215.16,
+                471.85
+              ],
+              "kind": "vector",
+              "step_text": "座椅扶手下方配备有两个 Type-C 接口，向后\n拨动盖板露出 Type-C 接口，最大输出功率为\n66W。",
+              "context_text": "座椅扶手下方配备有两个 Type-C 接口，向后\n拨动盖板露出 Type-C 接口，最大输出功率为\n66W。",
+              "anchor_bbox": [
+                42.52,
+                385.75,
+                207.11,
+                395.05
+              ],
+              "caption": "座椅扶手下方配备有两个 Type-C 接口，向后 拨动盖板露出 Type-C 接口，最大输出功率为 66W。",
+              "section": "",
+              "reviewed": false,
+              "source": "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+              "page_no": 87,
+              "text_page_no": 87,
+              "document_sha256": "81ee34cfe4d6d2f14c775f173218e8578e688ad39f7841afb2044e1673828c83",
+              "document_id": "81ee34cfe4d6d2f14c775f17",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "4bf36a00aecd147bd61a82ce",
+              "step_id": "83350229c1531fbe6a07c211",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 1.3134,
+      "dense_similarity": 0.6713,
+      "metrics": {
+        "total_ms": 573.4,
+        "retrieval_ms": 9.7,
+        "generation_ms": 510.7,
+        "first_token_ms": 335,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 648,
+        "model_first_token_ms": 269.6,
+        "output_tokens": 9
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-32",
+    "turn": 1,
+    "question": "问界 M9 后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "问界 M9 后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗？",
+      "status": "generated",
+      "answer": "功能介绍 自车以约 0 ~ 15 km/h 的速度倒车时，后向横 穿碰撞预警（RCTA）系统实时检测车辆后方 行驶环境，当识别到自车可能与后方横向穿行 的车辆碰撞时发出预警。 [1]\n\n预警时，中控屏上会通过黄色或红色元素向驾 驶员提示风险，红色元素时的碰撞风险更高。 [1]\n\n●动态红色弧线 + 红色高亮的风险目标，且伴 有告警音。 *画面仅供参考，请以产品实际为准 警告 RCTA 是一项辅助功能，其预警时机会受到 如自车行驶车速、障碍物类型、与障碍物的 距离、行车环境、系统反应延迟等诸多因素 的影响，可能无法及时发出预警、漏发预警 或误预警。RCTA 不能代替驾驶员的驾驶和 判断。 功能设置 方法 在中控屏进入 ADS APP，点击 ＞ 辅助驾驶 ＞ 主动安全，设置防撞预警参数。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 66,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 67
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 67
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 478,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+        "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗",
+        "sources": [
+          "问界_M9_智能座舱与车辆操作_官方手册章节摘录.pdf",
+          "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf"
+        ],
+        "evidence_topic": "后向横穿碰撞预警（RCTA）"
+      },
+      "resolved_question": "后向横穿碰撞预警 RCTA 能直接避免碰撞，代替驾驶员观察吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.791,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:3354:p173",
+          "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+          "page_no": 173,
+          "section": "后向横穿碰撞预警（RCTA）",
+          "text": "后向横穿碰撞预警（RCTA）\n低速倒车时，在检测到可能与后方横向穿行的\n车辆碰撞时发出预警。使用本功能前请务必完\n整阅读本章节的全部内容，特别是局限性等涉\n及车辆及人身财产安全的内容。\n功能介绍\n自车以约 0 ~ 15 km/h 的速度倒车时，后向横\n穿碰撞预警（RCTA）系统实时检测车辆后方\n行驶环境，当识别到自车可能与后方横向穿行\n的车辆碰撞时发出预警。\n预警时，中控屏上会通过黄色或红色元素向驾\n驶员提示风险，红色元素时的碰撞风险更高。\n●动态黄色弧线 + 黄色高亮的风险目标。\n*画面仅供参考，请以产品实际为准\n●动态红色弧线 + 红色高亮的风险目标，且伴\n有告警音。\n*画面仅供参考，请以产品实际为准\n警告\nRCTA 是一项辅助功能，其预警时机会受到\n如自车行驶车速、障碍物类型、与障碍物的\n距离、行车环境、系统反应延迟等诸多因素\n的影响，可能无法及时发出预警、漏发预警\n或误预警。RCTA 不能代替驾驶员的驾驶和\n判断。\n功能设置\n方法\n在中控屏进入 ADS APP，点击\n＞ 辅助驾驶\n＞ 主动安全，设置防撞预警参数。",
+          "figures": [
+            {
+              "bbox": [
+                224.21,
+                132.01,
+                402.25,
+                228.83
+              ],
+              "kind": "vector",
+              "step_text": "*画面仅供参考，请以产品实际为准",
+              "context_text": "*画面仅供参考，请以产品实际为准",
+              "anchor_bbox": [
+                229.61,
+                124.54,
+                322.37,
+                131.51
+              ],
+              "caption": "画面仅供参考，请以产品实际为准",
+              "section": "",
+              "reviewed": false,
+              "source": "问界_M9_辅助驾驶与泊车_官方手册章节摘录.pdf",
+              "page_no": 173,
+              "text_page_no": 173,
+              "document_sha256": "1faf78bcf87bc7e27a9ce6faf7e5dea3755b32ce95074148f908bcc863cbe9fe",
+              "document_id": "1faf78bcf87bc7e27a9ce6fa",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "4e50985732b3f64024137d96",
+              "step_id": "5e51b5b9e4d0b9dce1ea5fd3",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.8247,
+      "dense_similarity": 0.7702,
+      "metrics": {
+        "total_ms": 478.5,
+        "retrieval_ms": 8.7,
+        "generation_ms": 411.3,
+        "first_token_ms": 272,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 482,
+        "model_first_token_ms": 203.0,
+        "output_tokens": 9
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-34",
+    "turn": 1,
+    "question": "石头 G10S Pro 我的这台机器上周具体清扫了几平方米？",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "石头 G10S Pro 我的这台机器上周具体清扫了几平方米？",
+      "status": "generated",
+      "answer": "局部清扫 短按  键启动局部清扫。 [1]\n\n清扫范围：机器人为中心 1.5 米 ×1.5 米的方形 区域。 [1]\n\n提示：清扫结束后机器人会自动返回起点位置，进入待命状态。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 0
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 18,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 19
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 19
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 270,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "石头_G10S_Pro.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "我的这台机器上周具体清扫了几平方米",
+        "sources": [
+          "石头_G10S_Pro.pdf"
+        ],
+        "evidence_topic": "局部清扫"
+      },
+      "resolved_question": "我的这台机器上周具体清扫了几平方米",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3
+        ],
+        "completed_units": [
+          1,
+          2,
+          3
+        ],
+        "unit_count": 3
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.31,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1842:p12",
+          "source": "石头_G10S_Pro.pdf",
+          "page_no": 12,
+          "section": "局部清扫",
+          "text": "局部清扫\n短按  键启动局部清扫。\n清扫范围：机器人为中心 1.5 米 ×1.5 米的方形\n区域。\n提示：清扫结束后机器人会自动返回起点位置，进入待命状态。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.4559,
+      "dense_similarity": 0.6171,
+      "metrics": {
+        "total_ms": 270.0,
+        "retrieval_ms": 6.7,
+        "generation_ms": 250.7,
+        "first_token_ms": 169,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 224,
+        "model_first_token_ms": 149.3,
+        "output_tokens": 6
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-35",
+    "turn": 1,
+    "question": "ThinkPad X1 Carbon Gen12 我现在这台电脑的管理员密码是什么？",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "ThinkPad X1 Carbon Gen12 我现在这台电脑的管理员密码是什么？",
+      "status": "generated",
+      "answer": "进入UEFI BIOS 菜单时，在弹出窗口输入 正确的管理员密码。 [1]\n\n如果同时设置了管理员密码和开机密码，则可在计算机开启后使用管理员密码访问计算机。 [2]\n\n管理员 密码将覆盖开机密码。 [2]",
+      "scores": [
+        0,
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 0
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 2 条参考资料",
+          "elapsed_ms": 24,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 25
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 25
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 423,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "我现在这台电脑的管理员密码是什么",
+        "sources": [
+          "联想_ThinkPad_X1_Carbon_Gen12.pdf"
+        ],
+        "evidence_topic": "管理员密码"
+      },
+      "resolved_question": "我现在这台电脑的管理员密码是什么",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.675,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:2147:p55",
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "page_no": 55,
+          "section": "管理员密码",
+          "text": "管理员密码\n管理员密码可保护存储在UEFI BIOS 中的系统信息。进入UEFI BIOS 菜单时，在弹出窗口输入\n正确的管理员密码。也可按Enter 键跳过密码提示。但是，此时您无法更改UEFI BIOS 中的多数\n系统配置选项。\n第4 章. 保护计算机和信息安全",
+          "figures": []
+        },
+        {
+          "citation": 2,
+          "chunk_id": "section:2147:p56",
+          "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
+          "page_no": 56,
+          "section": "管理员密码",
+          "text": "如果同时设置了管理员密码和开机密码，则可在计算机开启后使用管理员密码访问计算机。管理员\n密码将覆盖开机密码。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.6698,
+      "dense_similarity": 0.7074,
+      "metrics": {
+        "total_ms": 422.8,
+        "retrieval_ms": 7.3,
+        "generation_ms": 397.4,
+        "first_token_ms": 189,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 245,
+        "model_first_token_ms": 163.6,
+        "output_tokens": 9
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-36",
+    "turn": 1,
+    "question": "华为 Pura70 Ultra 请预测明年会升级到哪个系统版本。",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "华为 Pura70 Ultra 请预测明年会升级到哪个系统版本。",
+      "status": "generated",
+      "answer": "• 在线升级前，请确认手机未安装过非官方版本，否则存在升级失败的风险，且可能引入未知 问题。 [1]\n\n• 升级过程中，请勿进行手动关机或重启手机等操作。 设置 [1]\n\n2 当系统检测到新版本时，您可以手动下载升级包更新版本，或通过夜间自动更新版本。 [2]",
+      "scores": [
+        0,
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 2 条参考资料",
+          "elapsed_ms": 23,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 23
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 23
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 427,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "请预测明年会升级到哪个系统版本",
+        "sources": [
+          "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf"
+        ],
+        "evidence_topic": "在线升级手机系统版本"
+      },
+      "resolved_question": "请预测明年会升级到哪个系统版本",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3,
+          4
+        ],
+        "completed_units": [
+          2,
+          3,
+          4
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.361,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:735:p132",
+          "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+          "page_no": 132,
+          "section": "在线升级手机系统版本",
+          "text": "在线升级手机系统版本\n当您的手机有新的软件版本发布时，手机会提示您下载并安装更新。\n•\n在线升级前，请确认手机未安装过非官方版本，否则存在升级失败的风险，且可能引入未知\n问题。\n•\n请在升级前备份个人信息。\n•\n升级后，部分第三方应用程序可能对新系统不兼容而导致不可用。\n•\n升级过程中，请勿进行手动关机或重启手机等操作。\n设置",
+          "figures": []
+        },
+        {
+          "citation": 2,
+          "chunk_id": "section:735:p133",
+          "source": "华为_Pura70_Ultra_HarmonyOS5_中文用户指南.pdf",
+          "page_no": 133,
+          "section": "在线升级手机系统版本",
+          "text": "配图仅供参考，请以产品实际为准。\n1 进入设置，点击您的设备名称，点击图片上的检查更新。\n2 当系统检测到新版本时，您可以手动下载升级包更新版本，或通过夜间自动更新版本。\n3 如需关闭夜间系统自动更新，请在软件更新界面点击\n> 更新选项，关闭 WLAN 下自动下\n载和夜间安装开关。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.9601,
+      "dense_similarity": 0.5127,
+      "metrics": {
+        "total_ms": 427.0,
+        "retrieval_ms": 8.7,
+        "generation_ms": 402.9,
+        "first_token_ms": 208,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 284,
+        "model_first_token_ms": 183.5,
+        "output_tokens": 9
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-39",
+    "turn": 1,
+    "question": "把打印机连上网络。",
+    "checks": {
+      "status": false,
+      "required_facts": true,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "把打印机连上网络。",
+      "status": "generated",
+      "answer": "9.3. 网络信息 您可以通过网络信息，查看网络状态。 [1]\n\n1. 按“菜单”键进入菜单设置界面。 [1]\n\n2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi 直连信息”相应的信息。 [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 23,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 23
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 23
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 297,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "奔图_P3300系列_中文用户指南.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "把 连上网络",
+        "sources": [
+          "奔图_P3300系列_中文用户指南.pdf"
+        ],
+        "evidence_topic": "9.3. 网络信息"
+      },
+      "resolved_question": "把 连上网络",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3
+        ],
+        "completed_units": [
+          1,
+          2,
+          3
+        ],
+        "unit_count": 3
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 1.0,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:1720:p93",
+          "source": "奔图_P3300系列_中文用户指南.pdf",
+          "page_no": 93,
+          "section": "9.3. 网络信息",
+          "text": "9.3. 网络信息\n您可以通过网络信息，查看网络状态。\n1. 按“菜单”键进入菜单设置界面。\n2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi\n直连信息”相应的信息。",
+          "figures": [
+            {
+              "bbox": [
+                240.85,
+                572.59,
+                354.45,
+                780.96
+              ],
+              "kind": "raster",
+              "step_text": "2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi",
+              "context_text": "2. 按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi",
+              "anchor_bbox": [
+                56.7,
+                540.18,
+                541.76,
+                552.43
+              ],
+              "caption": "按方向键“▲”或“▼”选择“网络信息”选项，按“OK”键，可查看“有线网络信息”、“无线网络信息”、“Wi-Fi",
+              "section": "",
+              "reviewed": false,
+              "source": "奔图_P3300系列_中文用户指南.pdf",
+              "page_no": 93,
+              "text_page_no": 93,
+              "document_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+              "document_id": "5d3a4c7d540a17e0f1499df1",
+              "coordinate_system": "pdf_points_unrotated",
+              "id": "05820db1176b9261f5c276db",
+              "step_id": "6ed52e9f7cd29d3b34af52a6",
+              "citation": 1,
+              "association": "answer_step_match"
+            }
+          ]
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 2.1225,
+      "dense_similarity": 0.5336,
+      "metrics": {
+        "total_ms": 297.3,
+        "retrieval_ms": 6.9,
+        "generation_ms": 273.3,
+        "first_token_ms": 196,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 272,
+        "model_first_token_ms": 171.9,
+        "output_tokens": 6
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "challenge.json",
+    "id": "probe-44",
+    "turn": 2,
+    "question": "换成 Ender-3 V3 SE，调平前要清理什么？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": false,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "换成 Ender-3 V3 SE，调平前要清理什么？",
+      "status": "generated",
+      "answer": "8. 在打印完毕后及时利用喷头的余温借助工具将喷头上的耗材清理干净，清理时请勿直接用手触摸喷头，以防出现烫伤； [1]",
+      "scores": [
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "scope",
+          "label": "已切换产品，清除上一产品的问题上下文",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 1 条参考资料",
+          "elapsed_ms": 19,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 19
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 19
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 181,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "调平前要清理什么",
+        "sources": [
+          "创想三维_Ender3_V3_SE_中文用户手册.pdf"
+        ],
+        "evidence_topic": "使用须知"
+      },
+      "resolved_question": "调平前要清理什么",
+      "product_changed": true,
+      "selection": {
+        "model_selected": [
+          1
+        ],
+        "completed_units": [
+          1
+        ],
+        "unit_count": 1
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.349,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:216:p3",
+          "source": "创想三维_Ender3_V3_SE_中文用户手册.pdf",
+          "page_no": 3,
+          "section": "使用须知",
+          "text": "使用须知\n1. 请勿尝试任何使用说明中没有描述的方法来使用本机避免造成意外的人身伤害和财产损失;\n2. 请勿将本机放置在易燃易爆物中或高热源附近,请将本机放置在通风、阴凉、少尘的环境内;\n3. 请勿将打印机放置在振动较大或者其他不稳定的环境内，机器晃动会影响打印机打印质量;\n4. 建议使用厂家推荐耗材，以免造成挤出头堵塞和机器损坏；\n5. 请勿在安装过程中使用其他产品电源线代替，请使用本机附带的电源线，电源插头需接插在带有地线的三孔插座;\n6. 请勿在打印机工作时接触喷嘴以及热床，以防止出现高温烫伤，造成人身伤害；\n7. 请勿在操作机器时佩带手套或缠绕物，以防可动部件对人身部件造成卷入挤压和切割伤害；\n8. 在打印完毕后及时利用喷头的余温借助工具将喷头上的耗材清理干净，清理时请勿直接用手触摸喷头，以防出现烫伤；\n9. 常做产品维护，定期在断电的情况下，用干布对打印机做机身清洁，拭去灰尘和粘结的打印材料、导轨上的异物；\n10. 年龄在10岁以下的儿童，请勿在没有人员监督的情况下使用本机，以免造成人身伤害;\n11. 本机设有安全保护机制，请勿在开机状态下手动快速移动喷头或打印平台机构，否则设备会自动断电关机保护;\n12. 使用者应遵守设备所在地（使用地）相应国家、地区法律法规，恪守职业道德，注意安全义务，严禁将我司的产品或设备使用在任何非法\n用途上。如有违反者所应承担的相关法律责任我司概不负责。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.6881,
+      "dense_similarity": 0.7131,
+      "metrics": {
+        "total_ms": 181.2,
+        "retrieval_ms": 6.3,
+        "generation_ms": 161.7,
+        "first_token_ms": 181,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 193,
+        "model_first_token_ms": 160.1,
+        "output_tokens": 3
+      }
+    }
+  },
+  {
+    "arm": "lora",
+    "dataset": "holdout_v05.json",
+    "id": "router-forgot",
+    "turn": 2,
+    "question": "按这个办法处理后，之前的网络配置还能直接上网吗？",
+    "checks": {
+      "status": true,
+      "product_scope": true,
+      "evidence_pages": true,
+      "required_facts": false,
+      "no_contradictions": true,
+      "step_order": true,
+      "focused_answer": true,
+      "valid_citations": true
+    },
+    "passed": false,
+    "result": {
+      "question": "按这个办法处理后，之前的网络配置还能直接上网吗？",
+      "status": "generated",
+      "answer": "• 宽带拨号上网 如果上网方式为宽带拨号上网，即ADSL虚拟拨号方式，网络运营商会提供上网帐号和密码，在下图‎所示页 面中填写该内容，点击下一步。 [1]\n\n• 固定IP地址 如果上网方式为固定IP地址，网络运营商会提供IP地址参数，在下图‎页面中输入网络运营商提供的参数， 然后点击下一步。关于网络参数，若有不明白的地方请咨询网络运营商。 [2]",
+      "scores": [
+        0,
+        0
+      ],
+      "backend": "local_model",
+      "warnings": [],
+      "trace": [
+        {
+          "stage": "scope",
+          "label": "确认产品与问题",
+          "elapsed_ms": 1
+        },
+        {
+          "stage": "retrieve",
+          "label": "检索产品手册",
+          "elapsed_ms": 1,
+          "attempt": 1
+        },
+        {
+          "stage": "evidence",
+          "label": "找到 4 条参考资料",
+          "elapsed_ms": 40,
+          "mode": "hybrid",
+          "cache_hit": false
+        },
+        {
+          "stage": "generate",
+          "label": "依据资料生成回答",
+          "elapsed_ms": 41
+        },
+        {
+          "stage": "select",
+          "label": "选择相关步骤并核对操作顺序",
+          "elapsed_ms": 41
+        },
+        {
+          "stage": "verify",
+          "label": "原文匹配与引用检查完成",
+          "elapsed_ms": 323,
+          "invalid_citations": 0
+        }
+      ],
+      "attempts": 1,
+      "active_sources": [
+        "TP-LINK_WiFi6_无线路由器.pdf"
+      ],
+      "dialogue_context": {
+        "topic": "管理员密码忘了，登录页面应该怎么处理",
+        "sources": [
+          "TP-LINK_WiFi6_无线路由器.pdf"
+        ],
+        "evidence_topic": "通过电脑Web页面进行配置："
+      },
+      "resolved_question": "管理员密码忘了，登录页面应该怎么处理；追问：按这个办法处理后，之前的网络配置还能直接上网吗",
+      "product_changed": false,
+      "selection": {
+        "model_selected": [
+          2,
+          3
+        ],
+        "completed_units": [
+          2,
+          3
+        ],
+        "unit_count": 4
+      },
+      "evidence_support": {
+        "ok": true,
+        "coverage": 0.387,
+        "missing_identifiers": []
+      },
+      "answer_style": "extractive",
+      "sources": [
+        {
+          "citation": 1,
+          "chunk_id": "section:31:p5",
+          "source": "TP-LINK_WiFi6_无线路由器.pdf",
+          "page_no": 5,
+          "section": "通过电脑Web页面进行配置：",
+          "text": "通过电脑Web页面进行配置：\n第一次登录路由器或Reset后登录路由器时，界面将自动显示设置向导页面，根据设置向导可实现上网，并设\n置无线供移动设备使用。\n1.\n打开浏览器，输入tplogin.cn，进入路由器的登录页面。\n2.\n在设置密码框填入您要设置的管理员密码（6~32个字符，最好是数字、字母、符号的组合），在确认密码\n框再次输入，点击确定。\n提示：\n若忘记了管理员密码请点击登录页面上的忘记密码并根据提示将路由器恢复出厂设置。一旦将路由器恢复出厂设置，\n您需要重新对路由器进行配置才能上网。\n3.\n根据自动检测结果或手动选择上网方式，填写网络运营商提供的参数。\n•\n宽带拨号上网\n如果上网方式为宽带拨号上网，即ADSL虚拟拨号方式，网络运营商会提供上网帐号和密码，在下图‎所示页\n面中填写该内容，点击下一步。",
+          "figures": []
+        },
+        {
+          "citation": 2,
+          "chunk_id": "section:31:p6",
+          "source": "TP-LINK_WiFi6_无线路由器.pdf",
+          "page_no": 6,
+          "section": "通过电脑Web页面进行配置：",
+          "text": "第1 章 配置路由器上网\n•\n自动获得IP地址\n如果上网方式为自动获得IP地址，则可以自动从网络运营商获取IP地址，点击下一步进行无线参数的设\n置。\n•\n固定IP地址\n如果上网方式为固定IP地址，网络运营商会提供IP地址参数，在下图‎页面中输入网络运营商提供的参数，\n然后点击下一步。关于网络参数，若有不明白的地方请咨询网络运营商。",
+          "figures": []
+        }
+      ],
+      "mode": "hybrid",
+      "sparse_coverage": 0.5772,
+      "dense_similarity": 0.739,
+      "metrics": {
+        "total_ms": 323.3,
+        "retrieval_ms": 6.4,
+        "generation_ms": 282.1,
+        "first_token_ms": 223,
+        "cache_hit": false,
+        "selection_attempts": 1,
+        "queue_ms": 0.0,
+        "input_tokens": 431,
+        "model_first_token_ms": 180.9,
+        "output_tokens": 6
+      }
+    }
+  }
+]

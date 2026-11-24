@@ -1,13 +1,12 @@
 # 将当前 Folio 上传到 GitHub 主分支
 
-目标是已有私有仓库 [RowanZhao07/Folio](https://github.com/RowanZhao07/Folio)，分支为 `main`。本次整理已为解压目录补齐 Git 历史，并将 `origin` 指向该仓库；本地软件改动保留为未提交内容，由你检查后提交和推送。
+项目远端为 [RowanZhao07/Folio](https://github.com/RowanZhao07/Folio)，默认分支为 `main`。后续维护可从仓库根目录检查变更、核对验收结果，再提交需要共享的文件。
 
 ## 1. 进入当前项目
 
 在 PowerShell 执行：
 
 ```powershell
-Set-Location 'C:\Users\Lenovo\Documents\Codex\2026-10-24\https-github-com-rowanzhao07-folio-https\outputs\Folio-main'
 git status --short --branch
 git remote -v
 git diff --stat

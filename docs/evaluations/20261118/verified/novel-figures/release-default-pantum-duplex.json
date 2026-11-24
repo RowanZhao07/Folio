@@ -1,0 +1,322 @@
+{
+  "case_id": "pantum-duplex",
+  "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+  "requested_model": "default",
+  "elapsed_ms": 358,
+  "checks": {
+    "completed": true,
+    "requested_model_used": true,
+    "real_model_backend": true,
+    "real_token_counts": true,
+    "answer_identical_to_reviewed": true,
+    "sources_identical_to_reviewed": true,
+    "source_pdf_identical": true,
+    "figure_ids_identical_to_reviewed": true,
+    "actual_png_bytes_identical_to_reviewed": true,
+    "answer_persisted": true
+  },
+  "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+  "sources": [
+    {
+      "source": "奔图_P3300系列_中文用户指南.pdf",
+      "pdf_page": 109
+    }
+  ],
+  "images": [
+    {
+      "figure_id": "14f9ada8d951686e41cf3aa0",
+      "file": "release-default-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+      "sha256": "2825cc9f0839d5299a74dd41cd3636762dbda073cd062441af0d081e889418b3",
+      "identical_to_reviewed_png": true
+    }
+  ],
+  "prior_response_file": "..\\..\\novel-figures\\final-default-pantum-duplex.json",
+  "prior_image_file": "..\\..\\novel-figures\\final-default-pantum-duplex-14f9ada8d951686e41cf3aa0.png",
+  "prior_visual_review": "实际PNG为机身底部纸盒打开后从底部抽纸的示意，手部、卡纸和红色取出箭头完整；无其他卡纸步骤配图。",
+  "visual_review_inherited_by_byte_identity": true,
+  "verdict": "pass",
+  "result": {
+    "question": "奔图 P3300 双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图。",
+    "status": "generated",
+    "answer": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。 [1]",
+    "scores": [
+      0
+    ],
+    "backend": "local_model",
+    "warnings": [],
+    "trace": [
+      {
+        "stage": "model",
+        "label": "使用本地模型：Qwen2.5-1.5B-Instruct",
+        "tool": "LocalModelRuntime",
+        "model_id": "default",
+        "model_label": "Qwen2.5-1.5B-Instruct",
+        "status": "running",
+        "elapsed_ms": 0,
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "确认产品与问题",
+        "elapsed_ms": 1,
+        "tool": "DialogueResolver.resolve",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "scope",
+        "label": "已确认检索范围",
+        "elapsed_ms": 2,
+        "tool": "DialogueResolver.resolve",
+        "status": "completed",
+        "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索产品手册",
+        "elapsed_ms": 4,
+        "attempt": 1,
+        "tool": "Retriever.retrieve",
+        "status": "running",
+        "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      },
+      {
+        "stage": "retrieve",
+        "label": "检索返回 5 个片段",
+        "elapsed_ms": 17,
+        "tool": "Retriever.retrieve",
+        "status": "completed",
+        "query": "双面打印单元取出后 纸未取出，该从哪里取卡纸？",
+        "mode": "hybrid",
+        "cache_hit": false,
+        "details": "BM25 + BGE 语义检索，RRF 合并",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 108,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 104,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 25,
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      },
+      {
+        "stage": "evidence",
+        "label": "找到 2 条参考资料",
+        "elapsed_ms": 58,
+        "tool": "EvidencePlanner.plan",
+        "status": "completed",
+        "mode": "hybrid",
+        "cache_hit": false,
+        "details": "供回答使用的原文压缩为 35 字符，保留条件、步骤和引用",
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ],
+        "retrieved_chars": 596,
+        "source_chars": 291,
+        "evidence_chars": 35,
+        "evidence_tokens_estimate": 31,
+        "evidence_units": 1
+      },
+      {
+        "stage": "generate",
+        "label": "依据资料生成回答",
+        "elapsed_ms": 59,
+        "tool": "TransformersLLM",
+        "status": "running",
+        "files": []
+      },
+      {
+        "stage": "select",
+        "label": "选择相关步骤并核对操作顺序",
+        "elapsed_ms": 59,
+        "tool": "LocalModel.select",
+        "status": "running",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "unit_count": 1,
+        "files": []
+      },
+      {
+        "stage": "select",
+        "label": "模型完成原文选择",
+        "elapsed_ms": 233,
+        "tool": "LocalModel.select",
+        "status": "completed",
+        "selected_units": [
+          1
+        ],
+        "input_tokens": 205,
+        "output_tokens": 4,
+        "files": []
+      },
+      {
+        "stage": "verify",
+        "label": "原文匹配与引用检查完成",
+        "elapsed_ms": 234,
+        "tool": "ProductDocAgent._verify",
+        "status": "completed",
+        "invalid_citations": 0,
+        "files": [
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "manual_id": "5759dd9f6c7b9454"
+          },
+          {
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 110,
+            "manual_id": "5759dd9f6c7b9454"
+          }
+        ]
+      }
+    ],
+    "attempts": 1,
+    "active_sources": [
+      "奔图_P3300系列_中文用户指南.pdf"
+    ],
+    "dialogue_context": {
+      "topic": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+      "sources": [
+        "奔图_P3300系列_中文用户指南.pdf"
+      ],
+      "last_route": "manual",
+      "evidence_topic": "11.1.5. 双面打印单元卡纸"
+    },
+    "resolved_question": "双面打印单元拿出来后纸没有跟着出来，该从哪里取卡纸？请配示意图",
+    "product_changed": false,
+    "selection": {
+      "model_selected": [
+        1
+      ],
+      "completed_units": [
+        1
+      ],
+      "unit_count": 1,
+      "direct_fallback": false
+    },
+    "evidence_support": {
+      "ok": true,
+      "coverage": 0.652,
+      "missing_identifiers": [],
+      "missing_concepts": [],
+      "matched_state_condition": false
+    },
+    "answer_style": "extractive",
+    "route": "manual",
+    "query_understanding": {},
+    "sources": [
+      {
+        "citation": 1,
+        "chunk_id": "section:1772:p109",
+        "source": "奔图_P3300系列_中文用户指南.pdf",
+        "page_no": 109,
+        "section": "11.1.5. 双面打印单元卡纸",
+        "text": "11.1.5. 双面打印单元卡纸\n1. 从打印机后面取出双面打印单元。\n2. 从双面打印单元中取出卡纸。\n3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+        "figures": [
+          {
+            "bbox": [
+              150.9,
+              521.49,
+              443.7,
+              699.28
+            ],
+            "kind": "raster",
+            "step_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "context_text": "3. 如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "anchor_bbox": [
+              56.7,
+              489.48,
+              426.59,
+              501.73
+            ],
+            "caption": "如果纸张未随双面打印单元一起出来，请打开纸盒直接从底部取出卡纸。",
+            "section": "",
+            "reviewed": false,
+            "source": "奔图_P3300系列_中文用户指南.pdf",
+            "page_no": 109,
+            "text_page_no": 109,
+            "document_sha256": "5d3a4c7d540a17e0f1499df1bc4c53bfe430acd75a744f3b74f64dd024e51cd2",
+            "document_id": "5d3a4c7d540a17e0f1499df1",
+            "coordinate_system": "pdf_points_unrotated",
+            "id": "14f9ada8d951686e41cf3aa0",
+            "step_id": "65e84d6336944f3a03f2d4a2",
+            "citation": 1,
+            "association": "answer_step_match",
+            "manual_id": "5759dd9f6c7b9454",
+            "url": "/api/manuals/5759dd9f6c7b9454/figures/14f9ada8d951686e41cf3aa0"
+          }
+        ],
+        "manual_id": "5759dd9f6c7b9454"
+      }
+    ],
+    "mode": "hybrid",
+    "sparse_coverage": 1.3609,
+    "dense_similarity": 0.7887,
+    "metrics": {
+      "total_ms": 234.1,
+      "retrieval_ms": 13.2,
+      "generation_ms": 173.7,
+      "first_token_ms": 233,
+      "cache_hit": false,
+      "retrieved_chars": 596,
+      "source_chars": 291,
+      "evidence_chars": 35,
+      "evidence_tokens_estimate": 31,
+      "evidence_units": 1,
+      "selection_attempts": 1,
+      "model_load_ms": 0.0,
+      "queue_ms": 0.0,
+      "input_tokens": 205,
+      "max_new_tokens": 128,
+      "model_invoked": true,
+      "model_first_token_ms": 170.3,
+      "output_tokens": 4,
+      "finish_reason": "stop",
+      "model_generation_ms": 171.3,
+      "runtime_wait_ms": 0,
+      "request_total_ms": 234
+    },
+    "model_id": "default",
+    "model_label": "Qwen2.5-1.5B-Instruct",
+    "model_used": true
+  }
+}

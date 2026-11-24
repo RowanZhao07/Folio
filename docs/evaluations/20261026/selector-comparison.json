@@ -1,0 +1,19 @@
+{
+  "dataset_sha256": "982e42d60c2e4d54ab29e9392e38cbbbdcfa40bacd757c630beb3d9e389978cd",
+  "adapter_sha256": "3e4d8b547022c0065da00e96ad096947ffd4f40898a56ab8f5eecea10266098e",
+  "summary": {
+    "base": {
+      "n": 100,
+      "exact": 23,
+      "invalid": 1,
+      "macro_f1": 0.6508200133200133
+    },
+    "lora": {
+      "n": 100,
+      "exact": 54,
+      "invalid": 0,
+      "macro_f1": 0.8467610836016409
+    }
+  },
+  "limitations": "Source-aligned weak labels, not human-approved choices. Includes two validation prompts excluded from training loss for length."
+}

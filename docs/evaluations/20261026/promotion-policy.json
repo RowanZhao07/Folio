@@ -1,0 +1,16 @@
+{
+  "created_before_test_run": true,
+  "validation_base": 103,
+  "validation_lora": 112,
+  "validation_total": 192,
+  "candidate": "models\\folio-selector-v2\\best",
+  "adapter_sha256": "3e4d8b547022c0065da00e96ad096947ffd4f40898a56ab8f5eecea10266098e",
+  "decision": "Candidate selected on validation; test only for final confirmation. No further tuning on test.",
+  "promotion_gates": [
+    "Paired topic-cluster bootstrap 95% lower bound of test gain above zero",
+    "No regression in historical and authored negative/condition probes",
+    "No unresolved model applicability or label-quality issue",
+    "Latency p95 within 1.5x base"
+  ],
+  "deployment": "Remain base model until every gate passes."
+}

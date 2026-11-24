@@ -1,0 +1,60 @@
+{
+  "source": "大疆_Osmo_Pocket_3.pdf",
+  "sha256": "0f6c2b9d8a597705c70cab171df18f748beeed05d2d18785c1130f0cf392cb0b",
+  "regions": [
+    {
+      "region": {
+        "page_no": 6,
+        "bbox": [
+          44,
+          139,
+          197,
+          288
+        ],
+        "step_text": "安装时，直接将螺纹手柄插入相机底部的USB-C 接口，无须按住解锁按键。",
+        "caption": "将螺纹手柄插入相机底部 USB-C 接口",
+        "section": "Osmo Pocket 3 1/4英寸螺纹手柄",
+        "review_note": "2026-11-18 对照 PDF 原页及 Poppler 页面核对；完整保留动作箭头及手部/设备，分别区分安装、发热警示和拆卸，禁止关联到相邻 USB 音频说明。"
+      },
+      "figure_id": "3c2c60e49c412dbca8f00920",
+      "image": "pocket-reviewed-1.png"
+    },
+    {
+      "region": {
+        "page_no": 6,
+        "bbox": [
+          237,
+          133,
+          321,
+          290
+        ],
+        "step_text": "长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。",
+        "caption": "高规格录制时握持区域与高温提示",
+        "section": "Osmo Pocket 3 1/4英寸螺纹手柄",
+        "review_note": "2026-11-18 对照 PDF 原页及 Poppler 页面核对；完整保留动作箭头及手部/设备，分别区分安装、发热警示和拆卸，禁止关联到相邻 USB 音频说明。"
+      },
+      "figure_id": "7831c28f9ab6d6096fe6d329",
+      "image": "pocket-reviewed-2.png"
+    },
+    {
+      "region": {
+        "page_no": 6,
+        "bbox": [
+          143,
+          341,
+          244,
+          498
+        ],
+        "step_text": "取下时，按住解锁按键同时向下拔出。",
+        "caption": "按住解锁按键，向下拔出螺纹手柄",
+        "section": "Osmo Pocket 3 1/4英寸螺纹手柄",
+        "review_note": "2026-11-18 对照 PDF 原页及 Poppler 页面核对；完整保留动作箭头及手部/设备，分别区分安装、发热警示和拆卸，禁止关联到相邻 USB 音频说明。"
+      },
+      "figure_id": "a9d0a2b7ae43e27bfff3779a",
+      "image": "pocket-reviewed-3.png"
+    }
+  ],
+  "usb_feature_has_no_unrelated_figure": true,
+  "catalog_documents": 16,
+  "catalog_figures": 2445
+}

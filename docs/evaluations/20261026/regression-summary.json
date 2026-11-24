@@ -1,0 +1,54 @@
+{
+  "base": {
+    "regression_cases.json": {
+      "passed": 47,
+      "total": 47
+    },
+    "holdout_v05.json": {
+      "passed": 20,
+      "total": 20
+    },
+    "course_acceptance.json": {
+      "passed": 40,
+      "total": 40
+    },
+    "course_holdout_v06.json": {
+      "passed": 20,
+      "total": 20
+    },
+    "twenty_cases.json": {
+      "passed": 24,
+      "total": 24
+    },
+    "challenge.json": {
+      "passed": 32,
+      "total": 48
+    }
+  },
+  "lora": {
+    "regression_cases.json": {
+      "passed": 47,
+      "total": 47
+    },
+    "holdout_v05.json": {
+      "passed": 19,
+      "total": 20
+    },
+    "course_acceptance.json": {
+      "passed": 40,
+      "total": 40
+    },
+    "course_holdout_v06.json": {
+      "passed": 20,
+      "total": 20
+    },
+    "twenty_cases.json": {
+      "passed": 24,
+      "total": 24
+    },
+    "challenge.json": {
+      "passed": 31,
+      "total": 48
+    }
+  }
+}
