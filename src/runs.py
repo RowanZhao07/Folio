@@ -200,6 +200,7 @@ class RunStore(ConversationStore):
         with self.connect() as db:
             rows=db.execute("""SELECT r.id,r.sid,r.state,r.attempt,r.node,r.created,r.updated,r.revision,
                                json_extract(r.payload,'$.question') AS question,json_extract(r.payload,'$.model_id') AS model_id,
+                               COALESCE(json_extract(m.result,'$.model_label'),json_extract(r.payload,'$.model_label')) AS model_label,
                                json_extract(m.result,'$.status') AS outcome,json_extract(m.result,'$.metrics') AS metrics
                                FROM runs r LEFT JOIN messages m ON m.id=r.assistant_id ORDER BY r.created DESC,r.rowid DESC LIMIT 100""")
             result=[]

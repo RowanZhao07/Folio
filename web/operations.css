@@ -20,10 +20,6 @@
 .ops-job strong{font-size:14px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ops-job time,.ops-timeline time,.ops-id,.ops-facts dd{font-variant-numeric:tabular-nums}
 .ops-state{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#49604f;white-space:nowrap}
-.ops-state i,.ops-point{display:inline-block;width:7px;height:7px;border-radius:50%;background:#63836b;flex:none}
-.ops-state[data-state=running] i,.ops-state[data-state=queued] i{background:#af8135}
-.ops-state[data-state=failed] i,.ops-point.failed{background:#ac5142}
-.ops-state[data-state=cancelled] i{background:#859087}
 .ops-inspector{min-width:0;max-height:77vh;overflow:auto;scrollbar-gutter:stable}
 .ops-inspector h2{font-size:clamp(17px,1.6vw,23px);line-height:1.45;margin:14px 0;overflow-wrap:anywhere;font-weight:580}
 .ops-actions{justify-content:flex-start;flex-wrap:wrap}
@@ -34,8 +30,8 @@
 .ops-inspector h3{font-size:14px;font-weight:600;margin:16px 0 10px}
 .ops-refs,.ops-timeline,.ops-audit ul{list-style:none;margin:0;padding:0}
 .ops-refs li{font-size:14px;align-items:flex-start;padding:6px 0;overflow-wrap:anywhere}
-.ops-refs button{flex:none}.ops-timeline li{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:9px 0;position:relative}
-.ops-timeline li:not(:last-child):before{content:'';position:absolute;width:1px;left:3px;top:19px;bottom:-12px;background:#d3dcd3}
+.ops-refs button{flex:none}.ops-timeline li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:9px 0;position:relative}
+.ops-timeline li:not(:last-child){border-bottom:1px solid var(--border)}
 .ops-timeline strong{font-size:13px;font-weight:540}.ops-timeline code,.ops-note small,.ops-timeline small{display:block;overflow-wrap:anywhere}
 .ops-timeline code,.ops-audit code{font:12px ui-monospace,Consolas,monospace;color:#456850;margin-top:3px}
 .ops-timeline strong,.ops-facts dd{font-size:14px}

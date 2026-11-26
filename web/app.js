@@ -1,10 +1,11 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const paths = {
+  sliders:'M3 7h6m4 0h8M3 17h10m4 0h4M9 4v6m6 4v6',
   plus:'M12 5v14M5 12h14',chat:'M21 11.5a8 8 0 0 1-8 8H5l-3 3V11.5a9.5 9.5 0 0 1 19 0Z',
   library:'M4 4v16M8 4v16M12 4v16M16 4l4 16',book:'M12 5v16M3 3c4 0 7 0 9 2 2-2 5-2 9-2v16c-4 0-7 0-9 2-2-2-5-2-9-2Z',
   shield:'M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7ZM8 12l3 3 5-6',
-  'chevron-right':'m9 5 7 7-7 7','chevron-left':'m15 5-7 7 7 7',
+  'chevron-right':'m9 5 7 7-7 7','chevron-left':'m15 5-7 7 7 7','chevron-down':'m6 9 6 6 6-6',
   close:'m6 6 12 12M6 18 18 6',menu:'M4 6h16M4 12h16M4 18h16',
   download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',panel:'M14 3v18M3 3h18v18H3Z',
   link:'m10 13 4-4M8 15l-2 2a3 3 0 0 1-4-4l5-5a3 3 0 0 1 4 0M16 9l2-2a3 3 0 0 0-4-4l-5 5a3 3 0 0 0 0 4',
@@ -29,23 +30,55 @@ async function api(path,options={}){
 }
 function announce(text){$('screen-status').textContent=text;}
 function duration(ms){return ms<1000?`${Math.round(ms)} ms`:`${(ms/1000).toFixed(1)} 秒`;}
-function modelHelp(){
-  const selected=state.models.find(m=>m.id===$('model-select').value);
-  $('model-help').textContent=$('mode-select').value==='evidence'?'仅检索手册，不调用生成模型':selected?.reason||(selected?.parameters?`${selected.parameters} · 本地推理`:'模型只在本机运行');
-  $('model-select').disabled=state.busy||$('mode-select').value==='evidence';
+const modelButton = $('model-select');
+const answerModes = [{id:'answer', label:'智能回答'}, {id:'evidence', label:'只查手册'}];
+let preferenceWrite = Promise.resolve();
+
+function modelHelp() {
+  const selected = state.models.find(model => model.id === modelButton.value);
+  const evidenceOnly = $('mode-select').value === 'evidence';
+  modelButton.title = evidenceOnly ? '只查手册时不使用模型' : '选择模型';
+  $('model-label').textContent = selected?.backend === 'api' ? 'API / ' + selected.label :
+    selected?.label || state.health?.model?.split('/').at(-1) || '选择模型';
+  modelButton.disabled = state.busy || evidenceOnly || !state.models.some(model => model.available);
+  if (modelButton.disabled) closeModelMenu();
 }
-async function loadModels(){
-  try{
-    const data=await api('/api/models');state.models=Array.isArray(data)?data:data.models||[];
-    const prefs=await api('/api/preferences');const remembered=prefs.model_id||localStorage.getItem('folio.model'),current=$('model-select').value;
-    const selected=[current,remembered,data.selected_id].find(id=>state.models.some(m=>m.id===id&&m.available));
-    $('model-select').innerHTML=state.models.map(m=>`<option value="${esc(m.id)}" ${m.available?'':'disabled'}>${esc(m.label||m.id)}${m.available?'':' · 未就绪'}</option>`).join('');
-    if(selected)$('model-select').value=selected;
-  }catch{
-    const label=state.health?.model?.split('/').at(-1)||'默认本地模型';
-    $('model-select').innerHTML=`<option value="">${esc(label)}</option>`;
+
+async function loadModels() {
+  try {
+    const data = await api('/api/models');
+    $('api-settings-button').hidden = data.api_allowed === false;
+    state.models = Array.isArray(data) ? data : data.models || [];
+    const prefs = await api('/api/preferences').catch(() => ({}));
+    const preferred = [prefs.model_id, localStorage.getItem('folio.model'), data.selected_id];
+    const available = state.models.filter(model => model.available);
+    modelButton.value = preferred.find(id => available.some(model => model.id === id)) || available[0]?.id || '';
+  } catch {
+    state.models = [];
+    modelButton.value = '';
   }
   modelHelp();
+}
+
+const closeModelMenu = bindPicker(modelButton, () => state.models, () => {
+  modelHelp();
+  const modelId = modelButton.value;
+  preferenceWrite = preferenceWrite.then(async () => {
+    await api('/api/preferences/model', {method:'PUT', body:JSON.stringify({model_id:modelId})});
+    localStorage.setItem('folio.model', modelId);
+  }).catch(() => toast('模型偏好保存失败。'));
+});
+const closeProductMenu = bindPicker($('product-select'), () => [
+  {id:'', label:'自动识别产品'}, ...state.manuals.map(m => ({id:m.id,label:m.title}))
+], syncProduct);
+const closeModeMenu = bindPicker($('mode-select'), () => answerModes, () => {
+  $('mode-label').textContent = answerModes.find(mode => mode.id === $('mode-select').value).label;
+  modelHelp();
+});
+function syncProduct() {
+  const title = manualFor($('product-select').value)?.title || '自动识别产品';
+  $('product-label').textContent = title;
+  $('product-select').title = title;
 }
 function traceFileMarkup(file){
   const f=typeof file==='string'?{source:file}:file;
@@ -60,12 +93,12 @@ function renderTrace(article,finished=false){
   const open=wasOpen===undefined?!finished:wasOpen;
   const last=trace.at(-1),status=article._result?.status;
   const completion={generated:'执行完成',cancelled:'已停止',no_answer:'资料不足',clarification:'等待补充',error:'执行失败'};
-  const label=finished?`${completion[status]||'执行结束'} · ${trace.length} 条记录`:last.label||'正在查阅手册';
+  const label=finished?`${completion[status]||'执行结束'} / ${trace.length} 条记录`:last.label||'正在查阅手册';
   const summaryIcon=!finished?'search':status==='generated'?'check':status==='cancelled'?'stop':status==='error'?'close':'book';
   holder.innerHTML=`<details class="trace ${finished?'trace-complete':'trace-running'}" ${open?'open':''}><summary><span class="trace-summary-icon">${icon(summaryIcon)}</span><span>${esc(label)}</span><span class="trace-summary-time">${Number.isFinite(last.elapsed_ms)?duration(last.elapsed_ms):''}</span>${icon('chevron-right')}</summary><ol>${trace.map((t,i)=>{
     const files=Array.isArray(t.files)?t.files:[],query=t.query||t.search_question;
     const detail=typeof t.details==='string'?t.details:'';
-    const tokenUsage=[['输入',t.input_tokens],['输出',t.output_tokens]].filter(([,value])=>Number.isSafeInteger(value)&&value>=0).map(([label,value])=>`${label} ${value.toLocaleString('zh-CN')} token`).join(' · ');
+    const tokenUsage=[['输入',t.input_tokens],['输出',t.output_tokens]].filter(([,value])=>Number.isSafeInteger(value)&&value>=0).map(([label,value])=>`${label} ${value.toLocaleString('zh-CN')} token`).join(' / ');
     return `<li><span class="trace-step">${i+1}</span><div class="trace-step-body"><div class="trace-step-title"><strong>${esc(t.label||t.stage||'执行步骤')}</strong>${Number.isFinite(t.elapsed_ms)?`<time title="自本次请求开始">+${duration(t.elapsed_ms)}</time>`:''}</div>${t.tool?`<code class="trace-tool">${esc(t.tool)}</code>`:''}${query?`<p class="trace-query">搜索：${esc(query)}</p>`:''}${detail?`<p class="trace-detail">${esc(detail)}</p>`:''}${tokenUsage?`<p class="trace-detail trace-token-usage">${tokenUsage}</p>`:''}${files.length?`<div class="trace-files">${files.map(traceFileMarkup).join('')}</div>`:''}</div></li>`;
   }).join('')}</ol><p class="trace-footnote">记录实际工具调用、检索文件和执行耗时。</p></details>`;
   article.querySelector('.run-stage').hidden=true;
@@ -77,7 +110,7 @@ function collapseTraceOnAnswer(article){
 }
 function scrollBottom(force=false){const el=$('conversation-scroll');if(force||el.scrollHeight-el.scrollTop-el.clientHeight<180)el.scrollTop=el.scrollHeight;}
 function resetConversationScroll(){const el=$('conversation-scroll');el.scrollTo({top:0,behavior:'instant'});}
-const mobileQuery=matchMedia('(max-width:720px)');
+const mobileQuery=matchMedia('(max-width:900px)');
 function syncSidebar(){$('sidebar').inert=mobileQuery.matches&&!$('sidebar').classList.contains('open');}
 function closeSidebar(){const wasOpen=$('sidebar').classList.contains('open');$('sidebar').classList.remove('open');$('scrim').hidden=true;syncSidebar();if(wasOpen&&mobileQuery.matches)$('menu-button').focus();}
 mobileQuery.addEventListener('change',syncSidebar);syncSidebar();
@@ -87,7 +120,9 @@ function showView(view){
   if(location.hash.slice(1)!==view)history.replaceState(null,'','#'+view);
   for(const key of ['chat','library','runs']){
     $(key+'-view').hidden=key!==view;
-    $('nav-'+key).classList.toggle('active',key===view);
+    const nav=$('nav-'+key);
+    nav.classList.toggle('active',key===view);
+    if(key===view)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
   }
   $('view-label').textContent={chat:'对话',library:'知识库',runs:'工作台'}[view];
   $('conversation-title').textContent=view==='chat'?(state.session?.title||'新对话'):view==='runs'?'本机运行记录':'产品手册';
@@ -98,20 +133,20 @@ function showView(view){
 }
 function setEvidence(open){$('evidence-panel').hidden=!open;$('evidence-toggle').setAttribute('aria-expanded',String(open));}
 function renderSessions(){
-  $('sessions').innerHTML=state.sessions.length?state.sessions.map(s=>`<div class="session-row ${s.id===state.session?.id?'selected':''}"><button class="session-open" data-session="${s.id}" ${state.busy?'disabled':''}><strong>${esc(s.title)}</strong><small>${new Date(s.updated*1000).toLocaleDateString('zh-CN',{month:'short',day:'numeric'})}</small></button><button class="session-delete" data-delete="${s.id}" aria-label="删除对话：${esc(s.title)}" ${state.busy?'disabled':''}>${icon('trash')}</button></div>`).join(''):'<p class="sidebar-empty">开始一次提问，对话会自动保存在这里。</p>';
+  $('sessions').innerHTML=state.sessions.length?state.sessions.map(s=>`<div class="session-row ${s.id===state.session?.id?'selected':''}"><button class="session-open" data-session="${s.id}" title="${esc(s.title)}（${new Date(s.updated*1000).toLocaleDateString('zh-CN')}）" ${state.busy?'disabled':''}><strong>${esc(s.title)}</strong></button><button class="session-delete" data-delete="${s.id}" aria-label="删除对话：${esc(s.title)}" ${state.busy?'disabled':''}>${icon('trash')}</button></div>`).join('') : '';
 }
 async function refreshSessions(){state.sessions=await api('/api/sessions');renderSessions();}
 function manualFor(id){return state.manuals.find(m=>m.id===id);}
 function figureMarkup(figures,compact=false){
-  return `<div class="figure-grid ${compact?'compact':''}">${figures.map(f=>`<figure class="answer-figure"><button class="figure-open" data-figure="${esc(f.id)}" aria-label="放大配图：${esc(f.caption)}"><img class="figure-image" loading="lazy" src="/api/manuals/${encodeURIComponent(f.manual_id)}/figures/${encodeURIComponent(f.id)}" alt="${esc(f.caption)}"></button><figcaption>${esc(f.caption)}<small>PDF 第 ${f.page_no} 页 · 引用 ${f.citation}</small></figcaption></figure>`).join('')}</div>`;
+  return `<div class="figure-grid ${compact?'compact':''}">${figures.map(f=>`<figure class="answer-figure"><button class="figure-open" data-figure="${esc(f.id)}" aria-label="放大配图：${esc(f.caption)}"><img class="figure-image" loading="lazy" src="/api/manuals/${encodeURIComponent(f.manual_id)}/figures/${encodeURIComponent(f.id)}" alt="${esc(f.caption)}"></button><figcaption>${esc(f.caption)}<small>PDF 第 ${f.page_no} 页 / 引用 ${f.citation}</small></figcaption></figure>`).join('')}</div>`;
 }
 function sourceFigures(sources){const seen=new Set();return sources.flatMap(s=>s.figures||[]).filter(f=>{if(seen.has(f.id))return false;seen.add(f.id);return true;});}
 function setSources(sources,open=false,citation=null){
   state.sources=sources||[];$('source-count').textContent=state.sources.length;$('source-count').hidden=!state.sources.length;
-  $('evidence-subtitle').textContent=state.sources.length?`${state.sources.length} 条原文 · 可查看 PDF 原页`:'来自你的产品手册';
+  $('evidence-subtitle').textContent=state.sources.length?`${state.sources.length} 条原文 / 可查看 PDF 原页`:'来自你的产品手册';
   if(!state.sources.length){$('evidence-content').innerHTML=`<div class="evidence-empty"><span>${icon('book')}</span><h3>答案的出处，就在这里</h3><p>提问后，可以查看相关原文和手册页面。点击答案中的引用编号即可定位。</p></div>`;}
   else{
-    $('evidence-content').innerHTML=state.sources.map((s,i)=>`<article class="evidence-card ${(citation||1)===s.citation?'selected':''}" id="evidence-${s.citation}"><div class="evidence-card-title"><span>${s.citation}</span><div><strong>${esc(manualFor(s.manual_id)?.title||s.source)}</strong><small>PDF 第 ${s.page_no} 页${s.section?' · '+esc(s.section.slice(0,35)):''}</small></div></div><p class="evidence-excerpt">${esc(s.text)}</p>${s.figures?.length?figureMarkup(s.figures,true):''}<button class="quiet-button" data-source="${i}" ${s.manual_id?'':'disabled'}>${icon('external')}查看手册原页</button></article>`).join('');
+    $('evidence-content').innerHTML=state.sources.map((s,i)=>`<article class="evidence-card ${(citation||1)===s.citation?'selected':''}" id="evidence-${s.citation}"><div class="evidence-card-title"><span>${s.citation}</span><div><strong>${esc(manualFor(s.manual_id)?.title||s.source)}</strong><small>PDF 第 ${s.page_no} 页${s.section?' / '+esc(s.section.slice(0,35)):''}</small></div></div><p class="evidence-excerpt">${esc(s.text)}</p>${s.figures?.length?figureMarkup(s.figures,true):''}<button class="quiet-button" data-source="${i}" ${s.manual_id?'':'disabled'}>${icon('external')}查看手册原页</button></article>`).join('');
   }
   if(open)setEvidence(true);
   if(citation)setTimeout(()=>$(`evidence-${citation}`)?.scrollIntoView({block:'nearest',behavior:'smooth'}),20);
@@ -123,7 +158,24 @@ function markdown(text,sources=[]){
   let out='',list='',paragraph=[];
   const flush=()=>{if(paragraph.length){out+=`<p>${paragraph.map(t=>inline(t,sources)).join('<br>')}</p>`;paragraph=[];}};
   const close=()=>{if(list){out+=`</${list}>`;list='';}};
-  for(const line of text.split('\n')){
+  const lines=text.split('\n');
+  const cells=line=>line.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(s=>s.trim().replace(/\\\|/g,'|'));
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
+    if(line.includes('|') && lines[i+1]?.includes('|')){
+      const headings=cells(line), separators=cells(lines[i+1]);
+      if(headings.length>1 && headings.length===separators.length && separators.every(s=>/^:?-{3,}:?$/.test(s))){
+        flush();close();i++;
+        const rows=[];
+        while(i+1<lines.length && lines[i+1].includes('|')){
+          const data=cells(lines[i+1]);
+          if(data.length!==headings.length)break;
+          rows.push('<tr>'+data.map(s=>'<td>'+inline(s,sources)+'</td>').join('')+'</tr>');i++;
+        }
+        out+='<div class="answer-table"><table><thead><tr>'+headings.map(s=>'<th scope="col">'+inline(s,sources)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+        continue;
+      }
+    }
     const ordered=line.match(/^\s*(\d+)[.、)]\s*(.+)/),bullet=line.match(/^\s*[-*]\s+(.+)/),heading=line.match(/^#{1,4}\s+(.+)/);
     if(!line.trim()){flush();close();continue;}
     if(heading){flush();close();out+=`<h3>${inline(heading[1],sources)}</h3>`;continue;}
@@ -162,11 +214,13 @@ function renderAssistant(article,text,result){
   const figures=sourceFigures(article._sources||[]),gallery=article.querySelector('.answer-figures');
   gallery.hidden=!figures.length;gallery.innerHTML=figures.length?`<h3>对应操作配图</h3>${figureMarkup(figures)}`:'';
   const labels={generated:result.backend==='evidence'?'手册原文':'回答完成',cancelled:'已停止',no_answer:'资料不足',clarification:'需要确认产品',error:'回答失败'};
-  article.querySelector('.backend-label').textContent=result.backend==='local_model'?`${result.route==='general'?'日常交流 · ':''}${result.model_label||'本地模型整理'}`:result.backend==='evidence'?'手册原文':result.backend==='general_fallback'?'简短提示':'';
+  const backendLabel=article.querySelector('.backend-label');
+  backendLabel.textContent=result.backend==='api'?'API / '+(result.metrics?.provider_model||result.model_label):result.backend==='local_model'?`${result.route==='general'?'日常交流 / ':''}${result.model_label||'本地模型整理'}`:result.backend==='evidence'?'手册原文':result.backend==='general_fallback'?'简短提示':'';
+  if(result.backend==='api' && result.metrics?.provider_model) backendLabel.title='请求模型　'+result.model_label+' / 接口返回　'+result.metrics.provider_model;
   const stage=article.querySelector('.run-stage');stage.hidden=false;stage.classList.remove('running');stage.innerHTML=icon(result.status==='generated'?'check':'book')+esc(labels[result.status]||'已完成');
   article.querySelector('.warnings').innerHTML=(result.warnings||[]).map(w=>`<div class="warning">${esc(w)}</div>`).join('');
   const n=(result.sources||[]).length,m=result.metrics;
-  article.querySelector('.answer-meta').innerHTML=`${n?`<button class="source-chip" data-show-sources>${icon('book')}${n} 条参考资料</button>`:''}<button data-copy aria-label="复制回答">${icon('copy')}复制</button>${result.route==='general'?'<span>日常交流 · 未联网</span>':''}${m?`<span>${duration(m.total_ms)}${m.cache_hit?' · 检索缓存':''}</span>`:''}`;
+  article.querySelector('.answer-meta').innerHTML=`${n?`<button class="source-chip" data-show-sources>${icon('book')}${n} 条参考资料</button>`:''}<button data-copy aria-label="复制回答">${icon('copy')}复制</button>${result.route==='general'?'<span>日常交流</span>':''}${m?`<span>${duration(m.total_ms)}${m.cache_hit?' / 检索缓存':''}</span>`:''}`;
   if(result.run_id){
     const action=document.createElement('button');action.textContent='查看任务';action.onclick=()=>openRun(result.run_id);
     article.querySelector('.answer-meta').append(action);
@@ -189,19 +243,20 @@ async function openSession(id,view='chat'){
   try{
     const pending=JSON.parse(sessionStorage.getItem('folio.outbox.'+id)||'null');
     if(pending){try{await submitPending(id,pending);}catch(error){toast(error.message);}}
-    state.session=await api(`/api/sessions/${id}`);localStorage.setItem('folio.session',id);$('messages').replaceChildren();state.session.messages.forEach(m=>createMessage(m.role,m.content,m.result));$('welcome').hidden=state.session.messages.length>0;
-    const last=[...state.session.messages].reverse().find(m=>m.result?.sources?.length);setSources(last?.result?.sources||[]);$('product-select').value='';showView(view);renderSessions();if(state.session.messages.length)scrollBottom(true);else resetConversationScroll();
+    state.session=await api(`/api/sessions/${id}`);$('messages').replaceChildren();state.session.messages.forEach(m=>createMessage(m.role,m.content,m.result));$('welcome').hidden=state.session.messages.length>0;
+    const last=[...state.session.messages].reverse().find(m=>m.result?.sources?.length);setSources(last?.result?.sources||[]);$('product-select').value='';syncProduct();showView(view);renderSessions();if(state.session.messages.length)scrollBottom(true);else resetConversationScroll();
     if(state.session.active_run){
       const article=createMessage('assistant','');article.classList.add('streaming');
       await observeTurn(id,state.session.active_run,article);
     }
   }catch(e){toast(e.message);}
 }
-function newChat(){if(state.busy)return;state.session=null;localStorage.removeItem('folio.session');$('messages').replaceChildren();$('welcome').hidden=false;$('question').value='';$('question').style.height='auto';$('product-select').value='';setSources([]);setEvidence(false);showView('chat');renderSessions();resetConversationScroll();$('question').focus({preventScroll:true});updateSend();}
+function newChat(){if(state.busy)return;state.session=null;$('messages').replaceChildren();$('welcome').hidden=false;$('question').value='';$('question').style.height='auto';$('product-select').value='';syncProduct();setSources([]);setEvidence(false);showView('chat');renderSessions();resetConversationScroll();$('question').focus({preventScroll:true});updateSend();}
 function updateSend(){const ready=['warming','ready'].includes(state.health?.status);$('send-button').disabled=state.busy?false:!$('question').value.trim()||!ready;}
 function setBusy(busy){
+  if(busy){closeProductMenu();closeModeMenu();}
   state.busy=busy;['new-chat','nav-library','product-select','mode-select','model-select'].forEach(id=>$(id).disabled=busy);document.querySelectorAll('.suggestion').forEach(b=>b.disabled=busy);$('question').readOnly=busy;modelHelp();
-  $('send-button').classList.toggle('stopping',busy);$('send-button').innerHTML=icon(busy?'stop':'arrow-up');$('send-button').setAttribute('aria-label',busy?'停止生成':'发送问题');$('composer-hint').textContent=busy?'回答正在生成，可随时停止':'Enter 发送 · Shift + Enter 换行';renderSessions();updateSend();
+  $('send-button').classList.toggle('stopping',busy);$('send-button').innerHTML=icon(busy?'stop':'arrow-up');$('send-button').setAttribute('aria-label',busy?'停止生成':'发送问题');$('composer-hint').textContent='';renderSessions();updateSend();
 }
 async function observeTurn(sid,runId,article){
   setBusy(true);state.controller=new AbortController();
@@ -216,7 +271,7 @@ async function observeTurn(sid,runId,article){
         answer=event.event==='replace'?event.text:answer+event.text;renderAssistant(article,answer,null);scrollBottom();
       }else if(event.event==='done'){
         done=true;answer=event.result.answer;renderAssistant(article,answer,event.result);setSources(event.result.sources);announce('回答'+(event.result.status==='cancelled'?'已停止':'已完成'));
-      }else if(event.event==='error'){done=true;renderAssistant(article,event.message,event.result);}
+      }else if(event.event==='error'){done=true;renderAssistant(article,event.message,event.result);setSources(event.result?.sources||[]);}
     };
 
   try{
@@ -244,7 +299,7 @@ async function observeTurn(sid,runId,article){
     state.session=await api('/api/sessions/'+sid);
     if(state.view==='chat')$('conversation-title').textContent=state.session.title;
   }catch(error){
-    article.querySelector('.run-stage').hidden=false;article.querySelector('.run-stage').textContent='连接中断 · 可从工作台继续查看';
+    article.querySelector('.run-stage').hidden=false;article.querySelector('.run-stage').textContent='连接中断 / 可从工作台继续查看';
     toast(error.message);
   }finally{
     article.classList.remove('streaming');state.controller=null;setBusy(false);
@@ -256,7 +311,7 @@ async function send(question){
   question=question.trim();if(!question)return;
   setBusy(true);showViewDuringSend();
   try{
-    if(!state.session){state.session=await api('/api/sessions',{method:'POST'});localStorage.setItem('folio.session',state.session.id);}
+    if(!state.session) state.session=await api('/api/sessions',{method:'POST'});
     const sid=state.session.id,key='folio.outbox.'+sid;
     const payload={question,source_id:$('product-select').value||null,mode:$('mode-select').value,model_id:$('model-select').value||null};
     let pending=JSON.parse(sessionStorage.getItem(key)||'null');
@@ -283,32 +338,27 @@ function showViewDuringSend(){showView('chat');}
 async function stopGeneration(){if(!state.session)return;try{await api(`/api/sessions/${state.session.id}/cancel`,{method:'POST'});$('composer-hint').textContent='正在停止生成…';announce('正在停止生成');}catch(e){state.controller?.abort();toast(e.message);}}
 function renderLibrary(){
   const query=$('library-search').value.toLowerCase();const list=state.manuals.filter(m=>m.title.toLowerCase().includes(query));
-  $('manual-list').innerHTML=list.length?list.map(m=>`<article class="manual-card"><span>${icon('file')}</span><strong>${esc(m.title)}</strong><p>${m.pages} 页 · ${m.chunks} 个文本块 · ${m.indexed?'已建索引':'尚未建索引'}</p><div><button class="quiet-button ask-manual" data-ask-manual="${m.id}">询问这份手册</button><button class="quiet-button" data-open-manual="${m.id}">浏览原文${icon('external')}</button></div></article>`).join(''):'<p class="library-footnote">没有找到匹配的手册，请换一个产品名称。</p>';
+  $('manual-list').innerHTML=list.length?list.map(m=>`<article class="manual-card border-glow-card"><span>${icon('file')}</span><strong>${esc(m.title)}</strong><p>${m.pages} 页 / ${m.chunks} 个文本块 / ${m.indexed?'已建索引':'尚未建索引'}</p><div><button class="quiet-button ask-manual" data-ask-manual="${m.id}">询问这份手册</button><button class="quiet-button" data-open-manual="${m.id}">浏览原文${icon('external')}</button></div></article>`).join(''):'<p class="library-footnote">没有找到匹配的手册，请换一个产品名称。</p>';
 }
-async function loadManuals(){state.manuals=await api('/api/manuals');const previous=$('product-select').value;$('product-select').innerHTML='<option value="">自动识别产品</option>'+state.manuals.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('');$('product-select').value=previous;$('manual-count').textContent=state.manuals.length;$('welcome-note').innerHTML=icon('book')+`${state.manuals.length} 份产品手册 · 产品问题可核对原文`;$('library-summary').textContent=`${state.manuals.length} 份手册，${state.manuals.reduce((s,m)=>s+m.pages,0).toLocaleString()} 页原始资料。选择产品，开始有依据的对话。`;renderLibrary();}
+async function loadManuals(){state.manuals=await api('/api/manuals');syncProduct();$('manual-count').textContent=state.manuals.length;$('welcome-note').textContent=`浏览 ${state.manuals.length} 份手册`;$('library-summary').textContent=`${state.manuals.length} 份手册，${state.manuals.reduce((s,m)=>s+m.pages,0).toLocaleString()} 页原始资料。选择产品，开始有依据的对话。`;renderLibrary();}
 function renderRuntime(){const h=state.health;if(!h)return;const status={ready:'已就绪',warming:'正在预热模型',starting:'正在加载知识库',error:'启动失败',offline:'服务未连接'};const ms={ready:'已就绪',cold:'等待加载',loading:'正在加载',unavailable:'不可用，使用原文降级',evidence:'原文模式'};
-  $('runtime-content').innerHTML=`<dl>${[['服务',status[h.status]||h.status],['知识库',`${h.indexed_count||0} / ${h.manual_count||0} 份已索引`],['文本块',h.chunk_count?.toLocaleString()||'—'],['生成模型',h.model||'—'],['模型状态',ms[h.model_state]||h.model_state||'—'],['运行设备',h.device?.toUpperCase()||'—'],['检索方式',h.retrieval==='hybrid'?'BM25 + BGE / RRF':'BM25 关键词检索'],['流程编排',h.orchestrator||'—']].map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${h.retrieval_warning?'<p>语义检索暂不可用，当前使用关键词检索。</p>':''}<p>模型仅从本机缓存加载。问题、回答与会话保存在本机；Folio 不调用云端推理接口。模型不可用时会明确标记为手册原文摘录。</p>`;
+  $('runtime-content').innerHTML=`<dl>${[['服务',status[h.status]||h.status],['知识库',`${h.indexed_count||0} / ${h.manual_count||0} 份已索引`],['文本块',h.chunk_count?.toLocaleString()||'—'],['生成模型',h.model||'—'],['模型状态',ms[h.model_state]||h.model_state||'—'],['运行设备',h.device?.toUpperCase()||'—'],['检索方式',h.retrieval==='hybrid'?'BM25 + BGE / RRF':'BM25 关键词检索'],['流程编排',h.orchestrator||'—']].map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${h.retrieval_warning?'<p>语义检索暂不可用，当前使用关键词检索。</p>':''}`;
 }
 let healthTimer;
 async function pollHealth(){
   clearTimeout(healthTimer);
   try{
     state.health=await api('/api/health');const h=state.health;
-    const good=h.status==='ready'&&h.model_state==='ready';
     const warming=['starting','warming'].includes(h.status)||(h.status==='ready'&&['cold','loading'].includes(h.model_state));
-    $('runtime-dot').className='status-dot'+(warming?' warming':good?'':' error');
-    $('runtime-title').textContent=h.status==='error'?'启动失败':h.status!=='ready'?'模型与知识库准备中':
-      ({ready:'本地模型已就绪',cold:'本地模型待加载',loading:'正在加载本地模型',evidence:'手册原文模式',unavailable:'本地模型不可用'}[h.model_state]||'正在读取运行状态');
-    $('runtime-detail').textContent=h.model?.split('/').at(-1)||'正在启动';
     $('connection-banner').hidden=h.status==='ready'&&h.model_state!=='unavailable';
     $('connection-banner').textContent=h.status==='error'?(h.error||'知识库未能启动，请检查服务日志并重新建库。'):warming?'正在预热本地模型，手册检索已就绪后即可提问。':h.model_state==='unavailable'?'本地模型不可用。你仍可查询手册，回答将标记为原文摘录。':'';
     if(h.manual_count!==state.manuals.length)await loadManuals();renderRuntime();updateSend();
   }catch{
-    state.health={status:'offline'};$('runtime-dot').className='status-dot error';$('runtime-title').textContent='服务未连接';$('runtime-detail').textContent='请启动 Folio 本地服务';$('connection-banner').hidden=false;$('connection-banner').textContent='连接已断开，正在尝试重新连接本地服务。';updateSend();
+    state.health={status:'offline'};$('connection-banner').hidden=false;$('connection-banner').textContent='连接已断开，正在尝试重新连接本地服务。';updateSend();
   }
   healthTimer=setTimeout(pollHealth,state.health?.status==='ready'?30000:4000);
 }
-function openPage(id,pageNo){const manual=manualFor(id);if(!manual)return;state.page={id,pageNo};$('page-title').textContent=manual.title;$('page-subtitle').textContent='手册原页 · 可滚动查看';$('page-number').textContent=`${pageNo} / ${manual.pages}`;$('page-prev').disabled=pageNo<=1;$('page-next').disabled=pageNo>=manual.pages;$('original-pdf').href=`/api/manuals/${id}/pdf#page=${pageNo}`;$('page-loading').hidden=false;$('page-loading').textContent='正在读取手册原页…';$('page-image').hidden=true;$('page-image').src=`/api/manuals/${id}/pages/${pageNo}`;$('page-image').alt=`${manual.title}，PDF 第 ${pageNo} 页`;if(!$('page-dialog').open)$('page-dialog').showModal();}
+function openPage(id,pageNo){const manual=manualFor(id);if(!manual)return;state.page={id,pageNo};$('page-title').textContent=manual.title;$('page-subtitle').textContent='手册原页 / 可滚动查看';$('page-number').textContent=`${pageNo} / ${manual.pages}`;$('page-prev').disabled=pageNo<=1;$('page-next').disabled=pageNo>=manual.pages;$('original-pdf').href=`/api/manuals/${id}/pdf#page=${pageNo}`;$('page-loading').hidden=false;$('page-loading').textContent='正在读取手册原页…';$('page-image').hidden=true;$('page-image').src=`/api/manuals/${id}/pages/${pageNo}`;$('page-image').alt=`${manual.title}，PDF 第 ${pageNo} 页`;if(!$('page-dialog').open)$('page-dialog').showModal();}
 const figureView={scale:1,x:0,y:0,width:0,height:0,drag:null};
 function setFigureZoomEnabled(loaded){
   $('figure-zoom-out').disabled=!loaded||figureView.scale<=.25;
@@ -351,7 +401,7 @@ function openFigure(figure){
   stopFigureDrag();state.figure=figure;Object.assign(figureView,{scale:1,x:0,y:0,width:0,height:0});
   $('figure-zoom-level').textContent='100%';setFigureZoomEnabled(false);
   $('figure-title').textContent=figure.caption;
-  $('figure-subtitle').textContent=`${manualFor(figure.manual_id)?.title||figure.source} · PDF 第 ${figure.page_no} 页`;
+  $('figure-subtitle').textContent=`${manualFor(figure.manual_id)?.title||figure.source} / PDF 第 ${figure.page_no} 页`;
   $('figure-loading').hidden=false;$('figure-loading').textContent='正在读取操作配图…';
   $('figure-image').hidden=true;$('figure-image').src=`/api/manuals/${encodeURIComponent(figure.manual_id)}/figures/${encodeURIComponent(figure.id)}`;
   $('figure-image').alt=figure.caption;if(!$('figure-dialog').open)$('figure-dialog').showModal();
@@ -361,14 +411,13 @@ $('composer').addEventListener('submit',e=>{e.preventDefault();send($('question'
 $('question').addEventListener('input',()=>{updateSend();$('question').style.height='auto';$('question').style.height=Math.min($('question').scrollHeight,170)+'px';});
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$('send-button').disabled)send($('question').value);}});
 $('new-chat').onclick=newChat;$('nav-chat').onclick=()=>showView('chat');$('nav-library').onclick=()=>showView('library');
-$('model-select').onchange=async()=>{const model_id=$('model-select').value;modelHelp();try{await api('/api/preferences/model',{method:'PUT',body:JSON.stringify({model_id})});localStorage.setItem('folio.model',model_id);}catch(e){toast(e.message);}};
-$('mode-select').onchange=modelHelp;
+$('welcome-library').onclick=()=>showView('library');
 $('sessions').onclick=e=>{const open=e.target.closest('[data-session]'),del=e.target.closest('[data-delete]');if(open)openSession(open.dataset.session);if(del){state.pendingDelete=del.dataset.delete;$('delete-dialog').showModal();}};
 $('confirm-delete').onclick=async()=>{try{await api(`/api/sessions/${state.pendingDelete}`,{method:'DELETE'});if(state.session?.id===state.pendingDelete)newChat();await refreshSessions();$('delete-dialog').close();toast('对话已删除');}catch(e){toast(e.message);}};
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>send(b.dataset.question));
 $('evidence-toggle').onclick=()=>setEvidence($('evidence-panel').hidden);$('close-evidence').onclick=()=>setEvidence(false);
 $('evidence-content').onclick=e=>{const f=e.target.closest('[data-figure]');if(f){const figure=sourceFigures(state.sources).find(x=>x.id===f.dataset.figure);if(figure)openFigure(figure);return;}const b=e.target.closest('[data-source]');if(b){const s=state.sources[Number(b.dataset.source)];openPage(s.manual_id,s.page_no);}};
-$('library-search').oninput=renderLibrary;$('manual-list').onclick=e=>{const ask=e.target.closest('[data-ask-manual]'),open=e.target.closest('[data-open-manual]');if(ask){newChat();$('product-select').value=ask.dataset.askManual;$('question').focus({preventScroll:true});}if(open)openPage(open.dataset.openManual,1);};
+$('library-search').oninput=renderLibrary;$('manual-list').onclick=e=>{const ask=e.target.closest('[data-ask-manual]'),open=e.target.closest('[data-open-manual]');if(ask){newChat();$('product-select').value=ask.dataset.askManual;syncProduct();$('question').focus({preventScroll:true});}if(open)openPage(open.dataset.openManual,1);};
 $('runtime-button').onclick=()=>{renderRuntime();$('runtime-dialog').showModal();};
 $('menu-button').onclick=()=>{$('sidebar').classList.add('open');$('scrim').hidden=false;syncSidebar();$('new-chat').focus();};$('scrim').onclick=closeSidebar;
 $('page-prev').onclick=()=>openPage(state.page.id,state.page.pageNo-1);$('page-next').onclick=()=>openPage(state.page.id,state.page.pageNo+1);
@@ -405,4 +454,10 @@ $('export-button').onclick=exportConversation;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSidebar();if(!document.querySelector('dialog[open]'))setEvidence(false);}if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();$('question').focus();}});
-(async()=>{await pollHealth();await loadModels();try{await loadManuals();await refreshSessions();const id=localStorage.getItem('folio.session');const view=['runs','library'].includes(location.hash.slice(1))?location.hash.slice(1):'chat';if(id&&state.sessions.some(s=>s.id===id))await openSession(id,view);else showView(view);}catch(e){toast(e.message);}})();
+(async()=>{
+  showView('chat');
+  await pollHealth();
+  await loadModels();
+  try { await loadManuals(); await refreshSessions(); }
+  catch (error) { toast(error.message); }
+})();

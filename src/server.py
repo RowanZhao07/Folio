@@ -17,9 +17,10 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 
 from .agent import ProductDocAgent
+from .api_reader import ApiConnection, ReaderError, TRIAL_SOURCE, TRIAL_PAGE, environment_connection, resolve_key
 from .config import REPO_ROOT, Config, load_config
 from .indexer import BM25Index
 from .llm import build_llm
@@ -49,6 +50,15 @@ class ModelPreference(BaseModel):
     model_id: str = Field(min_length=1,max_length=80)
 
 
+class ApiSettings(BaseModel):
+    enabled: bool
+    base_url: str = Field(max_length=1000)
+    model: str = Field(max_length=160)
+    images: bool = False
+    key: SecretStr | None = None
+    use_environment_key: bool = False
+
+
 class Decision(BaseModel):
     approve: bool
 
@@ -58,13 +68,14 @@ class RenameRequest(BaseModel):
 
 
 class Runtime:
-    def __init__(self, cfg, agent=None, store_path=None):
+    def __init__(self, cfg, agent=None, store_path=None, *, allow_api=True):
         self.cfg = cfg
         self.code_revision = hashlib.sha256(b''.join(str(p.relative_to(REPO_ROOT)).encode()+p.read_bytes()
             for p in sorted((REPO_ROOT/'src').glob('*.py')))).hexdigest()
         self.agent = agent
         self.store = RunStore(store_path or REPO_ROOT / 'runtime' / 'conversations.sqlite3')
         self.workspace = Workspace(self.store)
+        self.api_connection = ApiConnection(self.store, allowed=allow_api)
         self.manuals = {}
         self.status = 'starting'
         self.error = ''
@@ -148,7 +159,13 @@ class Runtime:
             options.append({'id': spec.id, 'label': spec.label, 'parameters': spec.parameters,
                             'available': available, 'reason': '' if available else '本地权重尚未准备',
                             'backend': spec.backend})
-        return {'models': options, 'selected_id': self.workspace.preferences().get('model_id','default'), 'active_id': self.active_model_id}
+        connection = self.api_connection.settings()
+        if connection['enabled']:
+            options.append({'id':'api', 'label':connection['model'], 'parameters':'API',
+                            'available':True, 'reason':'', 'backend':'api'})
+        selected = self.workspace.preferences().get('model_id','default')
+        return {'models': options, 'selected_id': selected if any(m['id'] == selected for m in options) else 'default',
+                'active_id': self.active_model_id, 'api_allowed': self.api_connection.allowed}
 
     def select_model(self, model_id):
         """Caller holds answer_lock; old weights are released before loading new ones."""
@@ -178,9 +195,9 @@ class Runtime:
                                  for f in item.get('files', [])]}
 
 
-def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=True):
+def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=True, *, allow_api=True):
     cfg = cfg or auto_enable_dense(load_config())
-    runtime = Runtime(cfg, agent, store_path)
+    runtime = Runtime(cfg, agent, store_path, allow_api=allow_api)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -228,6 +245,50 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
     @app.get('/api/models')
     def models():
         return runtime.model_options()
+
+    def trial_manual():
+        return next((m for m in runtime.manuals.values() if m['name'] == TRIAL_SOURCE and m['pages'] >= TRIAL_PAGE), None)
+
+    @app.get('/api/settings/connection')
+    def api_settings():
+        sample = trial_manual() if runtime.api_connection.allowed else None
+        return {**runtime.api_connection.settings(), 'environment':environment_connection() if runtime.api_connection.allowed else None,
+                'trial':{'manual_id':sample['id'], 'page':TRIAL_PAGE} if sample else None}
+
+    @app.post('/api/settings/connection/trial')
+    async def trial_api(body: ApiSettings, request: Request):
+        authorize('api_reader', 'api.read_pages')
+        if not runtime.api_connection.allowed:
+            raise HTTPException(403, '当前服务以只查手册模式启动。')
+        if not trial_manual():
+            raise HTTPException(404, '试读手册尚未就绪。')
+        cancel = threading.Event()
+        try:
+            key = resolve_key(body.base_url, body.key, body.use_environment_key)
+            task = asyncio.create_task(asyncio.to_thread(runtime.api_connection.trial, cfg.data_dir,
+                body.base_url, body.model, body.images, key, cancel))
+            while not task.done():
+                if await request.is_disconnected():
+                    cancel.set()
+                await asyncio.wait([task], timeout=.25)
+            return task.result()
+        except ReaderError as exc:
+            raise HTTPException(422, str(exc)) from None
+        except ValueError:
+            raise HTTPException(422, '接口地址无效。') from None
+        finally:
+            cancel.set()
+
+    @app.put('/api/settings/connection')
+    def configure_api(body: ApiSettings):
+        authorize('operator', 'preferences.set')
+        try:
+            return runtime.api_connection.save(body.enabled, body.base_url, body.model, body.images,
+                                               resolve_key(body.base_url, body.key, body.use_environment_key))
+        except ReaderError as exc:
+            raise HTTPException(422, str(exc)) from None
+        except ValueError:
+            raise HTTPException(422, '接口地址无效。') from None
 
     @app.get('/api/manuals')
     def manuals():
@@ -316,11 +377,19 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
             raise HTTPException(422, '问题不能为空')
         selected = [manual(body.source_id)['name']] if body.source_id else None
         model_id = body.model_id or runtime.workspace.preferences().get('model_id','default')
-        if model_id not in runtime.models:
+        connection = runtime.api_connection.settings() if model_id == 'api' else None
+        if connection and (body.mode == 'evidence' or (not body.model_id and not connection['enabled'])):
+            model_id = 'default'
+            connection = None
+        if connection and not connection['enabled']:
+            raise HTTPException(422, '请先启用 API 配置。')
+        if not connection and model_id not in runtime.models:
             raise HTTPException(422, '未知模型，请从模型菜单选择')
-        if body.mode != 'evidence' and not next(m['available'] for m in runtime.model_options()['models'] if m['id'] == model_id):
+        if not connection and body.mode != 'evidence' and not next(m['available'] for m in runtime.model_options()['models'] if m['id'] == model_id):
             raise HTTPException(422, '该模型的本地权重尚未准备，请选择已就绪的模型')
         payload={'question':question,'sources':selected,'mode':body.mode,'model_id':model_id}
+        if connection:
+            payload.update(api_revision=connection['revision'], model_label=connection['model'])
         try:
             return runtime.worker.submit(sid,body.request_id or uuid.uuid4().hex,payload)
         except RunConflict as exc:
@@ -375,6 +444,7 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
         result=json.loads(message['result']) if message else {}
         return {k:job[k] for k in ('id','sid','state','attempt','node','payload','revision','created','updated')} | {
             'question':job['payload']['question'],'model_id':job['payload']['model_id'],
+            'model_label':result.get('model_label') or job['payload'].get('model_label'),
             'outcome':result.get('status'),'metrics':result.get('metrics',{}),
             'events':runtime.store.timeline(rid),
             'last_message':job['assistant_id'],'failure':result.get('failure'),
@@ -411,7 +481,7 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
     @app.put('/api/preferences/model')
     def set_model(body:ModelPreference):
         if not any(m['id']==body.model_id and m['available'] for m in runtime.model_options()['models']):
-            raise HTTPException(422,'请选择可用的本地模型')
+            raise HTTPException(422,'请选择可用模型')
         runtime.workspace.set_model(body.model_id)
         return preferences()
 
@@ -458,7 +528,7 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
     @app.get('/')
     def home():
         html = (static / 'index.html').read_text(encoding='utf-8')
-        for name in ('app.js', 'style.css', 'effects.js', 'effects.css', 'theme.css', 'operations.js', 'operations.css'):
+        for name in ('app.js', 'picker.js', 'connection.js', 'style.css', 'effects.js', 'effects.css', 'theme.css', 'operations.js', 'operations.css'):
             if not (static / name).is_file():
                 continue
             revision = hashlib.sha256((static / name).read_bytes()).hexdigest()[:16]

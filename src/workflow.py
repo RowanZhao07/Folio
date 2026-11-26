@@ -17,7 +17,7 @@ def next_node(node, status):
     if status in ('cancelled','error'):
         return 'publish'
     if node == 'scope':
-        return {'prepared':'retrieve','general_ready':'general'}.get(status,'publish')
+        return {'prepared':'retrieve','general_ready':'general','api_ready':'generate'}.get(status,'publish')
     if node == 'retrieve':
         return 'assess'
     if node == 'assess':
@@ -26,7 +26,7 @@ def next_node(node, status):
 
 
 def snapshot(state):
-    data = {k:v for k,v in state.items() if k not in ('emit','cancel','started','history','resume_node')}
+    data = {k:v for k,v in state.items() if k not in ('emit','cancel','started','history','resume_node','api_chat')}
     data['chunks'] = [asdict(c) for c in data['chunks']]
     data['retrieved'] = {**data['retrieved'],'chunks':[asdict(c) for c in data['retrieved'].get('chunks',[])]}
     return data

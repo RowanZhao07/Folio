@@ -11,6 +11,7 @@
 | `data/text_corrections.json` | 与手册 SHA256 绑定的 OCR 校正 | 是 |
 | `course_docs/` | 原有课程任务书、指导书及模板 | 是，保留原材料 |
 | `docs/` | 架构、配图、上传说明和历史评测材料 | 是 |
+| `docs/images/folio-home.png` | README 使用的新对话首页截图 | 是 |
 | `Start-Folio.cmd` / `Stop-Folio.cmd` | Windows 本机启停入口 | 是 |
 | `pyproject.toml` / `requirements.txt` | 项目元数据与依赖声明 | 是 |
 | `constraints-local.txt` | 当前电脑的关键依赖版本参考 | 是，其他机器按自身硬件选 PyTorch |

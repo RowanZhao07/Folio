@@ -208,6 +208,7 @@ class EvidencePlanner:
         for (source,_),text in pages.items():
             source_parts.setdefault(source,[]).append(re.sub(r'[^a-z0-9\u4e00-\u9fff]','',search_aliases(text).lower()))
         self.source_text={source:' '.join(parts) for source,parts in source_parts.items()}
+        self.page_text = pages
         self.page_furniture=page_furniture(pages)
         self.sections=[];current=None
         def flush():

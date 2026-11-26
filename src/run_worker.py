@@ -1,10 +1,12 @@
 """Single local model worker; closing an HTTP subscription does not own the job."""
 import logging
+from functools import partial
 import sqlite3
 import threading
 import time
 
 from .governance import principal
+from .api_agent import answer_with_api
 from .workflow import checkpointing
 
 
@@ -128,7 +130,7 @@ class RunWorker:
         model_id=job['payload']['model_id']
         return {'status':status,'answer':'本次回答失败，请重试。' if status=='error' else '已停止本次回答。',
                 'sources':[],'trace':self.stages(job),'backend':'none','model_used':False,'warnings':[],
-                'model_id':model_id,'model_label':self.rt.models[model_id].label if model_id in self.rt.models else model_id}
+                'model_id':model_id,'model_label':job['payload'].get('model_label') or self.rt.models[model_id].label}
 
     def stages(self, job):
         return [{k:v for k,v in event.items() if k not in ('event','seq','ts')}
@@ -140,7 +142,9 @@ class RunWorker:
         stop=rt.active[job['sid']]
         if stop.is_set():
             return self.blank_result(job,'cancelled')
-        model=rt.models[args['model_id']]
+        model_id = args['model_id']
+        is_api = model_id == 'api' and args['mode'] == 'answer'
+        label = args['model_label'] if is_api else rt.models[model_id].label
         offset=max(0, round((time.time()-job['created'])*1000))
         def emit(event):
             if event['event']=='stage':
@@ -148,10 +152,13 @@ class RunWorker:
             elif event['event']=='sources':
                 event={**event,'sources':rt.decorate(event)['sources']}
             self.store.record(job,event)
-        if args['mode']=='answer':
-            emit({'event':'stage','stage':'model','label':'使用本地模型：'+model.label,'tool':'LocalModelRuntime',
-                  'status':'running','model_id':model.id,'model_label':model.label})
-            rt.select_model(model.id)
+        if is_api:
+            emit({'event':'stage','stage':'model','label':'使用 API 模型 '+label,'tool':'API',
+                  'status':'running','model_id':model_id,'model_label':label})
+        elif args['mode']=='answer':
+            emit({'event':'stage','stage':'model','label':'使用本地模型：'+label,'tool':'LocalModelRuntime',
+                  'status':'running','model_id':model_id,'model_label':label})
+            rt.select_model(model_id)
         current=self.store.get(job['sid'])
         history=[]
         prior=[]
@@ -163,14 +170,20 @@ class RunWorker:
             meta=message.get('result') or {}
             if message['role']=='user' and i+1<len(prior):
                 meta=prior[i+1].get('result') or {}
-            if message['role']=='user' or meta.get('status')=='generated':
+            if is_api and meta.get('api_revision') != args['api_revision']:
+                continue
+            if message['role']=='user' or meta.get('status')=='generated' or (is_api and meta.get('status') in ('clarification','no_answer')):
                 history.append({'role':message['role'],'content':message['content'],'route':meta.get('route','manual')})
-        role = 'evidence' if args['mode']=='evidence' else 'agent'
+        role = 'api_reader' if is_api else 'evidence' if args['mode']=='evidence' else 'agent'
+        reader = {'api_chat': partial(answer_with_api, rt.api_connection, args['api_revision'], rt.manuals)} if is_api else {}
         with principal(role,emit), checkpointing(job,lambda node,data:self.store.checkpoint(job,node,data)):
             result=rt.agent.answer(args['question'],history,sources=args['sources'],active_sources=current['active_sources'],
-                   dialogue_context=current.get('dialogue_context',{}),emit=emit,cancel=stop,response_mode=args['mode'])
+                   dialogue_context=current.get('dialogue_context',{}),emit=emit,cancel=stop,
+                   response_mode='api' if is_api else args['mode'], **reader)
         result=rt.decorate(result)
-        result.update(trace=self.stages(job), model_id=model.id,model_label=model.label,model_used=result.get('backend')=='local_model')
+        if is_api:
+            result['api_revision'] = args['api_revision']
+        result.update(trace=self.stages(job), model_id=model_id,model_label=label,model_used=result.get('backend') in ('local_model','api'))
         if result['status']=='error':
             result['failure']={'node':self.store.get_run(job['id'])['node'],'type':'workflow_error'}
         result['metrics']={**result.get('metrics',{}),'runtime_wait_ms':offset,'request_total_ms':round((time.time()-job['created'])*1000)}

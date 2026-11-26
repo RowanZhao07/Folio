@@ -40,7 +40,7 @@ def main() -> int:
         import uvicorn
         from src.server import create_app
         print(f"Folio: http://{cfg.ui_host}:{cfg.ui_port}")
-        uvicorn.run(create_app(cfg), host=cfg.ui_host, port=cfg.ui_port, log_level="info")
+        uvicorn.run(create_app(cfg, allow_api=not args.evidence_only), host=cfg.ui_host, port=cfg.ui_port, log_level="info")
         return 0
     index_path = cfg.index_dir / "bm25_index.pkl"
     if not index_path.exists():

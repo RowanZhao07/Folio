@@ -33,6 +33,7 @@ def normalize(text):
 
 
 class State(TypedDict, total=False):
+    api_chat: Any
     question: str
     query: str
     history: list
@@ -96,6 +97,8 @@ class ProductDocAgent:
         self._emit(state, 'stage', **item)
 
     def _prepare(self, s):
+        if s['response_mode'] == 'api':
+            return {'status':'api_ready'}
         # A product question stays grounded in its manual. Clear everyday
         # requests can interrupt a manual conversation without erasing its topic.
         topic = classify_general(s['question'])
@@ -110,7 +113,7 @@ class ProductDocAgent:
             and not re.search(r'刚才|刚刚|上一个|回到|换回|那它|该设备|这台', s['question']))
         # Named entities still win for mixed requests: greeting + manual question
         # must not silently lose the substantive product question.
-        if use_general and s['response_mode'] != 'evidence' and getattr(self.llm, 'supports_general_chat', False):
+        if use_general and s['response_mode'] == 'answer' and getattr(self.llm, 'supports_general_chat', False):
             topic = topic or general_topic(s['question'], s['history'])
             self._trace(s, 'route', '日常交流：使用本地模型回答', tool='ProductDocAgent._prepare', status='completed',
                         details='本轮不检索手册；不提供未经核实的实时天气或地图数据')
@@ -218,7 +221,7 @@ class ProductDocAgent:
             return {'status':'error','answer':'手册检索暂时失败。请检查知识库索引，或稍后重试。','chunks':[],'scores':[]}
 
     def _semantic_retry(self,s):
-        if s['attempts']>=2 or s['response_mode']=='evidence' or not hasattr(self.llm,'rewrite_query') or s['cancel'].is_set():return None
+        if s['attempts']>=2 or s['response_mode']!='answer' or not hasattr(self.llm,'rewrite_query') or s['cancel'].is_set():return None
         question=s.get('resolved_question',s['question'])
         if not needs_rewrite(question):return None
         self._trace(s,'understand','尝试理解口语表达并补充检索',tool='LocalModel.rewrite_query',status='running')
@@ -266,7 +269,8 @@ class ProductDocAgent:
                 chunks=[c for c in chunks if c.source == top_source]
         complex_query=bool(re.search(r'完整|依次|分别|顺序|哪些|前.*后|从.+到|并且|以及|，|、',s['question']))
         raw_context_chars=sum(len(c.text) for c in chunks)
-        chunks,units=self.planner.plan(s.get('resolved_question',s['question']),s['active_sources'],chunks,complex_query)
+        planned,units=self.planner.plan(s.get('resolved_question',s['question']),s['active_sources'],chunks,complex_query)
+        chunks = planned
         support=self.planner.support(s.get('resolved_question',s['question']),chunks)
         if support.get('matched_state_condition') and informal_query(s.get('resolved_question',s['question'])):
             retry=self._semantic_retry(s)
@@ -309,6 +313,8 @@ class ProductDocAgent:
     def _generate(self, s):
         if s['cancel'].is_set():
             return {'status':'cancelled'}
+        if s['response_mode'] == 'api':
+            return s['api_chat'](self, s)
         self._trace(s,'generate','整理手册原文' if s['response_mode']=='evidence' else '依据资料生成回答',
                     tool='render_units' if s['response_mode']=='evidence' else type(self.llm).__name__,status='running')
         answer=''; first=None; started=time.perf_counter(); warnings=list(s['warnings'])
@@ -404,7 +410,7 @@ class ProductDocAgent:
         return RuleBasedLLM().generate(self.system_prompt,s.get('resolved_question',s['question']),s['chunks'])
 
     def _verify(self,s):
-        if s['status'] != 'generated':
+        if s['status'] != 'generated' or s['route'] == 'general':
             return {}
         answer=s['answer'];warnings=list(s['warnings'])
         invalid=[int(n) for n in re.findall(r'\[(\d+)\]',answer) if not 1 <= int(n) <= len(s['chunks'])]
@@ -419,7 +425,7 @@ class ProductDocAgent:
             self._emit(s,'replace',text=answer)
             return {'answer':answer,'warnings':warnings,'backend':'evidence'}
         answer=grounded
-        self._trace(s,'verify','原文匹配与引用检查完成',tool='ProductDocAgent._verify',status='completed',invalid_citations=len(invalid),
+        self._trace(s,'verify','已核对 API 引用页码' if s['backend']=='api' else '原文匹配与引用检查完成',tool='ProductDocAgent._verify',status='completed',invalid_citations=len(invalid),
                     files=[{'source':c.source,'page_no':c.page_no} for c in s['chunks']])
         if answer != s['answer']:
             self._emit(s,'replace',text=answer)
@@ -483,13 +489,14 @@ class ProductDocAgent:
     def using_langgraph(self):
         return self._get_langgraph_app() is not None
 
-    def answer(self,question,history=None,*,sources=None,active_sources=None,emit=None,cancel=None,response_mode='answer',dialogue_context=None):
+    def answer(self,question,history=None,*,sources=None,active_sources=None,emit=None,cancel=None,response_mode='answer',dialogue_context=None,api_chat=None):
         state={'question':question.strip(),'query':question.strip(),'history':(history or [])[-self.cfg.history_max_turns*2:],
                'sources_filter':sources,'active_sources':active_sources or [],'chunks':[],'scores':[],'retrieved':{},'answer':'',
                'dialogue_context':dialogue_context or {},'resolved_question':question.strip(),'product_changed':False,
                'status':'idle','backend':'none','warnings':[],'trace':[],'attempts':0,'emit':emit or (lambda e:None),
                'cancel':cancel or threading.Event(),'started':time.perf_counter(),'first_token_ms':None,
                'generation_ms':0,'retrieval_ms':0,'response_mode':response_mode,'units':[],'complex_query':False,'model_metrics':{},'context_metrics':{},'selection':{},'evidence_support':{},'answer_style':'extractive','route':'manual','general_topic':'general'}
+        state['api_chat'] = api_chat
         workflow.restore(state)
         if not state['question']:
             state.update(status='no_answer',answer='请输入问题。')
@@ -505,7 +512,7 @@ class ProductDocAgent:
         if state['cancel'].is_set():state['status']='cancelled'
         if state['status']=='cancelled' and not state['answer']:state['answer']='已停止本次回答。'
         if state['status']=='generated' and state['route']=='manual':
-            if requested_toggle(state['question'])=='off' and re.search(r'开启\s*[/／]\s*关闭',state['answer']):
+            if state['backend'] != 'api' and requested_toggle(state['question'])=='off' and re.search(r'开启\s*[/／]\s*关闭',state['answer']):
                 state['answer']=re.sub(r'开启\s*[/／]\s*关闭','关闭',state['answer'])
                 state['selection']['controlled_operation']='在原文提供的开启/关闭选项中选择关闭'
                 self._trace(state,'verify','按本轮关闭要求收敛原文中的开关选项')

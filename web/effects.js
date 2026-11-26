@@ -5,29 +5,44 @@
 'use strict';
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, target = null, x = 0, y = 0;
+  const lit = new Set();
+  let frame = 0;
+  let point;
+  function clearEdges() {
+    point = null;
+    for (const card of lit) card.style.removeProperty('--edge-light');
+    lit.clear();
+  }
+  function paintEdges() {
+    frame = 0;
+    if (!point) return;
+    const {x, y} = point;
+    const nearby = new Set();
+    for (const card of document.querySelectorAll('.border-glow-card')) {
+      const r = card.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const inset = Math.min(x - r.left, r.right - x, y - r.top, r.bottom - y);
+      if (inset < -30 || inset > 60) continue;
+      nearby.add(card);
+      card.style.setProperty('--edge-x', (x - r.left) + 'px');
+      card.style.setProperty('--edge-y', (y - r.top) + 'px');
+      card.style.setProperty('--edge-light', (1 - Math.abs(inset) / (inset < 0 ? 30 : 60)).toFixed(2));
+    }
+    for (const card of lit) if (!nearby.has(card)) card.style.removeProperty('--edge-light');
+    lit.clear();
+    for (const card of nearby) lit.add(card);
+  }
   document.addEventListener('pointermove', event => {
-    const card = event.target.closest('.border-glow-card');
-    if (target && target !== card) target.style.setProperty('--edge-proximity', '0');
-    target = card;
-    if (!card || event.pointerType === 'touch') return;
-    x = event.clientX; y = event.clientY;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      if (!target) return;
-      const rect = target.getBoundingClientRect();
-      const dx = x - rect.left - rect.width / 2;
-      const dy = y - rect.top - rect.height / 2;
-      const edge = Math.min(1, Math.max(Math.abs(dx) / (rect.width / 2), Math.abs(dy) / (rect.height / 2)));
-      const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 450) % 360;
-      target.style.setProperty('--edge-proximity', String(edge * 100));
-      target.style.setProperty('--cursor-angle', `${angle}deg`);
-    });
-  }, {passive: true});
-  document.addEventListener('pointerout', event => {
-    if (!event.relatedTarget && target) target.style.setProperty('--edge-proximity', '0');
-  });
+    if (reduced.matches || event.pointerType === 'touch' || event.target.closest('dialog, .picker-menu')) {
+      clearEdges();
+      return;
+    }
+    point = {x:event.clientX, y:event.clientY};
+    if (!frame) frame = requestAnimationFrame(paintEdges);
+  }, {passive:true});
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) clearEdges(); });
+  window.addEventListener('blur', clearEdges);
+  reduced.addEventListener('change', clearEdges);
   const canvas = document.getElementById('stipple-noise');
   if (!canvas) return;
   const context = canvas.getContext('2d', {alpha: true});

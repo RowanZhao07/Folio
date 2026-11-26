@@ -8,9 +8,12 @@ from . import __version__ as VERSION
 ACTIONS = {
     'manuals.list': ('列出手册','manual.read'),
     'manuals.search': ('检索手册原文','manual.read'),
+    'manuals.read_pages': ('读取 PDF 原页','manual.read'),
     'manuals.figures': ('关联手册配图','manual.read'),
     'model.select': ('选择原文证据','model.infer'),
     'model.generate': ('本地生成','model.infer'),
+    'api.read_pages': ('通过 API 阅读手册页','api.infer'),
+    'api.chat': ('API 对话与工具调用','api.infer'),
     'model.rewrite': ('改写检索词','model.infer'),
     'memory.save': ('收藏引用','memory.write'),
     'memory.request_forget': ('申请移除收藏','memory.write'),
@@ -19,6 +22,7 @@ ACTIONS = {
     'session.delete': ('删除对话','session.manage')
 }
 GRANTS = {'agent':{'manual.read','model.infer'},'evidence':{'manual.read'},'mcp':{'manual.read'},
+          'api_reader':{'manual.read','api.infer'},
           'operator':{'manual.read','session.manage','memory.write','memory.approve','preferences.write'}}
 _context = ContextVar('folio_principal',default=('agent',None))
 
