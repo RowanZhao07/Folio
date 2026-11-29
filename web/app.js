@@ -110,10 +110,18 @@ function collapseTraceOnAnswer(article){
 }
 function scrollBottom(force=false){const el=$('conversation-scroll');if(force||el.scrollHeight-el.scrollTop-el.clientHeight<180)el.scrollTop=el.scrollHeight;}
 function resetConversationScroll(){const el=$('conversation-scroll');el.scrollTo({top:0,behavior:'instant'});}
-const mobileQuery=matchMedia('(max-width:900px)');
-function syncSidebar(){$('sidebar').inert=mobileQuery.matches&&!$('sidebar').classList.contains('open');}
-function closeSidebar(){const wasOpen=$('sidebar').classList.contains('open');$('sidebar').classList.remove('open');$('scrim').hidden=true;syncSidebar();if(wasOpen&&mobileQuery.matches)$('menu-button').focus();}
-mobileQuery.addEventListener('change',syncSidebar);syncSidebar();
+function setSidebar(open) {
+  const sidebar = $('sidebar');
+  if (open === sidebar.classList.contains('open')) return;
+  sidebar.classList.toggle('open', open);
+  sidebar.inert = !open;
+  $('scrim').hidden = !open;
+  $('workspace').inert = open;
+  $('evidence-panel').inert = open;
+  $('menu-button').setAttribute('aria-expanded', String(open));
+  (open ? $('close-history') : $('menu-button')).focus();
+}
+function closeSidebar() { setSidebar(false); }
 function showView(view){
   if(state.busy && view==='library')return;
   state.view=view;
@@ -419,7 +427,9 @@ $('evidence-toggle').onclick=()=>setEvidence($('evidence-panel').hidden);$('clos
 $('evidence-content').onclick=e=>{const f=e.target.closest('[data-figure]');if(f){const figure=sourceFigures(state.sources).find(x=>x.id===f.dataset.figure);if(figure)openFigure(figure);return;}const b=e.target.closest('[data-source]');if(b){const s=state.sources[Number(b.dataset.source)];openPage(s.manual_id,s.page_no);}};
 $('library-search').oninput=renderLibrary;$('manual-list').onclick=e=>{const ask=e.target.closest('[data-ask-manual]'),open=e.target.closest('[data-open-manual]');if(ask){newChat();$('product-select').value=ask.dataset.askManual;syncProduct();$('question').focus({preventScroll:true});}if(open)openPage(open.dataset.openManual,1);};
 $('runtime-button').onclick=()=>{renderRuntime();$('runtime-dialog').showModal();};
-$('menu-button').onclick=()=>{$('sidebar').classList.add('open');$('scrim').hidden=false;syncSidebar();$('new-chat').focus();};$('scrim').onclick=closeSidebar;
+$('menu-button').onclick=()=>setSidebar(true);
+$('close-history').onclick=closeSidebar;
+$('scrim').onclick=closeSidebar;
 $('page-prev').onclick=()=>openPage(state.page.id,state.page.pageNo-1);$('page-next').onclick=()=>openPage(state.page.id,state.page.pageNo+1);
 $('page-image').onload=()=>{$('page-loading').hidden=true;$('page-image').hidden=false;};$('page-image').onerror=()=>{$('page-loading').hidden=false;$('page-loading').textContent='页面加载失败。可点击“打开 PDF”查看原文件。';};
 $('figure-image').onload=()=>{$('figure-loading').hidden=true;$('figure-image').hidden=false;fitFigureView();};
@@ -453,7 +463,18 @@ document.addEventListener('error',e=>{if(e.target.matches?.('.figure-image')){e.
 $('export-button').onclick=exportConversation;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSidebar();if(!document.querySelector('dialog[open]'))setEvidence(false);}if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();$('question').focus();}});
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]')) return;
+  if (e.key === 'Escape') {
+    if ($('sidebar').classList.contains('open')) closeSidebar();
+    else setEvidence(false);
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    closeSidebar();
+    $('question').focus();
+  }
+});
 (async()=>{
   showView('chat');
   await pollHealth();

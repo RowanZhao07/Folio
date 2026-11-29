@@ -1,18 +1,19 @@
-/* Light paper ground with two independently drifting folds. */
-.stipple-gradient { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:#f7f8f3; }
-.stipple-fold, .stipple-fold::after { position:absolute; inset:-24%; transform-origin:50% 58%; }
-.stipple-fold {
-  background:radial-gradient(ellipse 86% 70% at 16% 1%, transparent 54%, #c5d9d355 65%, #e4eee7 75%, transparent 86%),
-             radial-gradient(ellipse at 82% 66%, #e1d4ba88, transparent 55%);
-  animation:paper-flow 19s ease-in-out infinite alternate;
+/* Shade the lower edge where the controls meet the artwork. */
+.wallpaper { display:block; position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:#26303c; }
+.wallpaper img { display:block; width:100%; height:100%; object-fit:cover; object-position:56% 29%; }
+@media (prefers-reduced-motion: no-preference) {
+  .wallpaper img { animation:wallpaper-drift 32s ease-in-out infinite alternate; transform-origin:65% 32%; }
+  body:not(:has(.chat-view:not([hidden]) .welcome:not([hidden]))) .wallpaper img { animation-play-state:paused; }
 }
-.stipple-fold::after {
-  content:""; background:radial-gradient(ellipse 90% 70% at 88% 12%, transparent 52%, #d4e0e46b 64%, #ffffffe0 72%, transparent 86%);
-  animation:paper-crossflow 25s ease-in-out infinite alternate;
+@keyframes wallpaper-drift { to { transform:scale(1.018); } }
+.wallpaper::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, #12152528, transparent 19% 36%, #1417249e 70%, #131521d9);
 }
-.stipple-gradient canvas { position:absolute; inset:0; width:100%; height:100%; opacity:.14; mix-blend-mode:multiply; }
-@keyframes paper-flow { from { transform:translate(-4%, -3%) rotate(-8deg); } to { transform:translate(7%, 5%) rotate(9deg); } }
-@keyframes paper-crossflow { from { transform:translate(4%, 6%) rotate(7deg); } to { transform:translate(-7%, -4%) rotate(-11deg); } }
+@media (orientation:portrait) {
+  .wallpaper img { object-position:58% 41%; }
+  .wallpaper::after { background:linear-gradient(180deg, #092a332b, transparent 15% 35%, #10273299 61%, #071920e0); }
+}
 
 /* A masked highlight follows the nearest part of each rounded edge. */
 .border-glow-card { --edge-light:0; position:relative; isolation:isolate; }
@@ -22,16 +23,16 @@
 }
 .border-glow-card::before {
   inset:-1px; padding:1.5px;
-  background:radial-gradient(ellipse 140px 100px at var(--edge-x,50%) var(--edge-y,50%), #719b89 3%, #a7bdaf 44%, #d2ba87 65%, transparent 100%);
+  background:radial-gradient(ellipse 140px 100px at var(--edge-x,50%) var(--edge-y,50%), #fff 3%, #eee5ff 40%, #d0dcf5a6 65%, transparent 100%);
   mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude;
 }
 .border-glow-card::after {
-  inset:-2px; box-shadow:0 0 9px #86aa97a6, inset 0 0 7px #d5be9070;
+  inset:-2px; box-shadow:0 0 9px #e2d5ffb3, inset 0 0 7px #f2f4ff75;
   mask-image:radial-gradient(110px at var(--edge-x,50%) var(--edge-y,50%), black, transparent);
 }
-.answer-highlight{background:#f5df80b5;color:inherit;padding:.08em .15em;border-radius:4px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.answer-highlight{background:#f1df9b;color:#282522;padding:.08em .15em;border-radius:4px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .answer-highlight strong{font-weight:700}
+.answer-highlight .citation { color: #282522; background: #ffffff70; }
 .answer-reveal{animation:answer-reveal .4s ease-out both}
 @keyframes answer-reveal{from{opacity:.15;filter:blur(3px);transform:translateY(3px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.stipple-fold,.stipple-fold::after,.answer-reveal{animation:none;will-change:auto}.border-glow-card:before,.border-glow-card:after{transition:none}}
-.reduce-effects .stipple-fold,.reduce-effects .stipple-fold::after,.reduce-effects .answer-reveal{animation:none;will-change:auto}
+@media(prefers-reduced-motion:reduce){.answer-reveal{animation:none}.border-glow-card:before,.border-glow-card:after{transition:none}}

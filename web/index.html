@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f4f3">
+  <meta name="theme-color" content="#202431">
   <title>Folio</title>
   <link rel="icon" type="image/png" href="/static/assets/folio-logo.png">
   <link rel="stylesheet" href="/static/style.css">
@@ -17,17 +17,15 @@
   <script defer src="/static/operations.js"></script>
 </head>
 <body>
-  <div class="stipple-gradient" aria-hidden="true"><div class="stipple-fold"></div><canvas id="stipple-noise"></canvas></div>
+  <picture class="wallpaper" aria-hidden="true">
+    <source media="(orientation: portrait)" srcset="/static/assets/folio-portrait.webp">
+    <img src="/static/assets/folio-landscape.webp" alt="" fetchpriority="high">
+  </picture>
   <a class="skip-link" href="#question">跳到问题输入</a>
   <div id="scrim" class="scrim" hidden></div>
-  <aside class="sidebar" id="sidebar" aria-label="主导航">
-    <a class="brand" href="/" aria-label="Folio 首页"><img src="/static/assets/folio-logo.png" alt="" width="29" height="29"><span>Folio</span></a>
+  <aside class="sidebar" id="sidebar" aria-label="历史对话与设置" inert>
+    <div class="drawer-heading"><a class="brand" href="/" aria-label="Folio 首页"><img src="/static/assets/folio-logo.png" alt="" width="29" height="29"><span>Folio</span></a><button id="close-history" class="icon-button" aria-label="关闭历史对话"><span data-icon="close"></span></button></div>
     <button id="new-chat" class="new-chat"><span>新对话</span><span data-icon="plus"></span></button>
-    <nav>
-      <button id="nav-chat" class="nav-item active"><span data-icon="chat"></span>对话</button>
-      <button id="nav-library" class="nav-item"><span data-icon="library"></span>知识库<span id="manual-count" class="count">—</span></button>
-      <button id="nav-runs" class="nav-item"><span data-icon="activity"></span>工作台</button>
-    </nav>
     <div class="recents-heading">最近对话</div>
     <div id="sessions" class="sessions"></div>
     <div class="sidebar-bottom">
@@ -37,8 +35,13 @@
   </aside>
   <main id="workspace" class="workspace">
     <header class="topbar">
-      <div class="breadcrumb"><button id="menu-button" class="icon-button mobile-only" aria-label="打开导航"><span data-icon="menu"></span></button><span class="compact-brand">Folio</span><span id="view-label">对话</span><span class="separator">/</span><strong id="conversation-title">新对话</strong></div>
-      <div class="header-actions"><button id="export-button" class="icon-button" aria-label="导出对话" title="导出对话"><span data-icon="download"></span></button><button id="evidence-toggle" class="quiet-button" aria-expanded="false"><span data-icon="panel"></span><span>查看依据</span><span id="source-count" hidden></span></button></div>
+      <button id="menu-button" class="history-trigger border-glow-card" aria-label="打开历史对话与设置" aria-controls="sidebar" aria-expanded="false" title="历史对话与设置"><img src="/static/assets/folio-logo.png" width="24" height="24" alt=""><span>Folio</span><svg class="icon" aria-hidden="true"><use href="/static/assets/folio-icons.svg#history"/></svg></button>
+      <nav class="primary-nav border-glow-card" aria-label="主导航">
+        <button id="nav-chat" class="nav-item active"><svg class="icon" aria-hidden="true"><use href="/static/assets/folio-icons.svg#chat"/></svg>对话</button>
+        <button id="nav-library" class="nav-item"><svg class="icon" aria-hidden="true"><use href="/static/assets/folio-icons.svg#library"/></svg>知识库<span id="manual-count" class="count">—</span></button>
+        <button id="nav-runs" class="nav-item"><svg class="icon" aria-hidden="true"><use href="/static/assets/folio-icons.svg#workbench"/></svg>工作台</button>
+      </nav>
+      <div class="header-actions border-glow-card"><button id="export-button" class="icon-button" aria-label="导出对话" title="导出对话"><svg class="icon" aria-hidden="true"><use href="/static/assets/folio-icons.svg#download"/></svg></button><button id="evidence-toggle" class="quiet-button" aria-expanded="false" title="查看依据"><svg class="icon" aria-hidden="true"><use href="/static/assets/folio-icons.svg#evidence"/></svg><span>查看依据</span><span id="source-count" hidden></span></button></div>
     </header>
     <section id="chat-view" class="chat-view" aria-label="手册问答">
       <div id="conversation-scroll" class="conversation-scroll">
@@ -62,6 +65,7 @@
             </button>
           </div>
         </div>
+        <div class="conversation-caption"><span id="view-label" class="sr-only">对话</span><strong id="conversation-title">新对话</strong></div>
         <div id="messages" class="messages" aria-label="对话记录"></div>
       </div>
       <div class="composer-wrap">
@@ -89,14 +93,18 @@
         <div id="composer-hint" role="status"></div>
       </div>
     </section>
-    <section id="library-view" class="library-view" hidden>
-      <div class="library-heading"><h1>产品知识库</h1><p id="library-summary">正在读取手册…</p></div>
-      <label class="library-search"><span data-icon="search"></span><input id="library-search" type="search" placeholder="搜索产品、型号或品牌" aria-label="搜索手册"></label>
-      <div id="manual-list" class="manual-list"></div>
-      <p class="library-footnote">知识来源：本地产品手册。页码按 PDF 文件页序显示，可能与印刷页码不同。</p>
+    <section id="library-view" class="library-view border-glow-card" hidden>
+      <div class="panel-scroll">
+        <header class="catalog-header">
+          <div class="library-heading"><h1>产品知识库</h1><p id="library-summary">正在读取手册…</p></div>
+          <label class="library-search border-glow-card"><span data-icon="search"></span><input id="library-search" type="search" placeholder="搜索产品、型号或品牌" aria-label="搜索手册"></label>
+        </header>
+        <div id="manual-list" class="manual-list"></div>
+        <p class="library-footnote">知识来源：本地产品手册。页码按 PDF 文件页序显示，可能与印刷页码不同。</p>
+      </div>
     </section>
-    <section id="runs-view" class="ops-view" aria-label="运行工作台" hidden>
-      <div class="ops-shell">
+    <section id="runs-view" class="ops-view border-glow-card" aria-label="运行工作台" hidden>
+      <div class="ops-shell panel-scroll">
         <div class="ops-title"><div><h1>运行工作台</h1><p id="ops-summary">正在读取本机记录…</p></div><button id="ops-refresh" class="quiet-button">刷新</button></div>
         <nav class="ops-tabs" aria-label="工作台视图">
           <button data-tab="runs" aria-current="page">任务记录</button><button data-tab="memory">收藏依据</button><button data-tab="audit">权限与审计</button>
