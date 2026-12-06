@@ -20,6 +20,11 @@ def test_rewrite_preserves_duration_and_non_use(before,after):
     assert valid_rewrite(before,after)
 
 
+def test_yes_no_operator_is_not_confused_with_a_real_negative_condition():
+    assert valid_rewrite('能不能开启降噪？','是否可以开启降噪？')
+    assert not valid_rewrite('能不能不使用手机就导出？','是否可以使用手机导出？')
+
+
 @pytest.mark.parametrize('before,after',[
     ('半个月没有用咋办','一个月未使用怎么办？'),
     ('超过7天没有用咋办','不到7天未使用怎么办？'),

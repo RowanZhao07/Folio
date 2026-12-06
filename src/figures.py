@@ -237,9 +237,68 @@ def _candidates(page):
             # Inline button icons need the complete instruction line, not clipped letters.
             crop |= (text_rect + (-2, -2, 2, 2)) & bounds
         result.append({'bbox': [round(v, 2) for v in crop], 'kind': kind,
+                       'visual_bbox':[round(v,2) for v in rect],
+                       'inline_control':rect.width<=55 and rect.height<=55 and .4<=rect.width/max(rect.height,1)<=2.5,
                        'step_text': text, 'context_text': context, 'anchor_bbox': [round(v, 2) for v in text_rect],
                        'caption': re.sub(r'\s+', ' ', _clean_step(text))[:100],
                        'section': '', 'reviewed': False})
+    return _merge_inline_regions(page,result,blocks)
+
+
+def _merge_inline_regions(page,figures,blocks):
+    """Keep one complete instruction with its controls, not overlapping strips.
+
+    Large diagrams and reviewed regions are not grouped by this heuristic.
+    Unreviewed thin raster strips without an actual control/diagram fall back
+    to the original page, where all labels and neighbouring context survive.
+    """
+    import pymupdf
+    groups=[]
+    for figure in figures:
+        rect=pymupdf.Rect(figure['bbox'])
+        inline=rect.height<=72 and (rect.width/max(rect.height,1)>=4 or figure.get('inline_control'))
+        group=None
+        if inline:
+            for candidate in groups:
+                if not candidate['inline']:continue
+                old=candidate['rect']
+                vertical=max(0,min(rect.y1,old.y1)-max(rect.y0,old.y0))
+                overlap=(rect & old).get_area()/max(1,min(rect.get_area(),old.get_area()))
+                if vertical/min(rect.height,old.height)>.45 and overlap>.12:
+                    group=candidate;break
+        if group is None:groups.append({'rect':rect,'items':[figure],'inline':inline})
+        else:group['rect']|=rect;group['items'].append(figure)
+    result=[]
+    for group in groups:
+        items=group['items'];rect=group['rect']
+        if len(items)>1:
+            first=max(items,key=lambda f:len(normalize(f['step_text'])))
+            # Recover the complete native line/paragraph at the union, including
+            # the words between play/pause/stop symbols. No OCR guess is added.
+            anchors=[(b,t) for b,t in blocks if (b & rect).get_area()/max(1,b.get_area())>.7]
+            context=' '.join(t for b,t in sorted(anchors,key=lambda bt:(round(bt[0].y0/8),bt[0].x0)))
+            if len(normalize(context))<len(normalize(first['step_text'])):context=first['step_text']
+            # A comma-ended control line continues below the symbols. Include
+            # its complete wrapped sentence instead of clipping the next line's
+            # first pixels into the bottom edge of the crop.
+            if context.rstrip().endswith(('，',',','、')):
+                following=[(b,t) for b,t in blocks if b.y0>=rect.y1-3 and b.y0-rect.y1<=12
+                           and max(0,min(b.x1,rect.x1)-max(b.x0,rect.x0))/max(1,b.width)>.7
+                           and not re.match(r'^(?:\d+[.．、)\s]|[•●])',t)]
+                if following:
+                    box,text=min(following,key=lambda bt:bt[0].y0)
+                    if text.rstrip().endswith(('。','！','？','.','!','?')):
+                        rect|=(box+(-2,-2,2,2)) & _bounds(page)
+                        context+=' '+text
+            first={**first,'bbox':[round(v,2) for v in rect],'step_text':context,'context_text':context,
+                   'caption':re.sub(r'\s+',' ',_clean_step(context))[:100],
+                   'inline_control':any(f.get('inline_control') for f in items),'component_count':len(items)}
+        else:first=items[0]
+        visual=pymupdf.Rect(first.get('visual_bbox',first['bbox']))
+        thin_raster=(first['kind']=='raster' and rect.width/max(rect.height,1)>=8 and rect.height<=48
+                     and not first.get('inline_control') and visual.width/max(visual.height,1)>=6)
+        if thin_raster:continue
+        result.append(first)
     return result
 
 
@@ -473,7 +532,17 @@ class FigureIndex:
             if position is not None and not self._is_decoration(figure):
                 matches.append((position, figure))
         matches.sort(key=lambda item: (item[0], not item[1]['reviewed'], item[1]['bbox'][1], item[1]['bbox'][0]))
-        return [{**figure, 'citation': citation, 'association': 'answer_step_match'} for _, figure in matches[:4]]
+        unique=[]
+        for position,figure in matches:
+            x0,y0,x1,y1=figure['bbox'];area=(x1-x0)*(y1-y0)
+            duplicate=False
+            for _,old in unique:
+                a,b,c,d=old['bbox']
+                overlap=max(0,min(x1,c)-max(x0,a))*max(0,min(y1,d)-max(y0,b))
+                if overlap/max(1,min(area,(c-a)*(d-b)))>.7:
+                    duplicate=True;break
+            if not duplicate:unique.append((position,figure))
+        return [{**figure, 'citation': citation, 'association': 'answer_step_match'} for _, figure in unique[:4]]
 
     def _is_decoration(self,figure):
         """Apply the current filter to old catalogs without rebuilding the index."""

@@ -221,7 +221,8 @@ function renderAssistant(article,text,result){
   }
   const figures=sourceFigures(article._sources||[]),gallery=article.querySelector('.answer-figures');
   gallery.hidden=!figures.length;gallery.innerHTML=figures.length?`<h3>对应操作配图</h3>${figureMarkup(figures)}`:'';
-  const labels={generated:result.backend==='evidence'?'手册原文':'回答完成',cancelled:'已停止',no_answer:'资料不足',clarification:'需要确认产品',error:'回答失败'};
+  const partial=result.task_coverage?.complete===false;
+  const labels={generated:partial?'部分回答':result.backend==='evidence'?'手册原文':'回答完成',cancelled:'已停止',no_answer:'资料不足',clarification:'需要确认产品',error:'回答失败'};
   const backendLabel=article.querySelector('.backend-label');
   backendLabel.textContent=result.backend==='api'?'API / '+(result.metrics?.provider_model||result.model_label):result.backend==='local_model'?`${result.route==='general'?'日常交流 / ':''}${result.model_label||'本地模型整理'}`:result.backend==='evidence'?'手册原文':result.backend==='general_fallback'?'简短提示':'';
   if(result.backend==='api' && result.metrics?.provider_model) backendLabel.title='请求模型　'+result.model_label+' / 接口返回　'+result.metrics.provider_model;

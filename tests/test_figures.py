@@ -273,7 +273,58 @@ def test_invalid_catalog_falls_back_to_original_page(diagrams):
     catalog_path.write_text(json.dumps(payload), encoding='utf8')
     figures = FigureIndex(data, index)
     assert figures.error == 'catalog_invalid' and not figures.figures
+
+
+def test_overlapping_inline_controls_merge_into_one_complete_instruction(tmp_path):
+    data,index=tmp_path/'manuals',tmp_path/'index';data.mkdir()
+    path=data/'Controls.pdf'
+    instruction='Press pause, continue, or stop to control the current recording.'
+    with pymupdf.open() as pdf:
+        page=pdf.new_page(width=650,height=300)
+        page.insert_text((25,70),instruction,fontsize=11)
+        for x in (90,190,290):
+            page.draw_rect((x,50,x+20,73),fill=(1,0,0),color=None)
+        pdf.save(path)
+    build_figure_catalog(data,index)
+    figures=FigureIndex(data,index)
+    chosen=figures.associate(path.name,1,instruction+' [1]',1)
+    assert len(chosen)==1 and chosen[0].get('component_count',0)>=2
+    box=chosen[0]['bbox']
+    assert box[0]<=25 and box[2]>=310
+    assert figures.render(chosen[0]['id'],path.name).is_file()
+
+
+def test_unreviewed_thin_raster_strip_keeps_page_fallback(tmp_path):
+    data,index=tmp_path/'manuals',tmp_path/'index';data.mkdir()
+    path=data/'Strip.pdf'
+    with pymupdf.open() as pdf:
+        page=pdf.new_page(width=500,height=300)
+        page.insert_text((25,40),'Press the control to pause the current operation.',fontsize=11)
+        pix=pymupdf.Pixmap(pymupdf.csRGB,pymupdf.IRect(0,0,800,30),False)
+        pix.clear_with(0)
+        page.insert_image((25,55,425,70),stream=pix.tobytes('png'))
+        pdf.save(path)
+    build_figure_catalog(data,index)
+    figures=FigureIndex(data,index)
+    assert not figures.associate(path.name,1,'Press the control to pause the current operation. [1]',1)
     assert not figures.associate(path.name, 1, COVER + ' [1]', 1)
+
+
+def test_merged_controls_include_wrapped_sentence_without_next_heading():
+    from src.figures import _merge_inline_regions
+    with pymupdf.open() as pdf:
+        page=pdf.new_page(width=500,height=300)
+        regions=[{'bbox':[20,40,250,64],'visual_bbox':[x,42,x+15,58],
+                  'kind':'vector','inline_control':True,'step_text':'Press pause or continue,',
+                  'context_text':'Press pause or continue,','caption':'Controls'} for x in (70,140)]
+        blocks=[(pymupdf.Rect(20,42,250,62),'Press pause or continue,'),
+                (pymupdf.Rect(20,63,210,77),'the device follows the same action.'),
+                (pymupdf.Rect(20,90,180,106),'Next section')]
+        result=_merge_inline_regions(page,regions,blocks)
+        assert len(result)==1
+        assert result[0]['bbox'][3]==79
+        assert 'the device follows the same action.' in result[0]['step_text']
+        assert 'Next section' not in result[0]['step_text']
 
 
 def test_chapter_band_is_not_an_automatic_figure(tmp_path):

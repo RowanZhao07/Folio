@@ -4,11 +4,72 @@ import re
 from .tokenizer import tokenize
 from .query_understanding import conditional_advice, DURATION, unused_state
 
+
+def task_question(question):
+    """Separate explicit output requests from facts/conditions being asked about.
+
+    Only whole formatting clauses are removed. Negation, quantities and source
+    subjects inside a substantive question are never discarded as stop words.
+    """
+    formatting = (
+        r'(?:请|并请|麻烦|帮我)?(?:分别|逐项|简要|简短|详细)?(?:回答|说明|解释|整理)(?:一下)?',
+        r'(?:请|并请|并|同时)?(?:给出|提供|附上|注明|标注|列出)(?:对应的?|相关的?)?'
+        r'(?:手册)?(?:原文|依据|引用|来源|出处|页码)(?:依据|引用|出处|来源|页码)?'
+        r'(?:[和与及、](?:原文|依据|引用|来源|出处|页码))*',
+        r'(?:请|并请)?(?:用|以)(?:表格|列表|要点|中文|分点)(?:形式)?(?:回答|说明|展示|列出|整理)?',
+        r'(?:请|并请)?配(?:对应|相关)?(?:安装|拆卸|手势|示意)?图',
+        r'(?:请|并请)?按(?:完整)?(?:流程|步骤|顺序)(?:讲|说明|回答|介绍|整理)(?:一下)?',
+    )
+    kept=[]
+    for clause in re.split(r'([，,。；;？！?!])',question):
+        if not clause:continue
+        if any(re.fullmatch(pattern,clause.strip()) for pattern in formatting):
+            continue
+        # A combined instruction still has no product fact in it.
+        combined=re.sub(r'^(?:请|麻烦|帮我)','',clause.strip())
+        if re.fullmatch(r'(?:分别|逐项)?(?:回答|说明)并(?:给出|提供|附上)(?:手册)?原文(?:依据|引用|出处)?',combined):
+            continue
+        kept.append(clause)
+    text=''.join(kept)
+    text=re.sub(r'[，,。；;？！?!]{2,}',lambda m:m[0][-1],text)
+    return text.strip(' ，,。；;？！?!')
+
+
+def overview_question(question):
+    text=task_question(question).strip(' ，,。；;？！?!')
+    return bool(re.fullmatch(r'(?:请|帮我)?(?:简单|简要|大致)?(?:介绍|概述|了解)(?:一下)?(?:这款|这个|该)?(?:产品|设备|手表|相机|手机)?'
+                             r'|(?:产品|设备)?(?:概述|简介|介绍|主要功能|功能概览)'
+                             r'|(?:它|这|这个|这款|该产品|该设备)?(?:是什么(?:产品|设备|东西)?|是做什么的|是干什么的|主要有什么功能)',text))
+
+
+def requested_facets(question):
+    """Independent, explicitly asked tasks; retain the original scope/conditions."""
+    current=task_question(question).split('；追问：')[-1]
+    pieces=[p.strip(' ，,。') for p in re.split(r'[？?；;]',current) if p.strip(' ，,。')]
+    result=[]
+    for piece in pieces:
+        if (re.match(r'^(?:只(?:回答|针对)|不要|不列|无需|不用|请说明|请列出)',piece)
+                and not re.search(r'吗$|能否|是否|能不能',piece)):continue
+        # Parallel operations have their own verb. A list of objects or a
+        # condition followed by its consequence is not split into orphan nouns.
+        result.extend(p.strip(' ，,') for p in re.split(
+            r'[、，,]\s*(?:并且|并|以及|同时)?(?=(?:查看|关闭|开启|删除|编辑|保存|加载|安装|拆卸|导出|同步|升级|充电))',piece)
+            if p.strip(' ，,'))
+    if not 1<len(result)<=4:return [current]
+    # An alternative marker depends on the first clause's subject. Leave that
+    # existing comparison path intact rather than searching an orphan phrase.
+    if any(re.match(r'还是|或者|或是|能否|可以吗|是否',p) for p in result[1:]):return [current]
+    return result
+
 CONCEPTS={
     'factory':r'出厂(?:默认值|设置)?|factory\s*(?:defaults?|reset)',
     'custom':r'自定义|custom\s*defaults?',
 }
 SYNONYMS=[(r'首次|初次','第一次'),(r'卡住|卡着|夹纸|堵纸','卡纸'),
+          (r'无线网(?:络)?','Wi-Fi网络'),(r'先关(?!闭)','先关闭'),
+          (r'新机','第一次使用'),(r'接线','连接'),(r'大(?=字体|图标|音量)','大 '),
+          (r'品牌标志|开机标志|开机标识','徽标'),(r'途中|中途','过程中'),(r'卸下来|卸下','拆下'),
+          (r'电脑','计算机'),(r'清完|清干净','清理完'),
           (r'下水','入水'),(r'刹车','制动踏板'),(r'不粘','不沾'),(r'Bluetooth','蓝牙'),
           (r'还没连(?!接)','还没连接'),(r'一个多小时','超过1小时'),
           (r'一(?:个)?小时','1小时'),(r'两(?:个)?小时','2小时'),
@@ -16,6 +77,8 @@ SYNONYMS=[(r'首次|初次','第一次'),(r'卡住|卡着|夹纸|堵纸','卡纸
           (r'\biPhone\b','iOS'),(r'已经接着','已连接'),
           (r'屏幕太暗|屏幕太亮|调亮|调暗','屏幕亮度'),
           (r'电话号码','号码'),(r'存成联系人|储存联系人','添加联系人'),
+          (r'(?:完全)?无响应|(?:完全)?没反应|没有反应','无法正常工作'),
+          (r'背光不亮','背光无法正常工作'),
           (r'机内','机身内置'),(r'飞机','飞行器'),(r'内录','独立录音'),(r'外置麦克风','外接麦克风'),
           (r'用按键(?=.{0,12}录屏)','使用组合键'),(r'速度等级','Speed Grade')]
 SYNONYMS.extend([(r'喷头直径','喷嘴直径'),(r'\b(\d+(?:\.\d+)?)\s*min\b',r'\1分钟'),
@@ -46,6 +109,7 @@ class Intent:
 def parse_intent(question):
     # A negated question ("不能…吗") is a question, not an exclusion.
     # Only explicit contrast / don't-do requests are removed from the target.
+    question=task_question(question)
     excluded=[]
     def remove(match):
         value=match[1].strip(' ，。；、 ')
@@ -77,16 +141,20 @@ def parse_intent(question):
         query+=' 自定义'
     current=query.split('；追问：')[-1]
     words=set(tokenize(current))
-    actions=tuple(dict.fromkeys(a for a in re.findall(r'进入|保存|加载|重置|取消|激活|升级|充电|连接|暂停|恢复|退出|预约|导入|导出|切片|入水前|出水后',current)
+    actions=tuple(dict.fromkeys(a for a in re.findall(r'进入|查看|编辑|保存|加载|重置|取消|激活|升级|充电|连接|暂停|恢复|退出|预约|导入|导出|切片|入水前|出水后',current)
                               if a in words or a in {'入水前','出水后'}))
+    if re.search(r'查看|编辑',current) and re.search(r'已保存|已存储|保存过|保存的',current):
+        actions=tuple(a for a in actions if a!='保存')
     qualifiers=tuple(q for q in ['第一次','单次','连续','独立','自动','已连接','未连接'] if q in current)
     return Intent(query,positive,tuple(excluded),actions,qualifiers)
 
 def content_terms(query):
     low={'这台','这个','那个','进行','应该','可以','需要','运行','使用','支持','操作','具体','地方','还有','多少','现在','以后','能够','一直',
          '根据','按照','手册','产品','说明书','资料','告诉','请问','帮我','教我','介绍','回答','问题','提供','一下','这种','第一次','首次',
-         '指南','长辈','玩机','本机','开启','关闭','怎样','如何','完整','流程','结果','推荐','规格','大约','直接','分别','检查','处理','解决','应先','建议','一键','设置','持续'}
-    return {t for t in tokenize(query) if len(t)>1 and t not in low and not t.isdigit()}
+         '指南','长辈','玩机','本机','开启','关闭','怎样','如何','完整','流程','结果','推荐','规格','大约','直接','分别','检查','处理','解决','排查','诊断','修复','应先','建议','一键','设置','持续'}
+    return {t for t in tokenize(query) if len(t)>1 and t not in low and not t.isdigit()
+            and not re.fullmatch(r'(?:这|那|上述|以上|以下)?[一二两三四五六七八九十\d]+(?:项|种|个|条)(?:功能|操作|设置)?',t)
+            and not re.fullmatch(r'(?:能|可|会|需|要)(?:录|拍|印|用|充|连|存|播|测|关|开)',t)}
 
 def topic_terms(query):
     import jieba.posseg
@@ -103,9 +171,9 @@ def procedural_question(question):
         return True
     if re.search(r'仍|还是|全部.{0,8}后',current) and not re.search(r'怎么|如何|怎样',current):
         return False
-    if re.search(r'忘记|遗失|不需要|无法|失效|不支持',current):
+    if re.search(r'忘记|遗失|不需要|无法|失效|不支持',current) and not re.search(r'排查|诊断|修复|逐一检查|应先检查|需要检查|检查哪些|怎么检查',current):
         return False
-    factual=re.search(r'吗|能否|是否|多久|多少|多长|时长|长度|哪个地址|什么地址|哪个频段|什么格式|有何限制|有什么限制',current)
+    factual=re.search(r'吗|能否|是否|多久|多少|多长|时长|长度|哪个地址|什么地址|哪个频段|什么格式|有何限制|有什么限制|什么状态',current)
     # A first procedural subquestion remains procedural when followed by a
     # factual limit, without turning the latter into an entire extra workflow.
     first=re.split(r'[？?；;]',current)[0]

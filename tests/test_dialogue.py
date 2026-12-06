@@ -29,6 +29,13 @@ def test_unknown_model_and_chapter_grouping():
     result=r.resolve('M9 预约充电怎么操作？',None,[],{},[])
     assert result['status']=='prepared' and set(result['active_sources'])==set(CATALOG[-2:])
 
+
+def test_accessory_depth_rating_is_not_an_unavailable_camera_model():
+    resolver=DialogueResolver(['大疆_Osmo_Action_5_Pro.pdf'])
+    result=resolver.resolve('Osmo Action 5 Pro 配上 Osmo Action 60 米防水壳有什么区别',None,[],{},[])
+    assert result['status']=='prepared'
+    assert resolver.resolve('Osmo Action 77 怎么连接',None,[],{},[])['status']=='clarification'
+
 def test_explicit_scope_does_not_silently_answer_other_product():
     r=DialogueResolver(CATALOG)
     assert r.resolve('Mic2 怎么连接？',[CATALOG[0]],[],{},[])['status']=='clarification'

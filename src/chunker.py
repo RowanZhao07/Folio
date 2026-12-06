@@ -28,6 +28,9 @@ class Chunk:
     section: str         # 所在章节标题（可为空）
     char_len: int = 0
     token_len: int = 0
+    # Optional, JSON-serializable PDF cell/region provenance. None also supplies
+    # a class default for older pickled chunks which predate this attribute.
+    provenance: dict | None = None
 
     def to_meta(self) -> dict:
         return {

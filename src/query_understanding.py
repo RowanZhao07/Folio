@@ -52,7 +52,10 @@ def valid_rewrite(original,rewritten):
         if any(a in rewritten for a in actions) and not re.search(r'不是|不要|不想|不询问',rewritten):return False
     for pattern in (r'超过|大于|多于',r'小于|少于|不到',r'至少|不低于',r'最多|不超过'):
         if re.search(pattern,original) and not re.search(pattern,rewritten):return False
-    if re.search(r'不支持|不能|无法|没有|没|不要|不想|不使用|不用|无需',original) and not re.search(r'不|没|未|无|故障|失败',rewritten):return False
+    # "能不能/可不可以" is a yes/no question operator, not a negative
+    # operating condition. Any real negation after that operator still stays.
+    negative_source=re.sub(r'能不能|可不可以|是不是|会不会|有没有','是否',original)
+    if re.search(r'不支持|不能|无法|没有|没|不要|不想|不使用|不用|无需',negative_source) and not re.search(r'不|没|未|无|故障|失败',rewritten):return False
     return True
 
 
@@ -68,7 +71,8 @@ def conditional_advice(question):
 def needs_rewrite(question):
     # Clear unsupported factual requests do not benefit from paraphrasing.
     # Recovery targets informal wording, failed operations and condition ellipsis.
-    return conditional_advice(question) or informal_query(question)
+    return conditional_advice(question) or informal_query(question) or bool(re.search(
+        r'新机|先关(?!闭)|接线|无线网|大(?:字体|图标|音量)|一键|怎么进|怎样进|如何进|还是不|仍不|自己.{0,6}(?:取不出|拿不出)',question))
 
 
 def informal_query(question):

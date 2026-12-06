@@ -11,8 +11,9 @@ from .chunker import Chunk
 from .indexer import BM25Index
 from .tokenizer import tokenize, restore_term_boundaries
 from collections import Counter
-from .intent import parse_intent,content_terms,topic_terms,procedural_question,question_parts,requested_toggle,search_aliases
-from .query_understanding import conditional_advice, DURATION, unused_state
+from .intent import parse_intent,content_terms,topic_terms,procedural_question,question_parts,requested_toggle,search_aliases,requested_facets,overview_question,task_question
+from .tables import PDFTableIndex
+from .query_understanding import conditional_advice, DURATION, unused_state, MEASUREMENT
 
 def norm(text):return re.sub(r'\s+','',text).lower()
 
@@ -190,6 +191,7 @@ class Section:
 
 class EvidencePlanner:
     def __init__(self,index,data_dir=None,cache_dir=None):
+        self.tables=PDFTableIndex(data_dir,cache_dir)
         pages={}
         for c in index.chunks:
             key=(c.source,c.page_no);pages[key]=join_overlaps(pages.get(key,''),c.text)
@@ -295,9 +297,113 @@ class EvidencePlanner:
         self.atomic_index.build()
 
     def plan(self,question,sources,raw_chunks,complex_query=False):
+        question=task_question(question)
+        if overview_question(question) and sources:
+            return self.overview(sources)
+        facets=requested_facets(question)
+        if len(facets)==1:return self._plan_single(question,sources,raw_chunks,complex_query)
+        chunks=[];units=[];positions={};seen_units={}
+        for facet_id,facet in enumerate(facets,1):
+            selected,items=self._plan_single(facet,sources,raw_chunks,True)
+            if not items or not self.support(facet,selected)['ok']:continue
+            mapping={}
+            for old,c in enumerate(selected,1):
+                identity=(c.chunk_id,c.text)
+                if identity not in positions:
+                    chunks.append(c);positions[identity]=len(chunks)
+                mapping[old]=positions[identity]
+            for u in items:
+                identity=(norm(u['text']),mapping[u['citation']])
+                if identity in seen_units:
+                    seen_units[identity]['facet_ids'].append(facet_id)
+                    continue
+                unit={**u,'id':len(units)+1,'citation':mapping[u['citation']],
+                    'section':f'facet:{facet_id}:'+u['section'],'facet_id':facet_id,'facet_question':facet,
+                    'facet_ids':[facet_id],'show_scope':len(re.findall(r'[\u4e00-\u9fff]',u['title']))>=2 or bool(re.search(r'[a-zA-Z]{3}',u['title'])),
+                    'focused':True,'required':True}
+                units.append(unit);seen_units[identity]=unit
+        return chunks,units
+
+    def coverage(self,question,units,chunks=()):
+        facets=requested_facets(question)
+        missing_conditions=list(dict.fromkeys(condition for c in chunks if c.provenance
+            for condition in c.provenance.get('unresolved_conditions',[])))
+        if len(facets)==1 and not missing_conditions:return None
+        covered={n for u in units for n in u.get('facet_ids',[u.get('facet_id')]) if n is not None}
+        items=[{'question':q,'covered':bool(units) if len(facets)==1 else n in covered} for n,q in enumerate(facets,1)]
+        items += [{'question':'表格中对应条件：'+condition,'covered':False} for condition in missing_conditions]
+        return {'complete':all(f['covered'] for f in items),'facets':items}
+
+    def overview(self,sources):
+        """A product introduction draws on several descriptive sections."""
+        candidates=[]
+        for section in self.sections:
+            if section.source not in sources:continue
+            if re.search(r'故障|问题|警告|防水等级|潜水|声明|法律|保修',section.title):continue
+            for page,text in section.fragments:
+                for unit in self._units(display_passage(text,self.page_furniture.get((section.source,page),{}))):
+                    for sentence in re.split(r'(?<=[。！？])\s*',unit):
+                        title=section.title or text.splitlines()[0]
+                        if sentence.startswith(title):sentence=sentence[len(title):].strip()
+                        if not 20<=len(sentence)<=280 or re.match(PROCEDURE+r'|^[•●]',sentence):continue
+                        if not re.search(r'支持|采用|具备|提供|用于',sentence):continue
+                        if re.search(r'如果|仅|不支持|请勿|必须|故障|升级|配对失败|支持.{0,12}功能的|规定|工信部|声明',sentence):continue
+                        direct=bool(re.match(r'^(?:本产品|该产品|本设备|设备|产品|手表|手机|相机)(?:支持|采用|具备|提供|配备|搭载|可)',sentence))
+                        if not direct and (not re.search(r'支持|可用于|可帮助|能够',sentence) or
+                                           re.search(r'点击|打开|进入|选择|登录|长按|短按|安装|卸载',sentence)):continue
+                        # Introductory statements about another named model or
+                        # platform revision are not product-wide capabilities.
+                        identifiers=re.findall(r'\b[a-zA-Z]+\s*\d+[a-zA-Z0-9]*(?:\.\d+)*',sentence)
+                        if any(norm(identifier) not in norm(section.source) for identifier in identifiers):continue
+                        score=3*bool(re.search(r'概述|简介|介绍',title))+(2 if direct else 0)
+                        candidates.append((score,section.ordinal,section,page,sentence,title))
+        chosen=[];titles=set()
+        for _,_,section,page,text,title in sorted(candidates,key=lambda r:(-r[0],r[1])):
+            if title in titles:continue
+            titles.add(title);chosen.append((section,page,text,title))
+            if len(chosen)==6:break
+        chunks=[];units=[]
+        for source in sources:
+            cover=self.page_text.get((source,1),'').strip()
+            # The cover supplies product identity (e.g. a printer versus a
+            # robot). It need not contain a long "supports..." sentence.
+            # Only accept short title-like covers, never first-page procedures.
+            if (not cover or len(cover)>500 or re.search(r'[。！？]',cover) or
+                    re.search(r'目录|目次|contents|法律声明|版权所有',norm(cover)) or
+                    len(re.findall(r'^\s*\d+\s*$',cover,re.M))>4):continue
+            cover=re.sub(r'用户(?:手册|指南)|使用说明书|User\s*(?:Manual|Guide)','',cover,flags=re.I)
+            lines=[line.strip() for line in cover.splitlines() if line.strip() and not re.search(
+                r'建议使用前|^v?\d+(?:[.\-/]\d+)+$',line,re.I)]
+            if not lines or not any(re.search(r'[a-zA-Z\u4e00-\u9fff]',line) for line in lines):continue
+            text='\n'.join(lines)
+            c=Chunk(f'overview:cover:{source}',text,source,1,'产品封面')
+            chunks.append(c)
+            units.append({'id':len(units)+1,'text':text,'citation':len(chunks),'section':c.chunk_id,
+                'title':c.section,'procedure':False,'show_scope':True,'required':True,'focused':True,'identity':True})
+        for section,page,text,title in chosen:
+            c=Chunk(f'overview:{section.id}:p{page}',text,section.source,page,title)
+            chunks.append(c)
+            units.append({'id':len(units)+1,'text':text,'citation':len(chunks),'section':section.id,
+                'title':c.section,'procedure':False,'show_scope':True,'required':True,'focused':True})
+        return chunks,units
+
+    def _plan_single(self,question,sources,raw_chunks,complex_query=False):
         # Normalize common wording; these are search synonyms, never answer text.
         question=restore_term_boundaries(question,self.index.idf)
         intent=parse_intent(question);query=intent.query
+        table_pages=[(c.source,c.page_no) for c in raw_chunks[:4] if not sources or c.source in sources]
+        table_pages += [(c.source,c.page_no) for c,_ in self.atomic_index.search(query,5,sources=sources or None)]
+        rows=self.tables.lookup(query,table_pages)
+        if rows:
+            chunks=[];units=[]
+            for n,row in enumerate(rows,1):
+                c=Chunk(f'table:{row["source"]}:p{row["page_no"]}:{n}',row['text'],row['source'],row['page_no'],
+                        row['title'],provenance=row['provenance'])
+                chunks.append(c)
+                if row['provenance']['kind']=='pdf_table':
+                    units.append({'id':len(units)+1,'text':c.text,'citation':n,'section':c.chunk_id,'title':c.section,
+                                  'procedure':False,'focused':True,'required':True,'table':True})
+            return chunks,units
         latest=query.split('；追问：')[-1]
         storage_advice=conditional_advice(latest) and unused_state(latest)
         terms=content_terms(latest)
@@ -313,6 +419,12 @@ class EvidencePlanner:
         # outvote a new, sufficiently specified follow-up operation.
         dependent=bool(re.search(r'它|这种|这个|那个|该(?:功能|模式|状态)|[这那](?:种|个|台)',latest))
         retrieval_query=latest if len(anchor)>24 and len(content_terms(latest))>=3 and not dependent else query
+        post_failure=bool(re.search(r'(?:清理|处理|检查|完成|全部).{0,8}后.{0,8}(?:仍|还|依然)|(?:自行|自己).{0,8}(?:无法|不能|拿不出|取不出)|(?:无法|不能).{0,6}(?:自行|自己)',latest))
+        if post_failure:
+            retrieval_query=latest
+            # "How to handle it" asks for escalation, not a literal handling
+            # verb in the manual. Do not filter out contact/check instructions.
+            task_actions=set()
         hits=self.index.search(retrieval_query,48,sources=sources or None)
         atomic_scores={};facet_sections=[]
         for part in [retrieval_query]+question_parts(question):
@@ -342,6 +454,9 @@ class EvidencePlanner:
             if not any(not intent.conflicts(u) for u in self._units(c.text)):continue
             if task_actions and not any(has_action(a,c.text) for a in task_actions):continue
             section=self.by_id[c.chunk_id];title=title_key(section.title)
+            # A troubleshooting heading with no body is not an answer and must
+            # not out-rank a substantive section explaining the same feature.
+            if norm(c.text)==norm(section.title):continue
             exclusive={'保存','加载','重置'}
             target=actions&exclusive
             title_actions=set(parse_intent(section.title).actions)&exclusive
@@ -361,6 +476,17 @@ class EvidencePlanner:
             quantitative=bool(re.search(r'多久|多少|多长|时长|间隔|频率|几位',latest))
             if quantitative or (not procedural_question(latest) and re.search(r'\d+\s*(?:分钟|小时|秒|km/h)',latest,re.I)):exact_boost=0
             value=score*.55+atomic_scores.get(section.id,0)*1.8+title_strength*2+exact_boost+action_matches*5+(4 if (c.source,c.page_no) in seeds else 0)
+            if '进入' in actions and '进入' in section.title:value+=35
+            if post_failure:
+                objects=topics-{'问题','情况','操作','功能','设备','打印机','方法','处理','步骤','无法','不能'}
+                if objects and not any(norm(t) in norm(c.text) for t in objects):continue
+                if objects and not any(
+                    re.search(r'仍然|仍未|仍不|不能自行|无法自行|联系.{0,16}(?:维修|服务)|授权维修',u)
+                    and (any(norm(t) in norm(u) for t in objects) or
+                         re.search(r'联系.{0,16}(?:维修|服务)|授权维修',u))
+                    for u in self._units(c.text)):continue
+                escalation=bool(re.search(r'仍然|仍未|仍不|不能自行|无法自行|联系.{0,16}(?:维修|服务)|授权维修',c.text))
+                value=value*.5+(90 if escalation else 0)
             # Preserve quantity/negation modifiers that Chinese tokenization
             # separates from a noun (e.g. zero energy versus lower energy).
             qualified=[prefix+t for t in terms for prefix in ('零','无','非') if prefix+t in norm(latest)]
@@ -420,7 +546,7 @@ class EvidencePlanner:
         # Named alternatives are separate requested subjects, not competing
         # candidates. A strong first title must not hide the other named modes.
         named=[item for item in ranked if item[3]]
-        comparing=bool(re.search(r'区别|对比|比较|分别|相同|各.*(?:怎么|如何)|[、].*(?:和|与)|有什么不同',latest))
+        comparing=bool(re.search(r'区别|对比|比较|分别|相同|各.*(?:怎么|如何)|[、].*(?:和|与)|[和与及、].{1,35}有什么不同',latest))
         if comparing and len({title_key(item[1].title) for item in named})>1 and max(item[0] for item in named)>=primary[0]*.7:
             chosen=list({item[1].id:item for item in named[:6]}.values())
         for wanted in facet_sections:
@@ -466,14 +592,43 @@ class EvidencePlanner:
                 text='\n'.join(t for _,t in previous.fragments)
                 shared={t for t in set(tokenize(previous.title))&set(tokenize(item[1].title)) if len(t)>1}
                 short_intro=len(text)<180 and not re.search(STEP,text,re.M) and previous.fragments[-1][0]==item[1].fragments[0][0]
-                if (shared or short_intro) and previous.source==item[1].source and len(text)<800 and not re.search(STEP,text,re.M) and re.search(r'仅支持|前提|使用.{0,8}前|版本.*以上|确保',text) and not intent.conflicts(text):
+                if (shared or short_intro) and previous.source==item[1].source and len(text)<800 and not re.search(STEP,text,re.M) and re.search(r'仅支持|前提|使用.{0,8}前|版本.*以上|(?:请|必须|应|需)确保|(?:^|[。；：])\s*确保',text) and not intent.conflicts(text):
                     if previous.id not in {v[1].id for v in chosen}:
                         chosen.append((0,previous,self.index.chunks[n-1],False))
         # A continued procedure keeps original document order, never rank order.
         chosen.sort(key=lambda item:(item[1].source,item[1].ordinal))
+        # A diagram's partial circled labels may duplicate a full explanatory
+        # sequence on the same page. Prefer the complete sequence unless the
+        # illustration alone contains a concept explicitly asked by the user.
+        retained=[]
+        for item in chosen:
+            section=item[1];text=item[2].text
+            short_diagram=len(text)<300 and bool(re.search(r'^[①②③④⑤⑥⑦⑧⑨]',text,re.M))
+            redundant=False
+            if short_diagram:
+                for other in chosen:
+                    if other is item:continue
+                    if (other[1].source!=section.source or other[2].page_no!=item[2].page_no or
+                            len(re.findall(STEP,other[2].text,re.M))<3):continue
+                    shared=content_terms(section.title)&content_terms(other[1].title)
+                    asked=(content_terms(latest)-QUERY_ATTRIBUTES)&content_terms(text)
+                    if shared and not (asked-content_terms(other[2].text)):
+                        redundant=True;break
+            if not redundant:retained.append(item)
+        chosen=retained or chosen
         chunks=[];units=[];budget=5000 if complex_query else 2600
         for _,section,_,_ in chosen:
             for page,text in section.fragments:
+                # Repeated OCR function banners can sit inside a continuation
+                # page. Stop at the next explicitly named function instead of
+                # treating its numbered steps as part of the current operation.
+                boundary=None
+                for banner in re.finditer(r'(?:功能|操作)说明[（(][^）)\n]{0,70}[）)]\s*([^\n]{2,24})',text):
+                    next_title=banner[1].strip()
+                    if title_key(next_title) not in title_key(section.title) and title_key(section.title) not in title_key(next_title):
+                        boundary=banner.start();break
+                if boundary is not None:text=text[:boundary].rstrip()
+                if not text.strip():break
                 if len(text)>budget:continue
                 budget-=len(text)
                 c=Chunk(f'{section.id}:p{page}',text,section.source,page,section.title)
@@ -487,7 +642,12 @@ class EvidencePlanner:
                     if intent.conflicts(unit):continue
                     units.append({'id':len(units)+1,'text':unit,'citation':citation,'section':section.id,
                                   'title':section.title,'procedure':bool(re.match(PROCEDURE,unit)) and not bool(re.match(r'^\d{1,3}\s+\d{1,3}\b|^\d+(?:\.\d+)?\s*(?:mAh|Wh|GHz|MHz|GB|W|V|A)\b',unit,re.I))})
+                if boundary is not None:break
         units=self.scope_fault_branches(question,units)
+        if intent.actions:
+            units=[u for u in units if not (re.match(r'^如需(?:编辑|删除|重置|升级|卸载)',u['text'])
+                   and not any(a in u['text'][:12] for a in intent.actions))]
+            units=[{**u,'id':n} for n,u in enumerate(units,1)]
         units=self.focus_units(question,units)
         units=self.standalone_note(question,units)
         units=self.direct_fact_units(question,units)
@@ -662,6 +822,33 @@ class EvidencePlanner:
         if not units:return []
         current=parse_intent(question).query.split('；追问：')[-1]
         clauses=question_parts(question)
+        post_failure=bool(re.search(r'(?:清理|处理|检查|完成|全部).{0,8}后.{0,8}(?:仍|还|依然)|(?:自行|自己).{0,8}(?:无法|不能|拿不出|取不出)|(?:无法|不能).{0,6}(?:自行|自己)',current))
+        if post_failure:
+            objects=topic_terms(current)-{'问题','情况','操作','功能','设备','打印机','方法','处理','步骤','无法','不能'}
+            escalation=[u for u in units if re.search(r'仍然|仍未|仍不|不能自行|无法自行|联系.{0,16}(?:维修|服务)|授权维修',u['text'])
+                and (not objects or any(norm(t) in norm(u['text']) for t in objects) or
+                     re.search(r'联系.{0,16}(?:维修|服务)|授权维修',u['text']))]
+            if escalation:return [{**u,'id':n,'focused':True,'required':True} for n,u in enumerate(escalation,1)]
+        if len(clauses)==1 and not procedural_question(current) and re.search(r'多久|多长|时长',current):
+            notes=[]
+            for u in units:
+                note=re.search(r'(?:温馨提示|注意事项|说明)[：:]\s*(.+)',u['text'])
+                if not note:continue
+                sentence=re.split(r'(?<=[。！？])\s*',note[1])[0]
+                if re.search(r'\d+\s*(?:分钟|小时|秒|天|min(?![a-z])|h(?![a-z]))',sentence,re.I):
+                    terms=content_terms(current)-QUERY_ATTRIBUTES
+                    if sum(norm(search_aliases(t)) in norm(search_aliases(sentence)) for t in terms)>=max(1,len(terms)*.4):
+                        notes.append({**u,'text':sentence,'procedure':False,'focused':True,'required':True})
+            notes=list({norm(u['text']):u for u in notes}.values())
+            if len(notes)==1:return [{**notes[0],'id':1}]
+        # Colon-labelled facts are distinct operations, not one procedure.
+        # Match the requested label before completing any neighbouring steps.
+        labels=[]
+        if len(requested_facets(question))==1 and not re.search(r'完整|全部|所有|分别|比较|区别|哪些',current):
+            for u in units:
+                label=re.match(r'^[•●]\s*([^：:]{3,22})[：:]',u['text'])
+                if label and norm(search_aliases(label[1])) in norm(current):labels.append(u)
+        if labels:return [{**u,'id':n,'focused':True,'required':True} for n,u in enumerate(labels,1)]
         # A scoped question can identify a single clause through its requested
         # dimension, failure trigger, or a prohibition attached to the preceding step.
         if len({u['section'] for u in units})==1:
@@ -694,7 +881,7 @@ class EvidencePlanner:
         if matching_pairs:
             return [{**u,'id':n,'focused':True,'required':True} for n,u in enumerate(matching_pairs,1)]
         if not procedural_question(current) and re.search(r'未|没|无法|不成功',current):
-            repairs=[u for u in units if re.match(r'^(?:\d+[.．、)]\s*)?(?:如果|若|当)',u['text'])
+            repairs=[u for u in units if re.match(r'^[•●\s]*(?:\d+[.．、)]\s*)?(?:如果|若|当)',u['text'])
                      and re.search(r'未|没|无法|不成功',u['text'])
                      and len(content_terms(current)&content_terms(u['text']))>=3]
             if len(repairs)==1:
@@ -769,7 +956,8 @@ class EvidencePlanner:
         # Explicit complete/multi-phase requests retain their planned sections.
         if procedural_question(current) and re.search(r'完整|流程|顺序|依次|分别|怎么操作|入水前.*出水后|保存.*加载|激活.*升级',current):
             return units
-        if re.search(r'区别|对比|比较|有什么不同',current):
+        if (re.search(r'区别|对比|比较|有什么不同',current) or
+                (re.search(r'分别|各自',current) and not DURATION.search(current))):
             return [{**u,'focused':True,'required':True} for u in units]
         quantities=re.findall(r'\d+(?:\.\d+)?\s*(?:[×x*]\s*\d+|°|小时|分钟|秒|天|周|个月|刻度|ghz|gb|[- ]?bit)',current,re.I)
         # Once the planner has isolated a small coherent operation, answer every
@@ -791,7 +979,7 @@ class EvidencePlanner:
             # recommendation wording must not displace the hard duration.
             if re.search(r'多久|多长',current):
                 selected.update(u['id'] for u in units if re.search(r'\d+\s*(?:小时|分钟|秒|天|h\b)',u['text'],re.I))
-            if procedural_question(clauses[0]):
+            if procedural_question(current):
                 groups={u['section'] for u in units if u['id'] in selected and u['procedure']}
                 selected.update(u['id'] for u in units if u['section'] in groups and u['procedure'])
             if selected:
@@ -831,6 +1019,8 @@ class EvidencePlanner:
         if procedural_question(current) and not quantities:
             sections={u['section'] for u in units if u['id'] in selected}
             selected.update(u['id'] for u in units if u['section'] in sections and u['procedure'])
+            selected.update(u['id'] for u in units if u['section'] in sections and
+                re.match(r'^[•●]?\s*(?:对于|如果|若|当|适用于|仅适用于)',u['text']))
             selected_sections={u['section'] for u in units if u['id'] in selected}
             selected.update(u['id'] for u in units if u['section'] in selected_sections and re.search(r'请勿|禁止|警告|务必',u['text']))
         target=actions&{'保存','加载','重置'}
@@ -857,11 +1047,17 @@ class EvidencePlanner:
         """Unknown query terms count as missing evidence instead of zero IDF."""
         question=restore_term_boundaries(question,self.index.idf)
         query=parse_intent(question).query.split('；追问：')[-1]
+        if chunks and all(c.provenance and c.provenance.get('kind')=='pdf_table_unresolved' for c in chunks):
+            return {'ok':False,'coverage':0,'missing_identifiers':[],'missing_concepts':[],
+                    'matched_state_condition':False,'table_condition_unresolved':True}
+        if overview_question(query):
+            return {'ok':bool(chunks),'coverage':1.0 if chunks else 0.0,'missing_identifiers':[],
+                    'missing_concepts':[],'matched_state_condition':False}
         terms=content_terms(query)-QUERY_ATTRIBUTES;text=' '.join(c.text for c in chunks)
-        compact=re.sub(r'[^a-z0-9\u4e00-\u9fff]','',text.lower())
+        compact=re.sub(r'[^a-z0-9\u4e00-\u9fff]','',search_aliases(text).lower())
         identifiers=compact+re.sub(r'[^a-z0-9]','', ' '.join(c.source.lower() for c in chunks))
         missing_ascii=[t for t in re.findall(r'\b[a-zA-Z][a-zA-Z0-9]{2,}\b',query) if t.lower() not in identifiers]
-        scoped_text=' '.join(self.source_text.get(source,'') for source in {c.source for c in chunks})
+        scoped_text=norm(search_aliases(' '.join(self.source_text.get(source,'') for source in {c.source for c in chunks})))
         # POS alone can split technical vocabulary incorrectly (降风噪 -> 降风).
         # Only whole content tokens agreed on by both segmenters are concepts.
         # Unknown nouns are checked against the actual selected product corpus,
@@ -887,7 +1083,7 @@ class EvidencePlanner:
     def fallback_units(self,question,units):
         """A failed selector may expose only directly matching evidence units."""
         query=parse_intent(question).query.split('；追问：')[-1]
-        terms=content_terms(query)
+        terms=content_terms(query)-{'步骤','流程','方法','顺序','原文','依据','出处','页码','引用','回答'}
         compact=lambda value:re.sub(r'[^a-z0-9\u4e00-\u9fff]','',search_aliases(value).lower())
         weights={t:max(self.index.idf.get(t,6),1) for t in terms}
         total=max(sum(weights.values()),1)
@@ -946,6 +1142,11 @@ class EvidencePlanner:
                 continue
             if re.fullmatch(r'\d+\.\s*操作使用',line.strip()):continue
             start=bool(re.match(STEP+r'|^[•●①②③④⑤⑥⑦⑧⑨]|^[a-z][.、)]',line))
+            # "60 米。" continues a wrapped parameter, not step 60. Keeping
+            # its value with the preceding predicate also preserves table facts.
+            measurement=MEASUREMENT.match(line.strip())
+            measured=bool(measurement and not re.match(r'[a-zA-Z0-9]',line.strip()[measurement.end():]))
+            if measured or re.match(r'^\d+(?:\.\d+)?\s*(?:Hz|kHz|fps|bit|次|个|倍|杯)(?:\b|[，。；\s]|$)',line,re.I):start=False
             next_line=next((s.strip() for s in source_lines[line_no+1:] if s.strip()),'')
             if (re.match(r'^\s*(?:当|若|如果)',line) and re.search(r'失败|无法|异常|没有响应|无反应|不成功',line) and
                     re.search(r'步骤|检查|操作',line) and re.match(r'^(?:步骤\s*)?1[.．、)\s]',next_line)):

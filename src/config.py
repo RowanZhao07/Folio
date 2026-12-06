@@ -81,11 +81,12 @@ class Config:
     # 本地模型：默认 Qwen2.5-1.5B-Instruct（GPU 优先）；可换 MiniMind / Qwen3-0.6B 等
     llm_model_path: str = "Qwen/Qwen2.5-1.5B-Instruct"
     llm_device: str = ""                # 留空=自动（CUDA 优先，CPU 回退）；可写 "cuda" / "cpu"
-    llm_max_new_tokens: int = 512
+    llm_max_new_tokens: int = 768
     llm_local_files_only: bool = True  # Startup never silently downloads weights.
     context_max_chars: int = 4200
     history_max_turns: int = 3
     generation_timeout: int = 90
+    answer_repair_budget_ms: int = 20000  # Do not repeat an already slow draft.
 
     # ---------- 界面（Task 4）----------
     ui_host: str = "127.0.0.1"

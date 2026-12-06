@@ -12,6 +12,7 @@ ACTIONS = {
     'manuals.figures': ('关联手册配图','manual.read'),
     'model.select': ('选择原文证据','model.infer'),
     'model.generate': ('本地生成','model.infer'),
+    'model.verify': ('核对回答与手册事实','model.infer'),
     'api.read_pages': ('通过 API 阅读手册页','api.infer'),
     'api.chat': ('API 对话与工具调用','api.infer'),
     'model.rewrite': ('改写检索词','model.infer'),

@@ -1,0 +1,17 @@
+{
+  "description": "2026-12-06 synthesis development acceptance. New phrasings of known facts plus four additional manual facts. Once inspected, these are regression cases, not a blind holdout.",
+  "cases": [
+    {"id":"bluetooth_paraphrase","question":"DJI Mic2 我把发射器通过蓝牙和手机连起来后，还能在发射器里录音并使用降噪吗？","facts":[["不可用","不能","无法","不支持"],["降噪"]],"compare_evidence":true},
+    {"id":"bios_paraphrase","question":"ThinkPad X1 Carbon Gen12 开机出现品牌标志时，应反复按什么键进入 BIOS 设置？","facts":[["F1"],["徽标","标志"]]},
+    {"id":"activation_paraphrase","question":"Osmo Pocket 3 刚买来第一次用，激活要怎么做，升级固件前至少要多少电量？","facts":[["15%"],["Mimo"],["蓝牙"]]},
+    {"id":"easy_mode_paraphrase","question":"OPPO ColorOS 想同时把字、图标和声音变大，给长辈用，应该怎样开启简易模式？","facts":[["设置"],["辅助功能"],["简易模式"]]},
+    {"id":"jam_escalation_paraphrase","question":"奔图 P3300 卡纸清完后还不开始打印；如果自己拿不出卡纸，又该怎么处理？","facts":[["全部清除","清理干净","清除干净","清除所有"],["授权维修"]],"forbidden":["温度和湿度","打印介质","打印效果"]},
+    {"id":"partial_unknown","question":"DJI Mic2 如何开始独立录音？支持XenofluxXYZ吗？","facts":[["录音"],["未作答","未找到"]],"partial":true},
+    {"id":"watch_controls","question":"HUAWEI WATCH GT4 在手机运动健康上怎么启动运动，途中又怎么暂停、继续和结束？请按完整流程讲。","facts":[["暂停"],["继续"],["长按"],["结束"]],"merged_controls":true,"forbidden":["微信"]},
+    {"id":"pocket_handle","question":"Osmo Pocket 3 我想把全能手柄卸下来，应按哪个键、朝哪个方向取下？","facts":[["解锁"],["向下"]],"figure":true},
+    {"id":"new_depth_fact","question":"Osmo Action 5 Pro 裸机和配上 Osmo Action 60 米防水壳时，防水深度上限分别是多少？","facts":[["20米"],["60米"]]},
+    {"id":"new_alarm_fact","question":"HUAWEI WATCH GT4 在手表上新建闹钟时，不选重复周期，它会默认每天重复吗？","facts":[["单次"]],"compare_evidence":true},
+    {"id":"new_voice_versions","question":"HUAWEI WATCH GT4 的语音助手对华为手机的 EMUI 和 HarmonyOS 版本有哪些限制？","facts":[["10.1"],["HarmonyOS2"],["华为"]]},
+    {"id":"new_printer_setting","question":"奔图 P3300 自动关机设置在电脑上怎样找到？所有国家和地区都能用吗？","facts":[["打印机属性"],["辅助设置"],["不支持","不能","不可用"]]}
+  ]
+}
