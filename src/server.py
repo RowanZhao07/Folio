@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, SecretStr
 
 from .agent import ProductDocAgent
+from .tokenizer import clean_prose, preview_text
 from .api_reader import ApiConnection, ReaderError, TRIAL_SOURCE, TRIAL_PAGE, environment_connection, resolve_key
 from .config import REPO_ROOT, Config, load_config
 from .indexer import BM25Index
@@ -159,13 +160,9 @@ class Runtime:
             options.append({'id': spec.id, 'label': spec.label, 'parameters': spec.parameters,
                             'available': available, 'reason': '' if available else '本地权重尚未准备',
                             'backend': spec.backend})
-        connection = self.api_connection.settings()
-        if connection['enabled']:
-            options.append({'id':'api', 'label':connection['model'], 'parameters':'API',
-                            'available':True, 'reason':'', 'backend':'api'})
-        selected = self.workspace.preferences().get('model_id','default')
+        selected = self.workspace.preferences().get('model_id', 'default')
         return {'models': options, 'selected_id': selected if any(m['id'] == selected for m in options) else 'default',
-                'active_id': self.active_model_id, 'api_allowed': self.api_connection.allowed}
+                'active_id': self.active_model_id, 'api_allowed': False}
 
     def select_model(self, model_id):
         """Caller holds answer_lock; old weights are released before loading new ones."""
@@ -340,7 +337,20 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
 
     @app.get('/api/sessions/{sid}')
     def get_session(sid: str):
-        return session(sid)
+        # Reflow legacy extracts on read only. Stored transcripts and user
+        # messages remain exact records of the original interaction.
+        record = session(sid)
+        for message in record['messages']:
+            result = message.get('result') or {}
+            if message['role'] != 'assistant' or not result.get('sources') or result.get('backend') == 'api':
+                continue
+            message['content'] = clean_prose(message['content'])
+            if result.get('answer'):
+                result['answer'] = clean_prose(result['answer'])
+            for source in result['sources']:
+                if source.get('text'):
+                    source['text'] = preview_text(source['text'])
+        return record
 
     @app.patch('/api/sessions/{sid}')
     def rename(sid: str, body: RenameRequest):

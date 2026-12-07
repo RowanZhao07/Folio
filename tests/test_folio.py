@@ -264,3 +264,17 @@ def test_session_delete_and_invalid_id(client):
     assert client.patch(f'/api/sessions/{sid}',json={'title':'连接问题'}).status_code==200
     assert client.delete(f'/api/sessions/{sid}').status_code==200
     assert client.get(f'/api/sessions/{sid}').status_code==404
+
+def test_historical_pdf_wrap_repair_does_not_edit_user_or_stored_messages(client):
+    sid = client.post('/api/sessions').json()['id']
+    store = client.app.state.runtime.store
+    content = '拍摄画 面，Osmo Pocket 3，15 mm。'
+    store.append(sid, 'user', content)
+    store.append(sid, 'assistant', content, {'answer':content, 'backend':'evidence',
+                  'sources':[{'text':content, 'citation':1}]})
+    messages = client.get('/api/sessions/' + sid).json()['messages']
+    assert messages[0]['content'] == content
+    expected = '拍摄画面，Osmo Pocket 3，15 mm。'
+    assert messages[1]['content'] == messages[1]['result']['answer'] == expected
+    assert messages[1]['result']['sources'][0]['text'] == expected
+    assert store.get(sid)['messages'][1]['content'] == content

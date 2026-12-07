@@ -31,7 +31,7 @@ async function api(path,options={}){
 function announce(text){$('screen-status').textContent=text;}
 function duration(ms){return ms<1000?`${Math.round(ms)} ms`:`${(ms/1000).toFixed(1)} 秒`;}
 const modelButton = $('model-select');
-const answerModes = [{id:'answer', label:'智能回答'}, {id:'evidence', label:'只查手册'}];
+const answerModes = [{id:'answer', label:'智能回答'}];
 let preferenceWrite = Promise.resolve();
 
 function modelHelp() {

@@ -126,3 +126,32 @@ def split_sentences(text: str) -> List[str]:
     # 保留标点在句尾，避免丢失序号结尾
     parts = re.split(r"(?<=[。！？!?；;])", text)
     return [p.strip() for p in parts if p and p.strip()]
+
+# Only collapse layout whitespace inside Chinese prose. Keep ASCII word boundaries,
+# explicit paragraph breaks, numbering, and multi-space table columns.
+_CHINESE_GAP = re.compile(r'(?<=[\u3400-\u9fff，、（。！？；])[ \u00a0\u3000](?=[\u3400-\u9fff，。！？；、）])')
+
+
+def clean_prose(text):
+    return _CHINESE_GAP.sub('', text)
+
+
+def join_pdf_lines(text):
+    """Join soft wraps, retaining the word separator in e.g. 'Osmo Pocket 3'."""
+    return clean_prose(' '.join(line.strip() for line in text.splitlines() if line.strip()))
+
+
+def preview_text(text):
+    """Reflow a PDF excerpt without flattening its headings, lists or tables."""
+    lines = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        previous = lines[-1] if lines else ''
+        if (len(previous) >= 18 and re.search(r'[\u3400-\u9fff，、]$', previous)
+                and re.match(r'^[\u3400-\u9fff，。]', line)
+                and not re.search(r'\S[ \t]{2,}\S', previous + line)
+                and not re.match(r'^(?:步骤\s*\d|第.{1,6}[章节]|[一二三四五六七八九十]+、)', line)):
+            lines[-1] += line
+        else:
+            lines.append(line)
+    return clean_prose('\n'.join(lines))

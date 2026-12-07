@@ -33,6 +33,11 @@ AI-Agents-in-Depth-zh-CN(1).pdf
 models/
 *.safetensors
 
+# 本机量化权重 / 预编译运行时（体积远超仓库上限，不入库）
+Qwen3/
+*.gguf
+*.whl
+
 # Local development scratch files and full machine environment snapshots.
 /work/
 /not-exists/

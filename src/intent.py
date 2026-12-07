@@ -36,10 +36,43 @@ def task_question(question):
 
 
 def overview_question(question):
-    text=task_question(question).strip(' ，,。；;？！?!')
-    return bool(re.fullmatch(r'(?:请|帮我)?(?:简单|简要|大致)?(?:介绍|概述|了解)(?:一下)?(?:这款|这个|该)?(?:产品|设备|手表|相机|手机)?'
-                             r'|(?:产品|设备)?(?:概述|简介|介绍|主要功能|功能概览)'
-                             r'|(?:它|这|这个|这款|该产品|该设备)?(?:是什么(?:产品|设备|东西)?|是做什么的|是干什么的|主要有什么功能)',text))
+    # Product aliases have already been resolved. Match the remaining speech
+    # act in full, so "介绍一下它的低光模式" stays a feature question.
+    text = re.sub(r'[，,。？！?!\s]', '', task_question(question))
+    text = re.sub(r'^(?:你好|您好|我刚入门|我是新手|我想先|我想)?(?:能不能|能否|可以|麻烦|请)?'
+                  r'(?:先)?(?:向我|给我|跟我|帮我|为我)?(?:用大白话|简单地?|简要|大致|大概|详细地?)?', '', text)
+    text = re.sub(r'(?:吗|呢|吧|呀|啊)$', '', text)
+    thing = r'(?:(?:这款|这台|这部|这个|该|这|那)?(?:产品|设备|机器|东西|手表|相机|手机)|它|这个|这款|这台)'
+    if re.fullmatch(
+        rf'(?:介绍|概述|了解|认识|讲讲|说说|聊聊|讲解|科普)(?:一下)?(?:{thing})?'
+        rf'|(?:{thing})?(?:的)?(?:概述|简介|介绍|主要功能|功能概览|功能介绍|亮点|特点)'
+        rf'|(?:{thing})?(?:到底|主要|都)?(?:是什么(?:产品|设备|东西)?|是(?:用来)?(?:干|做)(?:什么|啥)的'
+        r'|(?:能|可以)(?:用来)?(?:做|干)(?:些)?(?:什么|啥)|有(?:哪些|什么|哪几种|几种)(?:功能|特点|亮点)'
+        r'|有啥(?:功能|特点|亮点)|有什么用(?:途)?|有何用途|有什么本事|有啥用)', text):
+        return True
+    # 组合问法（型号已被消解后常见）："请向我介绍一下 是干什么的"。
+    # 同时含"介绍类动词"与"它是什么/干什么"才判为概述，避免把
+    # "介绍一下它的低光模式"误判成产品概述。
+    return bool(re.fullmatch(
+        rf'(?:(?:介绍|讲讲|说说|聊聊)(?:一下)?)?(?:{thing})?(?:到底|主要)?'
+        r'(?:是(?:用来)?(?:干什么|做什么|干嘛|干啥)(?:用)?的|是啥|是什么|有什么用)', text))
+
+
+def answer_intent(question):
+    """Choose the presentation for the current task after product resolution."""
+    current = task_question(question.split('；追问：')[-1])
+    if overview_question(current):
+        return 'overview'
+    if re.search(r'排查|故障|报错|卡纸|连不上|开不了机|充不进电|没反应|怎么办|咋办', current):
+        return 'troubleshooting'
+    if procedural_question(current):
+        return 'procedure'
+    if re.search(r'多少|多久|多长|多深|多大|几(?:米|分钟|小时|个|台)|上限|下限|参数|范围', current):
+        return 'parameter'
+    if re.search(r'能不能|能否|可不可以|是否|行不行|吗[呀啊]?$', current):
+        return 'yes_no'
+    return 'explanation'
+
 
 
 def requested_facets(question):
@@ -73,7 +106,7 @@ SYNONYMS=[(r'首次|初次','第一次'),(r'卡住|卡着|夹纸|堵纸','卡纸
           (r'下水','入水'),(r'刹车','制动踏板'),(r'不粘','不沾'),(r'Bluetooth','蓝牙'),
           (r'还没连(?!接)','还没连接'),(r'一个多小时','超过1小时'),
           (r'一(?:个)?小时','1小时'),(r'两(?:个)?小时','2小时'),
-          (r'自己','自行'),(r'取不出|拿不出','无法取出'),(r'充不了电','无法充电'),(r'忘了','忘记'),
+          (r'(?:拍|录)(?:我)?自己','自拍'),(r'自己(?=取|拿|拆|处理|清理)','自行'),(r'取不出|拿不出','无法取出'),(r'充不了电','无法充电'),(r'忘了','忘记'),
           (r'\biPhone\b','iOS'),(r'已经接着','已连接'),
           (r'屏幕太暗|屏幕太亮|调亮|调暗','屏幕亮度'),
           (r'电话号码','号码'),(r'存成联系人|储存联系人','添加联系人'),
@@ -81,8 +114,12 @@ SYNONYMS=[(r'首次|初次','第一次'),(r'卡住|卡着|夹纸|堵纸','卡纸
           (r'背光不亮','背光无法正常工作'),
           (r'机内','机身内置'),(r'飞机','飞行器'),(r'内录','独立录音'),(r'外置麦克风','外接麦克风'),
           (r'用按键(?=.{0,12}录屏)','使用组合键'),(r'速度等级','Speed Grade')]
-SYNONYMS.extend([(r'喷头直径','喷嘴直径'),(r'\b(\d+(?:\.\d+)?)\s*min\b',r'\1分钟'),
+SYNONYMS.extend([(r'(?:给|让).{0,6}(?:朋友|客人|客人们|来客).{0,8}(?:开个网|上网|连网|用网|连.{0,2}Wi-?Fi)', '设置访客网络'),
+                 (r'蹭网|不让.{0,6}连我家网', '禁止设备访问网络'),
+                 (r'喷头直径','喷嘴直径'),(r'\b(\d+(?:\.\d+)?)\s*min\b',r'\1分钟'),
                  (r'拿出来|拿出','取出'),(r'没有跟着出来','未取出'),(r'取下|拔出','拆下')])
+SYNONYMS.extend([(r'咋办', '怎么办'), (r'咋(?=[\u4e00-\u9fff])', '怎么'),
+                 (r'^(?:怎么|如何|怎样)(?:截图|截屏)$', '怎么截取完整屏幕')])
 
 def search_aliases(text):
     """Normalize wording for matching only; never modify quoted source text."""
@@ -110,6 +147,8 @@ def parse_intent(question):
     # A negated question ("不能…吗") is a question, not an exclusion.
     # Only explicit contrast / don't-do requests are removed from the target.
     question=task_question(question)
+    question = re.sub(r'^(?:请|麻烦)?(?:给我|向我|帮我|跟我|为我)?(?:简单|详细)?'
+                      r'(?:介绍一下|讲讲|说说|解释一下|用大白话讲讲)\s*(?:它的|这款设备的)?(?=.{2})', '', question)
     excluded=[]
     def remove(match):
         value=match[1].strip(' ，。；、 ')
@@ -163,7 +202,7 @@ def topic_terms(query):
 
 
 def procedural_question(question):
-    current=question.split('；追问：')[-1]
+    current=question.split('；追问：')[-1].replace('咋办','怎么办').replace('咋','怎么')
     if conditional_advice(current):return False
     if re.search(r'(?:完整.{0,8}(?:周期|时长)|(?:怎么|如何|怎样)(?:变化|解释))',current):return False
     if re.search(r'各(?:自|应该)?(?:怎么|如何|怎样)',current):return True

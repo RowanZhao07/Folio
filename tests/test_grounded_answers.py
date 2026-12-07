@@ -92,7 +92,7 @@ def test_overview_paragraphs_bind_only_their_input_facts_and_still_need_semantic
             yield next(self.answers)
     units=[unit('设备采用彩色触摸屏。',source='Device.pdf'),
            dict(id=2,text='设备支持记录运动数据。',source='Device.pdf',citation=2,title='运动')]
-    model=Model();draft,metrics=model.compose('产品概述',units)
+    model=Model();draft,metrics=model._compose_brief('产品概述',units)
     assert draft.endswith('[E1][E2]') and metrics['citation_binding']=='group_input'
     claims,errors=parse_draft(draft,units)
     assert not errors and claims[0]['units']==[1,2]
@@ -187,8 +187,9 @@ def test_verified_paraphrase_is_published_and_bound_to_original_figure_evidence(
     result=agent.answer('蓝牙连接手机时内录和降噪是否可用？',sources=['Device.pdf'],emit=events.append)
     assert result['backend']=='local_model' and result['answer_style']=='grounded_paraphrase'
     assert result['grounding_check']['accepted'] and '不能使用。 [1]' in result['answer']
-    assert [name for name,_ in model.calls]==['compose','review']
-    assert result['metrics']['output_tokens']==37
+    assert [name for name,_ in model.calls]==['compose']
+    assert result['grounding_check']['review']=={'method':'anchor'}
+    assert result['metrics']['output_tokens']==25
     assert any('内录和降噪功能不可用' in t for t in seen)
     text_events=[e for e in events if e['event'] in {'token','replace'}]
     assert len(text_events)==1 and '[E1]' not in text_events[0]['text']
@@ -196,20 +197,20 @@ def test_verified_paraphrase_is_published_and_bound_to_original_figure_evidence(
     assert 'draft_answer' not in result
 
 
-def test_relevant_raw_passage_without_section_units_still_gets_semantic_prose_verification(tmp_path):
+def test_relevant_raw_passage_without_section_units_still_gets_anchor_verification(tmp_path):
     model=ProseModel('不能。通过蓝牙连接手机后，内录与降噪都无法使用。[1]')
     agent=app(tmp_path,model);events=[]
     agent.planner.plan=lambda q,sources,chunks,complex_query:(chunks,[])
     result=agent.answer('蓝牙连接手机时内录和降噪是否可用？',sources=['Device.pdf'],emit=events.append)
     assert result['backend']=='local_model' and result['grounding_check']['accepted']
-    assert [kind for kind,_ in model.calls]==['compose','review']
+    assert [kind for kind,_ in model.calls]==['compose']
     assert not any('原文一致性' in warning for warning in result['warnings'])
 
 
 def test_unsupported_explanation_falls_back_without_ever_publishing_the_draft(tmp_path):
     model=ProseModel('因为蓝牙芯片性能不足，所以内录不能用。[E1]',{'unsupported':[1],'missing':[]})
     events=[];result=app(tmp_path,model).answer('蓝牙连接手机时内录是否可用？',sources=['Device.pdf'],emit=events.append)
-    assert result['backend']=='evidence' and result['warnings']
+    assert result['backend']=='evidence' and not result['warnings']
     assert '芯片性能' not in result['answer']
     assert not any('芯片性能' in e.get('text','') for e in events)
 
@@ -218,7 +219,7 @@ def test_uncited_extra_advice_is_removed_only_if_supported_answer_remains_comple
     model=ProseModel('蓝牙连接手机时，内录和降噪功能不可用。[E1]\n可以用热水清洗发射器。')
     events=[];result=app(tmp_path,model).answer('蓝牙连接手机时内录和降噪是否可用？',sources=['Device.pdf'],emit=events.append)
     assert result['backend']=='local_model' and result['grounding_check']['accepted']
-    assert result['grounding_check']['discarded_draft_errors'] and result['warnings']
+    assert result['grounding_check']['discarded_draft_errors'] and not result['warnings']
     assert not any('热水' in e.get('text','') for e in events)
 
 
@@ -226,7 +227,9 @@ def test_cancel_during_review_does_not_publish_a_fallback(tmp_path):
     class Cancel(ProseModel):
         def review_claims(self,q,claims,units,cancel):cancel.set();return {},{}
     model=Cancel('内录和降噪都不能使用。[E1]');events=[]
-    result=app(tmp_path,model).answer('蓝牙连接手机时内录是否可用？',sources=['Device.pdf'],emit=events.append,cancel=threading.Event())
+    agent=app(tmp_path,model)
+    agent.cfg.semantic_review=True
+    result=agent.answer('蓝牙连接手机时内录是否可用？',sources=['Device.pdf'],emit=events.append,cancel=threading.Event())
     assert result['status']=='cancelled'
     assert not any(e['event'] in {'token','replace'} for e in events)
 
@@ -246,7 +249,7 @@ def test_generation_checkpoint_resumes_verification_without_repeating_generation
     with checkpointing({'node':node,'checkpoint':data},lambda *args:None):
         result=second.answer(question,sources=['Device.pdf'])
     assert result['grounding_check']['accepted']
-    assert [kind for kind,_ in model.calls]==['compose','review']
+    assert [kind for kind,_ in model.calls]==['compose']
 
 
 def test_filtering_an_extra_line_must_not_hide_a_missing_required_step(tmp_path):
@@ -263,7 +266,7 @@ def test_failed_draft_can_be_repaired_once_and_only_verified_text_is_published(t
         repairs=0
         def repair_answer(self,*args,**kwargs):
             self.repairs+=1
-            return '发射器的内录和降噪在蓝牙连接手机时都不可用。[1]',{'input_tokens':30,'output_tokens':20}
+            return '蓝牙连接手机时，内录和降噪都不可用。[1]',{'input_tokens':30,'output_tokens':20}
     model=Repair('内录和降噪都可用。[99]');events=[]
     result=app(tmp_path,model).answer('蓝牙连接手机时内录和降噪是否可用？',sources=['Device.pdf'],emit=events.append)
     assert model.repairs==1 and result['grounding_check']['accepted']

@@ -9,9 +9,10 @@ import hashlib
 import json
 from .chunker import Chunk
 from .indexer import BM25Index
-from .tokenizer import tokenize, restore_term_boundaries
+from .tokenizer import tokenize, restore_term_boundaries, clean_prose
 from collections import Counter
 from .intent import parse_intent,content_terms,topic_terms,procedural_question,question_parts,requested_toggle,search_aliases,requested_facets,overview_question,task_question
+from .manual_overview import introductory_units, chapter_catalog, indexed_overviews
 from .tables import PDFTableIndex
 from .query_understanding import conditional_advice, DURATION, unused_state, MEASUREMENT
 
@@ -211,6 +212,7 @@ class EvidencePlanner:
             source_parts.setdefault(source,[]).append(re.sub(r'[^a-z0-9\u4e00-\u9fff]','',search_aliases(text).lower()))
         self.source_text={source:' '.join(parts) for source,parts in source_parts.items()}
         self.page_text = pages
+        self.overview_index = indexed_overviews(data_dir, pages)
         self.page_furniture=page_furniture(pages)
         self.sections=[];current=None
         def flush():
@@ -295,6 +297,7 @@ class EvidencePlanner:
                     self.atomic_sections[key]=section.id
                     self.atomic_units[key]={'text':unit,'source':section.source,'page_no':page,'title':section.title,'section':section.id}
         self.atomic_index.build()
+        self.chapters = chapter_catalog(self.source_text, data_dir, self.sections)
 
     def plan(self,question,sources,raw_chunks,complex_query=False):
         question=task_question(question)
@@ -336,6 +339,15 @@ class EvidencePlanner:
 
     def overview(self,sources):
         """A product introduction draws on several descriptive sections."""
+        if sources and all(source in self.overview_index for source in sources):
+            chunks = [c for source in sources for c in self.overview_index[source]]
+            return chunks, [
+                dict(id=i, citation=i, section=c.chunk_id, title=c.section, text=c.text,
+                     required=True, procedure=False, focused=True, introductory=True)
+                for i, c in enumerate(chunks, 1)]
+        intro_chunks, intro_units = introductory_units(self.page_text, sources)
+        if len(intro_units) >= 2:
+            return intro_chunks, intro_units
         candidates=[]
         for section in self.sections:
             if section.source not in sources:continue
@@ -347,7 +359,7 @@ class EvidencePlanner:
                         if sentence.startswith(title):sentence=sentence[len(title):].strip()
                         if not 20<=len(sentence)<=280 or re.match(PROCEDURE+r'|^[•●]',sentence):continue
                         if not re.search(r'支持|采用|具备|提供|用于',sentence):continue
-                        if re.search(r'如果|仅|不支持|请勿|必须|故障|升级|配对失败|支持.{0,12}功能的|规定|工信部|声明',sentence):continue
+                        if re.search(r'https?://|www\.|热线|服务号|技术支持|部分路由器|推荐使用|请购买|如果|仅|不支持|请勿|必须|故障|升级|配对失败|支持.{0,12}功能的|规定|工信部|声明',sentence):continue
                         direct=bool(re.match(r'^(?:本产品|该产品|本设备|设备|产品|手表|手机|相机)(?:支持|采用|具备|提供|配备|搭载|可)',sentence))
                         if not direct and (not re.search(r'支持|可用于|可帮助|能够',sentence) or
                                            re.search(r'点击|打开|进入|选择|登录|长按|短按|安装|卸载',sentence)):continue
@@ -362,8 +374,10 @@ class EvidencePlanner:
             if title in titles:continue
             titles.add(title);chosen.append((section,page,text,title))
             if len(chosen)==6:break
-        chunks=[];units=[]
+        chunks, units = intro_chunks, intro_units
         for source in sources:
+            if any(c.source == source for c in intro_chunks):
+                continue
             cover=self.page_text.get((source,1),'').strip()
             # The cover supplies product identity (e.g. a printer versus a
             # robot). It need not contain a long "supports..." sentence.
@@ -381,16 +395,99 @@ class EvidencePlanner:
             units.append({'id':len(units)+1,'text':text,'citation':len(chunks),'section':c.chunk_id,
                 'title':c.section,'procedure':False,'show_scope':True,'required':True,'focused':True,'identity':True})
         for section,page,text,title in chosen:
+            if any(norm(text) in norm(c.text) for c in chunks):
+                continue
+            if len(units) >= 4:
+                break
             c=Chunk(f'overview:{section.id}:p{page}',text,section.source,page,title)
             chunks.append(c)
             units.append({'id':len(units)+1,'text':text,'citation':len(chunks),'section':section.id,
                 'title':c.section,'procedure':False,'show_scope':True,'required':True,'focused':True})
         return chunks,units
 
+    def _explicit_measurement(self, query, sources):
+        """Resolve a standalone scalar question to a page stating that property and value."""
+        if not sources or len(sources) != 1:
+            return None
+        match = re.fullmatch(r'(防水(?:深度)?|重量|净重|电池容量|额定功率|充电时长)'
+                             r'(?:最大|最多|最深)?(?:能到|可达|能达|有|是|为)?'
+                             r'(?:多少|几|多深|多重|多久)(米|克|千克|瓦|毫安时|小时|分钟)?', norm(query))
+        if not match:
+            return None
+        label = '防水深度' if match[1] == '防水' else match[1]
+        measures = {'防水深度':'米|m', '重量':'千克|公斤|克|kg|g', '净重':'千克|公斤|克|kg|g',
+                    '电池容量':'毫安时|mAh', '额定功率':'瓦|W', '充电时长':'小时|分钟|h|min'}
+        if match[2] and not re.fullmatch(measures[label], match[2], re.I):
+            return None
+        value = re.compile(re.escape(label) + r'\s*(?:最大|最小|约|大约|可达|可到|不超过|为|是|[：:])*\s*'
+                           r'\d+(?:\.\d+)?\s*(?:' + measures[label] + r')(?![a-zA-Z])', re.I)
+        pages = {}
+        for key, u in self.atomic_units.items():
+            if u['source'] != sources[0] or label not in u['text']:
+                continue
+            # Keep complete sentences with their subject and conditions. A
+            # number in an accessory name or another spec is insufficient.
+            for sentence in re.split(r'(?<=[。！？])', clean_prose(u['text'])):
+                sentence = sentence.strip()
+                # A section heading can be glued to the first sentence by PDF
+                # wrapping. Remove it only when the actual property follows.
+                if (re.fullmatch(r'(?:.{0,6}使用)?注意事项|技术参数|产品规格|规格参数', u['title'])
+                        and sentence.startswith(u['title']) and label in sentence[len(u['title']):]):
+                    sentence = sentence[len(u['title']):].strip()
+                if value.search(sentence) and len(sentence) <= 220:
+                    pages.setdefault((u['source'], u['page_no']), {})[sentence] = key
+        if len(pages) != 1:
+            return None
+        sentences = next(iter(pages.values()))
+        first_key = next(iter(sentences.values()))
+        first = self.atomic_units[first_key]
+        passage = ' '.join(sentences)
+        chunk = Chunk(first_key, passage, first['source'], first['page_no'], first['title'])
+        return [chunk], [dict(id=1, citation=1, text=passage, section=first['section'],
+                              title=first['title'], required=True, focused=True, exact_measurement=True)]
+
     def _plan_single(self,question,sources,raw_chunks,complex_query=False):
         # Normalize common wording; these are search synonyms, never answer text.
         question=restore_term_boundaries(question,self.index.idf)
         intent=parse_intent(question);query=intent.query
+        task = re.fullmatch(r'(?:怎么|怎样|如何)([\u4e00-\u9fff]{3,12})', norm(query))
+        if task and sources and len(sources) == 1:
+            # Unqualified “怎么做” can use one complete documented method.
+            # Do not mix steps from alternative methods on the same page.
+            methods = [s for s in self.sections if s.source == sources[0]
+                       and re.fullmatch(r'使用.{1,8}' + re.escape(task[1]), title_key(s.title))]
+            if len(methods) >= 2:
+                choices = []
+                for section in methods:
+                    if len(section.fragments) != 1:
+                        continue
+                    page, raw = section.fragments[0]
+                    sentence = clean_prose(' '.join(raw.removeprefix(section.title).split()))
+                    if (re.fullmatch(r'[^。？！]{6,85}。', sentence) and task[1] in norm(sentence)
+                            and re.search(r'按下|双击|点击|轻触', sentence)):
+                        choices.append((len(sentence), section, page, sentence))
+                if choices:
+                    _, section, page, sentence = min(choices, key=lambda choice: choice[0])
+                    chunk = Chunk(f'{section.id}:p{page}', sentence, section.source, page, section.title)
+                    return [chunk], [dict(id=1, citation=1, section=section.id, title=section.title,
+                                          text=sentence, required=True, focused=True, procedure=True)]
+        # "怎么用 X" and the heading "使用 X 功能" are equivalent. Prefer
+        # that page to an isolated warning whose heading repeats the feature.
+        feature = re.fullmatch(r'(?:怎么用|如何使用|怎样使用|怎么使用)(.{2,18}?)(?:功能)?', norm(query))
+        if feature and sources:
+            matches = [s for s in self.sections if s.source in sources and
+                       title_key(s.title) in {'使用'+feature[1], '使用'+feature[1]+'功能'}]
+            if len(matches) == 1 and len(matches[0].fragments) == 1:
+                section = matches[0]
+                page, raw = section.fragments[0]
+                body = raw.removeprefix(section.title).strip()
+                if 12 <= len(body) <= 900 and re.search(r'点击|双击|选择|按下|轻触|打开|开启', body):
+                    c = Chunk(f'{section.id}:p{page}', raw, section.source, page, section.title)
+                    items = [dict(id=i, citation=1, text=part, section=section.id, title=section.title,
+                                  procedure=True, required=True, focused=True)
+                             for i, part in enumerate(self._units(body), 1)]
+                    if items:
+                        return [c], items
         table_pages=[(c.source,c.page_no) for c in raw_chunks[:4] if not sources or c.source in sources]
         table_pages += [(c.source,c.page_no) for c,_ in self.atomic_index.search(query,5,sources=sources or None)]
         rows=self.tables.lookup(query,table_pages)
@@ -404,6 +501,9 @@ class EvidencePlanner:
                     units.append({'id':len(units)+1,'text':c.text,'citation':n,'section':c.chunk_id,'title':c.section,
                                   'procedure':False,'focused':True,'required':True,'table':True})
             return chunks,units
+        measured = self._explicit_measurement(query, sources)
+        if measured:
+            return measured
         latest=query.split('；追问：')[-1]
         storage_advice=conditional_advice(latest) and unused_state(latest)
         terms=content_terms(latest)
@@ -780,7 +880,10 @@ class EvidencePlanner:
         # Predicate synonyms used only for matching a yes/no question. Limit
         # this to the sentence ending so terms such as 有效期/有效位数 stay intact.
         current=re.sub(r'(?:有效|起作用|管用)(?=(?:了|的|吗|呢|么|[？?。，,；;\s])*$)','生效',current)
-        if (procedural_question(current) or len(question_parts(current))!=1 or
+        # A spoken condition followed by a yes/no predicate is one fact,
+        # e.g. “用蓝牙连手机，还能开降噪吗”. Both sides must match the same sentence.
+        conditional = re.fullmatch(r'[^，,？?；;]+[，,]\s*(?:还|仍)(?:能|可以|可不可以)[^，,？?；;]+', current)
+        if (procedural_question(current) or (len(question_parts(current))!=1 and not conditional) or
                 not re.search(r'吗|能否|是否|可否|是不是|还会|仍会',current)):
             return units
         terms=content_terms(current)-{'还会','仍会','仍然','依然','继续','正常','真的','到底','一直','还能'}
@@ -1151,11 +1254,17 @@ class EvidencePlanner:
             if (re.match(r'^\s*(?:当|若|如果)',line) and re.search(r'失败|无法|异常|没有响应|无反应|不成功',line) and
                     re.search(r'步骤|检查|操作',line) and re.match(r'^(?:步骤\s*)?1[.．、)\s]',next_line)):
                 start=True
+            # The next illustrated panel may begin immediately after a step.
+            if (current.rstrip().endswith('。') and re.fullmatch(r'[a-zA-Z0-9.-]{1,10}[\u4e00-\u9fff]{2,8}设置',line.strip())):
+                blocks.append(current.strip())
+                current = ''
+                continue
             if start and current:blocks.append(current.strip());current=''
-            current+=(' ' if current else '')+line
+            current += (' ' if current else '') + line.strip()
         if current:blocks.append(current.strip())
         result=[]
         for block in blocks:
+            block = clean_prose(block)
             numbered=bool(re.match(PROCEDURE+r'|^[•●]',block))
             # Keep a numbered action intact, including its conditions. Prose and
             # bullets become sentence-sized units so unrelated facts stay apart.
@@ -1181,5 +1290,5 @@ def render_units(units,selected,complete=None,include_notes=False):
     for u in chosen:
         if u.get('show_scope') and u.get('title') and u['title'] not in titles:
             lines.append('**适用章节：'+u['title']+'**');titles.add(u['title'])
-        lines.append(f"{u['text']} [{u['citation']}]")
+        lines.append(f"{clean_prose(u['text'])} [{u['citation']}]")
     return '\n\n'.join(lines),sorted(ids)

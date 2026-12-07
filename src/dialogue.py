@@ -1,7 +1,7 @@
 """Product and turn resolution without carrying previous assistant claims forward."""
 import re
 from .query_understanding import conditional_advice
-from .intent import task_question
+from .intent import task_question, overview_question
 
 def compact(text):
     return re.sub(r'[^a-z0-9\u4e00-\u9fff]','',text.lower())
@@ -27,8 +27,16 @@ class DialogueResolver:
             aliases.add(compact(parts[0]+''.join(clean)))
             for name in self.brand_aliases[source]:
                 aliases.update({name,compact(name+''.join(clean))})
+            # Product families often omit the series prefix in conversation
+            # ("Pocket 3", "Action 5 Pro"). Keep the generation with its noun.
+            for i, part in enumerate(clean[:-1]):
+                if re.fullmatch(r'[A-Za-z]{2,}', part) and clean[i+1].isdigit():
+                    model = compact(''.join(clean[i:]))
+                    aliases.add(model)
+                    aliases.update(name + model for name in self.brand_aliases[source])
             for key,values in hints.items():
                 if key in source:aliases.update(compact(v) for v in values)
+            aliases.update(brand + a for a in tuple(aliases) if a and a != brand and not a.startswith(brand))
             self.aliases[source]={a for a in aliases if len(a)>=2}
             self.groups[source]=compact(''.join(parts[:2])) if brand=='问界' else source
 
@@ -99,7 +107,14 @@ class DialogueResolver:
         if len({self.groups.get(s,s) for s in scope})>1:
             return {'status':'clarification','answer':'找到多个产品，请选择具体型号后再提问：\n\n'+'\n'.join('- '+s.removesuffix('.pdf').replace('_',' ') for s in scope),
                     'active_sources':[], 'dialogue_context':{'pending_question':question}}
-        if not scope and (conditional_advice(question) or re.search(r'连接|配网|开机|充电|重置|恢复出厂|没声音|怎么用|上网|清洁|清理|安装|设置|配对|调节|导出|测量',question)):
+        if not scope and re.search(r'这(?:玩意儿|东西|货|款|个|台|部|相机|设备|机器)|它|该产品|这款产品',question):
+            # 模糊指代且没有可继承的产品：直接把可选范围摆出来，比让用户重说一遍更友好。
+            names=[s.removesuffix('.pdf').replace('_',' ') for s in sorted(self.catalog)[:8]]
+            return {'status':'clarification','active_sources':[],
+                    'answer':'你想了解哪款产品？当前手册库里有：\n\n'+'\n'.join('- '+name for name in names)+
+                             '\n\n告诉我具体型号，或在“产品范围”里选择手册即可。',
+                    'dialogue_context':{'pending_question':question}}
+        if not scope and (overview_question(question) or conditional_advice(question) or re.search(r'连接|配网|开机|充电|重置|恢复出厂|没声音|怎么用|上网|清洁|清理|安装|设置|配对|调节|导出|测量',question)):
             return {'status':'clarification','answer':'请先告诉我产品名称或型号，也可以在“产品范围”中选择手册。','active_sources':[],
                     'dialogue_context':{'pending_question':question}}
         changed=bool(scope and active and set(scope)!=set(active))
@@ -114,6 +129,8 @@ class DialogueResolver:
         # Carry a compact task anchor only for actual anaphora/ellipsis. A new,
         # fully named Wi-Fi question does not inherit the old APP installation.
         unresolved=bool(re.search(r'这种|这个|那次|这次|它|之后.*数据|测完|找到以后|找到后|以后.*加载|先关哪个|还能|同步到手机|^那(?:只有|我|要|能)|等了.{0,18}(?:还没|怎么办)|^换成\s*[\d×x*]|^\d+[×x*]\d+.*模式|不需要.{0,12}了',task))
+        if overview_question(task):
+            unresolved=False
         anchor=context.get('evidence_topic') or prior
         if context.get('evidence_topic'):
             from .intent import content_terms

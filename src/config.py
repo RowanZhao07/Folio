@@ -78,8 +78,10 @@ class Config:
 
     # ---------- 本地模型（Task 3）----------
     llm_backend: str = "transformers"   # "transformers"（本地模型）| "rule"（规则式回退）
-    # 本地模型：默认 Qwen2.5-1.5B-Instruct（GPU 优先）；可换 MiniMind / Qwen3-0.6B 等
-    llm_model_path: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    # 本地模型：默认 Qwen3-4B-Instruct（GGUF Q4_K_M，llama.cpp 加载）；
+    # 也可填 HF 目录/模型名（transformers 加载），如 Qwen/Qwen2.5-1.5B-Instruct。
+    llm_model_path: str = os.getenv(
+        "FOLIO_MODEL_PATH", str(REPO_ROOT / "Qwen3" / "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"))
     llm_device: str = ""                # 留空=自动（CUDA 优先，CPU 回退）；可写 "cuda" / "cpu"
     llm_max_new_tokens: int = 768
     llm_local_files_only: bool = True  # Startup never silently downloads weights.
@@ -87,6 +89,8 @@ class Config:
     history_max_turns: int = 3
     generation_timeout: int = 90
     answer_repair_budget_ms: int = 20000  # Do not repeat an already slow draft.
+    review_batch: bool = True             # 批量语义核对（1 次调用代替 N 次），显著降延迟
+    semantic_review: bool = False         # 可选的额外模型复核；本地回答始终先做锚定校验
 
     # ---------- 界面（Task 4）----------
     ui_host: str = "127.0.0.1"
@@ -100,7 +104,7 @@ class Config:
 def load_config() -> Config:
     """返回集中配置对象。所有可调参数都集中在本文件，便于报告说明与统一管理。"""
     cfg = Config()
-    for version in ("folio-v6", "folio-v5", "folio-v3"):
+    for version in ("folio-v7", "folio-v6", "folio-v5", "folio-v3"):
         current = REPO_ROOT / "index" / version
         if (current / "manifest.json").exists() and not (current / '.building').exists():
             cfg.index_dir = current

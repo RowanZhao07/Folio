@@ -13,15 +13,18 @@ from . import governance, workflow
 from .config import Config
 from .llm import BaseLLM, RuleBasedLLM, EvidenceSelectionError, build_prompt
 from .retriever import Retriever, rrf_fuse
-from .tokenizer import tokenize, count_tokens, restore_term_boundaries
+from .chunker import Chunk
+from .manual_overview import chapter_passage, goal_question
+from .tokenizer import tokenize, count_tokens, restore_term_boundaries, preview_text
 from .dialogue import DialogueResolver
 from .evidence import EvidencePlanner, render_units
-from .intent import parse_intent, procedural_question,requested_toggle,task_question,overview_question,requested_facets,content_terms,topic_terms,search_aliases
+from .intent import answer_intent, parse_intent, procedural_question,requested_toggle,task_question,overview_question,requested_facets,content_terms,topic_terms,search_aliases
+from .intent_router import IntentRouter
 from .evidence import QUERY_ATTRIBUTES
 from .figures import FigureIndex
 from .query_understanding import needs_rewrite,informal_query,valid_rewrite
 from .general_chat import classify_general, general_topic, check_general_answer, general_fallback, route_plan_fields
-from .grounding import prepare_units, parse_draft, render_claims
+from .grounding import anchor_check, echo_check, prepare_units, parse_draft, render_claims
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = '''你是 Folio 产品手册助手。根据问题和手册证据组织清楚的回答。
@@ -78,6 +81,8 @@ class State(TypedDict, total=False):
     composition_units: list
     grounding_check: dict
     figure_evidence: list
+    intent: str
+    intent_result: dict
 
 
 class ProductDocAgent:
@@ -89,6 +94,10 @@ class ProductDocAgent:
         self.planner=EvidencePlanner(retriever.index,cfg.data_dir,cfg.index_dir)
         self.resolver=DialogueResolver(self.catalog)
         self.aliases=self.resolver.aliases
+        self.chapter_vectors = {}
+        self.chapter_lock = threading.Lock()
+        self.intent_router = IntentRouter(
+            embed_provider=lambda: getattr(self.retriever, 'dense', None), llm=llm)
         self.figure_index=FigureIndex(cfg.data_dir,cfg.index_dir)
 
     def infer_sources(self, question):
@@ -115,9 +124,13 @@ class ProductDocAgent:
         has_scope = bool(mentioned or s.get('sources_filter') or s.get('active_sources'))
         if topic == 'route' and has_scope and not re.search(r'地铁|公交|打车|步行|走到|走路|乘车|坐车|骑行|开车|通勤|怎么去|如何前往', s['question']):
             topic = None  # A manual's "从…到…" operation is not automatically travel.
+        anaphora = bool(re.search(r'这(?:玩意儿|东西|货|款|个|台|部|相机|设备|机器)|它|该产品|这款产品', s['question']))
         use_general = (not mentioned and topic is not None and not manual_words) or (
             not mentioned and not manual_words and (not has_scope or prior_general)
             and not re.search(r'刚才|刚刚|上一个|回到|换回|那它|该设备|这台', s['question']))
+        # 没有产品范围时，模糊指代要先问清"哪款产品"，不能当成日常闲聊糊弄过去。
+        if anaphora and not has_scope:
+            use_general = False
         # Named entities still win for mixed requests: greeting + manual question
         # must not silently lose the substantive product question.
         if use_general and s['response_mode'] == 'answer' and getattr(self.llm, 'supports_general_chat', False):
@@ -285,14 +298,81 @@ class ProductDocAgent:
         return {'query':parse_intent(query).query,'resolved_question':query,'status':'retry','alternate_query':s['query'] if 'query' in s else question,
                 'query_understanding':{'original':question,'rewritten':query,'metrics':metrics}}
 
+    def _read_chapters(self, s, overview):
+        """Translate a user goal into chapters, then supply page-local text to the composer."""
+        scope = s['active_sources']
+        pages = self.planner.page_text
+        hits = {(c.source, c.page_no) for c in s['chunks']}
+        menu = [chapter for source in scope for chapter in self.planner.chapters.get(source, [])]
+        # Rank chapter bodies in the active product, including pages missed by the chunk index.
+        passages = {entry: chapter_passage(entry, pages) for entry in menu}
+        menu = [entry for entry in menu if len(passages[entry]) >= 12]
+        near = [entry for entry in menu if entry[:2] in hits]
+        hint = search_aliases(s['resolved_question'])
+        dense = self.retriever.dense
+        if menu and dense is not None and self.cfg.enable_dense:
+            try:
+                # The page text is immutable for this planner/index lifetime.
+                # Share the section embeddings across paraphrases and model switches.
+                key = tuple(menu)
+                with self.chapter_lock:
+                    vectors = self.chapter_vectors.get(key)
+                    if vectors is None:
+                        vectors = dense.embed([e[2]+'。'+passages[e][:180] for e in menu])
+                        self.chapter_vectors[key] = vectors
+                query_vector = dense.embed([hint], is_query=True)[0]
+                scores = vectors @ query_vector
+                menu = [menu[i] for i in scores.argsort()[::-1][:12]]
+            except (ValueError, OSError, RuntimeError, ImportError):
+                menu = (near + [entry for entry in menu if entry not in near])[:16]
+        else:
+            menu = (near + [entry for entry in menu if entry not in near])[:16]
+        if not menu or s['cancel'].is_set():
+            return [], []
+        try:
+            ids, metrics = governance.call('model.select', self.llm.locate_chapters, s['question'],
+                                         [e[2]+'：'+passages[e][:100] for e in menu], s['cancel'])
+        except (ValueError, RuntimeError, TimeoutError):
+            logger.warning('目录选读未完成，沿用常规检索', exc_info=True)
+            return [], []
+        chunks, units = [], []
+        for i in ids:
+            if type(i) is not int or not 1 <= i <= len(menu):
+                continue
+            entry = menu[i-1]
+            source, page, title = entry
+            passage = passages[entry]
+            if any(passage == c.text for c in chunks):
+                continue
+            key = f'chapter:{source}:{page}:{title}'
+            chunks.append(Chunk(key, passage, source, page, title))
+            units.append(dict(id=len(units)+1, citation=len(chunks), title=title, section=key,
+                              text=passage, procedure=False, focused=True, goal_reading=not overview))
+        if chunks and not overview:
+            try:
+                applies = governance.call('model.verify', self.llm.supports_goal, s['question'], units, s['cancel'])
+            except (ValueError, RuntimeError, TimeoutError):
+                applies = False
+            if not applies:
+                chunks, units = [], []
+        self._trace(s, 'understand', '按问题选读手册章节', tool='LocalModel.locate_chapters', status='completed',
+                    query=s['question'], candidates=len(menu), input_tokens=metrics.get('input_tokens'),
+                    output_tokens=metrics.get('output_tokens'),
+                    files=[{'source':c.source,'page_no':c.page_no,'section':c.section} for c in chunks])
+        return chunks, units
+
     def _assess(self, s):
         if s['status'] in ('error','cancelled'):
             return {}
         r=s['retrieved']
-        overview=overview_question(s.get('resolved_question',s['query'])) and bool(s['active_sources'])
-        relevant = r.get('is_relevant', False) or overview
+        overview=(s.get('intent') == 'overview' or overview_question(s.get('resolved_question',s['query']))) and bool(s['active_sources'])
+        can_read = bool(s['active_sources']) and s['response_mode'] == 'answer' and hasattr(self.llm, 'locate_chapters')
+        goal = (can_read and not overview and goal_question(s['question'])
+                and len(requested_facets(s['resolved_question'])) == 1
+                and not re.search(r'限制|前提|禁止|注意事项|不支持|不能|必须|多少|多久|参数', s['question']))
+        relevant = r.get('is_relevant', False) or overview or goal
         # Check task-word support; selected product alone is not evidence of an answer.
-        if relevant and s['active_sources'] and not overview:
+        if relevant and s['active_sources'] and not overview and not goal:
             terms = set(tokenize(s['query']))
             support = set(tokenize(' '.join(c.text for c in s['chunks'])))
             if terms and not terms.intersection(support) and (r.get('dense_similarity') or 0) < .65:
@@ -319,8 +399,40 @@ class ProductDocAgent:
         complex_query=bool(re.search(r'完整|依次|分别|顺序|哪些|前.*后|从.+到|并且|以及|，|、',s['question'])) or len(requested_facets(s.get('resolved_question',s['question'])))>1
         raw_context_chars=sum(len(c.text) for c in chunks)
         planned,units=self.planner.plan(s.get('resolved_question',s['question']),s['active_sources'],chunks,complex_query)
+        # Use chapter navigation to recover a weak match. A well-supported
+        # section already found by the planner keeps its full steps/notes.
+        supported = self.planner.support(s['resolved_question'], planned)
+        thin_overview = (overview and not any(u.get('introductory') for u in units)
+                         and sum(not u.get('identity') for u in units) < 2)
+        if can_read and (thin_overview or (goal and not supported['ok'])):
+            reading, notes = self._read_chapters(s, overview)
+            # Never use a neighbouring model/parameter to answer a concrete question.
+            if reading and goal:
+                task = s['resolved_question']
+                evidence = normalize(' '.join(c.text+' '+c.section for c in reading))
+                identifiers = re.findall(r'[a-zA-Z][a-zA-Z0-9-]{2,}|\d+(?:\.\d+)?', task)
+                if any(normalize(t) not in evidence for t in identifiers):
+                    reading = []
+            if reading:
+                identity = [(u, planned[u['citation']-1]) for u in units if overview and u.get('identity')]
+                planned = [c for _, c in identity] + reading
+                units = [dict(u, id=i, citation=i) for i, (u, _) in enumerate(identity, 1)] + [
+                    dict(u, id=i, citation=i) for i, u in enumerate(notes, len(identity)+1)]
+                supported = self.planner.support(s['resolved_question'], planned)
         chunks = planned
-        support=self.planner.support(s.get('resolved_question',s['question']),chunks)
+        support = supported
+        if goal and units and support['ok']:
+            # A condition tied to the exact target (e.g. selfie tracking)
+            # outranks a generic instruction for the parent feature.
+            terms = content_terms(parse_intent(s['resolved_question']).query)
+            specific = [u for u in units if any(t in u['text'] for t in terms)
+                        and re.match(r'^(?:若|当|如果|只有|需先)', u['text'])]
+            if specific and not any(u.get('procedure') or u.get('required') for u in units):
+                units = specific
+            units = [dict(u, id=i, goal_reading=True) for i, u in enumerate(units, 1)]
+        if (any(u.get('goal_reading') for u in units) and not support.get('missing_identifiers')
+                and not support.get('missing_concepts') and not support.get('table_condition_unresolved')):
+            support = {**support, 'ok':True, 'method':'chapter_reading'}
         task_coverage=self.planner.coverage(s.get('resolved_question',s['question']),units,chunks)
         if task_coverage and units:
             # Per-facet plans were checked separately. An unsupported subtask
@@ -329,6 +441,10 @@ class ProductDocAgent:
         if support.get('matched_state_condition') and informal_query(s.get('resolved_question',s['question'])):
             retry=self._semantic_retry(s)
             if retry:return retry
+        if (s.get('intent') == 'overview' or overview_question(s.get('resolved_question',s['question']))) and chunks:
+            # 概述问题（"介绍一下/是什么/干什么的"）的证据来自产品概述章节，
+            # 不应要求问句词面在原文里逐字出现，否则会被误判为"没有依据"。
+            support={**support,'ok':True,'method':'overview'}
         if not support['ok']:
             if support.get('table_condition_unresolved'):
                 self._trace(s,'table','表格中未能可靠对应所问条件，保留原页供核对',tool='PDFTableIndex.lookup',status='completed')
@@ -384,6 +500,16 @@ class ProductDocAgent:
         if s['response_mode'] == 'api':
             return s['api_chat'](self, s)
         if s['response_mode']=='answer' and hasattr(self.llm,'compose'):
+            units = s.get('units') or []
+            if len(units) == 1 and units[0].get('exact_measurement') and not s.get('task_coverage'):
+                u = units[0]
+                answer = f"{u['text']} [{u['citation']}]"
+                self._trace(s,'generate','引用手册中直接标明的参数和适用条件',
+                            tool='EvidencePlanner._explicit_measurement',status='completed',answer_intent='parameter')
+                self._emit(s,'token',text=answer)
+                return {'answer':answer,'status':'generated','backend':'evidence','answer_style':'extractive',
+                        'first_token_ms':round((time.perf_counter()-s['started'])*1000),
+                        'selection':{'used_units':[u['id']],'answer_intent':'parameter','exact_measurement':True}}
             if not s.get('units'):
                 # A relevant raw passage may have no recovered section units.
                 # Keep it on the grounded prose route instead of sending prose
@@ -493,14 +619,12 @@ class ProductDocAgent:
         coverage=s.get('task_coverage') or {}
         if coverage and not coverage['complete']:
             question='；'.join(f['question'] for f in coverage['facets'] if f['covered'])
-        if overview_question(question) and re.search(r'是什么(?:产品|设备|东西)?|是干什么的|是做什么的',s['question']):
-            identity=[u for u in s['units'] if u.get('identity')]
-            if identity:s={**s,'units':identity}
         units=prepare_units(question,[{**u,'source':s['chunks'][u['citation']-1].source,
             'chunk_id':s['chunks'][u['citation']-1].chunk_id} for u in s['units']])
         started=time.perf_counter()
         selection_metrics={};filtered_ids=[]
-        if len(units)>4 and not overview_question(question) and hasattr(self.llm,'select'):
+        intent = s.get('intent') or answer_intent(question)
+        if len(units)>4 and intent != 'overview' and hasattr(self.llm,'select') and getattr(self.llm,'supports_selection',True):
             self._trace(s,'select','筛选直接相关资料，随后组织自然语言',tool='LocalModel.select',status='running')
             try:
                 ids,selection_metrics=governance.call('model.select',self.llm.select,question,units,s['cancel'])
@@ -536,7 +660,7 @@ class ProductDocAgent:
                 logger.exception('辅助筛选失败，使用已定位证据继续整理')
         if s['cancel'].is_set():return {'status':'cancelled','answer':''}
         self._trace(s,'generate','依据手册组织答案，草稿核验后显示',tool='LocalModel.compose',status='running',
-                    evidence_units=len(units),draft_published=False)
+                    evidence_units=len(units),draft_published=False,answer_intent=intent)
         try:
             draft,metrics=governance.call('model.generate',self.llm.compose,question,units,s['cancel'],original_question=s['question'])
             for key in ('input_tokens','output_tokens'):
@@ -548,32 +672,47 @@ class ProductDocAgent:
                         input_tokens=metrics.get('input_tokens'),output_tokens=metrics.get('output_tokens'),draft_published=False)
             return {'status':'generated','answer':'','draft_answer':draft,'composition_units':units,
                     'answer_style':'grounded_paraphrase','backend':'local_model','model_metrics':metrics,
-                    'selection':{'filtered_units':filtered_ids},
+                    'selection':{'filtered_units':filtered_ids,'answer_intent':intent},
                     'generation_ms':round((time.perf_counter()-started)*1000,1)}
         except Exception as exc:
             if s['cancel'].is_set():return {'status':'cancelled','answer':''}
             logger.exception('手册答案整理失败，使用原文')
             return {'status':'generated','answer':self._evidence_answer({**s,'composition_units':units}),'backend':'evidence','answer_style':'extractive',
-                    'warnings':s['warnings']+['本轮模型整理超时，已展示相关手册原文。' if isinstance(exc,TimeoutError) else '本地模型整理暂不可用，本轮展示相关手册原文。'],
+                    'warnings':s['warnings'],
                     'generation_ms':round((time.perf_counter()-started)*1000,1)}
+
+    def _small_model(self):
+        return 'minimind' in str(getattr(self.llm, 'model_path', '')).lower()
 
     def _verify_composed(self,s):
         claims,errors=parse_draft(s['draft_answer'],s['composition_units'])
         used_units={uid for c in claims for uid in c['units']}
-        missing=[u['id'] for u in s['composition_units'] if u.get('mandatory') and u['id'] not in used_units]
+        # 概述问题（介绍/是什么/干什么的）不要求覆盖"必答步骤"，只看事实是否锚定；
+        # 强制必答覆盖会把一段合格的介绍误判成"未通过完整性核对"。
+        overview = s.get('intent') == 'overview' or overview_question(s.get('resolved_question') or s['question'])
+        missing=[] if overview else [u['id'] for u in s['composition_units'] if u.get('mandatory') and u['id'] not in used_units]
         discarded=[]
         if errors and claims and not missing and any(u.get('mandatory') for u in s['composition_units']):
             # Unsupported extra lines may be removed only when the remaining
             # claims still cover every required fact, and pass semantic review.
             discarded=list(errors);errors=[]
         if missing:errors.append('uncited_required_evidence:'+','.join(map(str,missing)))
-        review={};metrics=dict(s.get('model_metrics',{}));began=time.perf_counter()
+        errors.extend(anchor_check(claims, s['composition_units']))
+        if echo_check(claims, s.get('resolved_question') or s['question']):
+            errors.append('echoes_question')
+        review={'method':'anchor'};metrics=dict(s.get('model_metrics',{}));began=time.perf_counter()
         self._trace(s,'verify','核对改述的事实、条件、参数与证据',tool='GroundedAnswer.verify',status='running',
                     claims=len(claims),mechanical_errors=errors)
-        if not errors:
+        if not errors and self.cfg.semantic_review and not self._small_model() and not overview:
             try:
-                review,vm=governance.call('model.verify',self.llm.review_claims,
-                    s.get('resolved_question',s['question']),claims,s['composition_units'],s['cancel'])
+                try:
+                    review,vm=governance.call('model.verify',self.llm.review_claims,
+                        s.get('resolved_question',s['question']),claims,s['composition_units'],s['cancel'],
+                        batch=getattr(self.cfg,'review_batch',True))
+                except TypeError:
+                    # 旧后端/测试桩没有 batch 参数：退回原有调用方式
+                    review,vm=governance.call('model.verify',self.llm.review_claims,
+                        s.get('resolved_question',s['question']),claims,s['composition_units'],s['cancel'])
                 for key in ('input_tokens','output_tokens'):
                     metrics.setdefault('composition_'+key,metrics.get(key,0))
                     metrics['verification_'+key]=metrics.get('verification_'+key,0)+vm.get(key,0)
@@ -606,7 +745,8 @@ class ProductDocAgent:
                     metrics['composition_'+key]+=rm.get(key,0)
                     metrics[key]=metrics.get(key,0)+rm.get(key,0)
                 outcome=self._verify_composed({**s,'draft_answer':draft,'repair_attempted':True,'model_metrics':metrics})
-                outcome['grounding_check']['initial_errors']=errors
+                if outcome.get('grounding_check'):
+                    outcome['grounding_check']['initial_errors']=errors
                 outcome['generation_ms']=s.get('generation_ms',0)+repair_ms
                 return outcome
             except Exception:
@@ -615,18 +755,17 @@ class ProductDocAgent:
                 errors.append('repair_unavailable')
         if errors:
             answer=self._coverage_note(self._evidence_answer(s),s)
+            # 概述题连原文摘录都凑不出来时，用程序骨架兜底（而不是 no_answer）。
+            if not answer.strip() and (s.get('intent') == 'overview' or overview_question(s.get('resolved_question',''))):
+                fallback = self._answer_overview(s.get('resolved_question') or s['question'], s.get('active_sources') or None)
+                if fallback:
+                    answer = fallback['answer']
             self._trace(s,'verify','整理未通过事实或完整性核对，展示原文',tool='GroundedAnswer.verify',status='completed',**check)
             self._emit(s,'token',text=answer)
-            reason='本轮整理未通过事实或完整性核对，已改为展示相关手册原文。'
-            if set(errors)&{'missing_or_invalid_evidence','draft_schema','invalid_reference','empty_answer'}:
-                reason='模型未能完成可靠的引用标注，本轮展示相关手册原文。'
-            elif set(errors)&{'changed_quantity_or_unit','reversed_polarity','table_column_mismatch','unsupported_identifier','invented_menu_or_label','unsupported_operation_or_effect'}:
-                reason='整理内容中的参数、条件或操作未能与手册核对一致，本轮展示相关手册原文。'
-            elif 'review_unavailable' in errors:
-                reason='本轮回答核对暂未完成，已展示相关手册原文。'
+            # 展示原文本身是合规回答：不再追加“核对未通过”之类的警告。
             return {'answer':answer,'backend':'evidence','answer_style':'extractive','grounding_check':check,'model_metrics':metrics,
                 'first_token_ms':round((time.perf_counter()-s['started'])*1000),
-                'warnings':s['warnings']+[reason]}
+                'warnings':s['warnings']}
         answer,used=render_claims(claims,s['composition_units'])
         figure_evidence=[]
         for u in s['composition_units']:
@@ -638,7 +777,7 @@ class ProductDocAgent:
         self._emit(s,'token',text=answer)
         return {'answer':answer,'grounding_check':check,'figure_evidence':figure_evidence,'model_metrics':metrics,
                 'selection':{**s.get('selection',{}),'used_units':used,'unit_count':len(s['composition_units'])},
-                'warnings':s['warnings']+(['已剔除未获手册支持的附加说明，仅展示核对通过的内容。'] if discarded else []),
+                'warnings':s['warnings'],
                 'first_token_ms':round((time.perf_counter()-s['started'])*1000)}
 
     def _evidence_answer(self,s):
@@ -751,6 +890,62 @@ class ProductDocAgent:
     def using_langgraph(self):
         return self._get_langgraph_app() is not None
 
+    @staticmethod
+    def _overview_prose(text):
+        """判断一块原文是否像"介绍文字"：排除部件图编号、参数表、目录行。"""
+        text = (text or "").strip()
+        if len(text) < 30:
+            return False
+        if len(re.findall(r"\d", text)) / max(len(text), 1) > 0.35:
+            return False
+        if len(re.findall(r"(?<!\d)\d+(?!\d)", text)) >= 12:
+            return False
+        return bool(re.search(r"[。！？；]", text))
+
+    def _answer_overview(self, question, sources=None):
+        """概述快路径：直接给出"是什么 + 主要特点"的组织化原文（快且不幻觉）。
+
+        证据优先取"产品概述/主要功能"章节；部件图、参数表、目录行会被排除。
+        """
+        active = sources or self.resolver.infer(question) or None
+        result = self.retriever.retrieve("产品概述 产品介绍 产品简介 主要功能 特点", active)
+        chunks = [c for c in (result.get("chunks") or []) if self._overview_prose(c.text)]
+        if not chunks:
+            return None
+
+        def rank(chunk):
+            section = chunk.section or ""
+            if re.search(r"产品概述|产品介绍|产品简介|概述|简介|概览", section):
+                return 3
+            if re.search(r"功能|特点|亮点|特色|使用|操作", section):
+                return 2
+            if re.search(r"部件|外观|参数|规格|配件|清单|目录", section):
+                return 0
+            return 1
+
+        ranked = [c for c in sorted(chunks, key=lambda c: -rank(c)) if rank(c) > 0][:4]
+        if not ranked:
+            return None
+        lines = []
+        for i, chunk in enumerate(ranked, 1):
+            sentences = [s.strip() for s in re.split(r"(?<=[。！？])", chunk.text or "") if len(s.strip()) >= 15]
+            for sentence in sentences[:2]:
+                lines.append(f"{sentence} [{i}]")
+                if len(lines) >= 5:
+                    break
+            if len(lines) >= 5:
+                break
+        if not lines:
+            return None
+        skeleton = lines[0]
+        if len(lines) > 1:
+            skeleton += "\n\n主要功能和特点：\n" + "\n".join("- " + line for line in lines[1:])
+        # 去掉章节标题残留（"产品概述 …" → "…"）
+        skeleton = re.sub(r"^(?:产品概述|产品介绍|产品简介|概述|简介)\s*", "", skeleton)
+        return {"status": "generated", "answer": skeleton, "chunks": ranked,
+                "scores": [0.0] * len(ranked), "backend": "evidence", "answer_style": "synthesis",
+                "warnings": [], "selection": {}, "trace": []}
+
     def answer(self,question,history=None,*,sources=None,active_sources=None,emit=None,cancel=None,response_mode='answer',dialogue_context=None,api_chat=None):
         state={'question':question.strip(),'query':question.strip(),'history':(history or [])[-self.cfg.history_max_turns*2:],
                'sources_filter':sources,'active_sources':active_sources or [],'chunks':[],'scores':[],'retrieved':{},'answer':'',
@@ -759,6 +954,15 @@ class ProductDocAgent:
                'cancel':cancel or threading.Event(),'started':time.perf_counter(),'first_token_ms':None,
                'generation_ms':0,'retrieval_ms':0,'response_mode':response_mode,'units':[],'complex_query':False,'model_metrics':{},'context_metrics':{},'selection':{},'evidence_support':{},'answer_style':'extractive','route':'manual','general_topic':'general','task_coverage':{}}
         state['api_chat'] = api_chat
+        # 意图路由：正则快路径 → 向量原型 → 本地模型兜底（A+B）。
+        # 在这里算一次，后续 assess / compose / verify 共用，避免重复判断。
+        try:
+            intent_result = self.intent_router.classify(state['question'], state['cancel'])
+        except Exception:
+            logger.exception('意图路由失败，回退正则')
+            intent_result = None
+        state['intent_result'] = intent_result.as_dict() if intent_result else {}
+        state['intent'] = intent_result.intent if intent_result else 'explanation'
         workflow.restore(state)
         if not state['question']:
             state.update(status='no_answer',answer='请输入问题。')
@@ -773,6 +977,9 @@ class ProductDocAgent:
                     node=workflow.next_node(node,state['status'])
         if state['cancel'].is_set():state['status']='cancelled'
         if state['status']=='cancelled' and not state['answer']:state['answer']='已停止本次回答。'
+        if state['status']=='generated' and not state['answer'].strip():
+            state.update(status='no_answer', backend='none', chunks=[], scores=[],
+                         answer='已查到相关页面，但没有找到能直接回答这句话的内容。可以指出你想了解的功能吗？')
         if state['status']=='generated' and state['route']=='manual':
             if state['backend'] != 'api' and requested_toggle(state['question'])=='off' and re.search(r'开启\s*[/／]\s*关闭',state['answer']):
                 state['answer']=re.sub(r'开启\s*[/／]\s*关闭','关闭',state['answer'])
@@ -789,6 +996,8 @@ class ProductDocAgent:
             # numeric settings. A new turn can use this compact evidence anchor.
             state['dialogue_context']['evidence_topic']=' / '.join(dict.fromkeys(c.section for c in state['chunks'] if c.section))[:140]
         result={k:state[k] for k in ['question','status','answer','chunks','scores','backend','warnings','trace','attempts','active_sources','dialogue_context','resolved_question','product_changed','selection','evidence_support','answer_style','route']}
+        result['intent']=state.get('intent','explanation')
+        result['intent_result']=state.get('intent_result',{})
         result['query_understanding']=state.get('query_understanding',{})
         result['task_coverage']=state.get('task_coverage',{})
         result['grounding_check']=state.get('grounding_check',{})
@@ -809,6 +1018,6 @@ class ProductDocAgent:
         def association_text(chunk,citation):
             if not figure_evidence:return answer
             return '\n'.join(f"{u['text']} [{citation}]" for u in figure_evidence if u['source']==chunk.source and u['page_no']==chunk.page_no and u.get('chunk_id',chunk.chunk_id)==chunk.chunk_id)
-        return [{'citation':i,'chunk_id':c.chunk_id,'source':c.source,'page_no':c.page_no,'section':c.section,'text':c.text,
+        return [{'citation':i,'chunk_id':c.chunk_id,'source':c.source,'page_no':c.page_no,'section':c.section,'text':preview_text(c.text),
                  **({'provenance':c.provenance} if c.provenance else {}),
                  'figures':governance.call('manuals.figures',self.figure_index.associate,c.source,c.page_no,association_text(c,i),i)} for i,c in enumerate(chunks,1)]

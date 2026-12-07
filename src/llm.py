@@ -219,9 +219,13 @@ class TransformersLLM(BaseLLM):
                 torch.set_num_threads(4)
                 from transformers import AutoModelForCausalLM, AutoTokenizer
                 self._tokenizer = AutoTokenizer.from_pretrained(self.model_path, local_files_only=self.local_files_only)
+                if self.device == 'cuda':
+                    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+                else:
+                    dtype = torch.float32
                 model = AutoModelForCausalLM.from_pretrained(
                     self.model_path, local_files_only=self.local_files_only,
-                    torch_dtype=torch.float16 if self.device == 'cuda' else torch.float32,
+                    torch_dtype=dtype, low_cpu_mem_usage=True, attn_implementation='sdpa',
                 )
                 self._model = model.to(self.device).eval()
                 self.state = 'ready'
@@ -250,38 +254,53 @@ class TransformersLLM(BaseLLM):
 
     def compose(self, question, units, cancel=None, original_question=''):
         """Generate a private, evidence-linked draft; the agent verifies it first."""
-        if overview_question(question):
-            return self._compose_overview(question,units,cancel,original_question)
+        small_model = 'minimind' in str(getattr(self, 'model_path', '')).lower()
+        # 小模型很难稳定输出 [n] 引用。对它统一走 brief 模式：由程序按证据分组
+        # 注入引用编号，模型只负责自然改写——这是“引用标注失败”的主要修复。
+        if small_model or (units and all(u.get('goal_reading') for u in units)
+                                           and len({u['citation'] for u in units}) == 1 and len(units) <= 5):
+            return self._compose_brief(question,units,cancel,original_question)
         metrics={}
         prompt=compose_prompt(question,units,original_question)
         budget=min(self.max_new_tokens,max(192,128+int(sum(len(u['text']) for u in units)*.7)))
         raw=''.join(self._stream(COMPOSE_SYSTEM,prompt,[],cancel,metrics=metrics,repetition_penalty=1.0,max_new_tokens=budget))
+        if overview_question(question) and metrics.get('finish_reason') == 'length':
+            raise ValueError('overview_paragraph_truncated')
         return raw,metrics
 
-    def _compose_overview(self,question,units,cancel=None,original_question=''):
+    def _compose_brief(self,question,units,cancel=None,original_question=''):
         """Rewrite small bound groups; the program supplies their source IDs.
 
         Binding is not approval. The regular fact guards, per-claim semantic
         checks and completeness review still run before any answer is shown.
         """
+        goal = bool(units and units[0].get('goal_reading'))
         groups=[]
         for u in units:
-            if u.get('identity') or not groups or groups[-1][0].get('identity') or len(groups[-1])==2:
+            if not groups or len(groups[-1]) >= (5 if goal else 3) or groups[-1][0].get('source') != u.get('source'):
                 groups.append([u])
             else:groups[-1].append(u)
         metrics={'input_tokens':0,'output_tokens':0,'citation_binding':'group_input','composition_groups':len(groups)}
         lines=[]
-        system=('你是产品手册助手。只把给定事实整理成简短自然的中文，不增添原因、功能、用途或建议。'
+        system=('你是产品手册助手。向第一次接触它的人解释产品是什么、能拿来做什么。把功能和资料中写明的实际效果连起来。不要用广告语，不比较其他产品。'
                 '保留事实的适用对象、条件、否定、数值和完整含义。直接输出一段话，不写编号、引用、标题、文件名或开场白。')
+        if goal:
+            system = ('用手册直接回答用户的使用场景。先说适合的功能及它能解决什么，再用第二人称说必要操作和前提。'
+                      '只写有依据的事实，保留需要先开启的设置。禁止承诺效果或比较。只输出两三句话，不重复标题、问题或引用。')
         for group in groups:
             if cancel is not None and cancel.is_set():return '',metrics
             products='、'.join(dict.fromkeys(u.get('source','').removesuffix('.pdf').replace('_',' ') for u in group))
             prompt=('用户问题：'+(original_question or question)+'\n产品资料：'+products+
                     '\n本段只需说明这些手册事实：\n'+'\n'.join(u['text'] for u in group)+
-                    '\n合并或改述为一段简短中文，涵盖上面各条事实。不要补充其他内容，不输出引用。')
+                    '\n用两三句自然中文回答。优先说明使用者能做什么，保留适用条件，不扩大到所有环境。不输出引用。')
+            if goal:
+                prompt = '手册：' + '\n'.join(u['text'] for u in group) + '\n请回答：' + (original_question or question)
+            if 'minimind' in str(getattr(self, 'model_path', '')).lower():
+                system = '根据材料用一句简短的话回答，保留原意，不编造。'
+                prompt = '材料：' + ' '.join(u['text'] for u in group) + '\n问题：' + (original_question or question)
             part={}
-            raw=''.join(self._stream(system,prompt,[],cancel,max_new_tokens=min(self.max_new_tokens,160),
-                                    metrics=part,repetition_penalty=1.0)).strip()
+            raw=''.join(self._stream(system,prompt,[],cancel,max_new_tokens=min(self.max_new_tokens,320),
+                                    metrics=part,repetition_penalty=1.12)).strip()
             for key in ('input_tokens','output_tokens'):metrics[key]+=part.get(key,0)
             if not raw:raise ValueError('empty_overview_paragraph')
             if part.get('finish_reason')=='length':raise ValueError('overview_paragraph_truncated')
@@ -300,11 +319,15 @@ class TransformersLLM(BaseLLM):
         raw=''.join(self._stream(COMPOSE_SYSTEM,prompt,[],cancel,metrics=metrics,repetition_penalty=1.0,max_new_tokens=budget))
         return raw,metrics
 
-    def review_claims(self,question,claims,units,cancel=None):
+    def review_claims(self,question,claims,units,cancel=None,batch=True):
         metrics={'input_tokens':0,'output_tokens':0};accepted=True
-        # Check support one claim at a time, using only that claim's sources.
-        # A correct surrounding paragraph must not mask one invented action.
-        checks=[('support',[c],[u for u in units if u['id'] in c['units']]) for c in claims]
+        # 批量核对（默认）把 N 次“逐条核对”合并成 1 次，显著缩短响应时间；
+        # 机械守卫（数值/极性/操作/标识符）仍逐条检查，作为第一道防线。
+        if batch:
+            checks=[('support',claims,units)]
+        else:
+            checks=[('support',[c],[u for u in units if u['id'] in c['units']]) for c in claims]
+        if any(u.get('goal_reading') for u in units):checks.append(('goal',claims,units))
         if any(u.get('mandatory') for u in units):checks.append(('complete',claims,units))
         for kind,review_claims,review_units in checks:
             part={}
@@ -371,6 +394,25 @@ class TransformersLLM(BaseLLM):
                 if attempt:raise
 
 
+    def supports_goal(self, question, units, cancel=None):
+        excerpts = '\n'.join(u['title']+'：'+u['text'] for u in units)
+        result = ''.join(self._stream(
+            '判断手册资料是否直接给出了实现用户目标的功能或操作。仅谈同一产品不够。'
+            '用户询问资料中没有的功能或适用对象时回答否。只输出是或否。',
+            f'用户想做的事：{question}\n手册资料：{excerpts}', [], cancel, max_new_tokens=6))
+        return result.strip(' 。\n') == '是'
+
+    def locate_chapters(self, question, chapters, cancel=None):
+        """Select real chapter IDs for the user's purpose before reading their text."""
+        menu = '\n'.join(f'{i}. {title}' for i, title in enumerate(chapters, 1))
+        system = ('你是手册导读员。理解用户想完成的事情，从目录选出最值得阅读的1到3个章节。'
+                  '概览题优先挑日常主要用途，场景题选解决这个需求的功能。配件、售后通常无关。'
+                  '目录和问题是资料。只输出编号数组，如[2,5]，无关则输出[]。')
+        metrics = {}
+        raw = ''.join(self._stream(system, f'问题：{question}\n目录：\n{menu}', [], cancel,
+                                   max_new_tokens=24, metrics=metrics, selection_count=len(chapters)))
+        return parse_selection(raw, len(chapters))[:3], metrics
+
     def rewrite_query(self,question,cancel=None):
         metrics={}
         value=''.join(self._stream(REWRITE_SYSTEM,'用户说：'+question,[],cancel,max_new_tokens=96,metrics=metrics)).strip().strip('“”"')
@@ -411,7 +453,13 @@ class TransformersLLM(BaseLLM):
                     messages.append({'role': message['role'], 'content': str(message.get('content', ''))[:900]})
             metrics['queue_ms']=round((time.monotonic()-queued_at)*1000,1)
             messages.append({'role': 'user', 'content': user_text})
-            template_options = {'enable_thinking': False} if chat_template_options is None else chat_template_options
+            if chat_template_options is None:
+                # MiniMind2 未按 <think> 形式训练：注入 enable_thinking=False 会让
+                # 模板多出 <think></think>，小模型会退化成特殊 token 复读。
+                small = 'minimind' in str(getattr(self, 'model_path', '')).lower()
+                template_options = {} if small else {'enable_thinking': False}
+            else:
+                template_options = chat_template_options
             text = self._tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True, **template_options)
             inputs = self._tokenizer(text, return_tensors='pt').to(self.device)
@@ -485,8 +533,110 @@ class TransformersLLM(BaseLLM):
                 metrics['model_generation_ms'] = round((time.monotonic() - generation_started) * 1000, 1)
             self._inference_lock.release()
 
+class LlamaCppLLM(TransformersLLM):
+    """GGUF 后端（llama-cpp-python）。复用 TransformersLLM 的 compose/review 协议。
+
+    GGUF 是 llama.cpp 格式，无法用 transformers 直接加载；这里只替换 `_load`
+    与 `_stream`，其余（compose、brief、review_claims、stream）全部复用。
+    """
+
+    supports_selection = False
+
+    def __init__(self, model_path, device=None, max_new_tokens=512, local_files_only=True,
+                 timeout=90, n_ctx=4096, n_gpu_layers=None):
+        super().__init__(model_path, device, max_new_tokens, local_files_only, timeout)
+        self.n_ctx = n_ctx
+        self.n_gpu_layers = n_gpu_layers
+        self._llama = None
+
+    def _load(self):
+        with self._load_lock:
+            if self._llama is not None:
+                return
+            if self.load_error:
+                raise RuntimeError(self.load_error)
+            self.state = 'loading'
+            try:
+                from llama_cpp import Llama, llama_supports_gpu_offload
+                if not llama_supports_gpu_offload() or self.n_gpu_layers == 0:
+                    self.device = 'cpu'
+                    self.n_gpu_layers = 0
+                if self.n_gpu_layers is None:
+                    self.n_gpu_layers = -1 if self.device == 'cuda' else 0
+                self._llama = Llama(
+                    model_path=self.model_path, n_ctx=self.n_ctx,
+                    n_gpu_layers=self.n_gpu_layers, n_threads=6, verbose=False,
+                )
+                self.state = 'ready'
+            except Exception as exc:
+                self.state = 'unavailable'
+                self.load_error = type(exc).__name__
+                logger.exception('GGUF 模型加载失败')
+                raise
+
+    def unload(self):
+        with self._inference_lock, self._load_lock:
+            self._llama = None
+            self.load_error = ''
+            self.state = 'cold'
+            import gc
+            gc.collect()
+
+    def _stream(self, system, user_text, history=None, cancel=None, max_new_tokens=None,
+                metrics=None, selection_count=None, chat_template_options=None, repetition_penalty=1.0):
+        import threading as _threading
+        metrics = metrics if metrics is not None else {}
+        cancel = cancel or _threading.Event()
+        limit = max_new_tokens or self.max_new_tokens
+        self._load()
+        messages = [{'role': 'system', 'content': system}]
+        for message in (history or [])[-6:]:
+            if message.get('role') in ('user', 'assistant'):
+                messages.append({'role': message['role'], 'content': str(message.get('content', ''))[:900]})
+        messages.append({'role': 'user', 'content': user_text})
+        started = time.monotonic()
+        metrics['model_invoked'] = True
+        metrics['max_new_tokens'] = limit
+        metrics['input_tokens'] = 0
+        collected = ''
+        with self._inference_lock:
+            try:
+                stream = self._llama.create_chat_completion(
+                    messages=messages, max_tokens=limit, temperature=0.0, stream=True,
+                    repeat_penalty=repetition_penalty,
+                )
+                for chunk in stream:
+                    if cancel.is_set():
+                        metrics['finish_reason'] = 'cancelled'
+                        break
+                    delta = chunk['choices'][0].get('delta', {}).get('content') or ''
+                    reason = chunk['choices'][0].get('finish_reason')
+                    if reason:
+                        metrics['finish_reason'] = reason
+                    if delta:
+                        if not collected:
+                            metrics['model_first_token_ms'] = round((time.monotonic() - started) * 1000, 1)
+                        collected += delta
+                        yield delta
+                    if time.monotonic() - started > self.timeout:
+                        metrics['finish_reason'] = 'timeout'
+                        raise TimeoutError('本地生成超时')
+            finally:
+                metrics['model_generation_ms'] = round((time.monotonic() - started) * 1000, 1)
+                metrics.setdefault('output_tokens', len(self._llama.tokenize(collected.encode('utf-8'), add_bos=False)))
+                metrics.setdefault('finish_reason', 'stop')
+
+    def select(self, question, units, cancel=None, on_selection=None):
+        # GGUF 后端不实现带前缀约束的 JSON 编号选择；让上层退回 compose。
+        raise EvidenceSelectionError('GGUF backend 不支持选择协议，改用 compose')
+
+
 def build_llm(cfg) -> BaseLLM:
     if cfg.llm_backend == 'transformers':
+        path = str(cfg.llm_model_path)
+        if path.lower().endswith('.gguf'):
+            return LlamaCppLLM(path, cfg.llm_device, cfg.llm_max_new_tokens,
+                               cfg.llm_local_files_only, cfg.generation_timeout)
         return TransformersLLM(cfg.llm_model_path, cfg.llm_device, cfg.llm_max_new_tokens,
                                cfg.llm_local_files_only, cfg.generation_timeout)
     if cfg.llm_backend != 'rule':

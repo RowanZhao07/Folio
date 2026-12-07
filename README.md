@@ -8,6 +8,8 @@ Folio 是一个可以对照原文的产品手册问答工具。问一句“外�
 
 在 **v0.9.0**，对话、知识库和工作台都可以从顶部导航进入。横屏显示涂鸦人物背景，竖屏显示海面背景。手册卡片与输入框采用磨砂玻璃效果，窄屏上可以左右滑动首页的示例问题。[查看本次发布](https://github.com/RowanZhao07/Folio/releases/tag/v0.9.0)
 
+**v0.10.0** 更新：新增意图路由（正则 → BGE 向量原型 → 本地模型兜底）与低置信样本回流；模型菜单收敛为三种本机模型（Qwen3-4B-Instruct-2507 / Qwen2.5-1.5B-Instruct / MiniMind2），移除 API 与微调别名；核对未通过时直接展示手册原文，不再追加警告；没有产品名或只说“这玩意儿”时先列出手册请用户确认。
+
 ## 从一个问题开始
 
 > Osmo Action 5 Pro 使用外接麦克风时，降风噪还有效吗？
@@ -17,13 +19,13 @@ Folio 是一个可以对照原文的产品手册问答工具。问一句“外�
 | 我想做什么 | 在 Folio 里怎么做 |
 | --- | --- |
 | 查某款产品的用法 | 在「对话」里直接写型号和问题，也可以打开「知识库」，搜索型号后点「询问这份手册」。 |
-| 自己核对一句原文 | 选「只查手册」查看相关段落和页码。点击引用能打开原页，有对应操作配图时还可以放大查看。 |
+| 自己核对一句原文 | 点开回答里的引用编号或「依据」面板看相关段落和页码；有对应操作配图时还可以放大查看。 |
 | 接着上次的问题问 | 点击左上角「Folio」打开历史记录，选中标题即可继续追问。重新打开网页时会进入新对话。 |
 | 看回答是怎么找到的 | 展开「执行记录」查看检索词、文件和页码，或在工作台收藏需要再读的依据。 |
 
-「智能回答」依据手册组织自然语言，可以合并和改述，同时保留操作条件、参数及引用；核对完成后显示正文。「只查手册」直接展示相关原文。整理未通过事实或完整性核对时，会明确降级为原文。改述后的配图继续关联到实际采用的原文步骤。
+「智能回答」依据手册组织自然语言，可以合并和改述，同时保留操作条件、参数及引用；核对完成后显示正文。核对未通过时直接展示相关手册原文——原文本身就是一种合规回答，不再额外追加“整理未通过”之类的警告。改述后的配图继续关联到实际采用的原文步骤。
 
-仓库附有 16 份产品手册，涵盖相机、无人机、智能手表、扫地机器人等设备。检索结合 BM25 关键词和 BGE 中文向量，并按章节组织候选原文。回答中的引用关联到具体文件和 PDF 页码。支持在本机使用 Qwen2.5-1.5B-Instruct 或 MiniMind2。[手册目录](data/manuals/)　[检索与编排设计](docs/ARCHITECTURE.md)　[配图关联方式](docs/FIGURES.md)
+仓库附有 16 份产品手册，涵盖相机、无人机、智能手表、扫地机器人等设备。检索结合 BM25 关键词和 BGE 中文向量，并按章节组织候选原文。回答中的引用关联到具体文件和 PDF 页码。模型菜单只保留三种本机模型：**Qwen3-4B-Instruct-2507 (Q4_K_M)**（默认，GGUF）、**Qwen2.5-1.5B-Instruct**、**MiniMind2 (104M)**；不再提供 API 模型或微调别名。提问会先经过意图路由（正则 → BGE 向量原型 → 本地模型兜底），再按“介绍/操作/参数/故障/是否”选择回答方式；没有产品名或只说“这玩意儿”时，会直接列出可选手册请你确认，而不是猜。[手册目录](data/manuals/)　[检索与编排设计](docs/ARCHITECTURE.md)　[配图关联方式](docs/FIGURES.md)
 
 ## 启动 Folio
 
@@ -46,11 +48,11 @@ $py = '.\.venv\Scripts\python.exe'
 
 ```powershell
 & $py -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-1.5B-Instruct'); snapshot_download('BAAI/bge-small-zh-v1.5')"
-& $py -X utf8 scripts/build_index.py --dense --output index/folio-v6
+& $py -X utf8 scripts/build_index.py --dense --output index/folio-v7
 & $py -X utf8 scripts/launch_local.py
 ```
 
-要切换到 MiniMind2，可以额外运行 `& $py scripts/prepare_minimind.py` 准备权重。如果只需查原文，建库后运行 `& $py scripts/run_ui.py --evidence-only` 即可。替换手册、迁移模型和重建索引的步骤见[本机使用说明](本机使用说明.md)。
+默认模型是放在 `Qwen3/Qwen3-4B-Instruct-2507-Q4_K_M.gguf` 的量化权重（llama.cpp 加载，CPU 推理）。要用 Qwen2.5-1.5B-Instruct，设置 `FOLIO_MODEL_PATH=Qwen/Qwen2.5-1.5B-Instruct` 后启动；要切换 MiniMind2，先运行 `& $py scripts/prepare_minimind.py` 准备权重，再在模型菜单里选择。替换手册、迁移模型和重建索引的步骤见[本机使用说明](本机使用说明.md)。
 
 ## 验证与项目文件
 
