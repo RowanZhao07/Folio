@@ -33,7 +33,7 @@
 .ops-refs button{flex:none}.ops-timeline li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:9px 0;position:relative}
 .ops-timeline li:not(:last-child){border-bottom:1px solid var(--border)}
 .ops-timeline strong{font-size:13px;font-weight:540}.ops-timeline code,.ops-note small,.ops-timeline small{display:block;overflow-wrap:anywhere}
-.ops-timeline code,.ops-audit code{font:12px ui-monospace,Consolas,monospace;color:var(--muted);margin-top:3px}
+.ops-timeline code,.ops-audit code{font:12px var(--serif);color:var(--muted);margin-top:3px}
 .ops-timeline strong,.ops-facts dd{font-size:14px}
 .ops-facts dt,.ops-timeline small,.ops-job small{font-size:13px}
 .ops-empty{padding:22px;color:var(--muted);font-size:14px;line-height:1.6}

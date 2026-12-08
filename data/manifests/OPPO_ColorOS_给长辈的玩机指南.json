@@ -1,0 +1,116 @@
+{
+  "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
+  "product": "OPPO ColorOS 给长辈的玩机指南",
+  "identity": {},
+  "capabilities": [],
+  "limitations": [
+    {
+      "text": "但在公共场合，\n注意不要影响到其他人，\n也不要泄露个人信息哦。",
+      "page": 4,
+      "section": "通语声音免提外放"
+    },
+    {
+      "text": "> 设备动作与方向\n选择你想限制跳转的应用，\n点击【不允许】。",
+      "page": 7,
+      "section": "> 设备动作与方向"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "OPPO ColorOS 给长辈的玩机指南",
+      "page": 1
+    },
+    {
+      "title": "oddo",
+      "page": 1
+    },
+    {
+      "title": "给长辈的玩机指南",
+      "page": 1
+    },
+    {
+      "title": "玩机",
+      "page": 1
+    },
+    {
+      "title": "指南",
+      "page": 1
+    },
+    {
+      "title": "安全隐私篇",
+      "page": 2
+    },
+    {
+      "title": "常重要的",
+      "page": 2
+    },
+    {
+      "title": "安全小贴王",
+      "page": 2
+    },
+    {
+      "title": "一概不信",
+      "page": 2
+    },
+    {
+      "title": "调整屏幕亮度",
+      "page": 4
+    },
+    {
+      "title": "通语声音免提外放",
+      "page": 4
+    },
+    {
+      "title": "快速添加联系人",
+      "page": 5
+    },
+    {
+      "title": "清理手机垃圾",
+      "page": 5
+    },
+    {
+      "title": "一键屏蔽骚扰电话/短信",
+      "page": 6
+    },
+    {
+      "title": "应用卸载",
+      "page": 6
+    },
+    {
+      "title": "打开广告拦截",
+      "page": 7
+    },
+    {
+      "title": "前往设置 > 隐私 > 权限管理",
+      "page": 7
+    },
+    {
+      "title": "> 设备动作与方向",
+      "page": 7
+    },
+    {
+      "title": "拍照片/录视频",
+      "page": 7
+    },
+    {
+      "title": "AI 路人消除及 AI 超清像素",
+      "page": 9
+    },
+    {
+      "title": "编辑 - AI 图像助手",
+      "page": 9
+    },
+    {
+      "title": "查看相册",
+      "page": 9
+    },
+    {
+      "title": "香看天气报",
+      "page": 18
+    },
+    {
+      "title": "贴心服务故事",
+      "page": 19
+    }
+  ]
+}

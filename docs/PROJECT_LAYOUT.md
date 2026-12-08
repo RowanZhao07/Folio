@@ -17,7 +17,8 @@
 | `constraints-local.txt` | 当前电脑的关键依赖版本参考 | 是，其他机器按自身硬件选 PyTorch |
 | `本机使用说明.md` | 本机启动、维护、配置说明 | 是 |
 | `.python/` / `.venv/` / `*.egg-info/` | 解释器、虚拟环境和安装元数据 | 否 |
-| `models/` / `index/` | 模型权重、缓存、可重建索引与配图目录 | 否 |
+| `models/intent-classifier.pt` | Folio 自训六类意图分类头 | 是 |
+| 其余 `models/` / `index/` | 模型权重、缓存、可重建索引与配图目录 | 否 |
 | `runtime/` | 会话数据库、日志、缓存和本机评测输出 | 否 |
 | `work/` / `not-exists/` | 开发临时文件或测试残留 | 否 |
 

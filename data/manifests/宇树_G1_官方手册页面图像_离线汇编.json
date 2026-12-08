@@ -1,0 +1,360 @@
+{
+  "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
+  "product": "宇树 G1 官方手册页面图像 离线汇编",
+  "identity": {
+    "text": ".某些国家的法律可能会禁止免除担保类条款，因此您在不同的国家的相关权利可能会有所不同。4．在遵从法律法规的情况下，Unitree 享有对以上条款的最终解释权。",
+    "page": 3,
+    "section": "免责声明"
+  },
+  "capabilities": [],
+  "limitations": [
+    {
+      "text": "装箱\n异常情况说明\n注意事项\n日常保养与维护",
+      "page": 2,
+      "section": "装箱"
+    },
+    {
+      "text": "免责声明\n为避免违法行为、可能的伤害和损失，务必遵守以下各项规定：\n1．请务必在使用产品前仔细阅读本文档，了解如何正确使用本产品，了解您的合法权益、责任和安全说\n明；\n否则，可能带来财产损失、安全事故和人身安全隐惠。",
+      "page": 3,
+      "section": "免责声明"
+    },
+    {
+      "text": ".某些国家的法律可能会禁止免除担保类条款，因此您在不同的国家的相关权利可能会有所不同。",
+      "page": 3,
+      "section": "免责声明"
+    },
+    {
+      "text": "请勿让儿童接触，在有儿童出现的场景操作时务必\n特别小心注意。",
+      "page": 4,
+      "section": "安全须知"
+    },
+    {
+      "text": "5．使用时，请保持机器人在视线范围内控制，与人形机器人保持一定的安全距离，机器人上电后，请勿用手触\n碰机器人！",
+      "page": 4,
+      "section": "安全须知"
+    },
+    {
+      "text": "恶劣天气请勿运行，如有雾、下雪、下雨、雷电、沙暴、暴风、\n龙卷风天气等。",
+      "page": 12,
+      "section": "botics"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "bbotics",
+      "page": 1
+    },
+    {
+      "title": "G1",
+      "page": 1
+    },
+    {
+      "title": "Unitree",
+      "page": 1
+    },
+    {
+      "title": "使用手册",
+      "page": 1
+    },
+    {
+      "title": "f V1.6",
+      "page": 1
+    },
+    {
+      "title": "Unitre",
+      "page": 1
+    },
+    {
+      "title": "obotics",
+      "page": 1
+    },
+    {
+      "title": "itree",
+      "page": 1
+    },
+    {
+      "title": "oboti",
+      "page": 1
+    },
+    {
+      "title": "Unit",
+      "page": 2
+    },
+    {
+      "title": "目录",
+      "page": 2
+    },
+    {
+      "title": "装箱",
+      "page": 2
+    },
+    {
+      "title": "Jni",
+      "page": 2
+    },
+    {
+      "title": "Jnitre",
+      "page": 2
+    },
+    {
+      "title": "ootics",
+      "page": 3
+    },
+    {
+      "title": "免责声明",
+      "page": 3
+    },
+    {
+      "title": "otics",
+      "page": 4
+    },
+    {
+      "title": "安全须知",
+      "page": 4
+    },
+    {
+      "title": "obo",
+      "page": 4
+    },
+    {
+      "title": "产品概述",
+      "page": 5
+    },
+    {
+      "title": "简介",
+      "page": 5
+    },
+    {
+      "title": "部件名称",
+      "page": 5
+    },
+    {
+      "title": "Jnl",
+      "page": 5
+    },
+    {
+      "title": "Jnitr",
+      "page": 5
+    },
+    {
+      "title": "tics",
+      "page": 6
+    },
+    {
+      "title": "Jnit",
+      "page": 6
+    },
+    {
+      "title": "规格参数",
+      "page": 7
+    },
+    {
+      "title": "Jnn",
+      "page": 7
+    },
+    {
+      "title": "约 35kg",
+      "page": 7
+    },
+    {
+      "title": "约 35kg+",
+      "page": 7
+    },
+    {
+      "title": "Qtic",
+      "page": 7
+    },
+    {
+      "title": "自由度",
+      "page": 8
+    },
+    {
+      "title": "Jnitree",
+      "page": 8
+    },
+    {
+      "title": "botics",
+      "page": 9
+    },
+    {
+      "title": "otic",
+      "page": 10
+    },
+    {
+      "title": "如何充电",
+      "page": 10
+    },
+    {
+      "title": "电池充电",
+      "page": 10
+    },
+    {
+      "title": "Uniti",
+      "page": 10
+    },
+    {
+      "title": "bot",
+      "page": 10
+    },
+    {
+      "title": "遥控器充电",
+      "page": 11
+    },
+    {
+      "title": "充满",
+      "page": 11
+    },
+    {
+      "title": "使用说明",
+      "page": 12
+    },
+    {
+      "title": "使用环境要求",
+      "page": 12
+    },
+    {
+      "title": "开箱",
+      "page": 12
+    },
+    {
+      "title": "开机前检查",
+      "page": 12
+    },
+    {
+      "title": "ob",
+      "page": 12
+    },
+    {
+      "title": "坐立开机",
+      "page": 13
+    },
+    {
+      "title": "nitree",
+      "page": 13
+    },
+    {
+      "title": "(4)启动成功",
+      "page": 14
+    },
+    {
+      "title": "obotic",
+      "page": 14
+    },
+    {
+      "title": "悬挂开机",
+      "page": 15
+    },
+    {
+      "title": "tlcs",
+      "page": 16
+    },
+    {
+      "title": "(4）开机启动",
+      "page": 16
+    },
+    {
+      "title": "tic",
+      "page": 17
+    },
+    {
+      "title": "连接 Unitree Explore App",
+      "page": 18
+    },
+    {
+      "title": "Unitr",
+      "page": 18
+    },
+    {
+      "title": "Wi-Fi连接模式",
+      "page": 19
+    },
+    {
+      "title": "●如何更换账户绑定？",
+      "page": 19
+    },
+    {
+      "title": "AP路由器模式",
+      "page": 19
+    },
+    {
+      "title": "Wi-Fi 连接模式",
+      "page": 19
+    },
+    {
+      "title": "操控您的 G1",
+      "page": 20
+    },
+    {
+      "title": "bot1c",
+      "page": 20
+    },
+    {
+      "title": "调试说明(EDU系列型号适用)",
+      "page": 21
+    },
+    {
+      "title": "ree",
+      "page": 21
+    },
+    {
+      "title": "关闭 G1",
+      "page": 22
+    },
+    {
+      "title": "(1）坐立关机",
+      "page": 22
+    },
+    {
+      "title": "异常情况说明",
+      "page": 24
+    },
+    {
+      "title": "注意事项",
+      "page": 25
+    },
+    {
+      "title": "ni",
+      "page": 25
+    },
+    {
+      "title": "日常保养与维护",
+      "page": 25
+    },
+    {
+      "title": "整机清洁",
+      "page": 25
+    },
+    {
+      "title": "检查保养",
+      "page": 25
+    },
+    {
+      "title": "结构",
+      "page": 26
+    },
+    {
+      "title": "电池包",
+      "page": 26
+    },
+    {
+      "title": "遥控器",
+      "page": 26
+    },
+    {
+      "title": "类型",
+      "page": 26
+    },
+    {
+      "title": "要点",
+      "page": 26
+    },
+    {
+      "title": "电池包保养",
+      "page": 26
+    },
+    {
+      "title": "修订历史",
+      "page": 27
+    }
+  ]
+}

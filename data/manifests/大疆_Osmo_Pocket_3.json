@@ -1,0 +1,483 @@
+{
+  "source": "大疆_Osmo_Pocket_3.pdf",
+  "product": "大疆 Osmo Pocket 3",
+  "identity": {
+    "text": "产品概述\nOsmo Pocket 3 手持云台相机通过DJI 先进的三轴云台机械增稳技术，实现多种场景下的稳定\n画面拍摄。采用1 英寸影像传感器，保证在大光比环境下输出纯净画质。",
+    "page": 5,
+    "section": "产品概述"
+  },
+  "capabilities": [
+    {
+      "name": "使用建议",
+      "text": "使用建议\nDJI\nTM 为用户提供了教学视频和以下文档资料：\n1. 《安全概要》\n2. 《快速入门指南》\n3. 《用户手册》\n建议用户首先观看教学视频和《安全概要》，再阅读《快速入门指南》了解使用过程。",
+      "page": 3,
+      "section": "使用建议"
+    },
+    {
+      "name": "触摸屏操作",
+      "text": "触摸屏操作\n相机开机后，触摸屏显示相机拍摄界面，菜单栏显示拍摄模式、电池电量及存储容量等信息。",
+      "page": 13,
+      "section": "触摸屏操作"
+    },
+    {
+      "name": "使用智能跟随功能",
+      "text": "使用智能跟随功能\n当相机处于拍照、录像模式时，拍摄界面下，双击画面中的物体选择跟随目标，此时云台相机\n将自动跟随所选目标。",
+      "page": 23,
+      "section": "使用智能跟随功能"
+    },
+    {
+      "name": "使用智能云台辅助功能",
+      "text": "使用智能云台辅助功能\n在视频拍摄模式下，点击图标进入智能云台辅助功能，再次点击图标可退出智能云台辅助功能。",
+      "page": 23,
+      "section": "使用智能云台辅助功能"
+    },
+    {
+      "name": "使用注意",
+      "text": "使用注意\n1. Osmo Pocket 3 云台相机为高精度控制装置。",
+      "page": 35,
+      "section": "使用注意"
+    }
+  ],
+  "limitations": [
+    {
+      "text": "本手册版权和所有权属深圳市大疆创新科技有限公司及其关联方（统称“DJI”）所有，任何人（及\n单位）未经DJI 书面授权，不得以复制、扫描储存、传播、转印、出售、转让、更改内容等任何\n方式自行或供他人使用本手册的全部或部分内容。",
+      "page": 2,
+      "section": "打印文档"
+    },
+    {
+      "text": "符号说明\n重要注意事项\n操作、使用提示",
+      "page": 3,
+      "section": "符号说明"
+    },
+    {
+      "text": "认识DJI Osmo Pocket 3\n1. 相机\n2. 平移轴电机\n3. 麦克风*\n4. 可旋转触摸屏\n5. 扬声器\n2\n1\n3\n3\n14\n13\n12\n4\n5\n6\n7\n8\n9\n10\n3\n15\n11\n6. 状态指示灯\n7. 五维摇杆\n8. microSD 卡槽\n9. 快拆卡槽I\n10. USB-C 接口\n11. 拍摄按键\n12. 快拆卡槽II\n13. 挂绳孔位\n14. 俯仰轴电机\n15. 横滚轴电机\n* 录制视频过程中请勿堵住机身麦克风，以免影响收音效果。",
+      "page": 5,
+      "section": "认识DJI Osmo Pocket 3"
+    },
+    {
+      "text": "安装至相机后可通过相机屏幕\n* 长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。",
+      "page": 6,
+      "section": "Osmo Pocket 3 续航手柄"
+    },
+    {
+      "text": "长时间高规格录制将导致机身发热，握持时请勿超过图示区域，避免高温烫手。",
+      "page": 7,
+      "section": "Osmo Pocket 3 续航手柄"
+    },
+    {
+      "text": "升级完成前请勿取下续航手柄。",
+      "page": 8,
+      "section": "Osmo Pocket 3 续航手柄"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "用户手册",
+      "page": 1
+    },
+    {
+      "title": "快速搜索关键词",
+      "page": 2
+    },
+    {
+      "title": "点击目录转跳",
+      "page": 2
+    },
+    {
+      "title": "打印文档",
+      "page": 2
+    },
+    {
+      "title": "阅读提示",
+      "page": 3
+    },
+    {
+      "title": "符号说明",
+      "page": 3
+    },
+    {
+      "title": "使用建议",
+      "page": 3
+    },
+    {
+      "title": "下载DJI Mimo App 及观看教学视频",
+      "page": 3
+    },
+    {
+      "title": "目录",
+      "page": 4
+    },
+    {
+      "title": "产品概述",
+      "page": 4
+    },
+    {
+      "title": "认识DJI Osmo Pocket 3",
+      "page": 4
+    },
+    {
+      "title": "配件",
+      "page": 4
+    },
+    {
+      "title": "首次使用",
+      "page": 4
+    },
+    {
+      "title": "安装microSD 卡",
+      "page": 4
+    },
+    {
+      "title": "开机",
+      "page": 4
+    },
+    {
+      "title": "激活",
+      "page": 4
+    },
+    {
+      "title": "充电",
+      "page": 4
+    },
+    {
+      "title": "基础操作",
+      "page": 4
+    },
+    {
+      "title": "按键操作",
+      "page": 4
+    },
+    {
+      "title": "触摸屏操作",
+      "page": 4
+    },
+    {
+      "title": "状态指示灯含义",
+      "page": 4
+    },
+    {
+      "title": "使用产品",
+      "page": 4
+    },
+    {
+      "title": "选择拍摄模式",
+      "page": 4
+    },
+    {
+      "title": "选择云台模式",
+      "page": 4
+    },
+    {
+      "title": "使用智能跟随功能",
+      "page": 4
+    },
+    {
+      "title": "使用智能云台辅助功能",
+      "page": 4
+    },
+    {
+      "title": "传输媒体文件",
+      "page": 4
+    },
+    {
+      "title": "网络摄像头模式",
+      "page": 4
+    },
+    {
+      "title": "麦克风拓展",
+      "page": 4
+    },
+    {
+      "title": "下载DJI Mimo App",
+      "page": 4
+    },
+    {
+      "title": "连接DJI Mimo App",
+      "page": 4
+    },
+    {
+      "title": "DJI Mimo App 主页",
+      "page": 4
+    },
+    {
+      "title": "相机界面",
+      "page": 4
+    },
+    {
+      "title": "维护与保养",
+      "page": 4
+    },
+    {
+      "title": "固件升级",
+      "page": 4
+    },
+    {
+      "title": "收纳",
+      "page": 4
+    },
+    {
+      "title": "使用注意",
+      "page": 4
+    },
+    {
+      "title": "配件（选配）",
+      "page": 4
+    },
+    {
+      "title": "规格参数",
+      "page": 4
+    },
+    {
+      "title": "Osmo Pocket 3 1/4\" 螺纹手柄",
+      "page": 6
+    },
+    {
+      "title": "Osmo Pocket 3 续航手柄",
+      "page": 6
+    },
+    {
+      "title": "状态指示灯",
+      "page": 8
+    },
+    {
+      "title": "描述",
+      "page": 8
+    },
+    {
+      "title": "电量状态指示",
+      "page": 8
+    },
+    {
+      "title": "充电过程电量指示",
+      "page": 8
+    },
+    {
+      "title": "系统状态",
+      "page": 8
+    },
+    {
+      "title": "Osmo 迷你三脚架",
+      "page": 9
+    },
+    {
+      "title": "Osmo Pocket 3 增广镜",
+      "page": 9
+    },
+    {
+      "title": "拍摄按键",
+      "page": 12
+    },
+    {
+      "title": "操作",
+      "page": 12
+    },
+    {
+      "title": "五维摇杆",
+      "page": 13
+    },
+    {
+      "title": "相机主页",
+      "page": 14
+    },
+    {
+      "title": "从顶部边缘滑出 - 系统控制中心",
+      "page": 15
+    },
+    {
+      "title": "选项",
+      "page": 15
+    },
+    {
+      "title": "从底部边缘滑出 - 参数设置",
+      "page": 17
+    },
+    {
+      "title": "拍摄模式",
+      "page": 17
+    },
+    {
+      "title": "可设置参数",
+      "page": 17
+    },
+    {
+      "title": "参数设置",
+      "page": 18
+    },
+    {
+      "title": "曝光",
+      "page": 18
+    },
+    {
+      "title": "白平衡",
+      "page": 18
+    },
+    {
+      "title": "格式",
+      "page": 18
+    },
+    {
+      "title": "对焦模式",
+      "page": 18
+    },
+    {
+      "title": "图像调节",
+      "page": 18
+    },
+    {
+      "title": "美颜",
+      "page": 18
+    },
+    {
+      "title": "色彩",
+      "page": 18
+    },
+    {
+      "title": "音频参数",
+      "page": 18
+    },
+    {
+      "title": "从左侧边缘滑出 - 进入回放页面",
+      "page": 18
+    },
+    {
+      "title": "从右侧边缘滑出 - 进入图像设置页面",
+      "page": 18
+    },
+    {
+      "title": "PRO 模式",
+      "page": 18
+    },
+    {
+      "title": "闪灯状态",
+      "page": 20
+    },
+    {
+      "title": "提示信息",
+      "page": 20
+    },
+    {
+      "title": "默认增稳",
+      "page": 22
+    },
+    {
+      "title": "俯仰锁定",
+      "page": 22
+    },
+    {
+      "title": "主角跟随模式",
+      "page": 23
+    },
+    {
+      "title": "预构图跟随模式",
+      "page": 23
+    },
+    {
+      "title": "旋转运镜模式",
+      "page": 24
+    },
+    {
+      "title": "传输媒体文件到手机",
+      "page": 24
+    },
+    {
+      "title": "传输媒体文件到电脑",
+      "page": 24
+    },
+    {
+      "title": "通过OTG 有线连接",
+      "page": 25
+    },
+    {
+      "title": "连接DJI Mic 2",
+      "page": 26
+    },
+    {
+      "title": "DJI Mic 2 发射器部件介绍",
+      "page": 26
+    },
+    {
+      "title": "DJI Mic 2 发射器指示灯信息",
+      "page": 27
+    },
+    {
+      "title": "闪灯方式",
+      "page": 27
+    },
+    {
+      "title": "与DJI Mic 2 接收器连接状态",
+      "page": 27
+    },
+    {
+      "title": "蓝牙设备连接状态",
+      "page": 27
+    },
+    {
+      "title": "降噪",
+      "page": 27
+    },
+    {
+      "title": "电量指示",
+      "page": 27
+    },
+    {
+      "title": "DJI Mic 2 发射器连接步骤",
+      "page": 28
+    },
+    {
+      "title": "固件升级指示",
+      "page": 28
+    },
+    {
+      "title": "连接DJI Mic",
+      "page": 30
+    },
+    {
+      "title": "收纳至Osmo Pocket 3 保护壳",
+      "page": 34
+    },
+    {
+      "title": "收纳至Osmo Pocket 3 收纳包",
+      "page": 34
+    },
+    {
+      "title": "Osmo Pocket 3 美颜柔光镜",
+      "page": 36
+    },
+    {
+      "title": "Osmo Pocket 3 磁吸 ND 镜套装",
+      "page": 36
+    },
+    {
+      "title": "Osmo Pocket 3 拓展转接件",
+      "page": 36
+    },
+    {
+      "title": "© 2024 大疆创新 版权所有  37",
+      "page": 37
+    },
+    {
+      "title": "访问以下链接获取产品的技术参数：",
+      "page": 37
+    },
+    {
+      "title": "https://www.dji.com/osmo-pocket-3/downloads",
+      "page": 38
+    },
+    {
+      "title": "您可以在DJI 官方网站查询最新版本",
+      "page": 38
+    },
+    {
+      "title": "在线技术支持",
+      "page": 38
+    },
+    {
+      "title": "微信扫一扫",
+      "page": 38
+    },
+    {
+      "title": "获取技术支持",
+      "page": 38
+    }
+  ]
+}

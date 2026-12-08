@@ -211,7 +211,7 @@ class IntentRouter:
             return None
         try:
             import torch
-            checkpoint = torch.load(path, map_location='cpu', weights_only=False)
+            checkpoint = torch.load(path, map_location='cpu', weights_only=True)
             labels = tuple(checkpoint.get('labels') or INTENTS)
             model = build_classifier(int(checkpoint.get('input_dim', 512)),
                                      tuple(checkpoint.get('hidden') or CLASSIFIER_HIDDEN), labels)

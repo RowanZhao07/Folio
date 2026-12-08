@@ -1,0 +1,379 @@
+{
+  "source": "大疆_Osmo_Action_5_Pro.pdf",
+  "product": "大疆 Osmo Action 5 Pro",
+  "identity": {
+    "text": "DJI™ 提供了教学视频和以下文档资料：\n1.\n《安全概要》\n2.\n《快速入门指南》\n3.\n《用户手册》\n建议首先观看教学视频和《安全概要》，再阅读《快速入门指南》了解使用过程。获取详细产\n品信息请阅读《用户手册》。",
+    "page": 3,
+    "section": "DJI™ 提供了教学视频和以下文档资料："
+  },
+  "capabilities": [
+    {
+      "name": "Osmo Action 多功能电池收纳盒",
+      "text": "Osmo Action 多功能电池收纳盒\nOsmo Action 多功能电池收纳盒（以下简称“电池收纳盒”）可以收纳电池和microSD 卡。",
+      "page": 10,
+      "section": "Osmo Action 多功能电池收纳盒"
+    },
+    {
+      "name": "触摸屏操作",
+      "text": "触摸屏操作\n相机开机后，触摸屏显示相机拍摄界面，菜单栏显示拍摄模式、电池电量及存储容量等信息。",
+      "page": 17,
+      "section": "触摸屏操作"
+    },
+    {
+      "name": "设置系统功能",
+      "text": "设置系统功能\n从触摸屏主页顶部下滑，进入系统控制中心。",
+      "page": 21,
+      "section": "设置系统功能"
+    },
+    {
+      "name": "入水使用注意事项",
+      "text": "入水使用注意事项\n产品裸机防水深度最大为20 米。",
+      "page": 26,
+      "section": "入水使用注意事项"
+    },
+    {
+      "name": "电池使用注意事项",
+      "text": "电池使用注意事项\n1.\n严禁使用非DJI Osmo 官方提供的电池。",
+      "page": 27,
+      "section": "电池使用注意事项"
+    }
+  ],
+  "limitations": [
+    {
+      "text": "本手册版权和所有权属深圳市大疆创新科技有限公司及其关联方（统称DJI）所有，任何人（及\n单位）未经DJI 书面授权，不得以复制、扫描储存、传播、转印、出售、转让、更改内容等任何\n方式自行或供他人使用本手册的全部或部分内容。",
+      "page": 2,
+      "section": "用户手册"
+    },
+    {
+      "text": "符号说明\n重要注意事项\n操作、使用提示\n词汇解释、参考信息",
+      "page": 3,
+      "section": "符号说明"
+    },
+    {
+      "text": "入水使用注意事项\n26\n5.3",
+      "page": 6,
+      "section": "入水使用注意事项"
+    },
+    {
+      "text": "清洁注意事项\n27\n5.4",
+      "page": 6,
+      "section": "清洁注意事项"
+    },
+    {
+      "text": "电池使用注意事项\n27\n5.5",
+      "page": 6,
+      "section": "电池使用注意事项"
+    },
+    {
+      "text": "•\n使用时请将电池收纳盒平稳放置，并注意绝缘及防火。",
+      "page": 11,
+      "section": "Osmo Action 多功能电池收纳盒"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "用户手册",
+      "page": 1
+    },
+    {
+      "title": "快速搜索关键词",
+      "page": 2
+    },
+    {
+      "title": "点击目录转跳",
+      "page": 2
+    },
+    {
+      "title": "打印文档",
+      "page": 2
+    },
+    {
+      "title": "下载DJI Mimo App",
+      "page": 3
+    },
+    {
+      "title": "阅读提示",
+      "page": 3
+    },
+    {
+      "title": "符号说明",
+      "page": 3
+    },
+    {
+      "title": "使用建议",
+      "page": 3
+    },
+    {
+      "title": "DJI™ 提供了教学视频和以下文档资料：",
+      "page": 3
+    },
+    {
+      "title": "获取教学视频",
+      "page": 3
+    },
+    {
+      "title": "目录",
+      "page": 5
+    },
+    {
+      "title": "产品介绍",
+      "page": 5
+    },
+    {
+      "title": "部件介绍",
+      "page": 5
+    },
+    {
+      "title": "配件",
+      "page": 5
+    },
+    {
+      "title": "Osmo Action 曲面粘接底座套件",
+      "page": 5
+    },
+    {
+      "title": "Osmo Action 横竖拍保护框",
+      "page": 5
+    },
+    {
+      "title": "Osmo Action 多功能电池收纳盒",
+      "page": 5
+    },
+    {
+      "title": "首次使用",
+      "page": 5
+    },
+    {
+      "title": "安装电池",
+      "page": 5
+    },
+    {
+      "title": "安装microSD 卡",
+      "page": 5
+    },
+    {
+      "title": "开机",
+      "page": 5
+    },
+    {
+      "title": "激活",
+      "page": 5
+    },
+    {
+      "title": "充电",
+      "page": 5
+    },
+    {
+      "title": "基础操作",
+      "page": 5
+    },
+    {
+      "title": "按键功能",
+      "page": 5
+    },
+    {
+      "title": "触摸屏操作",
+      "page": 5
+    },
+    {
+      "title": "影像存储",
+      "page": 5
+    },
+    {
+      "title": "使用产品",
+      "page": 5
+    },
+    {
+      "title": "设置拍摄参数",
+      "page": 5
+    },
+    {
+      "title": "设置画面参数",
+      "page": 5
+    },
+    {
+      "title": "设置系统功能",
+      "page": 5
+    },
+    {
+      "title": "语音控制",
+      "page": 5
+    },
+    {
+      "title": "时间码设置",
+      "page": 5
+    },
+    {
+      "title": "高光时刻",
+      "page": 5
+    },
+    {
+      "title": "超级慢动作",
+      "page": 5
+    },
+    {
+      "title": "传输媒体文件",
+      "page": 5
+    },
+    {
+      "title": "麦克风拓展",
+      "page": 5
+    },
+    {
+      "title": "网络摄像头模式",
+      "page": 5
+    },
+    {
+      "title": "深度与海拔设置",
+      "page": 5
+    },
+    {
+      "title": "维护与保养",
+      "page": 5
+    },
+    {
+      "title": "固件升级",
+      "page": 5
+    },
+    {
+      "title": "入水使用注意事项",
+      "page": 6
+    },
+    {
+      "title": "清洁注意事项",
+      "page": 6
+    },
+    {
+      "title": "电池使用注意事项",
+      "page": 6
+    },
+    {
+      "title": "配件（选配）",
+      "page": 6
+    },
+    {
+      "title": "Osmo 1.5 米延长杆套件",
+      "page": 6
+    },
+    {
+      "title": "Osmo 磁吸球头组件",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 60 米防水壳",
+      "page": 6
+    },
+    {
+      "title": "DJI 漂浮手把",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 车载吸盘",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 头盔下巴配件",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 骑行胸带",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 车把夹",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 多功能充电手柄",
+      "page": 6
+    },
+    {
+      "title": "Osmo Action 冷靴拓展套件",
+      "page": 6
+    },
+    {
+      "title": "规格参数",
+      "page": 6
+    },
+    {
+      "title": "© 2024 大疆创新 版权所有",
+      "page": 7
+    },
+    {
+      "title": "拍摄按键",
+      "page": 17
+    },
+    {
+      "title": "快速切换按键",
+      "page": 17
+    },
+    {
+      "title": "设置连拍",
+      "page": 20
+    },
+    {
+      "title": "预录制和循环录像",
+      "page": 20
+    },
+    {
+      "title": "增稳模式",
+      "page": 20
+    },
+    {
+      "title": "自定义模式",
+      "page": 21
+    },
+    {
+      "title": "快速切换",
+      "page": 21
+    },
+    {
+      "title": "亮度调节",
+      "page": 21
+    },
+    {
+      "title": "系统设置",
+      "page": 21
+    },
+    {
+      "title": "屏幕方向锁定",
+      "page": 21
+    },
+    {
+      "title": "锁屏",
+      "page": 21
+    },
+    {
+      "title": "语音控制开关",
+      "page": 21
+    },
+    {
+      "title": "前屏全屏开关",
+      "page": 21
+    },
+    {
+      "title": "传输媒体文件到移动设备",
+      "page": 23
+    },
+    {
+      "title": "传输媒体文件到电脑",
+      "page": 23
+    },
+    {
+      "title": "通过U 盘模式传输",
+      "page": 23
+    },
+    {
+      "title": "4.10 网络摄像头模式",
+      "page": 24
+    },
+    {
+      "title": "4.11 深度与海拔设置",
+      "page": 24
+    },
+    {
+      "title": "访问以下链接获取产品的规格参数：",
+      "page": 34
+    }
+  ]
+}

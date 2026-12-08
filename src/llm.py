@@ -319,6 +319,19 @@ class TransformersLLM(BaseLLM):
         raw=''.join(self._stream(COMPOSE_SYSTEM,prompt,[],cancel,metrics=metrics,repetition_penalty=1.0,max_new_tokens=budget))
         return raw,metrics
 
+    def repair_claim(self,question,claim,units,failures,cancel=None):
+        """只重写一条未通过的句子；其余句子保持原样，避免整篇重写。"""
+        evidence='\n'.join(f"[{u['id']}] {u['text']}" for u in units if u['id'] in claim['units'])
+        system=('你是产品手册助手。只改写给定的这一句，使它能被证据直接支持。'
+                '保留适用对象、条件、否定、数值和完整含义；不要新增功能、原因、建议或引用。只输出改写后的一句话。')
+        prompt=(f'用户问题：{question}\n证据：\n{evidence}\n'
+                f'待改写句子（未通过：{",".join(failures) or "词面锚定"}）：\n{claim["text"]}\n'
+                '请只输出改写后的这一句，不要解释。')
+        metrics={}
+        raw=''.join(self._stream(system,prompt,[],cancel,metrics=metrics,
+                                 max_new_tokens=96,repetition_penalty=1.05))
+        return raw.strip(),metrics
+
     def review_claims(self,question,claims,units,cancel=None,batch=True):
         metrics={'input_tokens':0,'output_tokens':0};accepted=True
         # 批量核对（默认）把 N 次“逐条核对”合并成 1 次，显著缩短响应时间；

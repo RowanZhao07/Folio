@@ -1,6 +1,6 @@
 [project]
 name = "folio-manual-agent"
-version = "0.10.0"
+version = "0.11.0"
 description = "Folio: local product-manual agent with cited answers, streaming and a document workspace"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -30,7 +30,8 @@ AI-Agents-in-Depth-zh-CN(1).pdf
 !.env.example
 *.log
 .pytest_cache/
-models/
+/models/*
+!/models/intent-classifier.pt
 *.safetensors
 
 # 本机量化权重 / 预编译运行时（体积远超仓库上限，不入库）

@@ -4,11 +4,32 @@
 
 Folio 是一个可以对照原文的产品手册问答工具。问一句“外接麦克风还能降风噪吗”，可以读到结论，也可以点开引用，核对厂家写下这句话的那一页。
 
-![Folio v0.9.0 新对话首页，顶部是对话、知识库和工作台，下方是三款产品的提问示例和输入框](docs/images/folio-home.png)
+![Folio 对话首页，输入框左侧是运行状态和产品范围，右侧是模型和发送按钮](docs/images/folio-home.png)
 
-在 **v0.9.0**，对话、知识库和工作台都可以从顶部导航进入。横屏显示涂鸦人物背景，竖屏显示海面背景。手册卡片与输入框采用磨砂玻璃效果，窄屏上可以左右滑动首页的示例问题。[查看本次发布](https://github.com/RowanZhao07/Folio/releases/tag/v0.9.0)
+**v0.11.0 · 手册对话与连续追问**　输入型号和问题即可开始。左下角可查看本机运行状态、指定产品；右下角可切换模型。点击 ↑ 发送，生成中同一按钮变为 ■。回答下方的建议会填入输入框，可以编辑后继续发送。
 
-**v0.10.0** 更新：新增意图路由（正则 → BGE 向量原型 → 本地模型兜底）与低置信样本回流；模型菜单收敛为三种本机模型（Qwen3-4B-Instruct-2507 / Qwen2.5-1.5B-Instruct / MiniMind2），移除 API 与微调别名；核对未通过时直接展示手册原文，不再追加警告；没有产品名或只说“这玩意儿”时先列出手册请用户确认。
+## 回答怎样生成
+
+Folio 在 16 份产品手册中做关键词和向量检索。意图路由结合规则、BGE 向量原型、随仓库提供的六类分类头和本地生成模型。每轮形成一份任务计划，让检索、写作和校验使用同一组子问题与必答证据。
+
+- **产品概述**优先读取每本手册的章节清单，按原页组织产品信息和主要功能。清单由程序提取，个别文档的封面或版权信息仍可能混入概述。
+- **操作与故障**保留前提、步骤和引用。仅有一句改述与原文匹配较弱时，尝试局部修复并保留通过的句子。缺少必答步骤时整篇回退到手册原文。参数、否定、前提和顺序继续接受校验。
+- **连续追问**使用会话中的型号和上一轮命中的手册章节。普通闲聊可以走日常对话；产品事实缺乏直接依据时，提示补充型号或资料。
+
+## 固定题集评测
+
+下表取自同一套 123 题、同一款 Qwen2.5-1.5B-Instruct 的 v2 和 v3 运行记录。它衡量这套回归题上的表现。多轮题使用预置历史，真实网页追问另行验证。[题集](data/benchmarks/retention-v1.jsonl) · [评测汇总](docs/evaluations/v011-retention.json)
+
+| 指标 | v2 | v3 |
+| --- | ---: | ---: |
+| Recall@5 | 0.821 | 0.821 |
+| 状态判对比例 | 0.959 | 0.984 |
+| 草稿通过比例 | 0.626 | 0.634 |
+| 手册原文回退比例 | 0.268 | 0.301 |
+| Hard Violation（脚本代理指标） | 0.333 | 0.325 |
+| P50 / P95 延迟 | 8.98 / 43.87 秒 | 7.69 / 46.14 秒 |
+
+v3 将 4 道开放式问题归为日常对话，3 道进入了正确路由。“帮忙写一首关于相机的诗”仍被送入手册链路。5 道预置多轮题均回退到原文。Hard Violation 统计全部题目中“状态为 generated 且草稿未标记为通过”的比例，不能据此推算用户看到的答案有多少事实错误。
 
 ## 从一个问题开始
 
@@ -23,9 +44,7 @@ Folio 是一个可以对照原文的产品手册问答工具。问一句“外�
 | 接着上次的问题问 | 点击左上角「Folio」打开历史记录，选中标题即可继续追问。重新打开网页时会进入新对话。 |
 | 看回答是怎么找到的 | 展开「执行记录」查看检索词、文件和页码，或在工作台收藏需要再读的依据。 |
 
-「智能回答」依据手册组织自然语言，可以合并和改述，同时保留操作条件、参数及引用；核对完成后显示正文。核对未通过时直接展示相关手册原文——原文本身就是一种合规回答，不再额外追加“整理未通过”之类的警告。改述后的配图继续关联到实际采用的原文步骤。
-
-仓库附有 16 份产品手册，涵盖相机、无人机、智能手表、扫地机器人等设备。检索结合 BM25 关键词和 BGE 中文向量，并按章节组织候选原文。回答中的引用关联到具体文件和 PDF 页码。模型菜单只保留三种本机模型：**Qwen3-4B-Instruct-2507 (Q4_K_M)**（默认，GGUF）、**Qwen2.5-1.5B-Instruct**、**MiniMind2 (104M)**；不再提供 API 模型或微调别名。提问会先经过意图路由（正则 → BGE 向量原型 → 本地模型兜底），再按“介绍/操作/参数/故障/是否”选择回答方式；没有产品名或只说“这玩意儿”时，会直接列出可选手册请你确认，而不是猜。[手册目录](data/manuals/)　[检索与编排设计](docs/ARCHITECTURE.md)　[配图关联方式](docs/FIGURES.md)
+回答里的编号可以打开对应原页。工作台保留每轮的任务记录，便于回查检索和校验过程。[手册目录](data/manuals/) · [检索与编排设计](docs/ARCHITECTURE.md) · [配图关联方式](docs/FIGURES.md)
 
 ## 启动 Folio
 
@@ -44,15 +63,29 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -e '.[dense,llm,ocr,test]'
 ```
 
-首次运行需下载 Qwen 和 BGE，然后为仓库中的 PDF 建立索引。建库会提取文字，对需要的页面执行 OCR，并生成检索索引和配图目录。
+### 下载模型，建立索引
+
+**默认的 4B 模型只需下载一个文件，约 2.50 GB。** 在仓库根目录继续执行下面的 PowerShell 命令。第一行安装读取 GGUF 文件的运行库，第二行将指定量化文件放进 Folio 会查找的 `Qwen3` 文件夹。第三行下载中文检索模型 BGE，用于找到相关手册段落。
 
 ```powershell
-& $py -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-1.5B-Instruct'); snapshot_download('BAAI/bge-small-zh-v1.5')"
+& $py -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+& $py -c "from huggingface_hub import hf_hub_download; hf_hub_download('unsloth/Qwen3-4B-Instruct-2507-GGUF', 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf', local_dir='Qwen3')"
+& $py -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-small-zh-v1.5')"
 & $py -X utf8 scripts/build_index.py --dense --output index/folio-v7
 & $py -X utf8 scripts/launch_local.py
 ```
 
-默认模型是放在 `Qwen3/Qwen3-4B-Instruct-2507-Q4_K_M.gguf` 的量化权重（llama.cpp 加载，CPU 推理）。要用 Qwen2.5-1.5B-Instruct，设置 `FOLIO_MODEL_PATH=Qwen/Qwen2.5-1.5B-Instruct` 后启动；要切换 MiniMind2，先运行 `& $py scripts/prepare_minimind.py` 准备权重，再在模型菜单里选择。替换手册、迁移模型和重建索引的步骤见[本机使用说明](本机使用说明.md)。
+也可以从模型页面的 **Files** 下载同名 GGUF 文件，放在 `Qwen3/` 下。安装运行库时若提示缺少 C++ 编译器，可按官方 Windows 安装说明准备编译工具，或采用下方的 1.5B 方案。[4B 量化文件](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf) · [运行库安装说明](https://llama-cpp-python.readthedocs.io/en/latest/)
+
+**改用 Qwen2.5-1.5B-Instruct** 时，保留上面的 BGE 和建库步骤。在同一 PowerShell 窗口下载学生基座、设置启动模型，再启动 Folio。首次准备两款模型后，可直接从输入框右下角切换。
+
+```powershell
+& $py -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-1.5B-Instruct')"
+$env:FOLIO_MODEL_PATH = 'Qwen/Qwen2.5-1.5B-Instruct'
+& $py -X utf8 scripts/launch_local.py
+```
+
+**MiniMind2** 可用 `& $py scripts/prepare_minimind.py` 下载到 `models/MiniMind2`。**Folio 自训的意图分类头**约 689 KiB，已随源码提供。它使用 BGE 问句向量辅助判断问题类型，下载项目后即可随检索模型一起使用。[分类头](models/intent-classifier.pt) · [分类头训练脚本](scripts/train_intent_classifier.py) · [本机使用说明](本机使用说明.md)
 
 ## 验证与项目文件
 
@@ -73,4 +106,4 @@ $py = '.\.venv\Scripts\python.exe'
 | [data/manuals/](data/manuals/) 与 [course_docs/](course_docs/) | 产品手册原件和课程材料 |
 | [docs/](docs/) | 架构、配图规则、评测方法和历史记录 |
 
-模型权重、可重建索引和个人会话数据库分别保存在本机的模型缓存、`index/` 和 `runtime/`。完整目录说明见[文件与版本控制范围](docs/PROJECT_LAYOUT.md)。
+通用模型权重、可重建索引和个人会话数据库分别保存在本机的模型缓存、`index/` 和 `runtime/`。完整目录说明见[文件与版本控制范围](docs/PROJECT_LAYOUT.md)。

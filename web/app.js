@@ -31,16 +31,14 @@ async function api(path,options={}){
 function announce(text){$('screen-status').textContent=text;}
 function duration(ms){return ms<1000?`${Math.round(ms)} ms`:`${(ms/1000).toFixed(1)} 秒`;}
 const modelButton = $('model-select');
-const answerModes = [{id:'answer', label:'智能回答'}];
 let preferenceWrite = Promise.resolve();
 
 function modelHelp() {
   const selected = state.models.find(model => model.id === modelButton.value);
-  const evidenceOnly = $('mode-select').value === 'evidence';
-  modelButton.title = evidenceOnly ? '只查手册时不使用模型' : '选择模型';
+  modelButton.title = selected?.label || '选择模型';
   $('model-label').textContent = selected?.backend === 'api' ? 'API / ' + selected.label :
     selected?.label || state.health?.model?.split('/').at(-1) || '选择模型';
-  modelButton.disabled = state.busy || evidenceOnly || !state.models.some(model => model.available);
+  modelButton.disabled = state.busy || !state.models.some(model => model.available);
   if (modelButton.disabled) closeModelMenu();
 }
 
@@ -71,10 +69,6 @@ const closeModelMenu = bindPicker(modelButton, () => state.models, () => {
 const closeProductMenu = bindPicker($('product-select'), () => [
   {id:'', label:'自动识别产品'}, ...state.manuals.map(m => ({id:m.id,label:m.title}))
 ], syncProduct);
-const closeModeMenu = bindPicker($('mode-select'), () => answerModes, () => {
-  $('mode-label').textContent = answerModes.find(mode => mode.id === $('mode-select').value).label;
-  modelHelp();
-});
 function syncProduct() {
   const title = manualFor($('product-select').value)?.title || '自动识别产品';
   $('product-label').textContent = title;
@@ -230,6 +224,21 @@ function renderAssistant(article,text,result){
   article.querySelector('.warnings').innerHTML=(result.warnings||[]).map(w=>`<div class="warning">${esc(w)}</div>`).join('');
   const n=(result.sources||[]).length,m=result.metrics;
   article.querySelector('.answer-meta').innerHTML=`${n?`<button class="source-chip" data-show-sources>${icon('book')}${n} 条参考资料</button>`:''}<button data-copy aria-label="复制回答">${icon('copy')}复制</button>${result.route==='general'?'<span>日常交流</span>':''}${m?`<span>${duration(m.total_ms)}${m.cache_hit?' / 检索缓存':''}</span>`:''}`;
+  const answerBox = article.querySelector('.answer');
+  answerBox.querySelector('.followups')?.remove();
+  const followups = result.followups || [];
+  if (followups.length) {
+    const bar = document.createElement('div');
+    bar.className = 'followups';
+    bar.innerHTML = followups.map(q => `<button type="button" class="followup-chip">${esc(q)}</button>`).join('');
+    bar.querySelectorAll('.followup-chip').forEach(btn => btn.addEventListener('click', () => {
+      if (state.busy) return;
+      $('question').value = btn.textContent;
+      $('question').dispatchEvent(new Event('input', {bubbles:true}));
+      $('question').focus();
+    }));
+    answerBox.append(bar);
+  }
   if(result.run_id){
     const action=document.createElement('button');action.textContent='查看任务';action.onclick=()=>openRun(result.run_id);
     article.querySelector('.answer-meta').append(action);
@@ -261,10 +270,14 @@ async function openSession(id,view='chat'){
   }catch(e){toast(e.message);}
 }
 function newChat(){if(state.busy)return;state.session=null;$('messages').replaceChildren();$('welcome').hidden=false;$('question').value='';$('question').style.height='auto';$('product-select').value='';syncProduct();setSources([]);setEvidence(false);showView('chat');renderSessions();resetConversationScroll();$('question').focus({preventScroll:true});updateSend();}
-function updateSend(){const ready=['warming','ready'].includes(state.health?.status);$('send-button').disabled=state.busy?false:!$('question').value.trim()||!ready;}
+function updateSend(){
+  const health = state.health?.status || 'starting';
+  $('runtime-button').dataset.state = state.busy ? 'active' : health;
+  $('send-button').disabled = state.busy ? false : !$('question').value.trim() || !['warming','ready'].includes(health);
+}
 function setBusy(busy){
-  if(busy){closeProductMenu();closeModeMenu();}
-  state.busy=busy;['new-chat','nav-library','product-select','mode-select','model-select'].forEach(id=>$(id).disabled=busy);document.querySelectorAll('.suggestion').forEach(b=>b.disabled=busy);$('question').readOnly=busy;modelHelp();
+  if(busy){closeProductMenu();closeModelMenu();}
+  state.busy=busy;['new-chat','nav-library','product-select','model-select'].forEach(id=>$(id).disabled=busy);document.querySelectorAll('.suggestion').forEach(b=>b.disabled=busy);$('question').readOnly=busy;modelHelp();
   $('send-button').classList.toggle('stopping',busy);$('send-button').innerHTML=icon(busy?'stop':'arrow-up');$('send-button').setAttribute('aria-label',busy?'停止生成':'发送问题');$('composer-hint').textContent='';renderSessions();updateSend();
 }
 async function observeTurn(sid,runId,article){
@@ -318,20 +331,23 @@ async function observeTurn(sid,runId,article){
 async function send(question){
   if(state.busy){await stopGeneration();return;}
   question=question.trim();if(!question)return;
+  state.submitting=true;state.stopQueued=false;
   setBusy(true);showViewDuringSend();
   try{
     if(!state.session) state.session=await api('/api/sessions',{method:'POST'});
     const sid=state.session.id,key='folio.outbox.'+sid;
-    const payload={question,source_id:$('product-select').value||null,mode:$('mode-select').value,model_id:$('model-select').value||null};
+    const payload={question,source_id:$('product-select').value||null,mode:'answer',model_id:$('model-select').value||null};
     let pending=JSON.parse(sessionStorage.getItem(key)||'null');
     if(!pending || Object.keys(payload).some(k=>pending[k]!==payload[k]))pending={...payload,request_id:crypto.randomUUID()};
     sessionStorage.setItem(key,JSON.stringify(pending));
     const run=await submitPending(sid,pending);
+    state.submitting=false;
+    if(state.stopQueued) await stopGeneration();
     $('welcome').hidden=true;createMessage('user',question);
     const article=createMessage('assistant','');article.classList.add('streaming');
     $('question').value='';$('question').style.height='auto';scrollBottom(true);
     await observeTurn(sid,run.id,article);
-  }catch(error){setBusy(false);toast(error.message);}
+  }catch(error){state.submitting=false;setBusy(false);toast(error.message);}
 }
 async function submitPending(sid,payload){
   const key='folio.outbox.'+sid;
@@ -344,7 +360,13 @@ async function submitPending(sid,payload){
   }
 }
 function showViewDuringSend(){showView('chat');}
-async function stopGeneration(){if(!state.session)return;try{await api(`/api/sessions/${state.session.id}/cancel`,{method:'POST'});$('composer-hint').textContent='正在停止生成…';announce('正在停止生成');}catch(e){state.controller?.abort();toast(e.message);}}
+async function stopGeneration(){
+  $('composer-hint').textContent='正在停止生成…';announce('正在停止生成');
+  if(state.submitting){state.stopQueued=true;return;}
+  if(!state.session)return;
+  try{await api(`/api/sessions/${state.session.id}/cancel`,{method:'POST'});}
+  catch(e){toast(e.message);}
+}
 function renderLibrary(){
   const query=$('library-search').value.toLowerCase();const list=state.manuals.filter(m=>m.title.toLowerCase().includes(query));
   $('manual-list').innerHTML=list.length?list.map(m=>`<article class="manual-card border-glow-card"><span>${icon('file')}</span><strong>${esc(m.title)}</strong><p>${m.pages} 页 / ${m.chunks} 个文本块 / ${m.indexed?'已建索引':'尚未建索引'}</p><div><button class="quiet-button ask-manual" data-ask-manual="${m.id}">询问这份手册</button><button class="quiet-button" data-open-manual="${m.id}">浏览原文${icon('external')}</button></div></article>`).join(''):'<p class="library-footnote">没有找到匹配的手册，请换一个产品名称。</p>';

@@ -23,3 +23,8 @@ dialog{border:1px solid var(--border);padding:0;border-radius:12px;box-shadow:0 
 #figure-viewport.can-pan{cursor:grab}
 #figure-viewport.dragging{cursor:grabbing}
 @media(max-width:720px){.figure-toolbar{padding:8px 12px}.figure-zoom-hint{display:none}}
+
+/* 回答后的追问建议 */
+.followups{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.followup-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.followup-chip:hover{background:rgba(255,255,255,.14)}

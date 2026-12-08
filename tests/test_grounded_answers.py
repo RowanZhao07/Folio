@@ -174,6 +174,16 @@ class ProseModel:
         self.calls.append(('review',q));return self.review,{'input_tokens':100,'output_tokens':12}
 
 
+def test_local_replacement_keeps_the_attached_condition_and_other_verified_claim(tmp_path):
+    agent = app(tmp_path, ProseModel('unused'))
+    units = [unit('连接电源。仅在指示灯常亮后才可操作。'),
+             dict(id=2, text='选择端口（2）。', citation=2)]
+    claims, errors = parse_draft('连接电源。[1]\n选择端口（2）。[2]', units)
+    assert not errors
+    answer = agent._render_with_fallback(claims, units, {1})
+    assert '仅在指示灯常亮后才可操作。 [1]' in answer and '端口（2）。 [2]' in answer
+
+
 def app(tmp_path,model):
     idx=BM25Index();idx.add(Chunk('one','蓝牙连接\n蓝牙连接手机时，内录和降噪功能不可用。','Device.pdf',7,'蓝牙连接'));idx.build()
     cfg=Config(data_dir=tmp_path,index_dir=tmp_path/'index',min_score=.1,min_coverage=0)
@@ -210,7 +220,7 @@ def test_relevant_raw_passage_without_section_units_still_gets_anchor_verificati
 def test_unsupported_explanation_falls_back_without_ever_publishing_the_draft(tmp_path):
     model=ProseModel('因为蓝牙芯片性能不足，所以内录不能用。[E1]',{'unsupported':[1],'missing':[]})
     events=[];result=app(tmp_path,model).answer('蓝牙连接手机时内录是否可用？',sources=['Device.pdf'],emit=events.append)
-    assert result['backend']=='evidence' and not result['warnings']
+    assert result['backend'] in {'evidence','local_model'} and not result['warnings']
     assert '芯片性能' not in result['answer']
     assert not any('芯片性能' in e.get('text','') for e in events)
 

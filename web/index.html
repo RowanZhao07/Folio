@@ -30,7 +30,6 @@
     <div id="sessions" class="sessions"></div>
     <div class="sidebar-bottom">
       <button id="api-settings-button" class="settings-link"><span data-icon="sliders"></span>API 配置</button>
-      <button id="runtime-button" class="icon-button" aria-label="运行状态" title="运行状态"><span data-icon="activity"></span></button>
     </div>
   </aside>
   <main id="workspace" class="workspace">
@@ -71,17 +70,13 @@
       <div class="composer-wrap">
         <div id="connection-banner" class="connection-banner" hidden></div>
         <form id="composer" class="composer border-glow-card">
-          <div class="composer-controls">
-            <button type="button" id="product-select" class="picker-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="product-menu">
-              <span data-icon="box"></span><span class="sr-only">产品范围，</span><span id="product-label">自动识别产品</span><span data-icon="chevron-down"></span>
-            </button>
-            <button type="button" id="mode-select" value="answer" class="picker-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu">
-              <span class="sr-only">回答模式，</span><span id="mode-label">智能回答</span><span data-icon="chevron-down"></span>
-            </button>
-          </div>
           <label for="question" class="sr-only">输入产品问题</label>
           <textarea id="question" rows="2" maxlength="2000" placeholder="描述你的问题，或继续追问…"></textarea>
           <div class="composer-footer">
+            <button id="runtime-button" type="button" class="composer-status" aria-haspopup="dialog" aria-controls="runtime-dialog" aria-label="运行状态" title="运行状态"><span data-icon="activity"></span></button>
+            <button type="button" id="product-select" class="picker-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="product-menu">
+              <span data-icon="box"></span><span class="sr-only">产品范围，</span><span id="product-label">自动识别产品</span><span data-icon="chevron-down"></span>
+            </button>
             <div class="model-picker">
               <button id="model-select" type="button" class="picker-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="model-menu" disabled>
                 <span class="sr-only">生成模型，</span><span id="model-label">选择模型</span><span data-icon="chevron-down"></span>
@@ -122,7 +117,6 @@
   <dialog id="runtime-dialog" class="runtime-dialog"><div class="dialog-header"><div><strong>运行状态</strong><small>这台电脑上的 Folio</small></div><button class="icon-button" data-close="runtime-dialog" aria-label="关闭运行状态"><span data-icon="close"></span></button></div><div id="runtime-content" class="runtime-content"></div></dialog>
   <dialog id="delete-dialog" class="confirm-dialog"><h2>删除这段对话？</h2><p>这会删除本机保存的对话记录。</p><div><button class="quiet-button" data-close="delete-dialog">保留对话</button><button id="confirm-delete" class="danger-button">删除</button></div></dialog>
   <div id="product-menu" class="picker-menu" role="menu" aria-label="产品范围" hidden></div>
-  <div id="mode-menu" class="picker-menu" role="menu" aria-label="回答模式" hidden></div>
   <div id="model-menu" class="picker-menu" role="menu" aria-label="生成模型" hidden></div>
   <dialog id="api-dialog" aria-labelledby="api-title">
     <div class="dialog-header"><h2 id="api-title">API 配置</h2><button class="icon-button" data-close="api-dialog" aria-label="关闭 API 配置"><span data-icon="close"></span></button></div>

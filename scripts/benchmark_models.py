@@ -81,11 +81,14 @@ def main() -> int:
             result = agent.answer(row["question"])
             elapsed = time.time() - t
             answer = result.get("answer") or ""
+            check = result.get("grounding_check") or {}
             records.append({
                 "question": row["question"],
                 "status": result["status"],
                 "backend": result["backend"],
                 "style": result.get("answer_style"),
+                "accepted": bool(check.get("accepted")),
+                "soft_fallback_claims": len(check.get("soft_fallback_claims") or []),
                 "latency": round(elapsed, 2),
                 "chars": len(answer),
                 "citations": len(__import__("re").findall(r"\[\d+\]", answer)),
@@ -97,6 +100,9 @@ def main() -> int:
             "generated_rate": round(len(generated) / len(records), 3),
             "local_model_rate": round(sum(r["backend"] == "local_model" for r in records) / len(records), 3),
             "evidence_rate": round(sum(r["backend"] == "evidence" for r in records) / len(records), 3),
+            "mixed_rate": round(sum(r["style"] == "mixed" for r in records) / len(records), 3),
+            "draft_accept_rate": round(sum(r["accepted"] for r in records) / len(records), 3),
+            "soft_fallback_rate": round(sum(r["soft_fallback_claims"] > 0 for r in records) / len(records), 3),
             "avg_latency_s": round(statistics.mean(r["latency"] for r in records), 2),
             "p50_latency_s": round(statistics.median(r["latency"] for r in records), 2),
             "avg_chars": round(statistics.mean(r["chars"] for r in records), 1),
