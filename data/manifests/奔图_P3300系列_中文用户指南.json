@@ -2,46 +2,29 @@
   "source": "奔图_P3300系列_中文用户指南.pdf",
   "product": "奔图 P3300系列 中文用户指南",
   "identity": {
-    "text": "1.1. 产品系列简介\n产品系列参数\nP3010D\nseries\nP3010DW/P30\n60DW series\nP3300\nseries\nP3300DN\nseries\nP3300DW\nseries\n接口类型\nUSB\n●\n●\n●\n●\n●\nNET\n●\n●\n●\nWi-Fi\n●\n●\n打印语言\nGDI\n●\n●\nPDL\n●\n●\n●\n控制面板\nLED\n●\nLCD\n●\n●\n●\n●\n打印速度\nA4\n30ppm\n●\n●\n33ppm\n●\n●\n●\nLetter\n32ppm\n●\n●\n35ppm\n●\n●\n●\n自动双面打印\n●\n●\n●\n●\nNFC 功能\n●\n●\n静音打印\n●\n●\n●\n●\n●\n（●：支持，空白：不支持）\n注：• 如有产品系列增加或变更，恕不另行通知。",
-    "page": 13,
-    "section": "1.1. 产品系列简介"
+    "text": "奔图 P3300 系列是黑白激光打印机，本指南介绍其使用前准备、打印与维护。",
+    "page": 1,
+    "section": "封面",
+    "curated": true
   },
   "capabilities": [
     {
-      "name": "2.5. 纸张使用原则",
-      "text": "2.5. 纸张使用原则\n• 纹理粗糙、有凹凸、油渍、十分光滑的纸张打印效果不佳。",
-      "page": 27,
-      "section": "2.5. 纸张使用原则"
-    },
-    {
-      "name": "6.2. 使用Web 服务器管理打印机",
-      "text": "6.2. 使用Web 服务器管理打印机\n您可以使用内嵌的Web 服务器，管理打印机。",
-      "page": 67,
-      "section": "6.2. 使用Web 服务器管理打印机"
-    },
-    {
-      "name": "7.1. 打印功能",
-      "text": "7.1. 打印功能\n您可以通过“开始”—“设备和打印机”—选择相应的打印机—单击鼠标右键—在“打印首选项”中设置打\n印功能，部分功能如下：\n功能\n图示\n自动双面打印\n逐份打印\n逆序打印\n多页合一\n海报打印\n（仅适用于Windows\n系统）\n缩放打印\n自定义尺寸\n注：• 以上说明以Windows 7系统为例。",
+      "name": "打印功能",
+      "text": "通过「开始」→「设备和打印机」→ 选择打印机 →「打印首选项」设置打印功能。",
       "page": 71,
       "section": "7.1. 打印功能"
     },
     {
-      "name": "8.1.3. 如何使用“奔图打印”App 应用软件",
-      "text": "8.1.3. 如何使用“奔图打印”App 应用软件\n8.1.3.1. 添加打印机\nI．通过Wi-Fi配网方式添加打印机\n1. 确保移动设备开启蓝牙、位置信息权限，并接入Wi-Fi 网络。",
+      "name": "Web 服务器管理",
+      "text": "使用内嵌的 Web 服务器管理打印机。",
+      "page": 67,
+      "section": "6.2. 使用Web 服务器管理打印机"
+    },
+    {
+      "name": "奔图打印 App",
+      "text": "通过 Wi-Fi 配网方式在「奔图打印」App 中添加打印机。",
       "page": 81,
-      "section": "8.1.3. 如何使用“奔图打印”App 应用软件"
-    },
-    {
-      "name": "8.2.1. Mopria 移动打印支持的操作系统和应用软件",
-      "text": "8.2.1. Mopria 移动打印支持的操作系统和应用软件\n1. Mopria 移动打印适用于Android4.4 或更高版本。",
-      "page": 85,
-      "section": "8.2.1. Mopria 移动打印支持的操作系统和应用软件"
-    },
-    {
-      "name": "8.2.4. 如何使用Mopria 移动打印",
-      "text": "8.2.4. 如何使用Mopria 移动打印\n打印前，先将Mopria Print Service 设置为打开。",
-      "page": 85,
-      "section": "8.2.4. 如何使用Mopria 移动打印"
+      "section": "8.1.3. 如何使用「奔图打印」App 应用软件"
     }
   ],
   "limitations": [

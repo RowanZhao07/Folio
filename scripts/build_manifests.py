@@ -39,8 +39,12 @@ def main() -> int:
 
     OUT.mkdir(parents=True, exist_ok=True)
     built = 0
+    curated_path = OUT / 'curated.json'
+    curated = json.loads(curated_path.read_text(encoding='utf-8')) if curated_path.exists() else {}
+    caps_path = OUT / 'curated_capabilities.json'
+    curated_caps = json.loads(caps_path.read_text(encoding='utf-8')) if caps_path.exists() else {}
     banned = re.compile(r"版权|所有权|Copyright|版权所有|注册商标|未经.*授权|"
-                        r"感谢您选择|为了您使用方便|请您在使用之前|免责声明")
+                        r"感谢您选择|为了您使用方便|请您在使用之前|免责声明|阅读提示|文档资料|教学视频|售后服务|目录")
     descriptive = re.compile(r"是|采用|支持|配备|搭载|拥有|提供|能够|用于")
     for source, chunks in sorted(by_source.items()):
         chunks.sort(key=lambda c: (c.page_no or 0, c.chunk_id))
@@ -49,12 +53,13 @@ def main() -> int:
             text = chunk.text or ""
             return bool(text) and not banned.search(text) and bool(descriptive.search(text))
 
+        # 章节标题优先：只认真正像“产品概述”的短标题，且位于手册前部；
         overview_like = [c for c in chunks
-                         if re.search(r"产品概述|产品介绍|产品简介|概述|简介", c.section or "")
+                         if re.fullmatch(r"(?:产品概述|产品简介|产品介绍|概述|简介|关于本产品|了解(?:本)?产品)",
+                                         (c.section or "").strip())
+                         and (c.page_no or 99) <= 6
                          and len(c.text or "") >= 30 and "。" in c.text and usable(c)]
-        cover_like = [c for c in chunks
-                      if (c.page_no or 99) <= 3 and len(c.text or "") >= 60 and "。" in c.text and usable(c)]
-        identity_chunk = (overview_like or cover_like or [None])[0]
+        identity_chunk = (overview_like or [None])[0]
 
         capability_sections = {}
         for chunk in chunks:
@@ -88,14 +93,18 @@ def main() -> int:
                 seen.add(section)
                 chapters.append({"title": section, "page": chunk.page_no})
 
+        identity = curated.get(source.removesuffix('.pdf')) or (
+            {"text": first_sentences(identity_chunk.text, 2),
+             "page": identity_chunk.page_no,
+             "section": identity_chunk.section or ""}
+            if identity_chunk else {})
+        if curated.get(source.removesuffix('.pdf')):
+            identity = dict(identity, curated=True)
         manifest = {
             "source": source,
             "product": source.removesuffix(".pdf").replace("_", " "),
-            "identity": ({"text": first_sentences(identity_chunk.text, 2),
-                          "page": identity_chunk.page_no,
-                          "section": identity_chunk.section or ""}
-                         if identity_chunk else {}),
-            "capabilities": capabilities,
+            "identity": identity,
+            "capabilities": curated_caps.get(source.removesuffix('.pdf')) or capabilities,
             "limitations": limitations,
             "chapters": chapters,
         }

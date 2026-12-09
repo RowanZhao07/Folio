@@ -2,44 +2,27 @@
   "source": "联想_ThinkPad_X1_Carbon_Gen12.pdf",
   "product": "联想 ThinkPad X1 Carbon Gen12",
   "identity": {
-    "text": "CRU 简介\n客户可更换部件（CRU）是指可由客户更换的部件。计算机包含以下两类CRU：\n• 自助服务CRU：指的是可以由客户自己或者经过培训的技术服务人员（额外付费）轻松更换的\n部件。",
-    "page": 116,
-    "section": "CRU 简介"
+    "text": "ThinkPad X1 Carbon Gen 12 是联想笔记本电脑，本指南介绍其部件、CRU 更换、使用与帮助支持。",
+    "page": 1,
+    "section": "封面",
+    "curated": true
   },
   "capabilities": [
     {
       "name": "无线功能",
-      "text": "无线功能\n•\n蓝牙\n• NFC*\n• GPS（支持无线广域网的型号配备）*\n•\n无线局域网\n•\n无线广域网（4G 或5G）*\n注：部分国家或地区的4G 或5G 蜂窝网服务由授权移动服务供应商提\n供。",
+      "text": "支持蓝牙、NFC、GPS、无线局域网与无线广域网（4G 或 5G）。",
       "page": 18,
       "section": "无线功能"
     },
     {
-      "name": "开始使用您的计算机",
-      "text": "开始使用您的计算机\n本章介绍如何设置计算机，以及如何通过各种方式连接到网络和与计算机交互。",
-      "page": 21,
-      "section": "开始使用您的计算机"
-    },
-    {
-      "name": "完成操作系统设置",
-      "text": "完成操作系统设置\n在探索计算机之前，您需要完成操作系统设置。",
-      "page": 21,
-      "section": "完成操作系统设置"
-    },
-    {
-      "name": "功能描述",
-      "text": "功能描述\n• 启动Windows 中的Copilot。",
-      "page": 24,
-      "section": "功能描述"
-    },
-    {
-      "name": "使用键盘快捷键",
-      "text": "使用键盘快捷键\n键盘快捷键是快速执行特定功能的按键或组合键。",
+      "name": "键盘快捷键",
+      "text": "键盘快捷键是快速执行特定功能的按键或组合键。",
       "page": 24,
       "section": "使用键盘快捷键"
     },
     {
-      "name": "使用TrackPoint 指针设备",
-      "text": "使用TrackPoint 指针设备\nTrackPoint 指针设备可执行传统鼠标的所有功能，如指点、单击和滚动。",
+      "name": "TrackPoint",
+      "text": "TrackPoint 指针设备可执行传统鼠标的指点、单击和滚动功能。",
       "page": 25,
       "section": "使用TrackPoint 指针设备"
     }

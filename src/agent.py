@@ -27,6 +27,10 @@ from .general_chat import classify_general, general_topic, check_general_answer,
 from .grounding import anchor_check, echo_check, prepare_units, parse_draft, render_claims
 logger = logging.getLogger(__name__)
 
+# 手册前置说明：版权、文档清单、阅读提示。这些是有效原文，但不应进入产品介绍或答案。
+_FRONT_MATTER = re.compile(
+    r'版权|所有权|Copyright|未经.{0,8}授权|注册商标|免责声明|教学视频|文档资料|阅读提示|请先阅读|安全概要|快速入门指南|用户手册|目录|前言|感谢您选择')
+
 SYSTEM_PROMPT = '''你是 Folio 产品手册助手。根据问题和手册证据组织清楚的回答。
 允许合并、解释明确结论及适度改述，但不补充资料以外的事实、原因或建议。
 保留操作顺序、条件、限制和数值，每段附引用编号，如 [1]。
@@ -140,7 +144,7 @@ class ProductDocAgent:
                     mentioned = self.resolver.infer(message.get('content') or '')
                     if mentioned:
                         break
-        manual_words = bool(re.search(r'手册|说明书|设备|相机|麦克风|无人机|机器人|路由器|打印机|手表|电饭煲|手机|电脑|笔记本|车辆|连接|配网|开机|关机|激活|充电|重置|出厂|没声音|清洁|清理|安装|设置|配对|调节|导出|测量|存储卡|格式化|降风噪|低切|防水|音轨|快门|光圈|分辨率|录像|拍照|拍摄|照片|图库|曝光|滤网|尘盒|卡纸|屏幕|录音|蓝牙|固件|电池', s['question']))
+        manual_words = bool(re.search(r'手册|说明书|设备|相机|麦克风|无人机|机器人|路由器|打印机|手表|电饭煲|手机|电脑|笔记本|车辆|连接|配网|开机|关机|激活|充电|重置|出厂|没声音|清洁|清理|安装|设置|配对|调节|导出|测量|存储卡|格式化|降风噪|低切|防水|音轨|快门|光圈|分辨率|录像|拍照|拍摄|照片|图库|曝光|滤网|尘盒|卡纸|屏幕|录音|蓝牙|固件|电池|操作|使用|打印|功能|步骤|文档|产品|怎么用|咋用|用法', s['question']))
         prior_general = s.get('dialogue_context', {}).get('last_route') == 'general'
         has_scope = bool(mentioned or s.get('sources_filter') or s.get('active_sources'))
         if topic == 'route' and has_scope and not re.search(r'地铁|公交|打车|步行|走到|走路|乘车|坐车|骑行|开车|通勤|怎么去|如何前往', s['question']):
@@ -170,6 +174,13 @@ class ProductDocAgent:
         result=self.resolver.resolve(scope_question,s.get('sources_filter'),s.get('active_sources',[]),
                                      s.get('dialogue_context',{}),[m for m in s['history'] if m.get('route') != 'general'])
         result['prior_dialogue_context'] = {} if result.get('product_changed') else s.get('dialogue_context', {})
+        # 没有产品范围却问手册问题：先澄清，不能让检索在所有手册里随机挑一本。
+        if result['status'] == 'prepared' and not result.get('active_sources') and (
+                overview_question(result.get('resolved_question', '')) or manual_words):
+            result = {'status': 'clarification', 'active_sources': [],
+                      'answer': '请先告诉我产品名称或型号，也可以在“产品范围”中选择手册。',
+                      'dialogue_context': {'pending_question': result.get('resolved_question', s['question'])},
+                      'prior_dialogue_context': {}}
         if result['status']=='prepared':
             original=result['query']
             result['resolved_question']=restore_term_boundaries(result['resolved_question'],self.retriever.index.idf)
@@ -579,6 +590,9 @@ class ProductDocAgent:
                 bounded.append(ch);budget-=len(ch.text)
                 citation_map[old]=len(bounded)
         units=[dict(u,citation=citation_map[u['citation']]) for u in units if u['citation'] in citation_map]
+        # 版权/文档清单/阅读提示不进入答案；原文回退时也不会再把它当成依据。
+        units=[u for u in units if not _FRONT_MATTER.search(u.get('text',''))]
+        bounded=[c for c in bounded if not _FRONT_MATTER.search(c.text)]
         units=[dict(u,id=n) for n,u in enumerate(units,1)]
         task_coverage=self.planner.coverage(s.get('resolved_question',s['question']),units,bounded)
         warnings=list(s['warnings'])
@@ -1088,6 +1102,9 @@ class ProductDocAgent:
         text = (text or "").strip()
         if len(text) < 60:
             return False
+        # 版权、文档清单、阅读提示是手册的前置说明，不是产品介绍。
+        if _FRONT_MATTER.search(text):
+            return False
         if len(re.findall(r"\d", text)) / max(len(text), 1) > 0.35:
             return False
         if len(re.findall(r"(?<!\d)\d+(?!\d)", text)) >= 12:
@@ -1148,6 +1165,41 @@ class ProductDocAgent:
                 by_page.setdefault(chunk.page_no, []).append(chunk)
         items = []
         identity = manifest.get('identity') or {}
+        # 没有干净的产品概述：不拿配件/法务页凑数，也不转闲聊，
+        # 明确说明这本手册没有概述章节，避免答非所问。
+        if not identity.get('text'):
+            title = source.removesuffix('.pdf').replace('_', ' ')
+            return {'status': 'generated',
+                    'answer': f'《{title}》没有单独的产品概述章节。可以直接问某个功能或操作，例如“怎么连接手机”“怎么设置”。',
+                    'chunks': [], 'scores': [], 'backend': 'evidence', 'answer_style': 'extractive',
+                    'warnings': [], 'selection': {'overview': True, 'manifest': True, 'no_identity': True},
+                    'grounding_check': {'accepted': True, 'method': 'manifest-no-identity'}, 'trace': []}
+        if identity.get('curated') and identity.get('text'):
+            # 人工校对的身份 + 能力条目：逐条带引用，不再拼接自动抽取的跑题段落。
+            def find_chunk(page):
+                found = by_page.get(page)
+                return found[0] if found else None
+
+            identity_chunk = find_chunk(identity.get('page'))
+            if identity_chunk is None:
+                return None
+            lines = [f"{identity['text']} [1]"]
+            chunks = [identity_chunk]
+            caps = []
+            for cap in (manifest.get('capabilities') or []):
+                cap_chunk = find_chunk(cap.get('page'))
+                if cap_chunk is not None:
+                    caps.append((cap, cap_chunk))
+            if caps:
+                lines.append('\n主要功能和特点：')
+                for number, (cap, cap_chunk) in enumerate(caps, 2):
+                    lines.append(f"- {cap['name']}：{cap['text']} [{number}]")
+                    chunks.append(cap_chunk)
+            answer = '\n'.join(lines)
+            return {'status': 'generated', 'answer': answer, 'chunks': chunks,
+                    'scores': [0.0] * len(chunks), 'backend': 'evidence', 'answer_style': 'synthesis',
+                    'warnings': [], 'selection': {'overview': True, 'manifest': True, 'curated': True},
+                    'grounding_check': {'accepted': True, 'method': 'manifest-curated'}, 'trace': []}
         if identity.get('text'):
             items.append((identity['text'], identity.get('page')))
         for cap in (manifest.get('capabilities') or [])[:3]:
@@ -1158,6 +1210,8 @@ class ProductDocAgent:
                 items.append((lim['text'], lim.get('page')))
         chosen, seen = [], set()
         for text, page in items:
+            if _FRONT_MATTER.search(text or ''):
+                continue
             for chunk in by_page.get(page, []):
                 if chunk.chunk_id in seen:
                     continue
@@ -1203,6 +1257,15 @@ class ProductDocAgent:
         ranked = [c for c in sorted(chunks, key=lambda c: -rank(c)) if rank(c) > 0][:4]
         if not ranked:
             return None
+        # 介绍必须提到这款产品本身；只命中配件/收纳盒/界面标签的段落不算。
+        model_tokens = []
+        for source in (active or []):
+            stem = source.removesuffix('.pdf').replace('_', ' ')
+            model_tokens += re.findall(r'[a-z]+\d+[a-z\d]*', re.sub(r'[^a-z0-9]', '', stem.lower()))
+        if model_tokens:
+            named = [c for c in ranked if any(t in normalize(c.text) for t in model_tokens)]
+            if named:
+                ranked = named
         lines = []
         for i, chunk in enumerate(ranked, 1):
             sentences = [s.strip() for s in re.split(r"(?<=[。！？])", chunk.text or "") if len(s.strip()) >= 15]
@@ -1258,9 +1321,22 @@ class ProductDocAgent:
         else:
             overview_state = None
             # P1：概述题骨架优先——程序决定结构、逐事实带引用，不再让模型自由组织。
-            if (response_mode == 'answer' and state.get('intent') == 'overview'
-                    and not state['cancel'].is_set()):
-                scope = sources or active_sources or self.resolver.infer(state['question'])
+            if (response_mode == 'answer' and not state['cancel'].is_set()
+                    and (state.get('intent') == 'overview'
+                         or re.search(r'介绍一下|介绍下|是什么|干什么|做什么', state['question']))):
+                named = self.resolver.infer(state['question'])
+                scope = named or sources or active_sources
+                # 同一产品有多本手册（如问界 M9 座舱 / 辅助驾驶）时，用问句里的
+                # “辅助驾驶/泊车/座舱”等词挑出对应那本，避免固定取第一本。
+                if named and scope and len(scope) > 1:
+                    compact_question = normalize(state['question'])
+                    scope = sorted(scope, key=lambda item: -sum(
+                        1 for term in re.findall(r'[\u4e00-\u9fff]{2,}',
+                                                 item.removesuffix('.pdf').replace('_', ' '))
+                        if term in compact_question))[:1]
+                # 问的是 A、选的却是 B：不跑骨架，交给常规链路澄清，避免拿错手册。
+                if named and sources and not set(named).intersection(sources):
+                    scope = None
                 if scope:
                     try:
                         overview_state = self._answer_overview(state['question'], scope)
@@ -1325,16 +1401,25 @@ class ProductDocAgent:
         return build_prompt(self.system_prompt,question,result['chunks']) if result['chunks'] else result['answer']
 
     def _followups(self, state):
-        """基于本轮检索到的章节，给出 2–3 个自然的追问建议（不额外调用模型）。"""
-        seen, items = set(), []
-        for chunk in state.get('chunks') or []:
-            section = (chunk.section or '').strip()
-            if len(section) < 3 or section in seen:
+        """只从 Manifest 的能力条目生成追问建议；没有能力条目就不猜。
+
+        之前用“章节标题 + 怎么操作”，会造出“阅读提示怎么操作？”这种莫名其妙的问题。
+        """
+        sources = state.get('active_sources') or []
+        if not sources:
+            return []
+        manifest = self._load_manifest(sources[0]) or {}
+        items = []
+        for cap in manifest.get('capabilities') or []:
+            name = (cap.get('name') or '').strip()
+            if len(name) < 4 or _FRONT_MATTER.search(name):
                 continue
-            if re.search(r'声明|版权|目录|前言|封面|注意事项', section):
+            if re.search(r'[：:]$|步骤|功能亮点|本章|以下|目录', name):
                 continue
-            seen.add(section)
-            items.append(f'{section}怎么操作？')
+            label = re.sub(r'^(?:设置|支持|开启|关闭|使用|配备|具备)', '', name).strip()
+            if len(label) < 3:
+                continue
+            items.append(f'{label}怎么设置？')
             if len(items) >= 3:
                 break
         return items

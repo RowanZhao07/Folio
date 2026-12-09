@@ -1,25 +1,30 @@
 {
   "source": "TP-LINK_WiFi6_无线路由器.pdf",
   "product": "TP-LINK WiFi6 无线路由器",
-  "identity": {},
+  "identity": {
+    "text": "TP-LINK WiFi6 无线路由器是家用无线路由器，本手册介绍其安装配置、无线设置与上网。",
+    "page": 1,
+    "section": "封面",
+    "curated": true
+  },
   "capabilities": [
     {
-      "name": "使用网络管理页面进行配置：",
-      "text": "使用网络管理页面进行配置：\n1.\n将一台“易展”路由器作为主路由器，请参考1.1快速配置上网将主路由连接网络。",
-      "page": 23,
-      "section": "使用网络管理页面进行配置："
-    },
-    {
-      "name": "设置MU-MIMO功能",
-      "text": "设置MU-MIMO功能\n路由器默认开启MU-MIMO功能，你可以通过无线设置关闭或重新开启MU-MIMO功能。",
+      "name": "MU-MIMO",
+      "text": "路由器默认开启 MU-MIMO 功能，可通过无线设置关闭或重新开启。",
       "page": 56,
       "section": "设置MU-MIMO功能"
     },
     {
-      "name": "端口功能自定义",
-      "text": "端口功能自定义\n在某些家庭场景下可能会有接入多条宽带、连接NAS实现数据高速传输、IPTV数据传输的需求，目前部分家用\n无线路由器支持端口自定义功能，其中包含双WAN口、游戏加速、IPTV、端口聚合等功能，满足各种场景和应\n用的使用需求。",
+      "name": "端口自定义",
+      "text": "部分家用路由器支持端口功能自定义，用于多宽带、NAS 或 IPTV 场景。",
       "page": 56,
       "section": "端口功能自定义"
+    },
+    {
+      "name": "网络管理页面",
+      "text": "使用网络管理页面进行配置，可将一台「易展」路由器作为主路由器。",
+      "page": 23,
+      "section": "使用网络管理页面进行配置"
     }
   ],
   "limitations": [

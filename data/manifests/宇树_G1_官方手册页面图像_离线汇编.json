@@ -2,11 +2,31 @@
   "source": "宇树_G1_官方手册页面图像_离线汇编.pdf",
   "product": "宇树 G1 官方手册页面图像 离线汇编",
   "identity": {
-    "text": ".某些国家的法律可能会禁止免除担保类条款，因此您在不同的国家的相关权利可能会有所不同。4．在遵从法律法规的情况下，Unitree 享有对以上条款的最终解释权。",
-    "page": 3,
-    "section": "免责声明"
+    "text": "Unitree G1 是宇树科技的人形机器人，整机重量 35kg、拥有 23 个关节自由度，本手册介绍其产品概述、充电、操控与调试。",
+    "page": 5,
+    "section": "产品概述",
+    "curated": true
   },
-  "capabilities": [],
+  "capabilities": [
+    {
+      "name": "充电",
+      "text": "G1 支持电池充电与遥控器充电，详见「如何充电」章节。",
+      "page": 10,
+      "section": "如何充电"
+    },
+    {
+      "name": "悬挂开机",
+      "text": "G1 支持悬挂开机方式，按手册步骤完成开机前检查后悬挂启动。",
+      "page": 15,
+      "section": "悬挂开机"
+    },
+    {
+      "name": "连接 App",
+      "text": "通过 Unitree Explore App 连接并操控 G1。",
+      "page": 18,
+      "section": "连接 Unitree Explore App"
+    }
+  ],
   "limitations": [
     {
       "text": "装箱\n异常情况说明\n注意事项\n日常保养与维护",

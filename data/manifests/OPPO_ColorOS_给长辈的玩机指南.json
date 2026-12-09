@@ -1,8 +1,32 @@
 {
   "source": "OPPO_ColorOS_给长辈的玩机指南.pdf",
   "product": "OPPO ColorOS 给长辈的玩机指南",
-  "identity": {},
-  "capabilities": [],
+  "identity": {
+    "text": "《给长辈的玩机指南》是 OPPO ColorOS 操作系统的长辈用机指南，用于讲解大字体大音量、联系人、屏幕亮度、安全隐私等常用功能的设置方法。",
+    "page": 1,
+    "section": "封面",
+    "curated": true
+  },
+  "capabilities": [
+    {
+      "name": "简易模式",
+      "text": "通过「设置」→「辅助功能」→「简易模式」，把字号、图标和声音一起放大。",
+      "page": 3,
+      "section": "基础设置与管理篇"
+    },
+    {
+      "name": "添加联系人",
+      "text": "长按【拨号】图标，点击【新建联系人】，输入姓名和号码后保存。",
+      "page": 5,
+      "section": "快速添加联系人"
+    },
+    {
+      "name": "骚扰拦截",
+      "text": "在【拨号/短信】里进入骚扰拦截，设置拦截规则即可屏蔽骚扰电话和信息。",
+      "page": 6,
+      "section": "安全隐私篇"
+    }
+  ],
   "limitations": [
     {
       "text": "但在公共场合，\n注意不要影响到其他人，\n也不要泄露个人信息哦。",

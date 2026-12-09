@@ -1,31 +1,30 @@
 {
   "source": "华为_WATCH_GT4.pdf",
   "product": "华为 WATCH GT4",
-  "identity": {},
+  "identity": {
+    "text": "HUAWEI WATCH GT 4 是华为智能手表，本手册介绍其亮点功能、配对连接、表盘与便捷生活。",
+    "page": 1,
+    "section": "目录",
+    "curated": true
+  },
   "capabilities": [
     {
-      "name": "了解HUAWEI WATCH GT 4 亮点功能",
-      "text": "了解HUAWEI WATCH GT 4 亮点功能\n健康管理\n减脂塑形\n融合智能监测技术，为您精准计算每日总消耗，通过设置个性化训练，实现吃动平衡，健康减脂。",
+      "name": "健康与减脂",
+      "text": "融合智能监测技术计算每日总消耗，并通过个性化训练实现吃动平衡。",
       "page": 3,
       "section": "了解HUAWEI WATCH GT 4 亮点功能"
     },
     {
-      "name": "使用手表微信和微信支付",
-      "text": "使用手表微信和微信支付\n使用条件\n• 仅与 EMUI 9.0、HarmonyOS 2 及以上版本或 Android 9.0 及以上版本手机配对时支持微信\n功能。",
+      "name": "手表微信",
+      "text": "与 EMUI 9.0、HarmonyOS 2 及以上版本或 Android 9.0 及以上手机配对时，可使用手表微信和微信支付。",
       "page": 15,
       "section": "使用手表微信和微信支付"
     },
     {
-      "name": "使用离线地图",
-      "text": "使用离线地图\n•\n手表和华为运动健康升级至最新版本。",
+      "name": "离线地图",
+      "text": "手表和华为运动健康升级至最新版本后可使用离线地图。",
       "page": 36,
       "section": "使用离线地图"
-    },
-    {
-      "name": "穿戴设备防水防尘等级定义和使用场景说明",
-      "text": "穿戴设备防水防尘等级定义和使用场景说明\n防水防尘是指防止水和灰尘进入到结构内部，降低对器件和主板损伤的能力。",
-      "page": 46,
-      "section": "穿戴设备防水防尘等级定义和使用场景说明"
     }
   ],
   "limitations": [
