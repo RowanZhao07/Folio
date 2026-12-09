@@ -12,14 +12,54 @@ B 方案：当向量匹配的置信度不足（低于阈值或与第二名差距
 """
 from __future__ import annotations
 
+import hashlib
+import math
+from pathlib import Path
 import re
 import threading
+from zipfile import BadZipFile
 from dataclasses import dataclass, field
 
 INTENTS = ('overview', 'procedure', 'parameter', 'troubleshooting', 'yes_no', 'explanation')
 
-CLASSIFIER_PATH = __import__('pathlib').Path(__file__).resolve().parents[1] / 'models' / 'intent-classifier.pt'
+CLASSIFIER_PATH = Path(__file__).resolve().parents[1] / 'models' / 'intent-classifier.pt'
 CLASSIFIER_HIDDEN = (256, 128, 64, 32, 16)
+
+
+def load_classifier_weights(path):
+    """Load the matching NumPy export or read a newly trained PyTorch checkpoint."""
+    import numpy as np
+    export = path.with_suffix('.npz')
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if export.exists():
+        try:
+            with np.load(export, allow_pickle=False) as data:
+                if data['checkpoint_sha256'].item() == digest:
+                    layers = [(data[key], data[key.replace('weight', 'bias')])
+                              for key in data.files if key.endswith('.weight')]
+                    return layers, tuple(data['labels'].tolist())
+        except (ValueError, OSError, KeyError, BadZipFile, EOFError):
+            pass
+    import torch
+    checkpoint = torch.load(path, map_location='cpu', weights_only=True)
+    weights = checkpoint['state_dict']
+    layers = [(weights[key].numpy(), weights[key.replace('weight', 'bias')].numpy())
+              for key in weights if key.endswith('.weight')]
+    return layers, tuple(checkpoint.get('labels') or INTENTS)
+
+
+def classifier_probabilities(vector, layers):
+    """Evaluate Linear/GELU layers with dropout disabled, as in model.eval()."""
+    import numpy as np
+    values = np.asarray(vector, dtype=np.float32).reshape(-1)
+    for weight, bias in layers[:-1]:
+        values = weight @ values + bias
+        erf = np.fromiter((math.erf(x / math.sqrt(2)) for x in values), dtype=np.float32)
+        values = .5 * values * (1 + erf)
+    weight, bias = layers[-1]
+    logits = weight @ values + bias
+    exp = np.exp(logits - logits.max())
+    return exp / exp.sum()
 
 
 def build_classifier(input_dim=512, hidden=CLASSIFIER_HIDDEN, labels=INTENTS):
@@ -201,39 +241,31 @@ class IntentRouter:
 
     # ---------- C：蒸馏小分类头 ----------
     def _classifier(self):
-        if self._classifier_bundle is not None:
-            return self._classifier_bundle
         if self._classifier_bundle is False:
             return None
+        if self._classifier_bundle is not None:
+            return self._classifier_bundle
         path = CLASSIFIER_PATH
         if not path.exists():
             self._classifier_bundle = False
             return None
         try:
-            import torch
-            checkpoint = torch.load(path, map_location='cpu', weights_only=True)
-            labels = tuple(checkpoint.get('labels') or INTENTS)
-            model = build_classifier(int(checkpoint.get('input_dim', 512)),
-                                     tuple(checkpoint.get('hidden') or CLASSIFIER_HIDDEN), labels)
-            model.load_state_dict(checkpoint['state_dict'])
-            model.eval()
-            self._classifier_bundle = (model, labels)
+            self._classifier_bundle = load_classifier_weights(path)
         except Exception:
             self._classifier_bundle = False
+            return None
         return self._classifier_bundle
 
     def _model_classify(self, question):
         bundle = self._classifier()
         if bundle is None:
             return None
-        model, labels = bundle
+        layers, labels = bundle
         try:
-            import torch
             vector = self._encode([question], True)
             if vector is None:
                 return None
-            with torch.inference_mode():
-                probabilities = model(torch.tensor(vector, dtype=torch.float32)).softmax(-1)[0]
+            probabilities = classifier_probabilities(vector, layers)
             confidence, index = float(probabilities.max()), int(probabilities.argmax())
         except Exception:
             return None

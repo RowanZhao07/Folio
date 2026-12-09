@@ -7,6 +7,9 @@ from dataclasses import dataclass
 import re
 import hashlib
 import json
+import pickle
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from .chunker import Chunk
 from .indexer import BM25Index
 from .tokenizer import tokenize, restore_term_boundaries, clean_prose
@@ -192,6 +195,24 @@ class Section:
 
 class EvidencePlanner:
     def __init__(self,index,data_dir=None,cache_dir=None):
+        # Reuse normalized pages and sections only for the same index build.
+        cache = (cache_dir / 'planner-cache.pkl') if cache_dir else None
+        cache_key = None
+        if cache is not None:
+            try:
+                cache_key = json.loads((cache_dir / 'manifest.json').read_text('utf8')).get('built_at')
+            except Exception:
+                cache_key = None
+            if cache_key and cache.exists():
+                try:
+                    payload = pickle.loads(cache.read_bytes())
+                    if payload.get('key') == cache_key and payload.get('schema') == 2:
+                        state = {k: v for k, v in payload['state'].items() if k != 'tables'}
+                        self.__dict__.update(state)
+                        self.tables = PDFTableIndex(data_dir, cache_dir)
+                        return
+                except Exception:
+                    pass
         self.tables=PDFTableIndex(data_dir,cache_dir)
         pages={}
         for c in index.chunks:
@@ -298,6 +319,19 @@ class EvidencePlanner:
                     self.atomic_units[key]={'text':unit,'source':section.source,'page_no':page,'title':section.title,'section':section.id}
         self.atomic_index.build()
         self.chapters = chapter_catalog(self.source_text, data_dir, self.sections)
+        if cache is not None and cache_key:
+            temporary = None
+            try:
+                state = {k: v for k, v in self.__dict__.items() if k != 'tables'}
+                with NamedTemporaryFile(dir=cache.parent, delete=False) as stream:
+                    temporary = Path(stream.name)
+                    pickle.dump({'key': cache_key, 'schema': 2, 'state': state}, stream, protocol=5)
+                temporary.replace(cache)
+            except (OSError, pickle.PickleError, TypeError):
+                pass
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
 
     def plan(self,question,sources,raw_chunks,complex_query=False):
         question=task_question(question)

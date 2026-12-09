@@ -557,7 +557,9 @@ class LlamaCppLLM(TransformersLLM):
 
     def __init__(self, model_path, device=None, max_new_tokens=512, local_files_only=True,
                  timeout=90, n_ctx=4096, n_gpu_layers=None):
-        super().__init__(model_path, device, max_new_tokens, local_files_only, timeout)
+        # CPU-only llama.cpp wheels do not need to import PyTorch to discover CUDA.
+        self._requested_device = device
+        super().__init__(model_path, device or 'cpu', max_new_tokens, local_files_only, timeout)
         self.n_ctx = n_ctx
         self.n_gpu_layers = n_gpu_layers
         self._llama = None
@@ -574,6 +576,8 @@ class LlamaCppLLM(TransformersLLM):
                 if not llama_supports_gpu_offload() or self.n_gpu_layers == 0:
                     self.device = 'cpu'
                     self.n_gpu_layers = 0
+                elif not self._requested_device:
+                    self.device = self._auto_device()
                 if self.n_gpu_layers is None:
                     self.n_gpu_layers = -1 if self.device == 'cuda' else 0
                 self._llama = Llama(
@@ -585,6 +589,19 @@ class LlamaCppLLM(TransformersLLM):
                 self.state = 'unavailable'
                 self.load_error = type(exc).__name__
                 logger.exception('GGUF 模型加载失败')
+                raise
+
+    def warmup(self):
+        """Touch mapped GGUF layers with a real forward pass before serving."""
+        self._load()
+        with self._inference_lock:
+            try:
+                self._llama.eval(self._llama.tokenize(b'Hi', add_bos=True))
+                self._llama.reset()
+            except Exception as exc:
+                self._llama = None
+                self.state = 'unavailable'
+                self.load_error = type(exc).__name__
                 raise
 
     def unload(self):

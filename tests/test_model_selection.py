@@ -1,5 +1,7 @@
 """Model routing must be real, persistent, offline, and isolated between requests."""
 import json
+import threading
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -78,6 +80,41 @@ def test_models_route_and_survive_reload(routed):
     assert messages[1]['result']['model_label'] == 'Second model'
     assert messages[1]['result']['trace'][0]['tool'] == 'LocalModelRuntime'
     assert runtime.active_model_id == 'default'
+
+
+def test_browser_launch_acknowledges_only_the_requested_page(routed):
+    client, _, _ = routed
+    assert not client.get('/api/health?launch=123').json()['page_opened']
+    assert client.get('/?launch=123').status_code == 200
+    assert client.get('/api/health?launch=123').json()['page_opened']
+    assert not client.get('/api/health?launch=456').json()['page_opened']
+    assert 'page_opened' not in client.get('/api/health').json()
+
+
+def test_ready_waits_for_the_first_dense_embedding(tmp_path):
+    entered, finish = threading.Event(), threading.Event()
+    def embed(texts, is_query):
+        entered.set()
+        assert finish.wait(10)
+
+    agent = RoutedAgent()
+    agent.retriever.dense = SimpleNamespace(embed=embed)
+    app = create_app(Config(data_dir=tmp_path, index_dir=tmp_path), agent, tmp_path / 'chat.sqlite3')
+    with TestClient(app) as client:
+        try:
+            assert entered.wait(10)
+            health = client.get('/api/health').json()
+            assert health['model_state'] == 'ready'
+            assert health['status'] != 'ready' and health['retrieval'] != 'hybrid'
+        finally:
+            finish.set()
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            health = client.get('/api/health').json()
+            if health['status'] == 'ready':
+                break
+            time.sleep(.01)
+        assert health['status'] == 'ready' and health['retrieval'] == 'hybrid'
 
 
 @pytest.mark.parametrize('model_id', ['missing', '../../arbitrary', 'https://remote/model'])

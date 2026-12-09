@@ -9,6 +9,20 @@ def compact(text):
 def alias_pattern(alias):
     return r'[\W_]*'.join(re.escape(c) for c in alias)
 
+
+def substitute_anaphora(question, product):
+    """把句首的“这/它/这个”替换成产品名；没有产品时原样返回。
+
+    选定产品后，用户说“这是什么”，提示词里其实已经有型号了；这里把代词
+    换掉，后续的意图判断、检索和生成才能落到这款产品的手册上。
+    """
+    if not product:
+        return question
+    return re.sub(
+        r'^(?:这(?:个|款|台|部|些)?|那(?:个|款)?|它|该(?:产品|设备)?|此)'
+        r'(?=\s*(?:是|有|能|可以|怎么|如何|的|在|支持|$))',
+        product, question)
+
 class DialogueResolver:
     def __init__(self,catalog):
         self.catalog=catalog;self.aliases={};self.groups={};self.brands={};self.brand_aliases={}

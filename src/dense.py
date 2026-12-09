@@ -22,6 +22,41 @@ logger = logging.getLogger(__name__)
 
 # BGE 中文模型的查询指令前缀（模型卡推荐）
 BGE_QUERY_INSTRUCTION = "为这个句子生成表示以用于检索相关文章："
+ONNX_BGE_PATH = Path(__file__).resolve().parents[1] / 'models/bge-small-zh-v1.5-onnx/onnx/model.onnx'
+
+
+class OnnxBgeEncoder:
+    """Run the FP32 export with the original BGE tokenizer, CLS pooling and L2 norm."""
+
+    def __init__(self, path):
+        import onnxruntime as ort
+        from huggingface_hub import hf_hub_download
+        from tokenizers import Tokenizer
+        from tokenizers.normalizers import BertNormalizer
+
+        tokenizer_path = hf_hub_download('BAAI/bge-small-zh-v1.5', 'tokenizer.json',
+                                         local_files_only=True)
+        self.tokenizer = Tokenizer.from_file(tokenizer_path)
+        # sentence_bert_config.json overrides the raw tokenizer's lowercase=False.
+        self.tokenizer.normalizer = BertNormalizer(lowercase=True)
+        self.tokenizer.enable_truncation(max_length=512)
+        self.tokenizer.enable_padding(pad_id=self.tokenizer.token_to_id('[PAD]'), pad_token='[PAD]')
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
+        self.session = ort.InferenceSession(str(path), options, providers=['CPUExecutionProvider'])
+
+    def embed(self, texts, is_query):
+        batches = []
+        for start in range(0, len(texts), 16):
+            encodings = self.tokenizer.encode_batch(texts[start:start+16])
+            if not is_query and any(item.overflowing for item in encodings):
+                raise ValueError('文档片段超过嵌入上限，请先按token切分')
+            inputs = {name: np.asarray([getattr(item, field) for item in encodings], dtype=np.int64)
+                      for name, field in [('input_ids', 'ids'), ('attention_mask', 'attention_mask'),
+                                          ('token_type_ids', 'type_ids')]}
+            cls = self.session.run(['last_hidden_state'], inputs)[0][:, 0, :]
+            batches.append(cls / np.maximum(np.linalg.norm(cls, axis=1, keepdims=True), 1e-12))
+        return np.concatenate(batches) if batches else np.empty((0, 512), dtype=np.float32)
 
 
 class DenseRetriever:
@@ -39,6 +74,8 @@ class DenseRetriever:
         self.persist_dir = persist_dir
         self.query_instruction = query_instruction
         self._model = None
+        self._onnx = None
+        self._try_onnx = False
         self._chunks_by_id: Dict[str, Chunk] = {}
         self._chunks: List[Chunk] = []
         self._collection = None
@@ -47,6 +84,11 @@ class DenseRetriever:
         self._ids = None
 
     # ---------------- 嵌入模型 ----------------
+    @property
+    def model_ready(self) -> bool:
+        """Whether an embedding encoder has been loaded in this process."""
+        return self._model is not None or self._onnx is not None
+
     def _load_model(self):
         if self._model is not None:
             return self._model
@@ -64,9 +106,17 @@ class DenseRetriever:
 
     def embed(self, texts: List[str], is_query: bool = False) -> np.ndarray:
         with self._lock:
-            model = self._load_model()
             if is_query:
                 texts = [self.query_instruction + t for t in texts]
+            if self._try_onnx:
+                self._try_onnx = False
+                try:
+                    self._onnx = OnnxBgeEncoder(ONNX_BGE_PATH)
+                except Exception as exc:
+                    logger.warning('ONNX 编码器加载失败，使用原 BGE 编码器：%s', exc)
+            if self._onnx is not None:
+                return self._onnx.embed(texts, is_query)
+            model = self._load_model()
             # Queries may be abbreviated; indexed knowledge must never be
             # silently truncated by SentenceTransformer.
             if not is_query:
@@ -170,6 +220,7 @@ class DenseRetriever:
     # ---------------- 加载（跨进程复用已建向量库） ----------------
     def load(self) -> None:
         """从 persist_dir 加载已有向量库（模型仍按需加载）。"""
+        self._try_onnx = self.model_name == 'BAAI/bge-small-zh-v1.5' and ONNX_BGE_PATH.is_file()
         if self.store == "chroma":
             import chromadb
             client = chromadb.PersistentClient(path=str(self.persist_dir))

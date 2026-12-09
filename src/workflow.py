@@ -21,7 +21,7 @@ def next_node(node, status):
     if node == 'retrieve':
         return 'assess'
     if node == 'assess':
-        return {'retry':'retrieve','ready':'generate'}.get(status,'publish')
+        return {'retry':'retrieve','ready':'generate','general_ready':'general'}.get(status,'publish')
     return 'verify' if node == 'generate' else 'publish'
 
 

@@ -65,6 +65,33 @@ def test_manual_request_with_greeting_stays_manual(tmp_path):
     assert agent._prepare(state)['route'] == 'manual'
 
 
+def test_manual_evidence_miss_uses_chat_without_borrowing_citations(tmp_path):
+    agent = make_agent(tmp_path, Talker('这项功能我还不能确认。你看到的功能名称是什么？'))
+    question = 'Osmo Action 5 Pro 支持脑电波同步吗？'
+    context = {'topic': '降风噪', 'evidence_topic': '音频设置', 'last_route': 'manual'}
+    result = agent.answer(question, active_sources=agent.catalog, dialogue_context=context)
+    assert result['status'] == 'generated' and result['route'] == 'general'
+    assert result['answer'] == agent.llm.response
+    assert agent.llm.calls[-1] == (question, [], 'manual_gap')
+    assert not result['sources'] and not result['followups']
+    assert result['active_sources'] == agent.catalog
+    assert result['dialogue_context'] == {**context, 'last_route': 'general'}
+    assert result['general_topic'] == 'manual_gap'
+    selected = agent.answer('支持脑电波同步吗？', sources=agent.catalog)
+    assert selected['general_topic'] == 'manual_gap' and not selected['sources']
+    agent.llm.response = '支持脑电波同步，长按开机键即可。'
+    result = agent.answer(question)
+    assert result['backend'] == 'general_fallback' and '长按' not in result['answer']
+    assert agent.answer(question, response_mode='evidence')['status'] == 'no_answer'
+
+
+def test_creative_request_about_camera_stays_conversational(tmp_path):
+    agent = make_agent(tmp_path, Talker('镜头收进晚霞，快门留住黄昏。'))
+    result = agent.answer('帮忙写一首关于相机的诗', sources=agent.catalog)
+    assert result['route'] == 'general' and not result['attempts']
+    assert agent.llm.calls[-1][2] == 'general'
+
+
 def test_general_history_is_passed_for_followup(tmp_path):
     agent = make_agent(tmp_path, Talker('可以先把开场白读一遍，然后慢慢呼气。'))
     history = [dict(role='user',content='我今天答辩紧张',route='general'),

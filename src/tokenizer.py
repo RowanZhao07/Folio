@@ -133,6 +133,8 @@ _CHINESE_GAP = re.compile(r'(?<=[\u3400-\u9fff，、（。！？；])[ \u00a0\u3
 
 
 def clean_prose(text):
+    # 目录行的点线（“配置路由器上网 . . . . 12”）不是正文，先清掉。
+    text = re.sub(r'(?:\s*[.·]\s*){4,}', ' ', text or '')
     return _CHINESE_GAP.sub('', text)
 
 

@@ -16,7 +16,7 @@ from .retriever import Retriever, rrf_fuse
 from .chunker import Chunk
 from .manual_overview import chapter_passage, goal_question
 from .tokenizer import tokenize, count_tokens, restore_term_boundaries, preview_text
-from .dialogue import DialogueResolver
+from .dialogue import DialogueResolver, substitute_anaphora
 from .evidence import EvidencePlanner, render_units
 from .intent import answer_intent, parse_intent, procedural_question,requested_toggle,task_question,overview_question,requested_facets,content_terms,topic_terms,search_aliases
 from .intent_router import IntentRouter
@@ -62,6 +62,7 @@ class State(TypedDict, total=False):
     response_mode: str
     alternate_query: str
     dialogue_context: dict
+    prior_dialogue_context: dict
     resolved_question: str
     product_changed: bool
     units: list
@@ -119,7 +120,17 @@ class ProductDocAgent:
         # A product question stays grounded in its manual. Clear everyday
         # requests can interrupt a manual conversation without erasing its topic.
         topic = classify_general(s['question'])
-        mentioned = self.resolver.infer(s['question'])
+        scope_question = s['question']
+        mentioned = self.resolver.infer(scope_question)
+        # 已经选定产品时，句首的“这/它/这个”就是在指这款产品：把代词替换成产品名，
+        # 提示词里就有型号了，再走意图与检索；否则“这是什么”会被当成日常闲聊。
+        if not mentioned and (s.get('sources_filter') or s.get('active_sources')):
+            scope = s.get('sources_filter') or s.get('active_sources')
+            product = str(scope[0]).removesuffix('.pdf').replace('_', ' ')
+            rewritten = substitute_anaphora(scope_question, product)
+            if rewritten != scope_question:
+                scope_question = rewritten
+                mentioned = self.resolver.infer(rewritten)
         if not mentioned and topic is None:
             # 追问（“那需要注意什么？”）本身没有型号，要从上一轮用户问题里继承产品范围，
             # 否则会被误判成日常闲聊，答出与手册无关的内容。日常闲聊问题不继承，
@@ -139,8 +150,13 @@ class ProductDocAgent:
             not mentioned and not manual_words and (not has_scope or prior_general)
             and not re.search(r'刚才|刚刚|上一个|回到|换回|那它|该设备|这台', s['question']))
         # 没有产品范围时，模糊指代要先问清"哪款产品"，不能当成日常闲聊糊弄过去。
-        if anaphora and not has_scope:
+        if anaphora and (not has_scope or topic is None):
             use_general = False
+        # A product can be the subject of a poem without making it a manual task.
+        if re.fullmatch(r'(?:请|帮忙|帮我|给我|能不能|能否|可以|你|来)*(?:写|编)(?:一[首篇个段])?'
+                        r'(?:关于.{1,32}的)?(?:诗|作文|故事|笑话)(?:吧|吗|么)?[。！？!?\s]*', s['question']):
+            use_general = True
+            topic = 'general'
         # Named entities still win for mixed requests: greeting + manual question
         # must not silently lose the substantive product question.
         if use_general and s['response_mode'] == 'answer' and getattr(self.llm, 'supports_general_chat', False):
@@ -151,8 +167,9 @@ class ProductDocAgent:
                     'answer_style': 'conversational', 'chunks': [], 'scores': [],
                     'dialogue_context': {**s.get('dialogue_context', {}), 'last_route': 'general'}}
         self._trace(s, 'scope', '确认产品与问题',tool='DialogueResolver.resolve',status='running')
-        result=self.resolver.resolve(s['question'],s.get('sources_filter'),s.get('active_sources',[]),
+        result=self.resolver.resolve(scope_question,s.get('sources_filter'),s.get('active_sources',[]),
                                      s.get('dialogue_context',{}),[m for m in s['history'] if m.get('route') != 'general'])
+        result['prior_dialogue_context'] = {} if result.get('product_changed') else s.get('dialogue_context', {})
         if result['status']=='prepared':
             original=result['query']
             result['resolved_question']=restore_term_boundaries(result['resolved_question'],self.retriever.index.idf)
@@ -160,6 +177,10 @@ class ProductDocAgent:
             if overview_question(result['resolved_question']):
                 result['resolved_question']='产品概述'
                 result['query']='产品概述 主要功能 产品简介'
+            if result.get('active_sources'):
+                extra = self._manifest_query_terms(result.get('resolved_question', ''), result['active_sources'][0])
+                if extra:
+                    result['query'] = (result['query'] + ' ' + extra).strip()
             cleaned=task_question(s['question'])
             if cleaned!=s['question'].strip(' ，,。；;？！?!'):
                 result['query_understanding']={'original':s['question'],'task':cleaned,
@@ -179,8 +200,17 @@ class ProductDocAgent:
         result['route'] = 'manual'
         if result['status'] == 'prepared':
             from .task_plan import build_task_plan
-            plan = build_task_plan(s['question'], result.get('resolved_question', ''), [],
-                                   s.get('intent'), requested_facets(result.get('resolved_question', '')))
+            resolved = result.get('resolved_question', '')
+            # 产品名被消解后再判一次意图：“这是什么”消解后是“产品概述”，
+            # 不能用消解前的原始问句去定意图。
+            try:
+                refreshed = self.intent_router.classify(resolved, s['cancel'])
+                result['intent'] = refreshed.intent
+                result['intent_result'] = refreshed.as_dict()
+            except Exception:
+                pass
+            plan = build_task_plan(s['question'], resolved, [], result.get('intent'),
+                                   requested_facets(resolved))
             result['plan'] = plan.as_dict()
         if result.get('dialogue_context') is not None:
             result['dialogue_context'] = {**result['dialogue_context'], 'last_route': 'manual'}
@@ -425,6 +455,17 @@ class ProductDocAgent:
                     files=[{'source':c.source,'page_no':c.page_no,'section':c.section} for c in chunks])
         return chunks, units
 
+    def _missing_evidence(self, s, support=None):
+        result = {'chunks': [], 'scores': [], 'units': [], 'evidence_support': support or {}}
+        if s['response_mode'] != 'answer' or not getattr(self.llm, 'supports_general_chat', False):
+            return {**result, 'status': 'no_answer',
+                    'answer': '当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。'}
+        self._trace(s, 'route', '手册依据不足，转为日常回答', tool='ProductDocAgent._missing_evidence',
+                    status='completed')
+        return {**result, 'status': 'general_ready', 'route': 'general', 'general_topic': 'manual_gap',
+                'answer_style': 'conversational',
+                'dialogue_context': {**s.get('prior_dialogue_context', {}), 'last_route': 'general'}}
+
     def _assess(self, s):
         if s['status'] in ('error','cancelled'):
             return {}
@@ -435,7 +476,7 @@ class ProductDocAgent:
         goal = (can_read and not overview and goal_question(s['question'])
                 and len(requested_facets(s['resolved_question'])) == 1
                 and not re.search(r'限制|前提|禁止|注意事项|不支持|不能|必须|多少|多久|参数', s['question']))
-        relevant = r.get('is_relevant', False) or overview or goal
+        relevant = r.get('is_relevant', False) or overview or goal or bool(s.get('sources_filter') and r.get('chunks'))
         # Check task-word support; selected product alone is not evidence of an answer.
         if relevant and s['active_sources'] and not overview and not goal:
             terms = set(tokenize(s['query']))
@@ -453,8 +494,7 @@ class ProductDocAgent:
             retry=self._semantic_retry(s)
             if retry:return retry
             self._trace(s,'evidence','未找到足够资料')
-            return {'status':'no_answer','chunks':[],'scores':[],
-                    'answer':'当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。'}
+            return self._missing_evidence(s)
         # If scope is unknown, pin to a clearly dominant product before generation.
         chunks=s['chunks']
         if not s['active_sources'] and chunks:
@@ -510,6 +550,14 @@ class ProductDocAgent:
             # 概述问题（"介绍一下/是什么/干什么的"）的证据来自产品概述章节，
             # 不应要求问句词面在原文里逐字出现，否则会被误判为"没有依据"。
             support={**support,'ok':True,'method':'overview'}
+        resolved = s.get('resolved_question', '')
+        if (not support['ok'] and s.get('sources_filter') and chunks and units
+                and not support.get('table_condition_unresolved')
+                and re.fullmatch(r'(?:怎么用|如何使用|咋用|用法|怎么操作|怎么上手)', normalize(resolved))
+                and any(re.search(r'快速|上手|入门|使用|操作', c.section or '') for c in chunks)):
+            # 用户已选定产品且只问“怎么用/这是什么”时，手册的快速上手/使用章节
+            # 就是依据；不要因为短问句缺少名词而判“没有依据”。
+            support = {**support, 'ok': True, 'method': 'selected_product'}
         if not support['ok']:
             if support.get('table_condition_unresolved'):
                 self._trace(s,'table','表格中未能可靠对应所问条件，保留原页供核对',tool='PDFTableIndex.lookup',status='completed')
@@ -519,11 +567,10 @@ class ProductDocAgent:
             # leave an unrelated but fluent answer to the remaining easy words.
             retry=None if support.get('missing_concepts') else self._semantic_retry(s)
             if retry:return retry
-            self._trace(s,'evidence','关键概念缺少来源支持，停止生成',tool='EvidencePlanner.support',status='completed',
+            self._trace(s,'evidence','手册未覆盖问题的关键概念',tool='EvidencePlanner.support',status='completed',
                         details='所选资料未覆盖问题的关键概念',coverage=support.get('coverage'),missing_concepts=support.get('missing_concepts',[]),
                         files=[{'source':c.source,'page_no':c.page_no} for c in chunks])
-            return {'status':'no_answer','answer':'当前产品手册没有足以回答这个问题的依据。请补充具体功能、型号或相关资料。',
-                    'chunks':[],'scores':[],'units':[],'evidence_support':support}
+            return self._missing_evidence(s, support)
         budget=self.cfg.context_max_chars if not complex_query else 6000
         bounded=[]
         citation_map={}
@@ -1054,6 +1101,33 @@ class ProductDocAgent:
             return False
         return bool(re.search(r"[。！？；]", text))
 
+    def _load_manifest(self, source):
+        import json
+        if not source:
+            return None
+        path = self.cfg.data_dir.parent / 'manifests' / (str(source).removesuffix('.pdf') + '.json')
+        if not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text(encoding='utf-8'))
+        except Exception:
+            return None
+
+    def _manifest_query_terms(self, resolved, source):
+        """选定产品后，用 Manifest 的章节/能力名给泛问句补上检索词。"""
+        manifest = self._load_manifest(source)
+        if not manifest:
+            return ''
+        terms = []
+        if re.search(r'怎么用|使用|操作|上手|设置|配置', resolved):
+            terms += [c.get('title', '') for c in manifest.get('chapters', [])
+                      if re.search(r'快速|上手|配置|设置|使用|安装|连接', c.get('title', ''))][:8]
+        if re.search(r'功能|特点|亮点|有什么', resolved):
+            terms += [c.get('name', '') for c in manifest.get('capabilities', [])][:8]
+        if re.search(r'是什么|介绍|概述', resolved):
+            terms += [(manifest.get('identity') or {}).get('section', '')]
+        return ' '.join(term for term in dict.fromkeys(terms) if term)
+
     def _overview_from_manifest(self, question, sources):
         """用 Manual Manifest（身份/能力/限制）选事实，生成可追溯的概述骨架。"""
         import json
@@ -1163,9 +1237,12 @@ class ProductDocAgent:
         # 会因为型号太长而匹配不上“概述”规则。
         probe = state['question']
         try:
-            mentioned = self.resolver.infer(state['question'])
+            scope = sources or active_sources
+            if scope:
+                probe = substitute_anaphora(probe, str(scope[0]).removesuffix('.pdf').replace('_', ' '))
+            mentioned = self.resolver.infer(probe)
             if mentioned:
-                probe = self.resolver.strip_products(state['question'], mentioned) or state['question']
+                probe = self.resolver.strip_products(probe, mentioned) or probe
         except Exception:
             probe = state['question']
         try:
@@ -1227,6 +1304,8 @@ class ProductDocAgent:
             state['dialogue_context']['evidence_topic']=' / '.join(dict.fromkeys(c.section for c in state['chunks'] if c.section))[:140]
         result={k:state[k] for k in ['question','status','answer','chunks','scores','backend','warnings','trace','attempts','active_sources','dialogue_context','resolved_question','product_changed','selection','evidence_support','answer_style','route']}
         result['intent']=state.get('intent','explanation')
+        if state['route'] == 'general':
+            result['general_topic'] = state['general_topic']
         result['intent_result']=state.get('intent_result',{})
         result['followups']=self._followups(state)
         result['query_understanding']=state.get('query_understanding',{})

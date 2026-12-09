@@ -99,7 +99,12 @@ def build_general_prompt(question, history=None, topic=None, small_model=False):
             'weather': '沿用已知地点日期，不反复道歉。地点未知可建议天气应用选择当前位置；请用户贴出逐小时预报再解读，不猜天气，不承诺查询。',
             'route': '保留起终点、校区和入口。指导在地图看下车站、出口及到入口的步行距离，不猜站名。估时需距离和速度，只问缺少的一项；可比较用户贴出的路线。',
         }.get(topic, '回答当前问题，不确定就说明。')
-    if topic == 'route':
+    if topic == 'manual_gap':
+        system = '你是 Folio，本轮已检索产品手册，没找到直接依据。现在用自然简洁的中文与用户交流，没有联网工具。'
+        guidance = ('生活、学习或创作问题直接回答。若涉及具体产品，用一句话说明暂时无法确认，再围绕用户提到的功能'
+                    '解释一般概念或问一个具体问题，例如希望连接什么配件、想达到什么效果。'
+                    '不要给出该型号的肯定或否定结论、数值或操作步骤，不编引用。总共不超过三句话。')
+    elif topic == 'route':
         origin, destination, mode = _route_details(question, history)
         guidance += '\n已知信息：' + '；'.join(f'{key}={value}' for key, value in
                                             [('起点', origin), ('终点', destination), ('方式', mode)] if value)
@@ -282,6 +287,18 @@ def trim_truncated_answer(answer, finish_reason='length'):
     return '\n'.join(lines).strip()
 
 
+def _unverified_product_detail(text):
+    if re.search(r'\d+(?:\.\d+)?\s*(?:米|秒|分钟|小时|度|瓦|伏|毫安|赫兹|℃|[mMkK]?[Hh][Zz]|[WwVv])|长按|依次点击|恢复出厂设置', text):
+        return True
+    for clause in _clauses(text):
+        if re.search(r'是否|能否|不确定|(?:无法|不能|没法|难以|未能|尚未)(?:确定|确认|判断)|需要核[实对]|尚不清楚'
+                     r'|(?:没有|未|没|暂无)(?:找到|查到|看到)?(?:明确|直接|充分|可靠)?(?:资料|信息|依据|证据|说明|提及|提到|显示|表明)', clause):
+            continue
+        if re.search(r'支持|兼容|配备|内置|搭载|具备|根据.{0,10}(?:手册|说明书)|手册(?:中)?(?:写明|指出|显示)', clause):
+            return True
+    return False
+
+
 def check_general_answer(question, answer, history=None, topic=None, metrics=None):
     """Check natural output without replacing successful model text with templates.
 
@@ -329,6 +346,15 @@ def check_general_answer(question, answer, history=None, topic=None, metrics=Non
         if (topic in {'weather', 'route'} or re.search(r'实时天气|天气预报|地图|路况|联网', clause)) and re.search(r'(?:我|我们)(?:可以|能|会|将|马上|立刻|随后)(?:帮助你|帮你|为你)?(?:查询|查一下|查找|搜索|检索|联网|打开地图)', clause):
             return rejected('unsupported_live_lookup')
     facts = _user_context(question, history)
+    if topic == 'manual_gap' and _unverified_product_detail(text):
+        # Keep an independent clarification, never the unsupported claim before it.
+        questions = re.findall(r'(?:^|[。！？!?\n])\s*((?:请问|你|您|能否|可以)[^。！？!?\n]{4,100}[？?])', text)
+        clarification = next((q for q in questions if not _unverified_product_detail(q)), None)
+        if not clarification:
+            return rejected('unverified_product_claim')
+        text = '手册里没找到能确认这一点的说明。' + clarification
+        if metrics is not None:
+            metrics['clarification_only'] = True
     if topic == 'emotional' and re.search(r'重心|左肘|右肘|抬起双臂|脚跟接触|弯腰|前屈|后仰|屏息|憋气|倒立|扭转.{0,6}(?:腰|颈|关节)', text):
         return rejected('unsupported_body_instruction')
     if topic == 'weather':
@@ -429,6 +455,8 @@ def check_general_answer(question, answer, history=None, topic=None, metrics=Non
 def general_fallback(question, reason='', history=None, topic=None):
     """Explicit system fallback; the caller must not label this as model output."""
     topic = topic or general_topic(question, history)
+    if topic == 'manual_gap':
+        return '这点我还不能从手册里确认。你是在哪儿看到这个说法的？把页面上的原话贴过来，我可以帮你一起看。'
     if topic == 'weather':
         place, date = _weather_details(question, history)
         if place and date:

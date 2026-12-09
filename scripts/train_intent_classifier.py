@@ -16,6 +16,7 @@ import json
 import random
 import sys
 import time
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,8 @@ def main() -> int:
     parser.add_argument("--batch", type=int, default=64)
     parser.add_argument("--limit-benchmark", type=int, default=400)
     args = parser.parse_args()
+    if args.out.suffix.lower() == '.npz':
+        parser.error('--out must name the PyTorch checkpoint, e.g. classifier.pt')
 
     import torch
     from torch import nn
@@ -142,6 +145,9 @@ def main() -> int:
         "hidden": list((256, 128, 64, 32, 16)), "val_acc": round(val_acc, 4),
         "samples": len(rows), "trained_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }, args.out)
+    import numpy as np
+    np.savez(args.out.with_suffix('.npz'), checkpoint_sha256=sha256(args.out.read_bytes()).hexdigest(),
+             labels=INTENTS, **{k: v.cpu().numpy() for k, v in model.state_dict().items()})
     print(f"完成：{args.out}（val_acc={val_acc:.3f}，{time.time() - started:.0f}s）")
     return 0
 

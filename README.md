@@ -6,7 +6,7 @@ Folio 是一个可以对照原文的产品手册问答工具。问一句“外�
 
 ![Folio 对话首页，输入框左侧是运行状态和产品范围，右侧是模型和发送按钮](docs/images/folio-home.png)
 
-**v0.11.0 · 手册对话与连续追问**　输入型号和问题即可开始。左下角可查看本机运行状态、指定产品；右下角可切换模型。点击 ↑ 发送，生成中同一按钮变为 ■。回答下方的建议会填入输入框，可以编辑后继续发送。
+**v0.12.0 · 本地预热与连续对话**　输入型号和问题即可开始。左下角可查看本机运行状态、指定产品；右下角可切换模型。点击 ↑ 发送，生成中同一按钮变为 ■。回答下方的建议会填入输入框，可以编辑后继续发送。
 
 ## 回答怎样生成
 
@@ -14,11 +14,12 @@ Folio 在 16 份产品手册中做关键词和向量检索。意图路由结合�
 
 - **产品概述**优先读取每本手册的章节清单，按原页组织产品信息和主要功能。清单由程序提取，个别文档的封面或版权信息仍可能混入概述。
 - **操作与故障**保留前提、步骤和引用。仅有一句改述与原文匹配较弱时，尝试局部修复并保留通过的句子。缺少必答步骤时整篇回退到手册原文。参数、否定、前提和顺序继续接受校验。
-- **连续追问**使用会话中的型号和上一轮命中的手册章节。普通闲聊可以走日常对话；产品事实缺乏直接依据时，提示补充型号或资料。
+- **连续追问**使用会话中的型号和上一轮命中的手册章节。问好、聊天或请它写首诗，都可以直接用日常对话。手册检索后仍缺少直接依据时，支持聊天的本地模型会转入「日常交流」，解释一般概念、建议核对资料，或追问一个具体细节。这类回答没有手册引用。
+- **选定产品**后可以直接问“这是什么”“它有哪些功能”。Folio 会结合选定的型号检索手册。遇到表格条件无法对应的情况，会保留原页供核对。
 
 ## 固定题集评测
 
-下表取自同一套 123 题、同一款 Qwen2.5-1.5B-Instruct 的 v2 和 v3 运行记录。它衡量这套回归题上的表现。多轮题使用预置历史，真实网页追问另行验证。[题集](data/benchmarks/retention-v1.jsonl) · [评测汇总](docs/evaluations/v011-retention.json)
+下表保留 v0.11.0 发布时的历史结果，取自同一套 123 题、同一款 Qwen2.5-1.5B-Instruct 的 v2 和 v3 运行记录。它衡量这套回归题上的表现。多轮题使用预置历史，真实网页追问另行验证。[题集](data/benchmarks/retention-v1.jsonl) · [评测汇总](docs/evaluations/v011-retention.json)
 
 | 指标 | v2 | v3 |
 | --- | ---: | ---: |
@@ -29,7 +30,7 @@ Folio 在 16 份产品手册中做关键词和向量检索。意图路由结合�
 | Hard Violation（脚本代理指标） | 0.333 | 0.325 |
 | P50 / P95 延迟 | 8.98 / 43.87 秒 | 7.69 / 46.14 秒 |
 
-v3 将 4 道开放式问题归为日常对话，3 道进入了正确路由。“帮忙写一首关于相机的诗”仍被送入手册链路。5 道预置多轮题均回退到原文。Hard Violation 统计全部题目中“状态为 generated 且草稿未标记为通过”的比例，不能据此推算用户看到的答案有多少事实错误。
+v3 将 4 道开放式问题归为日常对话，3 道进入了正确路由。“帮忙写一首关于相机的诗”在这次历史评测中被送入手册链路。v0.12.0 已对该问法单独验证，能直接进入日常交流。5 道预置多轮题均回退到原文。Hard Violation 统计全部题目中“状态为 generated 且草稿未标记为通过”的比例，不能据此推算用户看到的答案有多少事实错误。
 
 ## 从一个问题开始
 
@@ -49,6 +50,16 @@ v3 将 4 道开放式问题归为日常对话，3 道进入了正确路由。“
 ## 启动 Folio
 
 在已经准备好环境、模型和索引的 Windows 电脑上，双击 [Start-Folio.cmd](Start-Folio.cmd)。启动器会打开新对话页，默认地址为 `http://127.0.0.1:7860/#chat`。如果端口已被占用，实际端口记录在 `runtime/server.port`。使用完毕可双击 [Stop-Folio.cmd](Stop-Folio.cmd) 释放模型占用的资源。
+
+### 预热与启动耗时
+
+启动器在本机服务响应后打开浏览器。知识库准备好后可以先发送问题，页面提示预热中的问题会排队。生成模型、BGE 首次编码及本地意图分类头的加载结束后，服务开始处理队列。输入框左下角的运行状态可查看模型和检索方式。
+
+默认的 Qwen3 GGUF 由 llama.cpp 加载并实际运行一次短输入。启动器同时准备手册索引，复用已有的规划器缓存。关闭启动窗口后，服务继续驻留，再次双击会复用已加载的模型。双击 `Stop-Folio.cmd` 可释放资源。
+
+`/api/health` 的 `startup_ms` 统计服务内初始化耗时，`warmup` 记录各模型的耗时。首次构建缓存、磁盘缓存状态和本机硬件都会影响时间。
+
+本机一次停服后重启实测（Windows、CPU、Qwen3-4B Q4_K_M、ONNX BGE、已有索引和缓存），从运行 CMD 到首页可访问为 **3.96 秒**，到模型与混合检索均就绪为 **16.74 秒**。其中生成模型耗时 12.90 秒，BGE 2.15 秒，意图分类头 0.34 秒，三项并行执行。此记录不含模型下载、建库和用户提问后的生成时间。
 
 ### 首次安装
 
@@ -75,6 +86,13 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -X utf8 scripts/launch_local.py
 ```
 
+已有 BGE 和索引的电脑，可以另下载约 95 MB 的 FP32 ONNX 编码器，加快语义检索预热。在仓库根目录运行下面两行，完成后双击 `Stop-Folio.cmd`，再双击 `Start-Folio.cmd`。启动时会自动从本地读取权重，沿用原有向量索引。
+
+```powershell
+& $py -m pip install onnxruntime
+& $py -c "from huggingface_hub import hf_hub_download; hf_hub_download('Xenova/bge-small-zh-v1.5', 'onnx/model.onnx', revision='75c43b069aac4d136ba6bc1122f995fedcfd2781', local_dir='models/bge-small-zh-v1.5-onnx')"
+```
+
 也可以从模型页面的 **Files** 下载同名 GGUF 文件，放在 `Qwen3/` 下。安装运行库时若提示缺少 C++ 编译器，可按官方 Windows 安装说明准备编译工具，或采用下方的 1.5B 方案。[4B 量化文件](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf) · [运行库安装说明](https://llama-cpp-python.readthedocs.io/en/latest/)
 
 **改用 Qwen2.5-1.5B-Instruct** 时，保留上面的 BGE 和建库步骤。在同一 PowerShell 窗口下载学生基座、设置启动模型，再启动 Folio。首次准备两款模型后，可直接从输入框右下角切换。
@@ -85,7 +103,9 @@ $env:FOLIO_MODEL_PATH = 'Qwen/Qwen2.5-1.5B-Instruct'
 & $py -X utf8 scripts/launch_local.py
 ```
 
-**MiniMind2** 可用 `& $py scripts/prepare_minimind.py` 下载到 `models/MiniMind2`。**Folio 自训的意图分类头**约 689 KiB，已随源码提供。它使用 BGE 问句向量辅助判断问题类型，下载项目后即可随检索模型一起使用。[分类头](models/intent-classifier.pt) · [分类头训练脚本](scripts/train_intent_classifier.py) · [本机使用说明](本机使用说明.md)
+**MiniMind2** 可用 `& $py scripts/prepare_minimind.py` 下载到 `models/MiniMind2`。
+
+**Folio 自训的意图分类头**随源码提供。[训练权重](models/intent-classifier.pt)与[轻量推理文件](models/intent-classifier.npz)各约 690 KiB。启动时先核对训练权重的 SHA-256，匹配后用 NumPy 推理，省去单独为分类头加载 PyTorch 的开销。重新运行[训练脚本](scripts/train_intent_classifier.py)会同时更新两个文件。在固定题集的 123 条问句向量上，两种实现预测的类别完全一致。此项只验证推理实现的一致性。[本机使用说明](本机使用说明.md)
 
 ## 验证与项目文件
 

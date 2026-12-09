@@ -6,9 +6,11 @@ import hashlib
 import json
 import logging
 import uuid
+from collections import deque
 from dataclasses import asdict
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import replace
 from pathlib import Path
@@ -86,6 +88,8 @@ class Runtime:
         self.answer_lock = threading.Lock()
         self.models = model_catalog(cfg)
         self.active_model_id = 'default'
+        self._loading_llm = None
+        self.warmup = {}
         assets = [cfg.index_dir / 'manifest.json', cfg.index_dir / 'figures' / 'catalog.json']
         index_revision = '|'.join(hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else 'empty'
                                   for p in assets)
@@ -97,45 +101,82 @@ class Runtime:
 
     def initialize(self):
         try:
-            if self.agent is None:
-                verify_index_sources(self.cfg)
-                index = BM25Index.load(self.cfg.index_dir / 'bm25_index.pkl')
-                retriever = build_retriever(self.cfg, index)
-                self.agent = ProductDocAgent(retriever, build_llm(self.cfg), self.cfg)
-            import pymupdf
-            counts = {}
-            for ch in self.agent.retriever.index.chunks:
-                counts[ch.source] = counts.get(ch.source, 0) + 1
-            for path in sorted(self.cfg.data_dir.glob('*.pdf')):
-                mid = hashlib.sha256(path.name.encode()).hexdigest()[:16]
-                with pymupdf.open(path) as doc:
-                    pages = len(doc)
-                self.manuals[mid] = {'id': mid, 'name': path.name, 'title': path.stem.replace('_', ' '),
-                                     'pages': pages, 'chunks': counts.get(path.name, 0), 'size': path.stat().st_size,
-                                     'indexed': bool(counts.get(path.name))}
-            from .tokenizer import tokenize
-            tokenize('初始化检索')
-            self.agent.using_langgraph
-            self.status = 'warming'
-            if self.agent.retriever.dense is not None:
-                try:
-                    self.agent.retriever.dense.embed(['连接产品'], is_query=True)
-                except Exception as exc:
-                    self.agent.retriever.dense_error = type(exc).__name__
-            if hasattr(self.agent.llm, '_load'):
-                try:
-                    self.agent.llm._load()
-                except Exception:
-                    pass  # llm.state reports the failure, evidence retrieval remains available.
+            with ThreadPoolExecutor(max_workers=3, thread_name_prefix='folio-warm') as pool:
+                self._initialize_models(pool)
+            self.startup_ms = round((time.perf_counter() - self.started) * 1000)
             self.status = 'ready'
-            self.startup_ms = round((time.perf_counter()-self.started)*1000)
         except Exception as exc:
             logger.exception('启动失败')
-            self.error = str(exc) if isinstance(exc,IndexRevisionError) else type(exc).__name__
+            self.error = str(exc) if isinstance(exc, IndexRevisionError) else type(exc).__name__
             self.status = 'error'
 
+    def _initialize_models(self, pool):
+        if self.agent is None:
+            preferred = self.workspace.preferences().get('model_id', 'default')
+            spec = self.models.get(preferred)
+            if preferred != 'default' and spec and local_model_ready(spec.path):
+                self.active_model_id = preferred
+                llm = build_llm(replace(self.cfg, llm_model_path=spec.path, llm_backend=spec.backend))
+            else:
+                llm = build_llm(self.cfg)
+        else:
+            llm = self.agent.llm
+
+        def timed(operation, *args):
+            start = time.perf_counter()
+            operation(*args)
+            return round((time.perf_counter() - start) * 1000)
+
+        began = time.perf_counter()
+        self._loading_llm = llm
+        warm_generation = getattr(llm, 'warmup', None) or getattr(llm, '_load', None)
+        generation = pool.submit(timed, warm_generation) if warm_generation else None
+        if self.agent is None:
+            verify_index_sources(self.cfg)
+            index = BM25Index.load(self.cfg.index_dir / 'bm25_index.pkl')
+            retriever = build_retriever(self.cfg, index)
+        else:
+            retriever = self.agent.retriever
+        dense = retriever.dense
+        embedding = pool.submit(timed, dense.embed, ['连接产品'], True) if dense is not None else None
+        if self.agent is None:
+            self.agent = ProductDocAgent(retriever, llm, self.cfg)
+        self._loading_llm = None
+        router = getattr(self.agent, 'intent_router', None)
+        classifier = pool.submit(timed, router._classifier) if router and dense is not None else None
+        import pymupdf
+        counts = {}
+        for ch in self.agent.retriever.index.chunks:
+            counts[ch.source] = counts.get(ch.source, 0) + 1
+        for path in sorted(self.cfg.data_dir.glob('*.pdf')):
+            mid = hashlib.sha256(path.name.encode()).hexdigest()[:16]
+            with pymupdf.open(path) as doc:
+                pages = len(doc)
+            self.manuals[mid] = {'id': mid, 'name': path.name, 'title': path.stem.replace('_', ' '),
+                                 'pages': pages, 'chunks': counts.get(path.name, 0), 'size': path.stat().st_size,
+                                 'indexed': bool(counts.get(path.name))}
+        from .tokenizer import tokenize
+        tokenize('初始化检索')
+        self.agent.using_langgraph
+        self.status = 'warming'
+        if generation:
+            try:
+                self.warmup['llm_ms'] = generation.result()
+            except Exception:
+                logger.exception('生成模型加载失败，保留原文检索')
+        if embedding:
+            try:
+                self.warmup['dense_ms'] = embedding.result()
+            except Exception as exc:
+                retriever.dense_error = type(exc).__name__
+                logger.exception('嵌入模型加载失败，保留关键词检索')
+        if classifier:
+            self.warmup['classifier_ms'] = classifier.result()
+        self.warmup['total_ms'] = round((time.perf_counter() - began) * 1000)
+        logger.info('本地模型预热结束：%s', self.warmup)
+
     def health(self):
-        llm = self.agent.llm if self.agent else None
+        llm = self.agent.llm if self.agent else self._loading_llm
         return {'product': 'Folio', 'version': VERSION, 'code_sha256':self.code_revision,'status': self.status, 'error': self.error,
                 'manual_count': len(self.manuals), 'indexed_count': sum(m['indexed'] for m in self.manuals.values()),
                 'chunk_count': sum(m['chunks'] for m in self.manuals.values()),
@@ -143,10 +184,10 @@ class Runtime:
                 'model_id': self.active_model_id,
                 'model_state': getattr(llm, 'state', 'evidence' if llm else 'cold'),
                 'device': getattr(llm, 'device', 'cpu'),
-                'retrieval': 'hybrid' if self.agent and self.agent.retriever.dense and not self.agent.retriever.dense_error else 'sparse',
+                'retrieval': 'hybrid' if self.status == 'ready' and self.agent and self.agent.retriever.dense and not self.agent.retriever.dense_error else 'sparse',
                 'retrieval_warning': self.agent.retriever.dense_error if self.agent else '',
                 'orchestrator': 'LangGraph' if self.agent and self.agent._langgraph_app else 'Python',
-                'active_requests': len(self.active), 'startup_ms': self.startup_ms,
+                'active_requests': len(self.active), 'startup_ms': self.startup_ms, 'warmup': self.warmup,
                 'figure_count':sum(len(v) for v in self.agent.figure_index.by_page.values()) if self.agent else 0,
                 'index_version':self.cfg.index_dir.name,
                 'figure_catalog_state':(self.agent.figure_index.error or 'ready') if self.agent else 'starting'}
@@ -174,6 +215,8 @@ class Runtime:
         spec = self.models[model_id]
         model_cfg = replace(self.cfg, llm_model_path=spec.path, llm_backend=spec.backend)
         self.agent.llm = build_llm(model_cfg)
+        if getattr(self.agent, 'intent_router', None) is not None:
+            self.agent.intent_router.llm = self.agent.llm
         self.active_model_id = model_id
 
     def decorate(self, result):
@@ -210,6 +253,7 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
 
     app = FastAPI(title='Folio', version=VERSION, lifespan=lifespan)
     app.state.runtime = runtime
+    launches = deque(maxlen=32)
 
     @app.middleware('http')
     async def local_boundary(request, call_next):
@@ -236,8 +280,11 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
     register_mcp(app,runtime)
 
     @app.get('/api/health')
-    def health():
-        return runtime.health()
+    def health(launch: str = ''):
+        result = runtime.health()
+        if launch:
+            result['page_opened'] = launch in launches
+        return result
 
     @app.get('/api/models')
     def models():
@@ -536,13 +583,15 @@ def create_app(cfg: Config | None = None, agent=None, store_path=None, warmup=Tr
         app.mount('/static', StaticFiles(directory=static), name='static')
 
     @app.get('/')
-    def home():
+    def home(launch: str = ''):
         html = (static / 'index.html').read_text(encoding='utf-8')
         for name in ('app.js', 'picker.js', 'connection.js', 'style.css', 'effects.js', 'effects.css', 'theme.css', 'operations.js', 'operations.css'):
             if not (static / name).is_file():
                 continue
             revision = hashlib.sha256((static / name).read_bytes()).hexdigest()[:16]
             html = html.replace(f'/static/{name}"', f'/static/{name}?v={revision}"')
+        if launch and len(launch) <= 32:
+            launches.append(launch)
         return HTMLResponse(html, headers={'Cache-Control':'no-store'})
 
     return app

@@ -93,6 +93,17 @@ def test_weather_without_claims_can_gain_a_disclosure_without_fallback():
     assert '无法查询实时天气' in checked['text']
 
 
+def test_manual_gap_keeps_uncertainty_and_independent_clarifying_questions():
+    question = '这台相机支持脑电波同步吗？'
+    uncertain = '没有资料表明这款相机支持脑电波同步。你想同步到哪台设备？'
+    result = check_general_answer(question, uncertain, topic='manual_gap')
+    assert result['ok'] and result['text'] == uncertain
+    draft = '它支持脑电波同步。你想同步到哪台设备？'
+    result = check_general_answer(question, draft, topic='manual_gap')
+    assert result['ok'] and '支持' not in result['text'] and '哪台设备' in result['text']
+    assert not check_general_answer(question, '它支持同步。你试过长按开机键吗？', topic='manual_gap')['ok']
+
+
 def test_fallback_only_asks_for_missing_weather_information():
     known = general_fallback('武汉明天天气怎样')
     assert '武汉明天' in known and '请告诉' not in known and '哪个城市' not in known

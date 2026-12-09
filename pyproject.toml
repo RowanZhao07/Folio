@@ -1,6 +1,6 @@
 [project]
 name = "folio-manual-agent"
-version = "0.11.0"
+version = "0.12.0"
 description = "Folio: local product-manual agent with cited answers, streaming and a document workspace"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,7 @@ dependencies = [
 dense = [
     "sentence-transformers>=2.7",
     "chromadb>=0.4",
+    "onnxruntime>=1.17",
 ]
 llm = [
     "transformers>=4.40",
